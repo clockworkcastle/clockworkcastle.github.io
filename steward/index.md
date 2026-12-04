@@ -20,5 +20,5 @@ and more, so the work that matters goes first.**
 [How calls are counted](/steward/how-calls-are-counted/) · [Rate limits](/steward/rate-limits/) · [Warnings](/steward/warnings/) ·
 [Limitations](/steward/limitations/) · [Storage](/steward/storage/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/) · [Example projects](/steward/example-projects/)
 
-The examples use one made-up football API, introduced in [Why Steward](/steward/why-steward/).
+The examples use one made-up football API, introduced in [Set up](/steward/set-up/).
 {% endraw %}
