@@ -14,7 +14,7 @@ A household of libraries and tools that run like clockwork: each with one job, a
 
 <div class="libraries">
   <a href="/steward/"><img src="/assets/logos/steward.svg" alt=""><strong>Steward</strong>
-    <span>Manages your app's resources and priorities on strictly limited APIs, databases and AI tokens.</span></a>
+    <span>Manages your resource quotas: API calls, database reads, AI tokens, pay-as-you-go budgets.</span></a>
   <a href="/quartermaster/"><img src="/assets/logos/quartermaster.svg" alt=""><strong>Quartermaster</strong>
     <span>Equips local Spring Boot apps: settings, storage, a UI kit and API keys.</span></a>
   <a href="/sommelier/"><img src="/assets/logos/sommelier.svg" alt=""><strong>Sommelier</strong>
