@@ -1,7 +1,7 @@
 ---
 title: 'Build'
 permalink: /steward/build/
-nav_order: 18
+nav_order: 13
 parent: 'Steward'
 ---
 

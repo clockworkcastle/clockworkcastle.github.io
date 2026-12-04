@@ -15,19 +15,11 @@ has_children: true
 **This Java library manages your app's resources and priorities on strictly limited APIs, databases, AI tokens
 and more, so the work that matters goes first.**
 
-Free tiers are small: 1,000 calls a day, 500 credits a month. The API serves calls first come, first served, so a
-background job can use up the day and the call that mattered fails. Steward decides what the allowance is spent on.
+**Contents:** [Why Steward](/steward/why-steward/) · [Install](/steward/install/) · [Set up](/steward/set-up/) · [Configuration](/steward/configuration/) ·
+[Usage](/steward/usage/) · [How calls are counted](/steward/how-calls-are-counted/) · [Rate limits](/steward/rate-limits/) · [Warnings](/steward/warnings/) ·
+[Storage](/steward/storage/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/) · [Example projects](/steward/example-projects/) ·
+[Build](/steward/build/)
 
-- **Checks every call before it's sent**, and refuses what won't fit, saying why.
-- **Puts important work first.** Running low, optional work stops first.
-- **Reads the API's own numbers** from its answers. They win over Steward's count.
-- **Adds up what your app plans to do**: "249 calls · fits · 653 to spare".
-- **Keeps a speed limit** if the API has one too: 10 calls a minute.
-- **Guards any method** with `@Spends`: database queries, email, AI clients.
-- **Warns** when its numbers and the API's disagree.
-- **Shows its numbers** as Micrometer metrics and at `/actuator/steward`.
-
-Small: one jar, no dependencies beyond Spring, two tables in your database (or none: memory).
-
-Not a full rate limiter, and not for budgets shared between machines.
+The examples are a football app on a made-up **Football Scores API**: fixtures, results and live match stats,
+1,000 calls a day, free.
 {% endraw %}

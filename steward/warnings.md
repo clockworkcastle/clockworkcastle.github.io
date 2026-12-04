@@ -1,21 +1,28 @@
 ---
 title: 'Warnings'
 permalink: /steward/warnings/
-nav_order: 11
+nav_order: 8
 parent: 'Steward'
 ---
 
 # Warnings
 
 {% raw %}
-In `steward.now(api).warnings()`. They never change what Steward allows.
+Steward compares its own count with what the API says. When something doesn't add up, it adds a **warning**: a
+sentence for a person, saying what looks wrong. Warnings never block a call; they're there so you can fix the cause.
 
-| Warning | Usually means |
-|---|---|
-| "The API says its limit is 500; declared 1000." | the declared limit is wrong |
-| "Possibly calls cost about 2 calls each lately, not 1 as declared." | the declared cost is wrong |
-| "Possibly something else is using this key: …" | another program shares the key |
-| "No usage headers read in the last 20 answers: …" | `headers()` names the wrong ones |
-| "Possibly these headers are a rate limit's, not the allowance: …" | they're per-minute headers |
-| "Not checked since the restart: …" | kept in memory, waiting for the API's count |
+**Where to see them:** `steward.now("scores-api").warnings()`, `/actuator/steward`, the `steward.warnings` meter,
+and in an app on [Quartermaster](https://github.com/clockworkcastle/quartermaster), under each API's usage bar.
+
+A warning that starts "Possibly" is a guess from a pattern Steward has seen a few times; the others are what the
+API said.
+
+| Warning | Usually means | What to do |
+|---|---|---|
+| "The API says its limit is 500; declared 1000." | the declared limit is wrong | fix `limit()` |
+| "Possibly calls cost about 2 calls each lately, not 1 as declared." | the declared cost is wrong | fix the cost in the guard or action |
+| "Possibly something else is using this key: …" | another program shares the key | give each program its own key |
+| "No usage headers read in the last 20 answers: …" | `headers()` names the wrong ones | check the API's docs, fix `headers()` |
+| "Possibly these headers are a rate limit's, not the allowance: …" | they're per-minute headers | name the day's or month's headers |
+| "Not checked since the restart: …" | kept in memory, waiting for the API's count | nothing: it clears on the next answer |
 {% endraw %}

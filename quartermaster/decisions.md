@@ -179,4 +179,9 @@ outgrow this (many users, shared budgets), a metering service or an API gateway.
 [clockworkcastle/steward](https://github.com/clockworkcastle/steward) (`io.github.clockworkcastle:steward`), since it
 already depended on nothing here. Quartermaster depends on it, keeps making its table with `V2__steward.sql` (a
 committed migration stays; `StewardTableTest` keeps it the same as Steward's schema) and serves `GET /api/allowances`.
+**Optional, then not (4 Dec 2026):** Steward was briefly an optional dependency, then made standard again the same
+day: Quartermaster is the apps' API management (keys), and usage belongs with the keys. Steward is small (nothing
+beyond Spring), so an app without outside APIs loses little by carrying it.
+**api_usage dropped (4 Dec 2026):** the template's old calls-left table, superseded by Steward, is dropped by
+`V4__drop_api_usage.sql`; `Store.saveUsage` and `Store.usage` are gone.
 {% endraw %}

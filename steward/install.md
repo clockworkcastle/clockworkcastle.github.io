@@ -1,7 +1,7 @@
 ---
 title: 'Install'
 permalink: /steward/install/
-nav_order: 1
+nav_order: 2
 parent: 'Steward'
 ---
 
@@ -18,5 +18,5 @@ parent: 'Steward'
 
 Not on Maven Central yet: clone this repo, check out the `v0.1.0` tag and run `mvn install` first.
 
-In a Spring Boot app that's all the setup: you get a `Steward` bean.
+In a Spring Boot app you then have a `Steward` bean. Two steps set it up.
 {% endraw %}

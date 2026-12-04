@@ -1,14 +1,14 @@
 ---
-title: 'Where it keeps its numbers'
-permalink: /steward/where-it-keeps-its-numbers/
-nav_order: 12
+title: 'Storage'
+permalink: /steward/storage/
+nav_order: 9
 parent: 'Steward'
 ---
 
-# Where it keeps its numbers
+# Storage
 
 {% raw %}
-In your database by default (it makes its tables), or in memory:
+Steward keeps its count **in your database** by default, or **in memory**:
 
 ```yaml
 steward:
@@ -19,7 +19,7 @@ steward:
 
 - Steward catches up from the API's next answer.
 - Until then, optional work waits. Normal and essential work go on.
-- If the API has a usage endpoint, say how to ask, and it catches up at start-up:
+- If the API has a usage endpoint, `usage()` lets it catch up at start-up:
 
 ```java
 public Count usage() {
@@ -28,18 +28,12 @@ public Count usage() {
 }
 ```
 
-An API that says nothing at all is safest in the database. In your app's tests, turn the start-up check off, so
-no real API is called:
-
-```yaml
-steward:
-  catch-up-on-start: false
-```
+An API that says nothing at all is safest in the database.
 
 ### Its tables
 
-Two tables: `steward_allowance` (one row per API) and `steward_run` (what each run of an action cost). They're in
-`steward/schema.sql`, in the jar.
+Two tables: `steward_allowance` (one row per allowance) and `steward_run` (what each run of an action cost, for
+learnt costs). They're in `steward/schema.sql`, in the jar.
 
 **Steward makes them itself** at start-up, if they aren't there. Nothing to do.
 
@@ -47,10 +41,9 @@ Steward is tested on SQLite, and its SQL is plain (no database-specific upserts)
 `INTEGER`, which SQLite and PostgreSQL accept. On a database that wants other types (MySQL, Oracle), make the tables
 with your own migrations, as below.
 
-### Using Flyway or Liquibase
+### With Flyway or Liquibase
 
-If your app's migrations should be the only thing changing its database, make the tables there instead. Say a
-football app uses Steward directly, with Flyway:
+If your app's migrations should be the only thing changing its database, make the tables there instead:
 
 1. Copy `steward/schema.sql` from the jar into a migration: `src/main/resources/db/migration/V7__steward.sql`.
 2. Tell Steward not to make them:
@@ -80,6 +73,4 @@ tables or columns; it never changes or removes them.
 
 [Quartermaster](https://github.com/clockworkcastle/quartermaster) does exactly this (`V2__steward.sql`,
 `V3__steward_runs.sql`, and `StewardTableTest`).
-
----
 {% endraw %}
