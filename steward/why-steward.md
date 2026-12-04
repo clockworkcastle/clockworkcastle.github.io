@@ -10,8 +10,9 @@ parent: 'Steward'
 {% raw %}
 ### What it is
 
-Steward is a lightweight Java library for managing your resource quotas: what your app may spend in a day or a
-month. It decides how each quota is spent, so the work that matters most always has some left.
+Steward is a lightweight Java library that manages your resource quotas. It decides how each quota is spent, so the
+work that matters most always has some left. It also tells you what work will cost before you run it, and when
+there's enough to spare to fetch on its own.
 
 For example:
 

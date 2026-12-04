@@ -96,7 +96,7 @@ start-up.
 
 ### The app
 
-In `application.yaml`:
+In a Spring Boot app's `application.yaml`:
 
 | Property | What it does | Default |
 |---|---|---|

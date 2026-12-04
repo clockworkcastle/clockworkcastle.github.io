@@ -17,5 +17,9 @@ parent: 'Steward'
   knows. Don't hard-code it: put it in `application.yaml` (`steward.allowances.<name>.limit`) or let your app's
   settings change it, so a user who upgrades can say so.
 
+**Spring Boot gets the most.** In other Java apps, Steward does the same counting and deciding, but allowances are
+declared in code, a client other than Java's `HttpClient` is wrapped call by call (`spend`), and there are no metrics
+or Actuator endpoint ([Without Spring](/steward/set-up/#without-spring)).
+
 For what Steward deliberately doesn't do, see [What it isn't](/steward/why-steward/#what-it-isnt).
 {% endraw %}

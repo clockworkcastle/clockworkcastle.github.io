@@ -104,7 +104,7 @@ RestClient scores = restClientBuilder
 scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtures.class);   // checked, sent, counted
 ```
 
-Not using `RestClient`? See [Other clients](/steward/set-up/#other-clients). (Steward 0.1 called this
+Using Java's own `HttpClient`, or another client? See [Other clients](/steward/set-up/#other-clients). (Steward 0.1 called this
 `StewardGuard`; that name still works until 1.0.)
 
 ### 3. Handle a refused call
@@ -133,7 +133,16 @@ is sent. Its message says why, and `retryAfter()` says when it could go (the res
 
 ### Other clients
 
-For a client Steward can't plug into (a vendor's SDK, `WebClient`), wrap each call:
+**Java's own `HttpClient`** (`java.net.http`): wrap it once. It's still an `HttpClient`, and every request is
+checked and counted as with `RestClient`, `sendAsync` too:
+
+```java
+HttpClient scores = new AllowanceHttpClient(HttpClient.newHttpClient(), steward, "scores-api", 1);   // 1 call each
+
+scores.send(request, BodyHandlers.ofString());   // checked, sent, counted
+```
+
+**Any other client** (a vendor's SDK, `WebClient`, Jersey, OkHttp), wrap each call:
 
 ```java
 Fixtures f = steward.spend("scores-api", 1, () -> sdk.fixtures("PL"));   // GET /fixtures/PL: checked, run, counted
@@ -175,13 +184,20 @@ List<Result> results = steward.spend("football-db", 100, () -> repo.results(team
 
 Priorities, actions, learnt costs and caching all work the same as for an API.
 
-### Without Spring Boot
+### Without Spring
 
-Build a `Steward` yourself:
+In plain Java, Dropwizard, Quarkus or any other Java app, create the `Steward` yourself and keep it for the app's
+life. No Spring is needed. Here, a Dropwizard app's database (any `DataSource`), and Java's `HttpClient`:
 
 ```java
-AllowanceRepository saved = new AllowanceRepository(JdbcClient.create(dataSource));   // any database
-saved.createTable();
+JdbcAllowanceStore saved = new JdbcAllowanceStore(dataSource);   // or new MemoryAllowanceStore()
+saved.createTable();                                              // its two tables, if they aren't there
 Steward steward = new Steward(List.of(new ScoresAllowance()), saved);
+
+HttpClient scores = new AllowanceHttpClient(HttpClient.newHttpClient(), steward, "scores-api", 1);
 ```
+
+Your allowance is the same class as in step 1, without `@Component`. Everything in [Using Steward](/steward/using-steward/)
+works the same. Only Spring Boot apps get the extras that come from Spring: allowances in `application.yaml`,
+`@Spends`, the 503 for a refused call, metrics and the Actuator endpoint.
 {% endraw %}
