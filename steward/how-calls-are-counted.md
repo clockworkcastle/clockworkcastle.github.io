@@ -8,6 +8,9 @@ parent: 'Steward'
 # How calls are counted
 
 {% raw %}
+Steward keeps its count right on its own. Read this when the numbers look wrong, or before you rely on an API
+that doesn't send usage headers.
+
 ### Where "left" comes from
 
 **If the API sends usage headers** (the example does), every answer says what's left, and Steward reads it for

@@ -8,6 +8,8 @@ parent: 'Steward'
 # Monitoring
 
 {% raw %}
+To watch the allowances from outside the app: on a dashboard, with alerts, or from an admin tool.
+
 ### Metrics
 
 In an app with Micrometer (Spring Boot's), each allowance becomes meters tagged with its `resource`, ready for a
