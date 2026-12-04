@@ -1,7 +1,7 @@
 ---
 title: 'Set up'
 permalink: /steward/set-up/
-nav_order: 3
+nav_order: 2
 parent: 'Steward'
 ---
 

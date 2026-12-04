@@ -72,6 +72,8 @@ def build(folder, name, repo, order):
     for _, s, body in pages:                           # a part of a page: that page, at its heading
         for h in re.findall(r'(?m)^#{3,4} (.+)$', body):
             anchors.setdefault(slug(h), f'/{key}/{s}/#{slug(h)}')
+    for h in re.findall(r'(?m)^#{3,4} (.+)$', intro):  # the intro's own parts: the section's first page
+        anchors.setdefault(slug(h), f'/{key}/#{slug(h)}')
     files = {f'docs/{s}.md': f'/{key}/{s}/' for _, s, _ in guides}
     files.update({f'{s}.md': f'/{key}/{s}/' for _, s, _ in guides})
     files.update({'README.md': f'/{key}/', '../README.md': f'/{key}/'})

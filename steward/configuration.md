@@ -1,7 +1,7 @@
 ---
 title: 'Configuration'
 permalink: /steward/configuration/
-nav_order: 10
+nav_order: 9
 parent: 'Steward'
 ---
 

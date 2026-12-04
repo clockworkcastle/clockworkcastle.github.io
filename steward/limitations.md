@@ -1,7 +1,7 @@
 ---
 title: 'Limitations'
 permalink: /steward/limitations/
-nav_order: 12
+nav_order: 11
 parent: 'Steward'
 ---
 
@@ -21,5 +21,5 @@ parent: 'Steward'
 declared in code, a client other than Java's `HttpClient` is wrapped call by call (`spend`), and there are no metrics
 or Actuator endpoint ([Without Spring](/steward/set-up/#without-spring)).
 
-For what Steward deliberately doesn't do, see [What it isn't](/steward/why-steward/#what-it-isnt).
+For what Steward deliberately doesn't do, see [What it isn't](/steward/#what-it-isnt).
 {% endraw %}
