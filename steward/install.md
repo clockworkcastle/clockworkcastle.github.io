@@ -16,7 +16,14 @@ parent: 'Steward'
 </dependency>
 ```
 
-Not on Maven Central yet: clone this repo, check out the `v0.1.0` tag and run `mvn install` first.
+In a Spring Boot app you then have a `Steward` bean. Using [Quartermaster](https://github.com/clockworkcastle/quartermaster)?
+Steward is already included.
 
-In a Spring Boot app you then have a `Steward` bean. Two steps set it up.
+### Build from source
+
+Not on Maven Central yet: clone this repo, check out the `v0.1.0` tag and build it into your local Maven repository:
+
+```
+mvn install
+```
 {% endraw %}

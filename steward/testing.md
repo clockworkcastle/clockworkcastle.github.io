@@ -1,14 +1,14 @@
 ---
 title: 'Testing'
 permalink: /steward/testing/
-nav_order: 11
+nav_order: 12
 parent: 'Steward'
 ---
 
 # Testing
 
 {% raw %}
-In your app's tests, use memory and turn the start-up check off, so no real API is called:
+In your app's tests, keep the count in memory and turn the start-up check off, so no real API is called:
 
 ```yaml
 steward:

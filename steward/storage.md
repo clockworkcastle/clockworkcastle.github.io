@@ -1,21 +1,39 @@
 ---
 title: 'Storage'
 permalink: /steward/storage/
-nav_order: 9
+nav_order: 10
 parent: 'Steward'
 ---
 
 # Storage
 
 {% raw %}
-Steward keeps its count **in your database** by default, or **in memory**:
+Where Steward keeps its count of what's been spent. Pick one with `steward.store`; the default is your database if
+the app has one, else memory.
+
+### In your database
 
 ```yaml
 steward:
-  store: memory   # or database; default: the database if there is one
+  store: database
 ```
 
-**In memory**, a restart forgets what was spent:
+The count survives a restart. Steward makes its two tables itself at start-up, if they aren't there:
+`steward_allowance` (one row per allowance) and `steward_run` (what each run of an action cost, for learnt costs).
+They're in `steward/schema.sql`, in the jar.
+
+Its SQL is plain (no database-specific upserts) and it's tested on SQLite. The schema uses `TEXT` and `INTEGER`,
+which SQLite and PostgreSQL accept. On a database that wants other types (MySQL, Oracle), make the tables with your
+own migrations (below).
+
+### In memory
+
+```yaml
+steward:
+  store: memory
+```
+
+Nothing to set up, but a restart forgets what was spent:
 
 - Steward catches up from the API's next answer.
 - Until then, optional work waits. Normal and essential work go on.
@@ -23,27 +41,22 @@ steward:
 
 ```java
 public Count usage() {
-    Usage u = usageClient.get().uri("/usage").retrieve().body(Usage.class);   // not through the guard
+    Usage u = usageClient.get().uri("/usage").retrieve().body(Usage.class);   // not through Steward
     return new Count(u.left(), u.limit(), u.resetsAt());
 }
 ```
 
-An API that says nothing at all is safest in the database.
+An API that says nothing about what's left is safest in the database.
 
-### Its tables
+### Somewhere else
 
-Two tables: `steward_allowance` (one row per allowance) and `steward_run` (what each run of an action cost, for
-learnt costs). They're in `steward/schema.sql`, in the jar.
+Redis, a file, another service: implement `AllowanceStore` (read and write a row per allowance, record and read
+runs) and make it a bean. `MemoryAllowanceStore` is a short example to start from.
 
-**Steward makes them itself** at start-up, if they aren't there. Nothing to do.
+### Your own migrations (Flyway, Liquibase)
 
-Steward is tested on SQLite, and its SQL is plain (no database-specific upserts). The schema uses `TEXT` and
-`INTEGER`, which SQLite and PostgreSQL accept. On a database that wants other types (MySQL, Oracle), make the tables
-with your own migrations, as below.
-
-### With Flyway or Liquibase
-
-If your app's migrations should be the only thing changing its database, make the tables there instead:
+Steward doesn't use Flyway or Liquibase: it makes its tables itself. This is only for an app whose own migrations
+must be the only thing that changes its database:
 
 1. Copy `steward/schema.sql` from the jar into a migration: `src/main/resources/db/migration/V7__steward.sql`.
 2. Tell Steward not to make them:
@@ -70,7 +83,4 @@ If your app's migrations should be the only thing changing its database, make th
 
 When it fails, add a migration with what's new (`V8__steward_more.sql`) and compare both. Steward only ever adds
 tables or columns; it never changes or removes them.
-
-[Quartermaster](https://github.com/clockworkcastle/quartermaster) does exactly this (`V2__steward.sql`,
-`V3__steward_runs.sql`, and `StewardTableTest`).
 {% endraw %}

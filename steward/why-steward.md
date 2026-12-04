@@ -8,34 +8,27 @@ parent: 'Steward'
 # Why Steward
 
 {% raw %}
-Free tiers are small: 1,000 calls a day, 500 credits a month. An API serves calls first come, first served, so a
-background job can use up the day, and the call that mattered (the live score of the match you're watching) fails.
-Steward decides what the allowance is spent on.
+### The problem
 
-- **Checks every call before it's sent**, and refuses what won't fit, saying why.
-- **Puts important work first.** Running low, optional work stops first.
-- **Reads the API's own numbers** from its answers. They win over Steward's count.
-- **Estimates what your app plans to do**: "about 132 calls · 6 more matches today".
-- **Keeps to a rate limit** if the API has one too: 10 calls a minute.
-- **Guards any method** with `@Spends`: database queries, email, AI clients.
-- **Warns** when its numbers and the API's disagree.
-- **Shows its numbers** as Micrometer metrics and at `/actuator/steward`.
+Your app uses an API with a free allowance: 1,000 calls a day. The API answers calls in the order they come. So a
+background job can use up the day, and then the call you actually needed, the live score of the match you're
+watching, fails.
 
-Small: one jar, no dependencies beyond Spring, two tables in your database (or none: memory). Not a full rate
-limiter, and not for budgets shared between machines.
+### What Steward does
 
-**Who does what:**
+Steward sits in your app, between your code and the API, and decides what the allowance is spent on:
 
-| Your app | Steward |
-|---|---|
-| Declares the allowance and its actions | Keeps the count, across restarts |
-| Guards its HTTP client once | Checks every call, reads every answer |
-| Says what matters: live scores `ESSENTIAL`, last season's results `OPTIONAL` | Stops optional work first |
-| Turns its settings into units: "every 2 min for 2 hours" = 60 refreshes | Adds it up, says if it fits, learns the real cost |
-| Keeps the data it fetches (a cache) | Says when a refresh is worth it |
-| Shows the cost lines and warnings | Writes them, number first |
+- **Before each call**, it checks there's enough left. If not, it refuses the call and says why. Nothing is sent.
+- **Important work goes first.** Some calls are kept spare for essential work, and optional work stops first.
+- **After each call**, it reads what the API says is left. The API's count always wins.
+- **Before you start something**, it estimates the cost: "a match costs about 132 calls, 6 more fit today".
 
-Steward never reads your app's settings, so it works the same in every app.
+It's small: one jar, Spring only, and two tables in your database (or none: it can keep its count in memory).
+
+### What it isn't
+
+It doesn't protect **your** server from too many requests (that's a gateway's job), and it doesn't share one
+allowance between several machines.
 
 *Why the name?* In a castle, the steward kept the provisions and decided how they were shared out.
 {% endraw %}

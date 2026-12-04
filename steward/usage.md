@@ -1,7 +1,7 @@
 ---
 title: 'Usage'
 permalink: /steward/usage/
-nav_order: 5
+nav_order: 6
 parent: 'Steward'
 ---
 
@@ -10,18 +10,21 @@ parent: 'Steward'
 {% raw %}
 ### Priorities
 
+Three priorities say what matters most:
+
 | Priority | Goes while | Football example |
 |---|---|---|
 | `ESSENTIAL` | anything's left, the reserve too | the live score of the match you're watching |
 | `NORMAL` (default) | more than the reserve is left | this week's fixtures |
 | `OPTIONAL` | more than 30% is left | last season's results, as a one-off backfill |
 
-```java
-Steward.at(Priority.ESSENTIAL, () -> scores.get().uri("/matches/{id}/live", id).retrieve().body(Live.class));
-Steward.at(Priority.OPTIONAL, () -> loadLastSeason("PL"));
-```
+Wrap work in `Steward.at(...)`. Every call made inside it, however deep in your code, is checked at that priority.
+Calls outside any `Steward.at` are `NORMAL`.
 
-Every guarded call inside counts at that priority.
+```java
+Steward.at(Priority.ESSENTIAL, () -> liveScore(matchId));    // may spend the 50 kept spare
+Steward.at(Priority.OPTIONAL, () -> loadLastSeason("PL"));   // stops once 30% is left
+```
 
 ### What's left
 
@@ -39,13 +42,14 @@ steward.estimate("scores-api", 12).text();   // "12 calls · 538 left"
 
 ### Actions and cost lines
 
-Name what your app does, once, with what it costs:
+Name what your app does, once, with what it costs **per unit**. You choose the unit: a competition, a page, a
+refresh.
 
 ```java
-static final Action FIXTURES   = Action.of("scores-api", "fixtures", Cost.each(1));    // 1 per competition
+static final Action FIXTURES    = Action.of("scores-api", "fixtures", Cost.each(1));    // 1 per competition
 static final Action LAST_SEASON = Action.of("scores-api", "last season", Cost.each(1))  // 1 per page of results
-        .ranged().at(Priority.OPTIONAL);                                              // up to that many
-static final Action LIVE_MATCH = Action.of("scores-api", "live match", Cost.each(2))   // 2 per refresh: score, stats
+        .ranged().at(Priority.OPTIONAL);                                               // up to that many
+static final Action LIVE_MATCH  = Action.of("scores-api", "live match", Cost.each(2))   // 2 per refresh: score, stats
         .stepByStep();
 ```
 
@@ -56,38 +60,48 @@ static final Action LIVE_MATCH = Action.of("scores-api", "live match", Cost.each
 | all-or-nothing (default) | refused before it starts unless its most fits |
 | `.stepByStep()` | each call checked; stops when the next won't fit |
 
-**Its cost line**, to show before a button spends anything:
+**Its cost line**, to show before a button spends anything. You pass how many units, and a **settings label**: any
+text naming the settings the cost depends on. Steward keeps learnt costs per label (next section).
 
 ```java
-steward.estimate(FIXTURES, 5, null).text();               // "5 calls · 902 left"
-steward.estimate(LAST_SEASON, 40, null).text();           // "up to 40 calls · 652 left" (optional: above 30%)
-steward.estimate(LIVE_MATCH, 60, "every 2 min").text();   // "about 132 calls · 902 left"
+int refreshes = 60;                    // a 2-hour match, refreshed every 120 seconds
+String settings = "refresh 120 s";     // your label: refreshing every 60 s would cost more, so it's learnt apart
+
+steward.estimate(FIXTURES, 5, null).text();                   // "5 calls · 902 left"
+steward.estimate(LAST_SEASON, 40, null).text();               // "up to 40 calls · 652 left" (optional: above 30%)
+steward.estimate(LIVE_MATCH, refreshes, settings).text();     // "about 132 calls · 902 left" (learnt)
 ```
 
 **How many more fit**, e.g. "you can watch about 6 more matches today":
 
 ```java
-steward.room(LIVE_MATCH, 60, "every 2 min").text();       // "about 6 more (132 calls each, 902 left)"
-steward.room(LIVE_MATCH, 60, "every 2 min").times();      // 6
+steward.room(LIVE_MATCH, refreshes, settings).text();         // "about 6 more (132 calls each, 902 left)"
+steward.room(LIVE_MATCH, refreshes, settings).times();        // 6
 ```
 
 **Run it**, and every call inside counts towards the run:
 
 ```java
-Steward.Ran<Match> ran = steward.run(LIVE_MATCH, 60, "every 2 min", () -> followMatch(id));
+Steward.Ran<Match> ran = steward.run(LIVE_MATCH, refreshes, settings, () -> followMatch(id));
 ran.spent();     // 129
 ran.stopped();   // null, or "Stopped: 1 calls needed, 0 left (50 kept spare) until it resets"
 ```
 
 ### Learnt costs
 
-Some work can't be costed in advance. A live match is 2 calls a refresh, but each goal, card or substitution needs
-another, and nobody knows how many there will be. So Steward **learns**:
+Some work can't be costed in advance. A live match is 2 calls a refresh (score and stats), but each goal, card or
+substitution needs one more call, and nobody knows how many there will be. So Steward **learns** from the runs it
+has seen under the same settings label:
 
-1. Each finished run is recorded with what it really spent, under its settings ("every 2 min"). Settings are yours,
-   named as you like: different settings, different records.
-2. Until there are 3 runs under those settings, the cost is the declared one: 2 × 60 = 120.
-3. From the 3rd run on, it's the **average of the last 10**: "about 132 calls".
+| | Calls it really made | Estimate for the next match |
+|---|---|---|
+| Before any match | | **120**: the declared cost, 2 × 60 refreshes |
+| Match 1 (9 goals, cards and subs) | 129 | 120: fewer than 3 runs, still the declared cost |
+| Match 2 (21) | 141 | 120 |
+| Match 3 (6) | 126 | **about 132**: the average of 129, 141 and 126 |
+| Match 11 on | | the average of the last 10 matches |
+
+Change the settings (refresh every 60 s, a new label) and it starts again from the declared cost.
 
 **A learnt cost is an estimate, never a promise.** A busy match costs more than the average, a quiet one less. The
 calls *left* are exact (the API's own count); what work *will* cost is not. That's why the lines say "about", and
@@ -103,7 +117,7 @@ Add actions up before they run:
 ```java
 steward.plan("scores-api")
         .add(FIXTURES, 5).add(LAST_SEASON, 40)
-        .add(LIVE_MATCH, 60, "every 2 min").add(LIVE_MATCH, 60, "every 2 min")
+        .add(LIVE_MATCH, refreshes, settings).add(LIVE_MATCH, refreshes, settings)
         .total().text();   // "309 calls · fits · 593 to spare"
 ```
 
@@ -125,7 +139,7 @@ don't make: keep what you fetch, and refresh it when the allowance can spare it.
 ```java
 @Cacheable("fixtures")
 public Fixtures fixtures(String league) {
-    return scores.get().uri("/fixtures/{league}", league).retrieve().body(Fixtures.class);   // guarded: counted
+    return scores.get().uri("/fixtures/{league}", league).retrieve().body(Fixtures.class);   // counted
 }
 ```
 
@@ -136,47 +150,4 @@ Steward.Affordable a = steward.affordable("scores-api", 40, Priority.OPTIONAL);
 if (a.yes()) loadLastSeason("PL");                // plenty left: go ahead
 if (a.useItOrLoseIt()) refreshSquads();           // lots unused, and the reset is near
 ```
-
-### Beyond HTTP APIs
-
-Anything with a limit and a period fits: a hosted database's row reads, an AI model's tokens a month, emails a day,
-CI minutes, even money ("£5 a month", in pence). Declare it with its unit, and spend through Steward around the work.
-
-**Example: a free hosted database** that allows 50,000 row reads a day:
-
-```java
-@Component
-class DatabaseAllowance implements Allowance {
-    public String resource() { return "football-db"; }
-    public String label()  { return "Hosted database"; }
-    public String unit()   { return "reads"; }
-    public long limit()    { return 50_000; }
-    public Period period() { return Period.DAY; }
-}
-```
-
-Wrap the queries. The cost can come from the answer: here, the rows read.
-
-```java
-List<Result> results = steward.spend("football-db", 100, () -> repo.results(team), List::size);
-```
-
-Or **guard the method itself** with `@Spends`: every call is checked and counted, as the HTTP guard does. It works
-on any Spring bean's method (a repository, an email sender, an AI client); a call that throws spends nothing:
-
-```java
-@Spends(resource = "football-db", cost = 1, priority = Priority.OPTIONAL)
-public List<Result> lastSeason(String league) { ... }
-```
-
-Priorities, actions, learnt costs and caching all work the same.
-
-**Other apps it suits:**
-
-| App | Limited resource | Essential | Optional |
-|---|---|---|---|
-| Train times | a timetable API's calls a day | departures from the station you're at | tomorrow's timetables |
-| Weather alerts | a forecast API's calls a day | a severe-weather check | the 10-day forecast |
-| AI assistant | an AI model's tokens a month | answering the user | summarising old notes |
-| Newsletter | emails a day | password resets | the weekly digest |
 {% endraw %}
