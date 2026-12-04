@@ -1,7 +1,7 @@
 ---
 title: 'Rate limits'
 permalink: /steward/rate-limits/
-nav_order: 8
+nav_order: 7
 parent: 'Steward'
 ---
 

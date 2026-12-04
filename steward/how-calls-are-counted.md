@@ -1,13 +1,34 @@
 ---
 title: 'How calls are counted'
 permalink: /steward/how-calls-are-counted/
-nav_order: 7
+nav_order: 6
 parent: 'Steward'
 ---
 
 # How calls are counted
 
 {% raw %}
+### Where "left" comes from
+
+**If the API sends usage headers** (the example does), every answer says what's left, and Steward reads it for
+free. Whatever the API decided to charge for that call (an empty answer, a free endpoint), its own number is what
+Steward keeps. So after each call, Steward's count is the API's.
+
+**If it doesn't**, Steward counts each call itself, from the declared cost and `charges()` (below). That's a guess at
+how the API counts, and it can drift ([When the count can drift](#when-the-count-can-drift)).
+
+**The usage check** (`usage()`, the example's `GET /usage`) puts it right. Steward asks it at start-up when it
+doesn't know, when the API refuses a call, and again when the API's own number is older than `recheckAfter()` (15
+minutes), just before it decides something: a call, an estimate, how many more fit, whether optional work is
+affordable, a plan. Never while the app is quiet, never for a plain read (`now`, `all`, `available`), and never while
+answers keep bringing the API's number. If the API bills past its free amount rather than refusing, make
+`recheckAfter()` a minute or two, as long as its usage check is free.
+
+The limit works the same way: the one you declare is the fallback until the API says its own (in its headers, or
+its usage check). Buy a bigger plan, and Steward follows the API.
+
+### Which answers cost
+
 If the API says what a call cost (in its headers), Steward uses that. If not, every answer counts as the declared
 cost, unless you say which answers are free:
 

@@ -8,7 +8,9 @@ parent: 'Steward'
 # Set up
 
 {% raw %}
-Two steps: tell Steward about the API's allowance, then connect your HTTP client.
+Three steps: tell Steward about the API's allowance, connect your HTTP client, and handle the odd refused call.
+For anything that isn't a `RestClient` (another client, a database, an AI model), see [Other clients](#other-clients)
+below. Every option is in [Configuration](/steward/configuration/).
 
 ### 1. Declare an allowance
 
@@ -58,29 +60,10 @@ RestClient scores = restClientBuilder
 scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtures.class);   // checked, sent, counted
 ```
 
-Not using `RestClient`? See [Other clients and resources](/steward/other-clients-and-resources/). (Steward 0.1 called this
+Not using `RestClient`? See [Other clients](#other-clients). (Steward 0.1 called this
 `StewardGuard`; that name still works until 1.0.)
 
-### Where "left" comes from
-
-**If the API sends usage headers** (the example does), every answer says what's left, and Steward reads it for
-free. Whatever the API decided to charge for that call (an empty answer, a free endpoint), its own number is what
-Steward keeps. So after each call, Steward's count is the API's.
-
-**If it doesn't**, Steward counts each call itself, from the declared cost and `charges()`. That's a guess at how
-the API counts, and it can drift ([When the count can drift](#when-the-count-can-drift)).
-
-**The usage check** (`usage()`, the example's `GET /usage`) puts it right. Steward asks it at start-up when it
-doesn't know, when the API refuses a call, and again when the API's own number is older than `recheckAfter()` (15
-minutes), just before it decides something: a call, an estimate, how many more fit, whether optional work is
-affordable, a plan. Never while the app is quiet, never for a plain read (`now`, `all`, `available`), and never while
-answers keep bringing the API's number. If the API bills past its free amount rather than refusing, make
-`recheckAfter()` a minute or two, as long as its usage check is free.
-
-The limit works the same way: the one you declare is the fallback until the API says its own (in its headers, or
-its usage check). Buy a bigger plan, and Steward follows the API.
-
-### When a call is refused
+### 3. Handle a refused call
 
 A refused call throws `Steward.Refused` (an `IllegalStateException`) where your code made the call, before anything
 is sent. Its message says why, and `retryAfter()` says when it could go (the reset, or the next free slot):
@@ -103,4 +86,57 @@ is sent. Its message says why, and `retryAfter()` says when it could go (the res
   It's a standard `@RestControllerAdvice` that Steward adds in web apps only, after your own: a handler of yours
   for `Steward.Refused` (or `IllegalStateException`) wins.
 - **In a background job**, catch it, and log it or try again after `retryAfter()`.
+
+### Other clients
+
+For a client Steward can't plug into (a vendor's SDK, `WebClient`), wrap each call:
+
+```java
+Fixtures f = steward.spend("scores-api", 1, () -> sdk.fixtures("PL"));   // GET /fixtures/PL: checked, run, counted
+```
+
+### Any method: @Spends
+
+Or put `@Spends` on a Spring bean's method: every call is checked and counted, as the HTTP client is. It works on a
+repository, an email sender, an AI client. A call that throws spends nothing:
+
+```java
+@Spends(resource = "scores-api", cost = 1)
+public Fixtures fixtures(String league) { ... }
+```
+
+### Databases, AI tokens and more
+
+Anything with a limit and a period fits: a hosted database's row reads, an AI model's tokens a month, emails a day,
+CI minutes, even money ("£5 a month", in pence). Declare it with its unit. Here, a free hosted database that allows
+50,000 row reads a day:
+
+```java
+@Component
+class DatabaseAllowance implements Allowance {
+    public String resource() { return "football-db"; }
+    public String label()  { return "Hosted database"; }
+    public String unit()   { return "reads"; }
+    public long limit()    { return 50_000; }
+    public Period period() { return Period.DAY; }
+}
+```
+
+The cost can come from the answer: here, the rows read (at most 100 checked before it runs).
+
+```java
+List<Result> results = steward.spend("football-db", 100, () -> repo.results(team), List::size);
+```
+
+Priorities, actions, learnt costs and caching all work the same as for an API.
+
+### Without Spring Boot
+
+Build a `Steward` yourself:
+
+```java
+AllowanceRepository saved = new AllowanceRepository(JdbcClient.create(dataSource));   // any database
+saved.createTable();
+Steward steward = new Steward(List.of(new ScoresAllowance()), saved);
+```
 {% endraw %}
