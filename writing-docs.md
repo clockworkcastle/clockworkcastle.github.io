@@ -13,10 +13,13 @@ points here.
 
 Three parts, in this order:
 
-1. **Start:** why the library exists (in general terms, no example yet), how to install it (requirements first),
-   and how to set it up. The running example is introduced at the top of the set-up, just before the first code.
+1. **Start:** why the library exists (in general terms, no example yet), how to install it (requirements, then
+   building from source if it isn't published), and how to set it up. The running example is introduced at the top
+   of the set-up, just before the first code.
 2. **Guide:** one section per task, in the order a reader meets them.
-3. **Reference:** every option with its default, every warning or error with what to do, the limitations.
+3. **Reference:** one full example with every option (each marked required or its default), then a table of what
+   each does; every warning or error with what it usually means and what to do; the limitations; example projects
+   (only real ones that use it, never a list of things it might suit).
 
 ## A guide section
 
@@ -25,6 +28,13 @@ The heading names the task in plain words: "Show what's left", not "The Now reco
 1. **When you need it:** one or two sentences.
 2. **The shortest code that does it,** with what it returns in a comment: `// "5 calls · 902 left"`.
 3. **Then the details:** options, edge cases, and links to the reference.
+
+## Code samples
+
+- Every argument says what it is. Not `estimate(LIVE_MATCH, 60, "every 2 min")` but a named
+  `int refreshes = 120 / 2;   // a 2-hour match, one refresh every 2 minutes`.
+- What a call returns goes in a comment beside it.
+- Numbers agree across sections: pick one moment (952 left, 50 kept spare) and keep to it.
 
 ## The example
 
@@ -35,7 +45,10 @@ The heading names the task in plain words: "Show what's left", not "The Now reco
 ## Writing
 
 - Short sentences and plain words, in British English.
-- Headings in sentence case, a few words each.
+- Names say what something does for the reader, and no two things share a name (a section called "Usage" beside
+  "the usage check" confuses).
+- Say when a number is an estimate ("about 132 calls"), how it's worked out, and that it's never a promise.
+- Headings in sentence case, a few words each. Anything longer than a line gets a subheading, not a bold label.
 - Each fact in one place; link to it from anywhere else.
 - Leave other projects' setup to their own docs, and link to them (Spring Boot's Redis setup, say).
 - A diagram (Mermaid) where a flow is easier seen than read; it must read well on the site's dark pages.
