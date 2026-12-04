@@ -49,5 +49,11 @@ It's small: one jar, Spring only, and two tables in your database (or none: it c
 It doesn't protect **your** server from too many requests (that's a gateway's job), and it doesn't share one
 allowance between several machines.
 
+It isn't a rate limiter either. [Bucket4j](https://github.com/bucket4j/bucket4j) limits how fast *you* let calls
+through, by rules you set, and can share them across machines (Redis, a database): use it for that. Steward is a
+lightweight library for a quota **someone else controls**: an API's free tier, a hosted database's reads, an AI
+model's tokens. It takes the provider's own count, keeps some back for what matters, and tells you what's left and
+what your next job will cost.
+
 *Why the name?* In a castle, the steward kept the provisions and decided how they were shared out.
 {% endraw %}

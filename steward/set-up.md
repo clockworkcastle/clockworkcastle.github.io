@@ -71,8 +71,11 @@ Steward keeps. So after each call, Steward's count is the API's.
 the API counts, and it can drift ([When the count can drift](#when-the-count-can-drift)).
 
 **The usage check** (`usage()`, the example's `GET /usage`) puts it right. Steward asks it at start-up when it
-doesn't know, and again when the API's own number is older than `recheckAfter()` (15 minutes), just before it
-decides something. Never while the app is quiet, and never while answers keep bringing the API's number.
+doesn't know, when the API refuses a call, and again when the API's own number is older than `recheckAfter()` (15
+minutes), just before it decides something: a call, an estimate, how many more fit, whether optional work is
+affordable, a plan. Never while the app is quiet, never for a plain read (`now`, `all`, `available`), and never while
+answers keep bringing the API's number. If the API bills past its free amount rather than refusing, make
+`recheckAfter()` a minute or two, as long as its usage check is free.
 
 The limit works the same way: the one you declare is the fallback until the API says its own (in its headers, or
 its usage check). Buy a bigger plan, and Steward follows the API.
