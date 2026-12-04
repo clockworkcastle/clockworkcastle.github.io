@@ -1,0 +1,111 @@
+"""Builds the site's library pages from the libraries' own READMEs and docs (their repos sit beside this one).
+
+Run from this repo:  python3 tools/build-docs.py
+Each README becomes a section in the sidebar: its intro is the section's first page, and each "## " part a page of its
+own (Quartermaster's docs/ folder too). Links between parts become links between pages; links to other files in a
+repo go to that file on GitHub. GitHub Pages (Jekyll, the Just the Docs theme) does the rest, search included.
+"""
+import os
+import re
+import shutil
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROJECTS = os.path.dirname(HERE)
+
+LIBRARIES = [
+    # (folder beside this repo, name, GitHub repo, order in the sidebar)
+    ('steward', 'Steward', 'clockworkcastle/steward', 2),
+    ('java-local-app-template', 'Quartermaster', 'clockworkcastle/quartermaster', 3),
+    ('sommelier', 'Sommelier', 'clockworkcastle/sommelier', 4),
+]
+
+
+def slug(text):
+    text = re.sub(r'[`*"\'?!(),.:/]', '', text.lower())
+    return re.sub(r'[^a-z0-9]+', '-', text).strip('-')
+
+
+def front(title, permalink, order, parent=None, has_children=False):
+    q = lambda v: "'" + v.replace("'", "''") + "'"       # YAML, quotes and all
+    lines = ['---', f'title: {q(title)}', f'permalink: {permalink}', f'nav_order: {order}']
+    if parent:
+        lines.append(f'parent: {q(parent)}')
+    if has_children:
+        lines.append('has_children: true')
+    return '\n'.join(lines + ['---', '', ''])
+
+
+def raw(markdown):
+    """Liquid would read {{ and {% in code; the page's text is kept as it is."""
+    return '{% raw %}\n' + markdown.strip() + '\n{% endraw %}\n'
+
+
+def build(folder, name, repo, order):
+    src = os.path.join(PROJECTS, folder)
+    key = name.lower()
+    out = os.path.join(HERE, key)
+    shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(out)
+    readme = open(os.path.join(src, 'README.md'), encoding='utf-8').read()
+
+    # the README's parts: the intro, then each "## " heading
+    parts = re.split(r'(?m)^## ', readme)
+    intro, sections = parts[0], [p for p in parts[1:]]
+    pages = []                                         # (title, slug, text)
+    for p in sections:
+        title, _, body = p.partition('\n')
+        title = title.strip()
+        if title.lower() in ('contents',):             # the sidebar replaces it
+            continue
+        pages.append((title, slug(title), body))
+    # Quartermaster's guides
+    docs = os.path.join(src, 'docs')
+    guides = []
+    for f in sorted(os.listdir(docs)) if os.path.isdir(docs) else []:
+        if f.endswith('.md') and folder == 'java-local-app-template':
+            text = open(os.path.join(docs, f), encoding='utf-8').read()
+            m = re.match(r'#\s+(.+)\n', text)
+            title = m.group(1).strip() if m else f[:-3].replace('-', ' ').title()
+            guides.append((title, f[:-3], text[m.end():] if m else text))
+
+    anchors = {s: f'/{key}/{s}/' for _, s, _ in pages}
+    files = {f'docs/{s}.md': f'/{key}/{s}/' for _, s, _ in guides}
+    files.update({f'{s}.md': f'/{key}/{s}/' for _, s, _ in guides})
+    files.update({'README.md': f'/{key}/', '../README.md': f'/{key}/'})
+
+    def links(text):
+        def fix(m):
+            label, target = m.group(1), m.group(2)
+            if re.match(r'[a-z]+:', target) or target.startswith('/'):
+                return m.group(0)
+            path, _, anchor = target.partition('#')
+            if not path:                                       # a part of this README
+                return f'[{label}]({anchors.get(anchor, "#" + anchor)})'
+            if path in files:
+                return f'[{label}]({files[path]}{"#" + anchor if anchor else ""})'
+            return f'[{label}](https://github.com/{repo}/blob/main/{path.lstrip("./")}{"#" + anchor if anchor else ""})'
+        text = re.sub(r'(?<!!)\[([^\]]+)\]\(([^)\s]+)\)', fix, text)
+        text = text.replace('src="docs/logo.svg"', f'src="/assets/logos/{key}-wordmark.svg"')
+        return text
+
+    intro = re.sub(r'(?m)^<h1>.*</h1>\s*', '', intro)          # the banner: shown below instead
+    intro = re.sub(r'(?ms)^---\s*$.*', '', intro) if '](#' in intro else intro
+    head = (f'<img src="/assets/logos/{key}-wordmark.svg" alt="{name}" height="96">\n\n'
+            f'[{name} on GitHub](https://github.com/{repo}){{: .btn .btn-primary }}\n\n')
+    open(os.path.join(out, 'index.md'), 'w', encoding='utf-8').write(
+        front(name, f'/{key}/', order, has_children=True) + head + raw(links(intro)))
+    n = 1
+    for title, s, body in pages:
+        open(os.path.join(out, f'{s}.md'), 'w', encoding='utf-8').write(
+            front(title, f'/{key}/{s}/', n, parent=name) + f'# {title}\n\n' + raw(links(body)))
+        n += 1
+    for title, s, body in guides:
+        open(os.path.join(out, f'{s}.md'), 'w', encoding='utf-8').write(
+            front(title, f'/{key}/{s}/', n, parent=name) + f'# {title}\n\n' + raw(links(body)))
+        n += 1
+    return len(pages) + len(guides)
+
+
+if __name__ == '__main__':
+    for lib in LIBRARIES:
+        print(lib[1], build(*lib), 'pages')

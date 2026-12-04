@@ -1,0 +1,29 @@
+title: Clockwork Castle
+description: A small household of Java libraries, and their documentation.
+url: https://clockworkcastle.github.io
+
+# Just the Docs (search and the sidebar come with it): built by GitHub Pages itself
+remote_theme: just-the-docs/just-the-docs@v0.10.0
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+
+logo: /assets/clockworkcastle.svg
+favicon_ico: /assets/clockworkcastle.png
+color_scheme: castle
+search_enabled: true
+search:
+  heading_level: 3
+  previews: 2
+  button: true
+heading_anchors: true
+back_to_top: true
+back_to_top_text: Back to top
+aux_links:
+  GitHub: https://github.com/clockworkcastle
+aux_links_new_tab: true
+footer_content: "Clockwork Castle · MIT licence · Built from each library's own docs."
+
+exclude:
+  - README.md
+  - tools/

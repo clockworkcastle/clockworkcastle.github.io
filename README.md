@@ -1,16 +1,27 @@
 # clockworkcastle.github.io
 
-The website of [Clockwork Castle](https://github.com/clockworkcastle), served by GitHub Pages at
-<https://clockworkcastle.github.io>.
+The documentation site of [Clockwork Castle](https://github.com/clockworkcastle), served by GitHub Pages at
+<https://clockworkcastle.github.io>. It uses the [Just the Docs](https://just-the-docs.com) theme, which GitHub builds
+itself: search and the sidebar come with it.
 
-For now it's a holding page (`index.html`). The logos live in `assets/`:
+## Updating the docs
 
-| File | What it is |
+The library pages (`steward/`, `quartermaster/`, `sommelier/`) are made from each library's README and docs. With the
+library repos beside this one:
+
+```
+python3 tools/build-docs.py
+```
+
+Then commit and push. Edit the libraries' own docs, not these pages.
+
+## What's where
+
+| Path | What it is |
 |---|---|
+| `_config.yml` | the site's settings (theme, search, links) |
+| `index.md` | the home page |
+| `_sass/color_schemes/castle.scss` | navy and copper colours |
 | `assets/clockworkcastle.svg`, `.png` | the castle: the org's own logo |
-| `assets/clockworkcastle-transparent.png` | the castle without its background |
-| `assets/logos/<name>.svg`, `.png` | each library's square icon (avatars, social previews) |
-| `assets/logos/<name>-wordmark.svg`, `.png` | each library's icon with its name and "Clockwork Castle" (README banners) |
-
-The libraries: [Quartermaster](https://github.com/clockworkcastle/quartermaster),
-[Steward](https://github.com/clockworkcastle/steward), [Sommelier](https://github.com/clockworkcastle/sommelier).
+| `assets/logos/<name>.svg`, `.png` | each library's square icon |
+| `assets/logos/<name>-wordmark.svg`, `.png` | each library's icon with its name |

@@ -1,0 +1,7 @@
+// The home page's library cards.
+.libraries { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.libraries a { display: block; padding: 1rem; border: 1px solid $border-color; border-radius: 8px; text-decoration: none; }
+.libraries a:hover { border-color: $link-color; }
+.libraries img { width: 64px; height: 64px; display: block; margin-bottom: .5rem; }
+.libraries strong { color: $body-heading-color; font-size: 1.1rem; }
+.libraries span { display: block; color: $body-text-color; font-size: .9rem; margin-top: .25rem; }
