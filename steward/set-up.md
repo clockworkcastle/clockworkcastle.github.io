@@ -59,6 +59,12 @@ scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtures.class);   
 
 Not using `RestClient`? See [Other clients and resources](/steward/other-clients-and-resources/).
 
+### Where "left" comes from
+
+Steward doesn't have to ask the API what's left: every answer already says so, in its headers, and Steward reads
+them for free. So after each call its count is the API's own. It only asks `GET /usage` (with `usage()`,
+[Storage](/steward/storage/)) when it hasn't seen an answer to read: at start-up, before the app has made a call.
+
 ### When a call is refused
 
 A refused call throws `Steward.Refused` (an `IllegalStateException`) where your code made the call, before anything

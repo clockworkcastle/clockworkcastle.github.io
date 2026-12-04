@@ -22,8 +22,8 @@ Wrap work in `Steward.at(...)`. Every call made inside it, however deep in your 
 Calls outside any `Steward.at` are `NORMAL`.
 
 ```java
-Steward.at(Priority.ESSENTIAL, () -> liveScore(matchId));    // may spend the 50 kept spare
-Steward.at(Priority.OPTIONAL, () -> loadLastSeason("PL"));   // stops once 30% is left
+Steward.at(Priority.ESSENTIAL, () -> liveScore(matchId));    // GET /matches/{id}/live: may spend the 50 kept spare
+Steward.at(Priority.OPTIONAL, () -> loadLastSeason("PL"));   // GET /results pages: stops once 30% is left
 ```
 
 ### What's left
@@ -49,7 +49,7 @@ refresh.
 static final Action FIXTURES    = Action.of("scores-api", "fixtures", Cost.each(1));    // 1 per competition
 static final Action LAST_SEASON = Action.of("scores-api", "last season", Cost.each(1))  // 1 per page of results
         .ranged().at(Priority.OPTIONAL);                                               // up to that many
-static final Action LIVE_MATCH  = Action.of("scores-api", "live match", Cost.each(2))   // 2 per refresh: score, stats
+static final Action LIVE_MATCH  = Action.of("scores-api", "live match", Cost.each(2))   // 2 per refresh: /live, /stats
         .stepByStep();
 ```
 
@@ -60,11 +60,12 @@ static final Action LIVE_MATCH  = Action.of("scores-api", "live match", Cost.eac
 | all-or-nothing (default) | refused before it starts unless its most fits |
 | `.stepByStep()` | each call checked; stops when the next won't fit |
 
-**Its cost line**, to show before a button spends anything. You pass how many units, and a **settings label**: any
-text naming the settings the cost depends on. Steward keeps learnt costs per label (next section).
+**Its cost line**, to show before a button spends anything. You pass how many units (here 60 refreshes, spread over
+the match, not 60 calls at once), and a **settings label**: any text naming the settings the cost depends on. Steward
+keeps learnt costs per label (next section).
 
 ```java
-int refreshes = 60;                    // a 2-hour match, refreshed every 120 seconds
+int refreshes = 120 / 2;               // a 2-hour match, one refresh every 2 minutes: 60 refreshes (2 calls each)
 String settings = "refresh 120 s";     // your label: refreshing every 60 s would cost more, so it's learnt apart
 
 steward.estimate(FIXTURES, 5, null).text();                   // "5 calls · 902 left"
@@ -89,8 +90,8 @@ ran.stopped();   // null, or "Stopped: 1 calls needed, 0 left (50 kept spare) un
 
 ### Learnt costs
 
-Some work can't be costed in advance. A live match is 2 calls a refresh (score and stats), but each goal, card or
-substitution needs one more call, and nobody knows how many there will be. So Steward **learns** from the runs it
+Some work can't be costed in advance. A live match is 2 calls a refresh (`/live` and `/stats`), but each goal, card
+or substitution needs one more (`/events/{n}`), and nobody knows how many there will be. So Steward **learns** from the runs it
 has seen under the same settings label:
 
 | | Calls it really made | Estimate for the next match |
@@ -124,26 +125,69 @@ steward.plan("scores-api")
 ### Caching
 
 **Your app keeps the data; Steward decides whether to spend on fresh data.** The cheapest call is the one you
-don't make: keep what you fetch, and refresh it when the allowance can spare it.
+don't make: keep what you fetch, and refresh it when the allowance can spare it. In the example, fixtures and squads
+go in a cache, and past results in the app's own table (see the example's endpoints at the top).
 
-**Where to keep it** (Steward works with any of these):
+#### In memory
 
-| | Survives a restart | Notes |
-|---|---|---|
-| Spring's `@Cacheable`, in memory (default, or Caffeine) | No | One annotation on a method |
-| `@Cacheable` with Redis | Yes | A separate server to run |
-| Your own database tables | Yes | Works offline; you write the save and load |
-
-`@Cacheable` goes on a method: the next call with the same arguments gets the remembered answer, so no API call.
+Spring's `@Cacheable` on a method: the next call with the same arguments gets the remembered answer, so no API call.
+Switch caching on once with `@EnableCaching`. Kept in memory by default, so a restart forgets it.
 
 ```java
 @Cacheable("fixtures")
 public Fixtures fixtures(String league) {
-    return scores.get().uri("/fixtures/{league}", league).retrieve().body(Fixtures.class);   // counted
+    return scores.get().uri("/fixtures/{league}", league).retrieve().body(Fixtures.class);   // counted by Steward
 }
 ```
 
-**When to refresh** is Steward's part. Ask before spending on optional work:
+#### In Redis
+
+The same `@Cacheable` code, kept in a Redis server instead, so it survives a restart and several copies of the app
+can share it. Add Spring Boot's Redis starter:
+
+```xml
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-data-redis</artifactId>
+</dependency>
+```
+
+and say so in `application.yaml`:
+
+```yaml
+spring:
+  cache:
+    type: redis
+    redis:
+      time-to-live: 1h      # fixtures are fetched again after an hour
+  data:
+    redis:
+      host: localhost
+      port: 6379
+```
+
+What's cached must be `Serializable` (or set up a JSON serializer).
+
+#### In your own tables
+
+For data that never changes, such as a past season's results, keep it in the app's own table and only fetch what
+isn't there:
+
+```java
+public List<Result> results(String league, String season) {
+    List<Result> saved = repo.results(league, season);
+    if (!saved.isEmpty()) {
+        return saved;                                                  // a past season never changes: no call
+    }
+    List<Result> fetched = Steward.at(Priority.OPTIONAL, () -> fetchAllPages(league, season));   // GET /results...
+    repo.save(league, season, fetched);
+    return fetched;
+}
+```
+
+#### When to refresh
+
+Steward's part. Ask before spending on optional work:
 
 ```java
 Steward.Affordable a = steward.affordable("scores-api", 40, Priority.OPTIONAL);

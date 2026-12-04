@@ -21,7 +21,7 @@ Steward sits in your app, between your code and the API, and decides what the al
 - **Before each call**, it checks there's enough left. If not, it refuses the call and says why. Nothing is sent.
 - **Important work goes first.** Some calls are kept spare for essential work, and optional work stops first.
 - **After each call**, it reads what the API says is left. The API's count always wins.
-- **Before you start something**, it estimates the cost: "a match costs about 132 calls, 6 more fit today".
+- **Before you start something**, it estimates the cost: "following a match costs about 132 calls, 6 more fit today".
 
 It's small: one jar, Spring only, and two tables in your database (or none: it can keep its count in memory).
 

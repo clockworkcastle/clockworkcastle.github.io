@@ -37,7 +37,7 @@ Nothing to set up, but a restart forgets what was spent:
 
 - Steward catches up from the API's next answer.
 - Until then, optional work waits. Normal and essential work go on.
-- If the API has a usage endpoint, `usage()` lets it catch up at start-up:
+- If the API has a usage endpoint (the example's `GET /usage`), `usage()` lets it catch up at start-up:
 
 ```java
 public Count usage() {

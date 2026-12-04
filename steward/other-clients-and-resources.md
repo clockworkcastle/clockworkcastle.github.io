@@ -13,7 +13,7 @@ parent: 'Steward'
 For a client Steward can't plug into (a vendor's SDK, `WebClient`), wrap each call:
 
 ```java
-Fixtures f = steward.spend("scores-api", 1, () -> sdk.fixtures("PL"));   // checked, run, counted
+Fixtures f = steward.spend("scores-api", 1, () -> sdk.fixtures("PL"));   // GET /fixtures/PL: checked, run, counted
 ```
 
 ### Any method: @Spends
