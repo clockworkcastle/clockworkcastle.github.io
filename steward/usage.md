@@ -27,6 +27,10 @@ flowchart LR
     C -->|only essential work| D["0 left"]
 ```
 
+At 0 Steward stops, even for essential work: it doesn't send calls and wait for the API to refuse them. Some APIs
+don't refuse past their free amount; they bill for it. Google Maps Platform, for one, charges per thousand requests
+beyond each kind of request's free monthly amount.
+
 Wrap work in `Steward.at(...)`. Every call made inside it, however deep in your code, is checked at that priority.
 Calls outside any `Steward.at` are `NORMAL`.
 
@@ -112,6 +116,9 @@ has seen under the same settings label:
 | Match 11 on | | the average of the last 10 matches |
 
 Change the settings (refresh every 60 s, a new label) and it starts again from the declared cost.
+
+For a cautious check ("does a busy match fit?"), `steward.most(LIVE_MATCH, refreshes, settings)` gives the highest of
+those runs instead of the average: 141 here.
 
 **A learnt cost is an estimate, never a promise.** A busy match costs more than the average, a quiet one less. The
 calls *left* are exact (the API's own count); what work *will* cost is not. That's why the lines say "about", and

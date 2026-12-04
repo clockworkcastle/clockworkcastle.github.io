@@ -19,7 +19,7 @@ One bean per API:
 class ScoresAllowance implements Allowance {
     public String resource() { return "scores-api"; }          // its name, used everywhere else
     public String label()    { return "Football Scores API"; }
-    public long limit()      { return 1000; }                  // a day
+    public long limit()      { return 1000; }                  // a day: the fallback until the API says its own
     public Period period()   { return Period.DAY; }            // starts again at midnight UTC
     public long reserve()    { return 50; }                    // only essential work may spend these
     public Headers headers() { return Headers.X_RATELIMIT; }   // where its answers say what's left
@@ -40,6 +40,7 @@ Check your API's documentation for which it sends:
 | `Headers.IETF_STRUCTURED` | `RateLimit: "default";r=15;t=23` (the IETF draft's current form) |
 | `Headers.IETF` | `RateLimit-Remaining`, `-Limit`, `-Reset` (the draft's earlier form) |
 | `Headers.left("x-calls-left").withCost("x-call-cost")` | its own names |
+| `Headers.left("x-requests-remaining").withUsed("x-requests-used")` | what's left and used, not the limit: the limit is the two added up (The Odds API) |
 | `Headers.NONE` (default) | nothing: Steward counts each call itself |
 
 Name the headers for the **day's or month's** allowance, not a per-minute limit's ([Rate limits](/steward/rate-limits/)).
@@ -51,13 +52,14 @@ Steward watches the calls **your app makes** to the API (not calls coming in to 
 
 ```java
 RestClient scores = restClientBuilder
-        .requestInterceptor(new StewardGuard(steward, "scores-api", 1))   // 1 call each
+        .requestInterceptor(new AllowanceInterceptor(steward, "scores-api", 1))   // 1 call each
         .build();
 
 scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtures.class);   // checked, sent, counted
 ```
 
-Not using `RestClient`? See [Other clients and resources](/steward/other-clients-and-resources/).
+Not using `RestClient`? See [Other clients and resources](/steward/other-clients-and-resources/). (Steward 0.1 called this
+`StewardGuard`; that name still works until 1.0.)
 
 ### Where "left" comes from
 
@@ -65,12 +67,15 @@ Not using `RestClient`? See [Other clients and resources](/steward/other-clients
 free. Whatever the API decided to charge for that call (an empty answer, a free endpoint), its own number is what
 Steward keeps. So after each call, Steward's count is the API's.
 
-**If it doesn't**, Steward counts each call itself, from the declared cost and `charges()`
-([How calls are counted](/steward/how-calls-are-counted/)). That's a guess at how the API counts, and it can drift.
+**If it doesn't**, Steward counts each call itself, from the declared cost and `charges()`. That's a guess at how
+the API counts, and it can drift ([When the count can drift](#when-the-count-can-drift)).
 
-Either way, Steward asks the API's usage endpoint (`usage()`, the example's `GET /usage`) only when you call
-`steward.catchUp("scores-api")`, or at start-up when it's kept in memory and doesn't know. It doesn't check again
-on its own.
+**The usage check** (`usage()`, the example's `GET /usage`) puts it right. Steward asks it at start-up when it
+doesn't know, and again when the API's own number is older than `recheckAfter()` (15 minutes), just before it
+decides something. Never while the app is quiet, and never while answers keep bringing the API's number.
+
+The limit works the same way: the one you declare is the fallback until the API says its own (in its headers, or
+its usage check). Buy a bigger plan, and Steward follows the API.
 
 ### When a call is refused
 
