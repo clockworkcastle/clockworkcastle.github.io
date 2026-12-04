@@ -9,7 +9,7 @@ permalink: /
 # Clockwork Castle
 {: .fs-9 }
 
-A small household of Java libraries, each with one job, all built the same way.
+A small household of capable tools that run like clockwork: each with one job, all built the same way.
 {: .fs-6 .fw-300 }
 
 <div class="libraries">
