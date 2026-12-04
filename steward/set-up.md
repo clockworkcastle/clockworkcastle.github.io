@@ -151,15 +151,16 @@ public Fixtures fixtures(String league) { ... }
 
 ### Databases, AI tokens and more
 
-Anything with a limit and a period fits: a hosted database's row reads, an AI model's tokens a month, emails a day,
-CI minutes, even money ("£5 a month", in pence). Declare it with its unit. Here, a free hosted database that allows
-50,000 row reads a day:
+Anything with a limit and a period fits: a free database plan's reads, an AI model's tokens a month, emails a day,
+CI minutes, even money ("£10 a month", in pence). The limit can be the provider's, or one you set yourself on
+something that has none: then Steward counts it itself. Here, a free database plan that allows 50,000 row reads a
+day:
 
 ```java
 @Component
 class DatabaseAllowance implements Allowance {
     public String resource() { return "football-db"; }
-    public String label()  { return "Hosted database"; }
+    public String label()  { return "Free database plan"; }
     public String unit()   { return "reads"; }
     public long limit()    { return 50_000; }
     public Period period() { return Period.DAY; }
