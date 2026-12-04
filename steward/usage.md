@@ -18,6 +18,15 @@ Three priorities say what matters most:
 | `NORMAL` (default) | more than the reserve is left | this week's fixtures |
 | `OPTIONAL` | more than 30% is left | last season's results, as a one-off backfill |
 
+With 1,000 a day, 50 kept spare and optional work stopping at 30%, each priority may spend down to its own line:
+
+```mermaid
+flowchart LR
+    A["1,000 left"] -->|optional work stops at 300| B["300 left"]
+    B -->|normal work stops at 50| C["50 left: the reserve"]
+    C -->|only essential work| D["0 left"]
+```
+
 Wrap work in `Steward.at(...)`. Every call made inside it, however deep in your code, is checked at that priority.
 Calls outside any `Steward.at` are `NORMAL`.
 

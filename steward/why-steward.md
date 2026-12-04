@@ -23,6 +23,25 @@ Steward sits in your app, between your code and the API, and decides what the al
 - **After each call**, it reads what the API says is left. The API's count always wins.
 - **Before you start something**, it estimates the cost: "following a match costs about 132 calls, 6 more fit today".
 
+One call, from your code to the API and back:
+
+```mermaid
+sequenceDiagram
+    participant App as Your code
+    participant S as Steward
+    participant API as Football Scores API
+    App->>S: GET /matches/42/live (essential)
+    S->>S: enough left at this priority?
+    alt yes
+        S->>API: the request
+        API-->>S: the answer + X-RateLimit-Remaining: 587
+        S->>S: keep 587 (the API's own count)
+        S-->>App: the answer
+    else no
+        S-->>App: Steward.Refused: "1 calls needed, 0 left until it resets"
+    end
+```
+
 It's small: one jar, Spring only, and two tables in your database (or none: it can keep its count in memory).
 
 ### What it isn't
