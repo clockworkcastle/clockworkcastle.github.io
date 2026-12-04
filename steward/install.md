@@ -8,6 +8,15 @@ parent: 'Steward'
 # Install
 
 {% raw %}
+Steward isn't on Maven Central yet. Build it into your local Maven repository: clone this repo, check out the `v0.2.0`
+tag, and run
+
+```
+mvn install
+```
+
+Then add it to your app:
+
 ```xml
 <dependency>
   <groupId>io.github.clockworkcastle</groupId>
@@ -18,12 +27,4 @@ parent: 'Steward'
 
 In a Spring Boot app you then have a `Steward` bean. Using [Quartermaster](https://github.com/clockworkcastle/quartermaster)?
 Steward is already included.
-
-### Build from source
-
-Not on Maven Central yet: clone this repo, check out the `v0.2.0` tag and build it into your local Maven repository:
-
-```
-mvn install
-```
 {% endraw %}

@@ -1,7 +1,7 @@
 ---
 title: 'Warnings'
 permalink: /steward/warnings/
-nav_order: 8
+nav_order: 11
 parent: 'Steward'
 ---
 
@@ -26,6 +26,6 @@ API said.
 | "Possibly these headers are a rate limit's, not the allowance: …" | they're per-minute headers | name the day's or month's headers |
 | "Not checked since the restart: …" | kept in memory, waiting for the API's count | nothing: it clears on the next answer |
 | "The API's count fell 100 more than our 1 call since its last answer: …" | another app used some of the allowance | give each program its own key |
-| "The API refused a call as its allowance is used up: nothing is sent until …" | the API said no ([When the API refuses a call](#when-the-api-refuses-a-call)) | nothing: it clears at that time |
+| "The API refused a call as its allowance is used up: nothing is sent until …" | the API said no ([When the API refuses a call](/steward/how-calls-are-counted/#when-the-api-refuses-a-call)) | nothing: it clears at that time |
 | "Couldn't read the API's count: its usage check failed, …" | the usage endpoint is down or `usage()` is wrong | check `usage()`; Steward counts on meanwhile |
 {% endraw %}

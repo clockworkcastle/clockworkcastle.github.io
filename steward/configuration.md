@@ -1,7 +1,7 @@
 ---
 title: 'Configuration'
 permalink: /steward/configuration/
-nav_order: 4
+nav_order: 10
 parent: 'Steward'
 ---
 
@@ -51,7 +51,7 @@ class ScoresAllowance implements Allowance {
 }
 ```
 
-The same allowance can go in `application.yaml` instead, with no class ([below](#in-applicationyaml)).
+The same allowance can go in `application.yaml` instead, with no class ([below](/steward/configuration/#in-applicationyaml)).
 
 What each one does:
 
@@ -65,10 +65,10 @@ What each one does:
 | `headers()` | where its answers say what's left | none: Steward counts |
 | `charges()` | which answers cost, when its headers don't say ([How calls are counted](/steward/how-calls-are-counted/)) | every answer |
 | `pace()` | a rate limit too ([Rate limits](/steward/rate-limits/)) | none |
-| `usage()` | how to ask the API's own count, if it has a usage endpoint ([Storage](/steward/storage/)) | none |
+| `usage()` | how to ask the API's own count, if it has a usage endpoint ([Where "left" comes from](/steward/how-calls-are-counted/#where-left-comes-from)) | none |
 | `recheckAfter()` | how old the API's number may get before the usage check is asked again | 15 minutes |
 | `usageCost()` | what one usage check costs, counted each time | 0 |
-| `usedUp(status, retryAfter)` | which answers mean the API refused a call as used up ([When the API refuses a call](#when-the-api-refuses-a-call)) | a 429 with `Retry-After` over a minute |
+| `usedUp(status, retryAfter)` | which answers mean the API refused a call as used up ([When the API refuses a call](/steward/how-calls-are-counted/#when-the-api-refuses-a-call)) | a 429 with `Retry-After` over a minute |
 
 ### In application.yaml
 

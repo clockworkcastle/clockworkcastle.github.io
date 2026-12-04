@@ -1,7 +1,7 @@
 ---
 title: 'Testing'
 permalink: /steward/testing/
-nav_order: 12
+nav_order: 9
 parent: 'Steward'
 ---
 

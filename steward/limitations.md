@@ -1,7 +1,7 @@
 ---
 title: 'Limitations'
 permalink: /steward/limitations/
-nav_order: 9
+nav_order: 12
 parent: 'Steward'
 ---
 
@@ -17,5 +17,5 @@ parent: 'Steward'
   knows. Don't hard-code it: put it in `application.yaml` (`steward.allowances.<name>.limit`) or let your app's
   settings change it, so a user who upgrades can say so.
 
-And by design, it doesn't share one allowance between several machines, or protect your own server from callers.
+For what Steward deliberately doesn't do, see [What it isn't](/steward/why-steward/#what-it-isnt).
 {% endraw %}

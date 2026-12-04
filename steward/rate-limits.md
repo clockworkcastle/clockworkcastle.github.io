@@ -1,7 +1,7 @@
 ---
 title: 'Rate limits'
 permalink: /steward/rate-limits/
-nav_order: 7
+nav_order: 6
 parent: 'Steward'
 ---
 
@@ -22,6 +22,6 @@ Too fast: 10 calls a minute, the next can go in 40 s
 
 Shorter waits: `Pace.perMinute(10).waitingAtMost(Duration.ofSeconds(5))`. Per second: `Pace.perSecond(2)`.
 
-It's a simple window, for one app. For bursts, several windows or retries, use a full rate limiter such as
-Resilience4j beside Steward.
+It's a simple window, for one app. For bursts, several windows or retries, use a full rate limiter such as Bucket4j
+beside Steward.
 {% endraw %}

@@ -1,7 +1,7 @@
 ---
 title: 'Storage'
 permalink: /steward/storage/
-nav_order: 10
+nav_order: 7
 parent: 'Steward'
 ---
 
@@ -37,14 +37,7 @@ Nothing to set up, but a restart forgets what was spent:
 
 - Steward catches up from the API's next answer.
 - Until then, optional work waits. Normal and essential work go on.
-- If the API has a usage endpoint (the example's `GET /usage`), `usage()` lets it catch up at start-up:
-
-```java
-public Count usage() {
-    Usage u = usageClient.get().uri("/usage").retrieve().body(Usage.class);   // not through Steward
-    return new Count(u.left(), u.limit(), u.resetsAt());
-}
-```
+- If the API has a usage check (`usage()`, see [Configuration](/steward/configuration/)), it catches up at start-up.
 
 An API that says nothing about what's left is safest in the database.
 

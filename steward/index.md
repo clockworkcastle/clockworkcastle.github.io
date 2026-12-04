@@ -15,10 +15,11 @@ has_children: true
 **This Java library manages your app's resources and priorities on strictly limited APIs, databases, AI tokens
 and more, so the work that matters goes first.**
 
-**Contents:** [Why Steward](/steward/why-steward/) · [Install](/steward/install/) · [Set up](/steward/set-up/) ·
-[Configuration](/steward/configuration/) · [Usage](/steward/usage/) ·
-[How calls are counted](/steward/how-calls-are-counted/) · [Rate limits](/steward/rate-limits/) · [Warnings](/steward/warnings/) ·
-[Limitations](/steward/limitations/) · [Storage](/steward/storage/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/) · [Example projects](/steward/example-projects/)
+**Start:** [Why Steward](/steward/why-steward/) · [Install](/steward/install/) · [Set up](/steward/set-up/)<br>
+**Guide:** [Using Steward](/steward/using-steward/) · [How calls are counted](/steward/how-calls-are-counted/) ·
+[Rate limits](/steward/rate-limits/) · [Storage](/steward/storage/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/)<br>
+**Reference:** [Configuration](/steward/configuration/) · [Warnings](/steward/warnings/) · [Limitations](/steward/limitations/) ·
+[Example projects](/steward/example-projects/)
 
 The examples use one made-up football API, introduced in [Set up](/steward/set-up/).
 {% endraw %}

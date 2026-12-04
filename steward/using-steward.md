@@ -1,11 +1,11 @@
 ---
-title: 'Usage'
-permalink: /steward/usage/
-nav_order: 5
+title: 'Using Steward'
+permalink: /steward/using-steward/
+nav_order: 4
 parent: 'Steward'
 ---
 
-# Usage
+# Using Steward
 
 {% raw %}
 ### Priorities
@@ -142,7 +142,7 @@ steward.plan("scores-api")
 
 **Your app keeps the data; Steward decides whether to spend on fresh data.** The cheapest call is the one you
 don't make: keep what you fetch, and refresh it when the allowance can spare it. In the example, fixtures and squads
-go in a cache, and past results in the app's own table (see the example's endpoints at the top).
+go in a cache, and past results in the app's own table ([The example](/steward/set-up/#the-example-a-football-app)).
 
 #### In memory
 

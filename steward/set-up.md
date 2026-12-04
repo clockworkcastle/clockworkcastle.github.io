@@ -9,7 +9,7 @@ parent: 'Steward'
 
 {% raw %}
 Three steps: tell Steward about the API's allowance, connect your HTTP client, and handle the odd refused call.
-For anything that isn't a `RestClient` (another client, a database, an AI model), see [Other clients](#other-clients)
+For anything that isn't a `RestClient` (another client, a database, an AI model), see [Other clients](/steward/set-up/#other-clients)
 below. Every option is in [Configuration](/steward/configuration/).
 
 ### The example: a football app
@@ -78,7 +78,7 @@ RestClient scores = restClientBuilder
 scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtures.class);   // checked, sent, counted
 ```
 
-Not using `RestClient`? See [Other clients](#other-clients). (Steward 0.1 called this
+Not using `RestClient`? See [Other clients](/steward/set-up/#other-clients). (Steward 0.1 called this
 `StewardGuard`; that name still works until 1.0.)
 
 ### 3. Handle a refused call
