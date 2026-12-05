@@ -32,6 +32,7 @@ def front(title, permalink, order, parent=None, has_children=False):
         lines.append(f'parent: {q(parent)}')
     if has_children:
         lines.append('has_children: true')
+        lines.append('has_toc: false')                     # the README's own Start / Guide / Reference links list them
     return '\n'.join(lines + ['---', '', ''])
 
 

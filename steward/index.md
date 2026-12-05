@@ -3,6 +3,7 @@ title: 'Steward'
 permalink: /steward/
 nav_order: 2
 has_children: true
+has_toc: false
 ---
 
 <img src="/assets/logos/steward-wordmark.svg" alt="Steward" height="96">

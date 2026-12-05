@@ -3,6 +3,7 @@ title: 'Sommelier'
 permalink: /sommelier/
 nav_order: 4
 has_children: true
+has_toc: false
 ---
 
 <img src="/assets/logos/sommelier-wordmark.svg" alt="Sommelier" height="96">
