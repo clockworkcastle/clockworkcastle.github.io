@@ -77,7 +77,7 @@ sequenceDiagram
         S->>S: keep 587 (the API's own count)
         S-->>App: the answer
     else no
-        S-->>App: Steward.Refused: "1 calls needed, 0 left until it resets"
+        S-->>App: Steward.Refused: "1 call needed, 0 left until it resets"
     end
 ```
 {% endraw %}

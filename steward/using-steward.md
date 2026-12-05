@@ -163,7 +163,7 @@ Run the work through Steward so every call inside counts towards it, and its rea
 ```java
 Steward.Ran<Match> ran = steward.run(LIVE_MATCH, refreshes, settings, () -> followMatch(id));
 ran.spent();     // 129
-ran.stopped();   // null, or "Stopped: 1 calls needed, 0 left (50 kept spare) until it resets"
+ran.stopped();   // null, or "Stopped: 1 call needed, 0 left (50 kept spare) until it resets"
 ```
 
 An all-or-nothing action is refused before it starts unless its most fits. A step-by-step one stops part way when

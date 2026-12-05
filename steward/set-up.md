@@ -113,7 +113,7 @@ A refused call throws `Steward.Refused` (an `IllegalStateException`) where your 
 is sent. Its message says why, and `retryAfter()` says when it could go (the reset, or the next free slot):
 
 ```
-1 calls needed, 0 left (50 kept spare) until it resets
+1 call needed, 0 left (50 kept spare) until it resets
 ```
 
 - **In a web request**, nothing to write: Steward answers `503 Service Unavailable`, with the reason as a Problem
@@ -124,7 +124,7 @@ is sent. Its message says why, and `retryAfter()` says when it could go (the res
   Retry-After: 3600
   Content-Type: application/problem+json
 
-  {"type": "about:blank", "title": "Service Unavailable", "status": 503, "detail": "1 calls needed, 0 left (50 kept spare) until it resets"}
+  {"type": "about:blank", "title": "Service Unavailable", "status": 503, "detail": "1 call needed, 0 left (50 kept spare) until it resets"}
   ```
 
   It's a standard `@RestControllerAdvice` that Steward adds in web apps only, after your own: a handler of yours
