@@ -1,7 +1,7 @@
 ---
 title: 'Monitoring'
 permalink: /steward/monitoring/
-nav_order: 8
+nav_order: 7
 parent: 'Steward'
 ---
 

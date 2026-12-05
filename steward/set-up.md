@@ -1,14 +1,14 @@
 ---
 title: 'Set up'
 permalink: /steward/set-up/
-nav_order: 3
+nav_order: 2
 parent: 'Steward'
 ---
 
 # Set up
 
 {% raw %}
-Three steps, using the football app from [Example](/steward/example/):
+Three steps, using the football app from [Example](/steward/#example):
 
 1. **[Declare an allowance](/steward/set-up/#1-declare-an-allowance)** – tell Steward about the API's limit.
 2. **[Connect your HTTP client](/steward/set-up/#2-connect-your-http-client)** – every call is then checked and counted.

@@ -14,8 +14,8 @@ points here.
 Three parts, in this order:
 
 1. **Start:** the first page (an overview of what it is and isn't, its features, each linked to its guide section,
-   and how it works on one call: in general terms, no example yet), how to install it (requirements, then building
-   from source if it isn't published), the running example on a page of its own, then how to set it up.
+   how it works on one call, in general terms, and last the running example that every later page uses), how to
+   install it (requirements, then building from source if it isn't published), then how to set it up.
 2. **Guide:** one section per feature, named and ordered as the first page's feature list, plus the sections they
    rely on (such as how work is named), placed just before they're needed.
 3. **Reference:** one full example with every option (each marked required or its default), then a table of what

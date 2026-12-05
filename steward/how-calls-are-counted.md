@@ -1,7 +1,7 @@
 ---
 title: 'How calls are counted'
 permalink: /steward/how-calls-are-counted/
-nav_order: 5
+nav_order: 4
 parent: 'Steward'
 ---
 
