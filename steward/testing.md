@@ -8,7 +8,7 @@ parent: 'Steward'
 # Testing
 
 {% raw %}
-In your app's tests, keep the count in memory and turn the start-up check off, so no real API is called:
+So your app's tests never call a real API, keep the count in memory and turn the start-up check off:
 
 ```yaml
 steward:

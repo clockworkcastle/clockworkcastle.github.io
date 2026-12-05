@@ -8,9 +8,13 @@ parent: 'Steward'
 # Example
 
 {% raw %}
-Every example in these docs is one football app using a made-up **Football Scores API**: 1,000 calls a day, free. Its
-answers carry `X-RateLimit-*` headers saying what's left. Football is only there for concrete numbers: swap in your
-own API (weather, maps, an AI model) and everything works the same.
+Every example in these docs is one football app using a made-up **Football Scores API**: 1,000 calls a day, free.
+
+- **Its answers** carry `X-RateLimit-*` headers saying what's left.
+- **Following a live match** refreshes `/live` and `/stats` every 2 minutes: 2 calls a refresh, plus 1 for each goal,
+  card or substitution.
+- **Football is only there for concrete numbers.** Swap in your own API (weather, maps, an AI model) and everything
+  works the same.
 
 | Endpoint | Gives | Costs | The app keeps it |
 |---|---|---|---|
@@ -21,7 +25,4 @@ own API (weather, maps, an AI model) and everything works the same.
 | `GET /matches/{id}/stats` | a live match's stats | 1 call | not kept |
 | `GET /matches/{id}/events/{n}` | a goal, card or substitution's details | 1 call each | not kept |
 | `GET /usage` | calls left today | free | Steward reads it |
-
-Following a live match refreshes `/live` and `/stats` every 2 minutes: 2 calls a refresh, plus 1 for each goal, card
-or substitution.
 {% endraw %}

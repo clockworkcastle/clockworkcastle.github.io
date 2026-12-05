@@ -11,8 +11,12 @@ parent: 'Steward'
 Steward compares its own count with what the API says. When something doesn't add up, it adds a **warning**: a
 sentence for a person, saying what looks wrong. Warnings never block a call; they're there so you can fix the cause.
 
-**Where to see them:** `steward.now("scores-api").warnings()`, `/actuator/steward`, the `steward.warnings` meter,
-and in an app on [Quartermaster](https://github.com/clockworkcastle/quartermaster), under each API's usage bar.
+Where to see them:
+
+- **In code** – `steward.now("scores-api").warnings()`.
+- **Actuator** – `/actuator/steward`.
+- **Metrics** – the `steward.warnings` meter.
+- **[Quartermaster](https://github.com/clockworkcastle/quartermaster)** – under each API's usage bar.
 
 A warning that starts "Possibly" is a guess from a pattern Steward has seen a few times; the others are what the
 API said.

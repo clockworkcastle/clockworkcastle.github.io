@@ -8,12 +8,13 @@ parent: 'Steward'
 # Configuration
 
 {% raw %}
+Every option in one place: each allowance's, as a class or in `application.yaml`, then the app's.
+
 ### Each allowance
 
-An allowance is a class of yours (a bean, in a Spring app) that implements the `Allowance` interface and overrides
-the methods it needs (there's no builder). Only `resource`, `limit` and `period` are required; the rest have defaults. Here's the
-Football Scores API with every method, so you can see them all; in practice you'd leave out the ones at their default
-(marked):
+An allowance is a class of yours (a bean, in a Spring app) that implements `Allowance` and overrides what it needs.
+Only `resource`, `limit` and `period` are required; the rest have defaults. Here's the Football Scores API with every
+method, so you can see them all; in practice you'd leave out the ones marked default:
 
 ```java
 @Component

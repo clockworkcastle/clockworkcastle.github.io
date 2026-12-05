@@ -30,6 +30,17 @@ The heading is the feature's name, as in the first page's list: "Usage tracking"
 2. **The shortest code that does it,** with what it returns in a comment: `// "5 calls · 902 left"`.
 3. **Then the details:** options, edge cases, and links to the reference.
 
+## Layout
+
+Every page and section is laid out the same way, so a reader can scan it:
+
+1. **A lead sentence** – what it's for, or when you need it.
+2. **Lists by kind** – named items as "**Name** – what it does"; ordered steps numbered; options as plain bullets.
+3. **The code** – the shortest example, results in comments.
+4. **Details after** – in short paragraphs of a few lines, or a list. Never a wall of text.
+5. **Tables only for reference data** – three or more columns: endpoints, every option, warnings. A two-column
+   "name | meaning" table is a dash list instead.
+
 ## Code samples
 
 - Every argument says what it is. Not `estimate(LIVE_MATCH, 60, "every 2 min")` but a named

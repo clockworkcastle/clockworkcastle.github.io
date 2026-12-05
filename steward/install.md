@@ -8,28 +8,29 @@ parent: 'Steward'
 # Install
 
 {% raw %}
-Steward is one jar, and needs only Java 25. In a Spring Boot 4 app it sets itself up; in any other Java app (plain
-Java, Dropwizard, Quarkus) you create it in a few lines: [Without Spring](/steward/set-up/#without-spring). It keeps its count in two
-tables in your database, or in memory.
+Steward is one jar, and needs only Java 25. It isn't on Maven Central yet:
 
-It isn't on Maven Central yet. Build it into your local Maven repository: clone this repo, check out the `v0.3.0`
-tag, and run
+1. **Clone** – this repo, and check out the `v0.3.0` tag.
+2. **Build** – into your local Maven repository:
 
-```
-mvn install
-```
+   ```
+   mvn install
+   ```
 
-Then add it to your app:
+3. **Add** – it to your app:
 
-```xml
-<dependency>
-  <groupId>io.github.clockworkcastle</groupId>
-  <artifactId>steward</artifactId>
-  <version>0.3.0</version>
-</dependency>
-```
+   ```xml
+   <dependency>
+     <groupId>io.github.clockworkcastle</groupId>
+     <artifactId>steward</artifactId>
+     <version>0.3.0</version>
+   </dependency>
+   ```
 
-In a Spring Boot app you then have a `Steward` bean. Its Spring dependencies are optional, so an app without Spring
-gets none of them. Using [Quartermaster](https://github.com/clockworkcastle/quartermaster)?
-Steward is already included.
+Then:
+
+- **Spring Boot 4** – you have a `Steward` bean, set up for you.
+- **Any other Java app** (plain Java, Dropwizard, Quarkus) – create it in a few lines: [Without Spring](/steward/set-up/#without-spring).
+  Steward's Spring dependencies are optional, so you get none of them.
+- **[Quartermaster](https://github.com/clockworkcastle/quartermaster)** – Steward is already included.
 {% endraw %}
