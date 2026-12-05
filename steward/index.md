@@ -81,6 +81,4 @@ sequenceDiagram
         S-->>App: Steward.Refused: "1 calls needed, 0 left until it resets"
     end
 ```
-
-The examples use one made-up football API, introduced in [Set up](/steward/set-up/).
 {% endraw %}
