@@ -10,8 +10,8 @@ parent: 'Steward'
 {% raw %}
 ### Each allowance
 
-An allowance is a bean: a class of yours that implements the `Allowance` interface and overrides the methods it
-needs (there's no builder). Only `resource`, `limit` and `period` are required; the rest have defaults. Here's the
+An allowance is a class of yours (a bean, in a Spring app) that implements the `Allowance` interface and overrides
+the methods it needs (there's no builder). Only `resource`, `limit` and `period` are required; the rest have defaults. Here's the
 Football Scores API with every method, so you can see them all; in practice you'd leave out the ones at their default
 (marked):
 

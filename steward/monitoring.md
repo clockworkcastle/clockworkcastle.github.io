@@ -13,7 +13,7 @@ To watch the allowances from outside the app: on a dashboard, with alerts, or fr
 ### Metrics
 
 In an app with Micrometer (Spring Boot's), each allowance becomes meters tagged with its `resource`, ready for a
-dashboard and alerts:
+dashboard and alerts. Without Spring Boot, bind them yourself: `new StewardMetrics(steward).bindTo(registry)`.
 
 | Meter | What it is |
 |---|---|

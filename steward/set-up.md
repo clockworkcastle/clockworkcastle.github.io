@@ -199,5 +199,6 @@ HttpClient scores = new AllowanceHttpClient(HttpClient.newHttpClient(), steward,
 
 Your allowance is the same class as in step 1, without `@Component`. Everything in [Using Steward](/steward/using-steward/)
 works the same. Only Spring Boot apps get the extras that come from Spring: allowances in `application.yaml`,
-`@Spends`, the 503 for a refused call, metrics and the Actuator endpoint.
+`@Spends`, the 503 for a refused call and the Actuator endpoint. Metrics work with any Micrometer registry
+([Metrics](/steward/monitoring/#metrics)).
 {% endraw %}

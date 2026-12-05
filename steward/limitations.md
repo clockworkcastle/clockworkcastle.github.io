@@ -18,8 +18,8 @@ parent: 'Steward'
   settings change it, so a user who upgrades can say so.
 
 **Spring Boot gets the most.** In other Java apps, Steward does the same counting and deciding, but allowances are
-declared in code, a client other than Java's `HttpClient` is wrapped call by call (`spend`), and there are no metrics
-or Actuator endpoint ([Without Spring](/steward/set-up/#without-spring)).
+declared in code, a client other than Java's `HttpClient` is wrapped call by call (`spend`), and there's no Actuator
+endpoint ([Without Spring](/steward/set-up/#without-spring)).
 
 **Several apps on one key.** Each keeps its own count. If the API sends usage headers, they stay close to its count,
 since every answer brings it; if not, each only counts its own calls. Priorities apply within one app, not across
