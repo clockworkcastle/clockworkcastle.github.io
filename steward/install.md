@@ -12,7 +12,7 @@ Steward is one jar, and needs only Java 25. In a Spring Boot 4 app it sets itsel
 Java, Dropwizard, Quarkus) you create it in a few lines: [Without Spring](/steward/set-up/#without-spring). It keeps its count in two
 tables in your database, or in memory.
 
-It isn't on Maven Central yet. Build it into your local Maven repository: clone this repo, check out the `v0.2.0`
+It isn't on Maven Central yet. Build it into your local Maven repository: clone this repo, check out the `v0.3.0`
 tag, and run
 
 ```
@@ -25,7 +25,7 @@ Then add it to your app:
 <dependency>
   <groupId>io.github.clockworkcastle</groupId>
   <artifactId>steward</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
 </dependency>
 ```
 

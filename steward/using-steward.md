@@ -104,6 +104,47 @@ learnt cost ([Learn what work really costs](/steward/using-steward/#learn-what-w
 
 For a single cost with no action: `steward.estimate("scores-api", 12).text()` gives "12 calls · 902 left".
 
+### Ask before spending
+
+When a person starts the work (a button, a page), ask them first when it costs a lot, and offer something smaller
+when it won't fit. Steward says whether to ask, why, and the choices; showing them is your app's job.
+
+```java
+Offer offer = steward.offer(LIVE_MATCH, refreshes, settings);
+offer.ask();       // true
+offer.why();       // "about 132 calls is 15% of the 902 left"
+offer.choices();   // "about 132 calls · 902 left"
+                   // "Not now: starts again at 00:00 UTC"
+```
+
+It asks when the work doesn't fit, when it would cross a priority's line (spend the reserve, or take what's left
+below where optional work stops), or when it costs more than 10% of what's left (`askAbove()`; 0 asks every time).
+Small work isn't asked about: `ask()` is false, and the one choice is all of it.
+
+| Choice | Offered when | Example |
+|---|---|---|
+| `ALL` | it fits | "about 132 calls · 902 left" |
+| `WHAT_FITS` | an "up to" or step-by-step action doesn't fit whole | "20 of the 40 · 20 calls" |
+| `IMPORTANT_ONLY` | a plan doesn't fit, but does without its optional work (`plan.offer()`) | "Only the important parts: 137 calls" |
+| `NOT_NOW` | always | "Not now: starts again at 00:00 UTC" |
+
+Each choice has its `units()` (or a plan's `items()`) to run. An offer holds nothing: whatever the person picks is
+checked again when it runs, so if other work spent the calls meanwhile, the run is refused with its reason.
+
+In a web app, that's two requests: one for the offer, one to run the choice.
+
+```java
+@GetMapping("/api/matches/{id}/follow/offer")       // the pop-up: why, and the choices
+Offer offer(@PathVariable long id) {
+    return steward.offer(LIVE_MATCH, refreshes, settings);
+}
+
+@PostMapping("/api/matches/{id}/follow")            // the person chose: run it
+Match follow(@PathVariable long id, @RequestParam long units) {
+    return steward.run(LIVE_MATCH, units, settings, () -> followMatch(id, units)).result();
+}
+```
+
 ### Know how many more fit
 
 For a line like "you can watch about 6 more matches today".

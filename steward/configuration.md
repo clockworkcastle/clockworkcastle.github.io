@@ -36,6 +36,7 @@ class ScoresAllowance implements Allowance {
     public Charges charges()       { return Charges.NOT_FOR_ERRORS; }    // default ALWAYS: errors are free here
     public Pace pace()             { return Pace.perMinute(10); }        // default NONE: a speed limit too
     public Duration recheckAfter() { return Duration.ofMinutes(15); }    // default
+    public double askAbove()       { return 0.1; }                       // default: ask before 10% of what's left
     public long usageCost()        { return 0; }                         // default: GET /usage is free
 
     public boolean usedUp(int status, Long retryAfterSeconds) {         // default: a 429 with a long Retry-After
@@ -67,6 +68,7 @@ What each one does:
 | `pace()` | a rate limit too ([Rate limits](/steward/rate-limits/)) | none |
 | `usage()` | how to ask the API's own count, if it has a usage endpoint ([Where "left" comes from](/steward/how-calls-are-counted/#where-left-comes-from)) | none |
 | `recheckAfter()` | how old the API's number may get before the usage check is asked again | 15 minutes |
+| `askAbove()` | ask the person before work costing more than this share of what's left ([Ask before spending](/steward/using-steward/#ask-before-spending)) | 0.1 (10%) |
 | `usageCost()` | what one usage check costs, counted each time | 0 |
 | `usedUp(status, retryAfter)` | which answers mean the API refused a call as used up ([When the API refuses a call](/steward/how-calls-are-counted/#when-the-api-refuses-a-call)) | a 429 with `Retry-After` over a minute |
 
@@ -88,6 +90,7 @@ steward:
       charges: not-for-errors  # or always, not-for-empty, only-with-data
       pace: 10/minute          # or 2/second
       recheck-after: 15m
+      ask-above: 0.1           # 0: ask the person every time
 ```
 
 Instead of `headers`, an API's own header names: `left-header`, `limit-header`, `used-header`, `cost-header`. The
