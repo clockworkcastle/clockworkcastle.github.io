@@ -10,7 +10,7 @@ has_children: true
 [Steward on GitHub](https://github.com/clockworkcastle/steward){: .btn .btn-primary }
 
 {% raw %}
-*In a castle, the steward kept the provisions and decided how they were shared out.* Part of [Clockwork Castle](https://github.com/clockworkcastle).
+*In a castle, the steward kept the provisions and decided how they were shared out.* Steward is part of [Clockwork Castle](https://github.com/clockworkcastle).
 
 **Start:** [Install](/steward/install/) · [Set up](/steward/set-up/)<br>
 **Guide:** [Using Steward](/steward/using-steward/) · [How calls are counted](/steward/how-calls-are-counted/) ·
