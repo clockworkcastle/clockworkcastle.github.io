@@ -9,7 +9,7 @@ permalink: /
 # Clockwork Castle
 {: .fs-9 }
 
-A household of libraries and tools that run like clockwork: each with one job, all built the same way.
+A household of libraries and tools that run like clockwork.
 {: .fs-6 .fw-300 }
 
 <div class="libraries">
