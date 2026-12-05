@@ -19,7 +19,9 @@ has_toc: false
 **Reference:** [Configuration](/steward/configuration/) · [Warnings](/steward/warnings/) · [Limitations](/steward/limitations/) ·
 [Example projects](/steward/example-projects/)
 
-### What it is
+### Overview
+
+#### What it is
 
 Steward is a lightweight Java library for managing the usage of strictly limited resources. Use it to:
 
@@ -28,7 +30,7 @@ Steward is a lightweight Java library for managing the usage of strictly limited
 - Cap AI token usage at a monthly allowance, or a budget you set.
 - Stop a billed service before you start paying, or before it gets too expensive.
 
-### What it isn't
+#### What it isn't
 
 Steward isn't a gateway or a rate limiter. Don't use it to:
 
