@@ -42,7 +42,7 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 ### Features
 
 - **[Priorities](/steward/using-steward/#keep-calls-for-important-work)** – less important work stops first when a limit runs low.
-- **[In sync](/steward/how-calls-are-counted/#where-left-comes-from)** – what's left matches the provider's own count.
+- **[Usage tracking](/steward/how-calls-are-counted/#where-left-comes-from)** – what's spent and left, in sync with the provider's own count.
 - **[Estimates](/steward/using-steward/#show-the-cost-before-spending)** – what work will cost before it runs, and whether it fits.
 - **[Ask first](/steward/using-steward/#ask-before-spending)** – checks with the person, and offers a smaller job if the whole won't fit.
 - **[Learnt costs](/steward/using-steward/#learn-what-work-really-costs)** – estimates improve from real runs.
