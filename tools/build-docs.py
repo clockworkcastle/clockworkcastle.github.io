@@ -25,14 +25,15 @@ def slug(text):
     return re.sub(r'[^a-z0-9]+', '-', text).strip('-')
 
 
-def front(title, permalink, order, parent=None, has_children=False):
+def front(title, permalink, order, parent=None, has_children=False, own_links=False):
     q = lambda v: "'" + v.replace("'", "''") + "'"       # YAML, quotes and all
     lines = ['---', f'title: {q(title)}', f'permalink: {permalink}', f'nav_order: {order}']
     if parent:
         lines.append(f'parent: {q(parent)}')
     if has_children:
         lines.append('has_children: true')
-        lines.append('has_toc: false')                     # the README's own Start / Guide / Reference links list them
+        if own_links:                                      # the README's own Start / Guide / Reference links list them
+            lines.append('has_toc: false')
     return '\n'.join(lines + ['---', '', ''])
 
 
@@ -99,7 +100,7 @@ def build(folder, name, repo, order):
     head = (f'<img src="/assets/logos/{key}-wordmark.svg" alt="{name}" height="96">\n\n'
             f'[{name} on GitHub](https://github.com/{repo}){{: .btn .btn-primary }}\n\n')
     open(os.path.join(out, 'index.md'), 'w', encoding='utf-8').write(
-        front(name, f'/{key}/', order, has_children=True) + head + raw(links(intro)))
+        front(name, f'/{key}/', order, has_children=True, own_links='**Start:**' in intro) + head + raw(links(intro)))
     n = 1
     for title, s, body in pages:
         open(os.path.join(out, f'{s}.md'), 'w', encoding='utf-8').write(
