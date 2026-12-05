@@ -24,7 +24,7 @@ Three parts, in this order:
 
 ## A guide section
 
-The heading names the task in plain words: "Show what's left", not "The Now record".
+The heading is the feature's name, as in the first page's list: "Usage tracking", not "The Now record".
 
 1. **When you need it:** one or two sentences.
 2. **The shortest code that does it,** with what it returns in a comment: `// "5 calls · 902 left"`.
