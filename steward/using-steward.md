@@ -206,10 +206,11 @@ steward.plan("scores-api")
         .total().text();   // "309 calls · fits · 593 to spare"
 ```
 
-### Fetch only when it's worth it
+### Use spare capacity
 
-The cheapest call is the one you don't make. Your app keeps what it fetches; Steward says when fresh data is worth
-the calls: always when there's plenty left, and especially when lots is unused and the reset is near.
+For background work that only needs to run when the calls are there: refreshing data nobody asked for yet,
+backfilling. Steward says when it's worth the calls: always when there's plenty left, and especially when lots is
+unused and the reset is near, since it would go to waste anyway.
 
 ```java
 Steward.Affordable a = steward.affordable("scores-api", 40, Priority.OPTIONAL);
@@ -217,7 +218,10 @@ if (a.yes()) loadLastSeason("PL");                // plenty left: go ahead
 if (a.useItOrLoseIt()) refreshSquads();           // lots unused, and the reset is near
 ```
 
-Your cache sits in front of Steward: a call it answers never reaches Steward or the API, so it costs nothing.
+### Cache what you fetch
+
+The cheapest call is the one you don't make. Your cache sits in front of Steward: a call it answers never reaches
+Steward or the API, so it costs nothing.
 
 ```mermaid
 flowchart LR
