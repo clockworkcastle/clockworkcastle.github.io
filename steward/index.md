@@ -32,15 +32,13 @@ Steward is a lightweight Java library for managing the usage of strictly limited
 
 #### Features
 
-| Feature | What it does |
-|---|---|
-| [Priorities](/steward/using-steward/#keep-calls-for-important-work) | Less important work stops first when a limit runs low |
-| [In sync](/steward/how-calls-are-counted/#where-left-comes-from) | What's left matches the provider's own count |
-| [Estimates](/steward/using-steward/#show-the-cost-before-spending) | What work will cost before it runs, and if it fits |
-| [Ask first](/steward/using-steward/#ask-before-spending) | Checks with the person; offers a smaller job |
-| [Learnt costs](/steward/using-steward/#learn-what-work-really-costs) | Estimates improve from real runs |
-| [Spare capacity](/steward/using-steward/#fetch-only-when-its-worth-it) | Background work uses what would go unused |
-| [Caching](/steward/using-steward/#fetch-only-when-its-worth-it) | A cached answer uses none of the limit |
+- **[Priorities](/steward/using-steward/#keep-calls-for-important-work):** less important work stops first when a limit runs low.
+- **[In sync](/steward/how-calls-are-counted/#where-left-comes-from):** what's left matches the provider's own count.
+- **[Estimates](/steward/using-steward/#show-the-cost-before-spending):** what work will cost before it runs, and whether it fits.
+- **[Ask first](/steward/using-steward/#ask-before-spending):** checks with the person, and offers a smaller job if the whole won't fit.
+- **[Learnt costs](/steward/using-steward/#learn-what-work-really-costs):** estimates improve from real runs.
+- **[Spare capacity](/steward/using-steward/#fetch-only-when-its-worth-it):** background work uses what would otherwise go unused.
+- **[Caching](/steward/using-steward/#fetch-only-when-its-worth-it):** a cached answer uses none of the limit.
 
 ### What it isn't
 
