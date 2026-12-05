@@ -1,0 +1,68 @@
+# Clockwork Castle
+
+> A household of small, focused Java libraries and tools, each named after a role in a castle's household. Steward
+> manages the usage of strictly limited resources (API calls, database reads, AI tokens, billed services);
+> Quartermaster equips local Spring Boot apps; Sommelier finds what goes with what in your data.
+
+All three are open source (MIT) on GitHub at https://github.com/clockworkcastle. These docs are built from each
+project's README.
+
+## Steward
+
+Use Steward when a Java app spends something limited and must decide which work gets it: a free API tier (1,000
+requests a day, say), a free database plan's reads, an AI token allowance, or a billed API to stop before it costs
+money. Not a rate limiter (use Bucket4j for calls per second) and not a gateway (use Spring Cloud Gateway to protect
+your own API). Java 25; sets itself up in Spring Boot 4, and works in any Java app (no Spring needed).
+
+Key ideas and calls:
+
+- Declare a limit: a class implementing `Allowance` (`resource()`, `limit()`, `period()`, optional `reserve()`,
+  `headers()` to read the API's own count from `X-RateLimit-*` or IETF `RateLimit` headers), or `steward.allowances.<name>`
+  in `application.yaml`.
+- Count calls: `new AllowanceInterceptor(steward, "scores-api", 1)` on a Spring `RestClient`;
+  `new AllowanceHttpClient(httpClient, steward, "scores-api", 1)` for the JDK's `HttpClient`;
+  `steward.spend("scores-api", 1, () -> call())` for anything else; `@Spends` on a Spring bean's method.
+- Priorities: `Steward.at(Priority.ESSENTIAL | NORMAL | OPTIONAL, () -> work())`. When a limit runs low, optional work
+  stops first (at 30% left), then normal work (at the reserve); essential work may spend everything. A refused call
+  throws `Steward.Refused` (an `IllegalStateException`) before anything is sent; in Spring web apps it becomes a 503.
+- Before work: `steward.estimate(action, units, settings)`, `steward.room(...)` (how many more fit),
+  `steward.plan(resource)...total()` (several jobs together), `steward.offer(...)` (whether to ask the person first,
+  and smaller choices if it won't fit).
+- Run and learn: `steward.run(action, units, settings, () -> work())`; `steward.likely(...)` and `steward.most(...)`
+  give costs learnt from real runs.
+- Read: `steward.now(resource)` (left, spent, resets at, warnings); `steward.affordable(...)` for background work that
+  should only run when calls are spare.
+- Storage: your database (`JdbcAllowanceStore`, plain JDBC, any `DataSource`) or memory (`MemoryAllowanceStore`).
+
+Not on Maven Central yet: build from source (`mvn install` on the `v0.3.0` tag), then depend on
+`io.github.clockworkcastle:steward:0.3.0`.
+
+- [Steward overview](https://clockworkcastle.github.io/steward/): what it is and isn't, features, how it works, the example
+- [Install](https://clockworkcastle.github.io/steward/install/)
+- [Set up](https://clockworkcastle.github.io/steward/set-up/): declare an allowance, connect your HTTP client, handle a refused call, without Spring
+- [Using Steward](https://clockworkcastle.github.io/steward/using-steward/): priorities, usage tracking, actions, estimates, ask first, runs, learnt costs, spare capacity, caching
+- [How calls are counted](https://clockworkcastle.github.io/steward/how-calls-are-counted/): where the count comes from, drift, refusals
+- [Configuration](https://clockworkcastle.github.io/steward/configuration/): every option
+- [Limitations](https://clockworkcastle.github.io/steward/limitations/)
+- [Source](https://github.com/clockworkcastle/steward)
+
+## Quartermaster
+
+The base for Java apps that run locally (Spring Boot, Thymeleaf, SQLite): settings, storage, a UI kit and API keys
+kept in the local database, never in files or logs. Apps extend it through beans. It includes Steward.
+
+- [Quartermaster docs](https://clockworkcastle.github.io/quartermaster/)
+- [Source](https://github.com/clockworkcastle/quartermaster)
+
+## Sommelier
+
+Finds which items go together in your own database ("people who buy X also buy Y") and writes the rules to a
+table your app reads with plain SQL; your data never leaves your database. Written in Clojure; v2 is a rewrite in
+progress.
+
+- [Sommelier docs](https://clockworkcastle.github.io/sommelier/)
+- [Source](https://github.com/clockworkcastle/sommelier)
+
+## Optional
+
+- [Writing docs](https://clockworkcastle.github.io/writing-docs/): the family's documentation guide
