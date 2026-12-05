@@ -40,13 +40,13 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 
 ### Features
 
-- **[Priorities](/steward/using-steward/#keep-calls-for-important-work)** – less important work stops first when a limit runs low.
-- **[Usage tracking](/steward/how-calls-are-counted/#where-left-comes-from)** – what's spent and left, in sync with the provider's own count.
-- **[Estimates](/steward/using-steward/#show-the-cost-before-spending)** – what work will cost before it runs, and whether it fits.
-- **[Ask first](/steward/using-steward/#ask-before-spending)** – checks with the person, and offers a smaller job if the whole won't fit.
-- **[Learnt costs](/steward/using-steward/#learn-what-work-really-costs)** – estimates improve from real runs.
-- **[Spare capacity](/steward/using-steward/#use-spare-capacity)** – background work uses what would otherwise go unused.
-- **[Caching](/steward/using-steward/#cache-what-you-fetch)** – a cached answer uses none of the limit.
+- **[Priorities](/steward/using-steward/#priorities)** – less important work stops first when a limit runs low.
+- **[Usage tracking](/steward/using-steward/#usage-tracking)** – what's spent and left, in sync with the provider's own count.
+- **[Estimates](/steward/using-steward/#estimates)** – what work will cost before it runs, and whether it fits.
+- **[Ask first](/steward/using-steward/#ask-first)** – checks with the person, and offers a smaller job if the whole won't fit.
+- **[Learnt costs](/steward/using-steward/#learnt-costs)** – estimates improve from real runs.
+- **[Spare capacity](/steward/using-steward/#spare-capacity)** – background work uses what would otherwise go unused.
+- **[Caching](/steward/using-steward/#caching)** – a cached answer uses none of the limit.
 
 ### How it works
 

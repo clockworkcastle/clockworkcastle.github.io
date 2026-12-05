@@ -68,7 +68,7 @@ What each one does:
 | `pace()` | a rate limit too ([Rate limits](/steward/rate-limits/)) | none |
 | `usage()` | how to ask the API's own count, if it has a usage endpoint ([Where "left" comes from](/steward/how-calls-are-counted/#where-left-comes-from)) | none |
 | `recheckAfter()` | how old the API's number may get before the usage check is asked again | 15 minutes |
-| `askAbove()` | ask the person before work costing more than this share of what's left ([Ask before spending](/steward/using-steward/#ask-before-spending)) | 0.1 (10%) |
+| `askAbove()` | ask the person before work costing more than this share of what's left ([Ask first](/steward/using-steward/#ask-first)) | 0.1 (10%) |
 | `usageCost()` | what one usage check costs, counted each time | 0 |
 | `usedUp(status, retryAfter)` | which answers mean the API refused a call as used up ([When the API refuses a call](/steward/how-calls-are-counted/#when-the-api-refuses-a-call)) | a 429 with `Retry-After` over a minute |
 
