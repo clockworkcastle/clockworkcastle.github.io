@@ -38,7 +38,6 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
   [Spring Cloud Gateway](https://spring.io/projects/spring-cloud-gateway).
 - Cap how fast your code calls something, per second or minute. Use a rate limiter, such as
   [Bucket4j](https://github.com/bucket4j/bucket4j).
-- Share one allowance between applications.
 
 ### Features
 

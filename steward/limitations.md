@@ -21,5 +21,9 @@ parent: 'Steward'
 declared in code, a client other than Java's `HttpClient` is wrapped call by call (`spend`), and there are no metrics
 or Actuator endpoint ([Without Spring](/steward/set-up/#without-spring)).
 
+**Several apps on one key.** Each keeps its own count. If the API sends usage headers, they stay close to its count,
+since every answer brings it; if not, each only counts its own calls. Priorities apply within one app, not across
+them. Give each app its own key where the API allows.
+
 For what Steward deliberately doesn't do, see [What it isn't](/steward/#what-it-isnt).
 {% endraw %}
