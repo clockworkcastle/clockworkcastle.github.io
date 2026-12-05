@@ -217,6 +217,17 @@ if (a.yes()) loadLastSeason("PL");                // plenty left: go ahead
 if (a.useItOrLoseIt()) refreshSquads();           // lots unused, and the reset is near
 ```
 
+Your cache sits in front of Steward: a call it answers never reaches Steward or the API, so it costs nothing.
+
+```mermaid
+flowchart LR
+    A[Your code] --> C{"In your cache?"}
+    C -->|yes| R[The saved answer: no call]
+    C -->|no| S{"Steward: enough left?"}
+    S -->|yes| API[The API: counted] --> K[Saved in the cache]
+    S -->|no| X[Refused, with the reason]
+```
+
 Where to keep what you fetch is your app's choice; Steward works with any of these:
 
 | | Survives a restart | In the example |

@@ -36,17 +36,24 @@ For example:
 
 ### What Steward does
 
-| When | Steward |
+**On every call, by itself.** A call is one request to the API.
+
+| | |
 |---|---|
-| Before a call | checks there's enough left at the call's priority; if not, refuses it and says why (nothing is sent) |
-| Running low | stops work by priority: **optional** work at 30% left (configurable), **normal** work at the reserve, and **essential** work may spend everything |
-| After a call | takes the API's own count from its answer |
-| Before a job | estimates it before anything is sent: "about 132 calls, 6 more fit today" |
-| Before a day's work | adds the jobs up: "309 calls · fits · 593 to spare" |
+| Before it's sent | checks there's enough left at its priority; if not, refuses it and says why |
+| After the answer | takes the API's own count from it |
+| When the limit runs low | stops less important work first: **optional** work at 30% left (configurable), **normal** work at the reserve; **essential** work may spend everything |
+
+**For your app's jobs, when you ask.** A job is work made of several calls: fetching fixtures, following a match.
+
+| | |
+|---|---|
+| Before it starts | estimates its cost and whether it fits ("about 132 calls, 6 more fit today"), or adds several up ("309 calls · fits · 593 to spare") |
 | Before costly work | says whether to ask the person first, and offers what fits if the whole job won't |
-| After a job | learns what it really cost, so the next estimate is closer |
 | Before optional work | says whether it's worth the calls now, so your app can fetch on its own (on page load, in a job) instead of behind a button |
-| Any time | shows what's spent, what's left and when it starts again |
+| After it runs | learns what it really cost, so the next estimate is closer |
+
+At any time, it shows what's spent, what's left and when it starts again.
 
 One call, from your code to the API and back:
 
