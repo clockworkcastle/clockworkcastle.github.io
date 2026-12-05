@@ -13,7 +13,7 @@ has_toc: false
 {% raw %}
 *In a castle, the steward keeps the provisions and decides how they're shared out.* Steward is part of [Clockwork Castle](https://github.com/clockworkcastle).
 
-**Start:** [Install](/steward/install/) · [Set up](/steward/set-up/)<br>
+**Start:** [Install](/steward/install/) · [Example](/steward/example/) · [Set up](/steward/set-up/)<br>
 **Guide:** [Using Steward](/steward/using-steward/) · [How calls are counted](/steward/how-calls-are-counted/) ·
 [Rate limits](/steward/rate-limits/) · [Storage](/steward/storage/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/)<br>
 **Reference:** [Configuration](/steward/configuration/) · [Warnings](/steward/warnings/) · [Limitations](/steward/limitations/) ·

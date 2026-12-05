@@ -1,7 +1,7 @@
 ---
 title: 'Storage'
 permalink: /steward/storage/
-nav_order: 6
+nav_order: 7
 parent: 'Steward'
 ---
 

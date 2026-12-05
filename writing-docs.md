@@ -13,9 +13,9 @@ points here.
 
 Three parts, in this order:
 
-1. **Start:** why the library exists (in general terms, no example yet), how to install it (requirements, then
-   building from source if it isn't published), and how to set it up. The running example is introduced at the top
-   of the set-up, just before the first code.
+1. **Start:** the first page (an overview of what it is and isn't, its features, each linked to its guide section,
+   and how it works on one call: in general terms, no example yet), how to install it (requirements, then building
+   from source if it isn't published), the running example on a page of its own, then how to set it up.
 2. **Guide:** one section per task, in the order a reader meets them.
 3. **Reference:** one full example with every option (each marked required or its default), then a table of what
    each does; every warning or error with what it usually means and what to do; the limitations; example projects
