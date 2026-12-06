@@ -10,9 +10,8 @@ has_toc: false
 # Set Up
 
 {% raw %}
-After [installing](/steward/install/), set up these three steps, and every call your app makes is checked and counted. In
-Spring Boot, the jar already gives you a `Steward` bean: ask for it in any constructor. The examples here use the
-[Football App Example](/steward/#example).
+After [installing](/steward/install/), set up the following steps. Every call your app makes is then checked and counted. The
+examples here use the [Football App Example](/steward/#example).
 
 1. **[Allowances](/steward/set-up/allowances/)** – how much you may use of each API, and its [usage headers](/steward/set-up/allowances/usage-headers/).
 2. **[Clients](/steward/set-up/clients/)** – connect whatever makes the calls, once.

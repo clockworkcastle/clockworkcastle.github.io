@@ -10,7 +10,8 @@ grand_parent: 'Steward'
 
 {% raw %}
 Connect whatever makes the calls, once. Steward watches the calls **your app makes** (not calls coming in to it):
-each is checked before it runs, and counted after.
+each is checked before it runs, and counted after. In Spring Boot, `steward` below is the bean the jar gives you: ask
+for it in a constructor.
 
 ### RestClient
 
