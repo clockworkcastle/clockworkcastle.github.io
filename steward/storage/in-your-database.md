@@ -9,10 +9,24 @@ grand_parent: 'Steward'
 # In Your Database
 
 {% raw %}
+<div class="tabs-begin"></div>
+
+### In application.yaml
+
 ```yaml
 steward:
   store: database
 ```
+
+### Without Spring
+
+```java
+JdbcAllowanceStore store = new JdbcAllowanceStore(dataSource);   // any DataSource
+store.createTable();                                              // its tables, if they aren't there
+Steward steward = new Steward(allowances, store);
+```
+
+<div class="tabs-end"></div>
 
 Steward makes its tables itself at start-up, if they aren't there:
 

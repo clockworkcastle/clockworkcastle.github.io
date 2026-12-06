@@ -9,10 +9,22 @@ grand_parent: 'Steward'
 # In Memory
 
 {% raw %}
+<div class="tabs-begin"></div>
+
+### In application.yaml
+
 ```yaml
 steward:
   store: memory
 ```
+
+### Without Spring
+
+```java
+Steward steward = new Steward(allowances, new MemoryAllowanceStore());
+```
+
+<div class="tabs-end"></div>
 
 A restart forgets what was spent, so:
 

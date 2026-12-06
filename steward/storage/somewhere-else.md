@@ -11,6 +11,7 @@ grand_parent: 'Steward'
 {% raw %}
 Implement `AllowanceStore` (read and write a row per allowance, record and read runs) and make it a bean.
 `MemoryAllowanceStore` is a short example to start from.
+Without Spring, pass it to `new Steward(...)` instead.
 {% endraw %}
 
 <hr>

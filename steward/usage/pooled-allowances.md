@@ -12,6 +12,10 @@ grand_parent: 'Steward'
 When one paid key serves everyone (a hosted app), mark its allowance pooled, give each person a ceiling if you want
 one, and run each person's work as theirs. Work outside `as` (scheduled fetches, data everyone reads) is the pool's.
 
+<div class="tabs-begin"></div>
+
+### In application.yaml
+
 ```yaml
 steward:
   allowances:
@@ -22,6 +26,19 @@ steward:
       per-user-limit: 50       # optional: each person's ceiling...
       per-user-period: day     # ...a day
 ```
+
+### In A Class
+
+```java
+public long limit()      { return 100_000; }
+public Period period()   { return Period.MONTH; }
+public Mode mode()       { return Mode.POOLED; }                  // default: INDIVIDUAL (one person's or app's own key)
+public PerUser perUser() { return new PerUser(50, Period.DAY); }  // optional: each person's ceiling, a day
+```
+
+<div class="tabs-end"></div>
+
+Then run each person's work as theirs:
 
 ```java
 Steward.as("user-42", () -> scores.refresh(league));   // counts towards the pool and user-42

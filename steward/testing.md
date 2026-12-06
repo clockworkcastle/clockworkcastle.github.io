@@ -8,7 +8,11 @@ parent: 'Steward'
 # Testing
 
 {% raw %}
-So your app's tests never call a real API, keep the count in memory and turn the start-up check off:
+So your app's tests never call a real API, keep the count in memory and turn the start-up check off.
+
+<div class="tabs-begin"></div>
+
+#### In application.yaml
 
 ```yaml
 steward:
@@ -16,13 +20,17 @@ steward:
   catch-up-on-start: false
 ```
 
-Or build one by hand, with a fixed clock:
+#### By Hand
+
+With a fixed clock, too:
 
 ```java
 Steward steward = new Steward(List.of(new ScoresAllowance()), new MemoryAllowanceStore(),
         Clock.fixed(tenAm, ZoneOffset.UTC));
 steward.said("scores-api", 52L, 1000L, null);   // as if the API said 52 left
 ```
+
+<div class="tabs-end"></div>
 {% endraw %}
 
 <hr>
