@@ -40,7 +40,7 @@ def front(title, permalink, order, parent=None, has_children=False, own_links=Fa
         lines.append(f'grand_parent: {q(grand_parent)}')
     if has_children:
         lines.append('has_children: true')
-        if own_links:                                      # the README's own Start / Guide / Reference links list them
+        if own_links:                                      # the page's own links already list its pages
             lines.append('has_toc: false')
     return '\n'.join(lines + ['---', '', ''])
 
@@ -139,7 +139,8 @@ def build(folder, name, repo, order):
     for title, s, body in pages:
         kids = children.get(s, [])
         reading.append((f'{s}.md', title, f'/{key}/{s}/',
-                        front(title, f'/{key}/{s}/', n, parent=name, has_children=bool(kids))
+                        front(title, f'/{key}/{s}/', n, parent=name, has_children=bool(kids),
+                              own_links=bool(kids) and all(f'(#{k[1]})' in body for k in kids))
                         + f'# {title}\n\n' + raw(links(body))))
         if kids:
             os.makedirs(os.path.join(out, s), exist_ok=True)

@@ -4,22 +4,26 @@ permalink: /steward/set-up/
 nav_order: 2
 parent: 'Steward'
 has_children: true
+has_toc: false
 ---
 
 # Set up
 
 {% raw %}
-Four steps, using the football app from [Example](/steward/#example). In a Spring Boot app, adding the jar gives you a
-`Steward` bean (with its tables made in your database, or kept in memory if there isn't one): ask for it in a
-constructor, like any other bean.
+Four steps, and every call your app makes is checked and counted. In Spring Boot, the jar already gives you a
+`Steward` bean: ask for it in any constructor. The examples use the football app from [Example](/steward/#example).
 
-1. **[Allowances](/steward/set-up/allowances/)** – tell Steward about each API's limit.
-2. **[Usage headers](/steward/set-up/usage-headers/)** – let Steward read what's left from the API's answers, so its count matches.
-3. **[HTTP client](/steward/set-up/http-client/)** – connect it once, and every call is checked and counted.
-4. **[Refused calls](/steward/set-up/refused-calls/)** – what your app does when there isn't enough left.
+1. **[Allowances](/steward/set-up/allowances/)** – how much you may use of each API.
+2. **[Usage headers](/steward/set-up/usage-headers/)** – read what's left from the API's answers.
+3. **[HTTP client](/steward/set-up/http-client/)** – connect it once.
+4. **[Refused calls](/steward/set-up/refused-calls/)** – what happens when there isn't enough left.
 
-For anything that isn't a `RestClient` (another client, a database, an AI model), see [Other clients](/steward/set-up/other-clients/).
-Not using Spring? See [Without Spring](/steward/set-up/without-spring/).
+Then, only if you need them:
+
+- **[Other clients](/steward/set-up/other-clients/)** – Java's own `HttpClient`, a vendor's SDK, `WebClient`.
+- **[Any method: @Spends](/steward/set-up/any-method-spends/)** – check and count any Spring bean's method.
+- **[Databases, AI tokens and more](/steward/set-up/databases-ai-tokens-and-more/)** – anything with a limit, not just an API.
+- **[Without Spring](/steward/set-up/without-spring/)** – the same steps, wired by hand.
 {% endraw %}
 
 <hr>
