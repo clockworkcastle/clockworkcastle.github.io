@@ -1,7 +1,7 @@
 ---
 title: 'Rebuilding Quartermaster from its specs'
 permalink: /quartermaster/rebuild/
-nav_order: 12
+nav_order: 13
 parent: 'Quartermaster'
 ---
 

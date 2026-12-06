@@ -1,7 +1,7 @@
 ---
 title: 'UI: pages, slots and the kit'
 permalink: /quartermaster/ui/
-nav_order: 15
+nav_order: 16
 parent: 'Quartermaster'
 ---
 

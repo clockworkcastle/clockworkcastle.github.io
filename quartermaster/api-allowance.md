@@ -33,4 +33,54 @@ class TrainsAllowance implements Allowance {    // io.github.clockworkcastle.ste
     public Period period() { return Period.DAY; }
 }
 ```
+
+## Before work that costs: offers, the pop-up and cost badges
+
+An app declares each piece of work that spends calls as a Steward `Action` bean (each with its own name). Before the
+work runs, the page asks for Steward's offer and shows it; Steward checks the chosen work again when it runs.
+
+```java
+@Bean Action timetables() { return Action.of("trains-api", "timetables", Cost.each(1)).ranged(); }   // "up to": as many as fit
+@Bean Action history() { return Action.of("trains-api", "history", Cost.each(1)).at(Priority.OPTIONAL); }
+```
+
+```js
+// one action, or several on one API as a plan
+App.getJson('/api/allowances/offer?action=timetables&units=75')
+App.sendJson('/api/allowances/offer', [{ action: 'timetables', units: 75 }, { action: 'history', units: 6 }])
+  .then(function (offer) { return UI.offer({ title: 'Refresh', offer: offer, ok: 'Refresh', always: true }); })
+  .then(function (choice) { if (choice) run(choice.parts); });   // null: Not Now or Cancel
+```
+
+- **`GET` / `POST /api/allowances/offer`**: whether to ask, why, the choices (All, What Fits, Important Only, Not Now),
+  each with its cost, whether it fits and its line (number first), and the API's usage. No calls; an action not
+  declared is a 400.
+- **`UI.offer({title, offer, ok, always})`**: the pop-up (usage box, Steward's why, the choices); resolves the choice
+  picked, or null. An offer that doesn't ask resolves All at once, unless `always`.
+- **Show API Costs** (Settings › General, off unless switched on): a badge with Steward's cost on every button marked
+  `data-action="timetables"` (and `data-units="75"`). An app may declare its own setting under the bean name
+  `showApiCostsSetting`; otherwise the template's is used.
+
+## What a piece of work calls: breakdowns
+
+An app can say which calls one of its declared actions would make, so the person can click a cost and see them.
+Declare a Steward `Breakdown` bean for the action (Steward 0.4: [What work calls](https://github.com/clockworkcastle/steward#what-work-calls));
+Steward answers its priority, unit, How many are due and What Fits' order, and the template shows it:
+
+```java
+@Bean
+Breakdown timetables(Timetables t) {
+    return Breakdown.of(TIMETABLES, () -> t.routes().stream()   // in the order the work makes them, from what's saved
+            .map(r -> new Breakdown.Call(r.name() + " · timetable", "departure times", r.area(), r.isStale(),
+                    r.isStale() ? null : "saved today"))
+            .toList());
+}
+```
+
+- **`GET /api/allowances/breakdown?action=`**: Steward's answer: the API, the action's priority, the unit, how many
+  are due of how many, the due ones' cost ("up to 2 calls"), and each call (its label, what it's for, its group,
+  whether it's due and why not), the due ones numbered in What Fits' order. No calls; an action not declared is a
+  400, one with no breakdown a 404. (Steward's own `/actuator/steward/{api}/{action}` answers the same, when exposed.)
+- **`UI.breakdown({action, title})`**: the pop-up; a call that isn't due shows the app's reason, else "saved: skipped
+  now". A usage box row naming its action, `[text, bold, {action}]`, is a link that opens it.
 {% endraw %}

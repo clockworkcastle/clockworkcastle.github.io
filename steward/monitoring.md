@@ -22,8 +22,9 @@ sets them up; without it, bind them yourself: `new StewardMetrics(steward).bindT
 
 ### Actuator endpoint
 
-In an app with Spring Boot Actuator, `/actuator/steward` shows every allowance now, and `/actuator/steward/{resource}`
-one. It's read-only, and like any Actuator endpoint it's only served once you expose it:
+In an app with Spring Boot Actuator, `/actuator/steward` shows every allowance now, `/actuator/steward/{resource}`
+one, and `/actuator/steward/{resource}/{action}` the calls of an action your app declared a `Breakdown` bean for
+([What work calls](/steward/using-steward/#what-work-calls); 404 when there's none). It's read-only, and like any Actuator endpoint it's only served once you expose it:
 
 ```yaml
 management:

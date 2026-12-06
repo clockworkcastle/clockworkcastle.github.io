@@ -144,7 +144,8 @@ It asks when:
 Otherwise `ask()` is false, and the one choice is all of it. The choices:
 
 - **`ALL`** – when it fits: "about 132 calls · 902 left".
-- **`WHAT_FITS`** – when an "up to" or step-by-step action doesn't fit whole: "20 of the 40 · 20 calls".
+- **`WHAT_FITS`** – when an "up to" or step-by-step action doesn't fit whole: "20 of the 40 · 20 calls". For a plan,
+  its parts in order (optional ones last), cutting down the one that can be: "902 calls · squads 302 of the 500".
 - **`IMPORTANT_ONLY`** – when a plan doesn't fit, but does without its optional work (`plan.offer()`): "Only the
   important parts: 137 calls".
 - **`NOT_NOW`** – always: "Not now: starts again at 00:00 UTC".
@@ -165,6 +166,34 @@ Match follow(@PathVariable long id, @RequestParam long units) {
     return steward.run(LIVE_MATCH, units, settings, () -> followMatch(id, units)).result();
 }
 ```
+
+### What work calls
+
+When a person wants to see what makes up a cost ("42 calls per squads refresh"), list the calls your work would make.
+Only your app knows them; Steward answers the rest: the action's priority, the unit, how many are due, their order and
+what the due ones cost. Showing it is your app's job.
+
+```java
+Breakdown squads = Breakdown.of(SQUADS, () -> teams.playingSoon().stream()
+        .map(t -> new Breakdown.Call(t.name() + " · squad", "players and their season stats", t.nextGameDay(),
+                t.squadIsOld(), t.squadIsOld() ? null : "saved after their last game"))
+        .toList());
+
+Breakdown.Answer a = squads.answer(steward);
+a.priority();   // NORMAL
+a.due();        // 2 (of a.total(): 3)
+a.cost();       // "up to 2 calls"
+a.calls();      // Brentford · squad (not due: saved after their last game), 1. Peterborough · squad, 2. Oxford · squad
+```
+
+- **In order** – list the calls in the order your work makes them. The due ones are numbered from 1 in that order,
+  which is the order What Fits cuts them in.
+- **Due or not** – a call that isn't due (what's saved is still current) is listed but not counted; say why with its
+  last argument, or leave it null.
+- **Nothing spent** – answering makes no calls and holds nothing.
+
+Declared as a Spring bean, a breakdown is also on the [Actuator endpoint](/steward/monitoring/#actuator-endpoint) at
+`/actuator/steward/{resource}/{action}`.
 
 ### Runs
 
@@ -265,5 +294,46 @@ public List<Result> results(String league, String season) {
     repo.save(league, season, fetched);
     return fetched;
 }
+```
+
+### Pooled allowances
+
+When one paid key serves everyone (a hosted app), mark its allowance pooled, give each person a ceiling if you want
+one, and run each person's work as theirs. Work outside `as` (scheduled fetches, data everyone reads) is the pool's.
+
+```yaml
+steward:
+  allowances:
+    scores-api:
+      limit: 100000
+      period: month
+      mode: pooled             # default: individual (one person's or one app's own key)
+      per-user-limit: 50       # optional: each person's ceiling...
+      per-user-period: day     # ...a day
+```
+
+```java
+Steward.as("user-42", () -> scores.refresh(league));   // counts towards the pool and user-42
+
+Steward.Share s = steward.share("scores-api", "user-42");
+s.left();        // 10 (of their 50 today)
+s.available();   // 6: the pool can only give 6 now, so that's what they can do
+```
+
+- **A ceiling, not a ration** – a person can never use more than the pool can give: what's available inside `as` (and
+  so every check, offer, What Fits and breakdown) is the smaller of what's left of their limit and what the pool can
+  give.
+- **Refusals say which** – "Your share: 50 of 50 calls used today, resets 00:00 UTC", or the pool's usual line.
+- **Signed-in users** – in a Spring web app, `steward.pooled.user-from-principal: true` runs each request as its
+  signed-in user (the principal's name). Pass an id, never personal data: it's kept in `steward_share`.
+- **Only need "N a day each"?** That's a table and a check; you may not need Steward for it. Pooled allowances earn
+  their place for keeping the pool in step with the API, priorities across people, and every answer being per person.
+
+Work that mustn't stop half way can hold its likely cost while it runs, so other work can't take it:
+
+```java
+static final Action GAME = Action.of("odds-api", "followed game", Cost.each(1)).stepByStep().reserved();
+
+steward.run(GAME, windows, settings, () -> follow(match));   // holds its likely cost; what's unspent is released at the end
 ```
 {% endraw %}
