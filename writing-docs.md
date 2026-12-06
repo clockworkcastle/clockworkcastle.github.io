@@ -18,13 +18,27 @@ Three parts, in this order:
    install it (requirements, then building from source if it isn't published), then how to set it up.
 2. **Guide:** one section per feature, named and ordered as the first page's feature list, plus the sections they
    rely on (such as how work is named), placed just before they're needed.
-3. **Reference:** one full example with every option (each marked required or its default), then a table of what
-   each does; every warning or error with what it usually means and what to do; the limitations; example projects
-   (only real ones that use it, never a list of things it might suit).
+3. **Reference:** every warning or error with what it usually means and what to do; the limitations; example
+   projects (only real ones that use it, never a list of things it might suit).
+
+## Set Up
+
+- **Only the steps a reader actually does,** numbered, each a page with a short title (Allowances, Clients, Refused
+  Calls). Set Up's intro says once that they come after installing; no page repeats it.
+- **No step that is "nothing to do".** What a framework does for you is one line in Set Up's intro.
+- **Every way of doing a step on that step's page,** as tabs (in `application.yaml`, as a Spring bean, as a plain
+  Java class), not as extra pages ("Without Spring", "Other Clients").
+- **A step's options on that step's page:** one table, the `application.yaml` name and the class method side by side,
+  with each default. No separate Configuration page. A setting that isn't a step's (where the count is kept) goes on
+  the page about that thing (Storage).
+- **A part of a step that needs its own page** goes beneath it (Usage Headers beneath Allowances), and the step links
+  to it where the reader first meets it.
 
 ## A Guide Section
 
 The heading is the feature's name, as in the first page's list: "Allowance Tracking", not "The Now Record".
+A guide section shows the code your app runs; its settings are set up once, so it links to their options rather than
+showing them again (no `application.yaml` tabs in the guide).
 
 1. **When you need it:** one or two sentences.
 2. **The shortest code that does it,** with what it returns in a comment: `// "5 calls · 902 left"`.
@@ -34,7 +48,7 @@ The heading is the feature's name, as in the first page's list: "Allowance Track
 
 Every page and section is laid out the same way, so a reader can scan it:
 
-1. **A lead sentence** – what it's for, or when you need it.
+1. **A lead sentence** – what it's for, or when you need it. A page's intro is three sentences at most.
 2. **Lists by kind** – named items as "**Name** – what it does"; ordered steps numbered; options as plain bullets.
 3. **The code** – the shortest example, results in comments.
 4. **Details after** – in short paragraphs of a few lines, or a list. Never a wall of text.
@@ -56,14 +70,17 @@ Every page and section is laid out the same way, so a reader can scan it:
 
 ## Writing
 
-- Short sentences and plain words, in British English.
+- Short sentences and plain words, in British English. Developers' own words where they're clearer: a "response"
+  and its "response body", not an "answer".
 - Names say what something does for the reader, and no two things share a name (a section called "Usage" beside
   "the usage check" confuses).
 - Say when a number is an estimate ("about 132 calls"), how it's worked out, and that it's never a promise.
 - Headings with a capital for every word ("From Source", "How Calls Are Counted"), except code and file names
-  (`application.yaml`); a few words each. Anything longer than a line gets a subheading, not a bold label.
+  (`application.yaml`); one to three words where they can be. Anything longer than a line gets a subheading, not a bold label.
 - The same thing done several ways: one heading each, inside `<!-- tabs -->` and `<!-- /tabs -->`, so the site shows
-  them as tabs.
+  them as tabs. Each tab is complete on its own (never "the rest as above"); what applies to all of them goes before
+  or after the tabs.
+- No "next, see…" lines at the end of a page: the site's Previous and Next links do that.
 - Each fact in one place; link to it from anywhere else.
 - Leave other projects' setup to their own docs, and link to them (Spring Boot's Redis setup, say).
 - A diagram (Mermaid) where a flow is easier seen than read; it must read well on the site's dark pages.

@@ -26,6 +26,14 @@ put `<!-- tabs -->` and `<!-- /tabs -->` around its headings in the README. On t
 Every library page ends with Previous and Next links, in the sidebar's order, so a section reads like a book from top
 to bottom. `build-docs.py` adds them; the READMEs don't need them.
 
+## Decisions
+
+- **Just the Docs, extended through its own hooks** (6 Dec 2026). Styles in `_sass/custom/custom.scss`, scripts through
+  `_includes/head_custom.html`, everything else in `build-docs.py`; the theme's own files are never edited, so
+  upgrading it stays a one-line change. No theme of our own: search, the sidebar, dark mode and mobile come free.
+  If the extras keep growing (tabs and Previous/Next so far; versioned docs or callouts next), the way out is an
+  existing docs tool that has them, such as MkDocs Material, built by a GitHub Action from the same pages.
+
 ## What's Where
 
 | Path | What it is |
