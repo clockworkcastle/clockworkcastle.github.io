@@ -176,7 +176,7 @@ HttpClient scores = new AllowanceHttpClient(HttpClient.newHttpClient(), steward,
 ```
 
 Your allowance is the same class as in step 1, without `@Component`, and everything in
-[Using Steward](/steward/using-steward/) works the same. Only Spring Boot apps get:
+[Usage](/steward/usage/) works the same. Only Spring Boot apps get:
 
 - **Allowances in `application.yaml`**
 - **`@Spends`**

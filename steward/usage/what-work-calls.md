@@ -1,8 +1,8 @@
 ---
 title: 'What work calls'
-permalink: /steward/using-steward/what-work-calls/
+permalink: /steward/usage/what-work-calls/
 nav_order: 6
-parent: 'Using Steward'
+parent: 'Usage'
 grand_parent: 'Steward'
 ---
 

@@ -1,8 +1,8 @@
 ---
 title: 'Usage tracking'
-permalink: /steward/using-steward/usage-tracking/
+permalink: /steward/usage/usage-tracking/
 nav_order: 2
-parent: 'Using Steward'
+parent: 'Usage'
 grand_parent: 'Steward'
 ---
 

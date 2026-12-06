@@ -1,8 +1,8 @@
 ---
 title: 'Caching'
-permalink: /steward/using-steward/caching/
+permalink: /steward/usage/caching/
 nav_order: 10
-parent: 'Using Steward'
+parent: 'Usage'
 grand_parent: 'Steward'
 ---
 

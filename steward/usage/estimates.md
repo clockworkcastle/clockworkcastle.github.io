@@ -1,8 +1,8 @@
 ---
 title: 'Estimates'
-permalink: /steward/using-steward/estimates/
+permalink: /steward/usage/estimates/
 nav_order: 4
-parent: 'Using Steward'
+parent: 'Usage'
 grand_parent: 'Steward'
 ---
 
@@ -22,7 +22,7 @@ steward.estimate(LIVE_MATCH, refreshes, settings).text();     // "about 132 call
 
 - **Units** – how many: here 60 refreshes, spread over the match, not 60 calls at once.
 - **Settings label** – any text naming the settings the cost depends on, or `null`.
-- **"Up to"** – a ranged action, at its most. **"About"** – a learnt cost ([Learnt costs](/steward/using-steward/learnt-costs/)).
+- **"Up to"** – a ranged action, at its most. **"About"** – a learnt cost ([Learnt costs](/steward/usage/learnt-costs/)).
 - **Doesn't fit** – it reads "1000 calls needed, 902 left until it resets", and `estimate(...).fits()` is `false`.
 
 For a single cost with no action: `steward.estimate("scores-api", 12).text()` gives "12 calls · 902 left".

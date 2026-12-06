@@ -1,8 +1,8 @@
 ---
 title: 'Actions'
-permalink: /steward/using-steward/actions/
+permalink: /steward/usage/actions/
 nav_order: 3
-parent: 'Using Steward'
+parent: 'Usage'
 grand_parent: 'Steward'
 ---
 

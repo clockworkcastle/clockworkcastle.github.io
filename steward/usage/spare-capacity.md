@@ -1,8 +1,8 @@
 ---
 title: 'Spare capacity'
-permalink: /steward/using-steward/spare-capacity/
+permalink: /steward/usage/spare-capacity/
 nav_order: 9
-parent: 'Using Steward'
+parent: 'Usage'
 grand_parent: 'Steward'
 ---
 

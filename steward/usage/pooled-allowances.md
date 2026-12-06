@@ -1,8 +1,8 @@
 ---
 title: 'Pooled allowances'
-permalink: /steward/using-steward/pooled-allowances/
+permalink: /steward/usage/pooled-allowances/
 nav_order: 12
-parent: 'Using Steward'
+parent: 'Usage'
 grand_parent: 'Steward'
 ---
 

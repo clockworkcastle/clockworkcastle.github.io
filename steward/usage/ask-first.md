@@ -1,8 +1,8 @@
 ---
 title: 'Ask first'
-permalink: /steward/using-steward/ask-first/
+permalink: /steward/usage/ask-first/
 nav_order: 5
-parent: 'Using Steward'
+parent: 'Usage'
 grand_parent: 'Steward'
 ---
 

@@ -1,8 +1,8 @@
 ---
 title: 'Learnt costs'
-permalink: /steward/using-steward/learnt-costs/
+permalink: /steward/usage/learnt-costs/
 nav_order: 8
-parent: 'Using Steward'
+parent: 'Usage'
 grand_parent: 'Steward'
 ---
 

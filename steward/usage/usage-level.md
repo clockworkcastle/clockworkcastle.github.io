@@ -1,8 +1,8 @@
 ---
 title: 'Usage level'
-permalink: /steward/using-steward/usage-level/
+permalink: /steward/usage/usage-level/
 nav_order: 11
-parent: 'Using Steward'
+parent: 'Usage'
 grand_parent: 'Steward'
 ---
 

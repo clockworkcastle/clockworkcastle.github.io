@@ -1,8 +1,8 @@
 ---
 title: 'Priorities'
-permalink: /steward/using-steward/priorities/
+permalink: /steward/usage/priorities/
 nav_order: 1
-parent: 'Using Steward'
+parent: 'Usage'
 grand_parent: 'Steward'
 ---
 
