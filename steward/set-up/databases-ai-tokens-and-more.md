@@ -33,5 +33,5 @@ Priorities, actions, learnt costs and caching all work the same as for an API.
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/set-up/any-method-spends/">&larr; Any method: @Spends</a>
-<a href="/steward/set-up/without-spring/">Without Spring &rarr;</a>
+<a href="/steward/usage/">Usage &rarr;</a>
 </nav>

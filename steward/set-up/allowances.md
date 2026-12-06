@@ -59,7 +59,8 @@ mean it's used up (`usedUp`):
 
 ### As a plain Java class
 
-[Without Spring](/steward/set-up/without-spring/), it's the same class without `@Component`. Pass it to Steward when you create it:
+In plain Java, Dropwizard, Quarkus or any other app without Spring, nothing is made for you. It's the same class
+without `@Component`; create Steward with it once, and keep it for the app's life:
 
 ```java
 class ScoresAllowance implements Allowance {
@@ -69,8 +70,13 @@ class ScoresAllowance implements Allowance {
     // ...the rest as above
 }
 
+JdbcAllowanceStore store = new JdbcAllowanceStore(dataSource);   // where the count is kept (Storage), or
+store.createTable();                                              //   new MemoryAllowanceStore()
 Steward steward = new Steward(List.of(new ScoresAllowance()), store);
 ```
+
+The other steps work the same, with Java's own `HttpClient` ([Other clients](/steward/set-up/other-clients/)). Without Spring there's
+no `application.yaml`, `@Spends`, 503 or Actuator endpoint ([Limitations](/steward/reference/limitations/)).
 
 ### Options
 

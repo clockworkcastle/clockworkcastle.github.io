@@ -48,7 +48,7 @@ Not on Maven Central yet: build from source (`mvn install` on the `v0.6.0` tag),
 
 - [Steward overview](https://clockworkcastle.github.io/steward/): what it is and isn't, features, how it works, the example
 - [Install](https://clockworkcastle.github.io/steward/install/): from Maven Central (not yet) or from source
-- [Set up](https://clockworkcastle.github.io/steward/set-up/): allowances (every option, in YAML or a class), usage headers, the HTTP client, refused calls (Steward itself is a Spring Boot bean; or wire it by hand without Spring)
+- [Set up](https://clockworkcastle.github.io/steward/set-up/): allowances (in YAML, as a Spring bean or a plain Java class; every option), usage headers, the HTTP client, refused calls
 - [Usage](https://clockworkcastle.github.io/steward/usage/): priorities, allowance tracking, actions, estimates, ask first, what work calls, usage level, runs, learnt costs, spare capacity, caching, pooled allowances
 - [How calls are counted](https://clockworkcastle.github.io/steward/how-calls-are-counted/): where the count comes from, drift, refusals
 - [Limitations](https://clockworkcastle.github.io/steward/reference/limitations/)
