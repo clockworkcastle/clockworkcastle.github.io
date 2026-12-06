@@ -9,8 +9,9 @@ grand_parent: 'Steward'
 # Allowances
 
 {% raw %}
-An allowance is how much you may use of one API, such as 1,000 calls a day, and Steward checks every call against it.
-Declare one for each API: in `application.yaml`, as a Spring bean or as a plain Java class. All three have the same [options](/steward/set-up/allowances/#options), except two that only a class can have.
+An allowance is how much you may use of one API (or anything with a limit: database reads, AI tokens), such as 1,000
+calls a day, and Steward checks every call against it. Declare one for each: in `application.yaml`, as a Spring bean
+or as a plain Java class. All three have the same [options](/steward/set-up/allowances/#options), except two that only a class can have.
 
 ### In application.yaml
 
@@ -85,7 +86,7 @@ Only the name, `limit` and `period` are required.
 | In `application.yaml` | In a class (bean or plain) | What it sets | Default |
 |---|---|---|---|
 | (its name) | `resource()` | its name, used everywhere else | required |
-| `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API", "calls" or "credits" | the name; "calls" |
+| `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits", "tokens", "reads" | the name; "calls" |
 | `limit`, `period` | `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | required |
 | `reserve` | `reserve()` | kept spare: only essential work may spend it | 0 |
 | `optional-floor` | `optionalFloor()` | optional work stops below this share of the limit | 0.3 (30%) |

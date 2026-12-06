@@ -21,5 +21,5 @@ public Fixtures fixtures(String league) { ... }
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/set-up/other-clients/">&larr; Other clients</a>
-<a href="/steward/set-up/databases-ai-tokens-and-more/">Databases, AI tokens and more &rarr;</a>
+<a href="/steward/usage/">Usage &rarr;</a>
 </nav>

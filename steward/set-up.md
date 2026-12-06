@@ -22,7 +22,6 @@ Then, only if you need them:
 
 - **[Other clients](/steward/set-up/other-clients/)** – Java's own `HttpClient`, a vendor's SDK, `WebClient`.
 - **[Any method: @Spends](/steward/set-up/any-method-spends/)** – check and count any Spring bean's method.
-- **[Databases, AI tokens and more](/steward/set-up/databases-ai-tokens-and-more/)** – anything with a limit, not just an API.
 
 Not using Spring? Declare your allowance [as a plain Java class](/steward/set-up/allowances/#as-a-plain-java-class); the rest is the same.
 {% endraw %}
