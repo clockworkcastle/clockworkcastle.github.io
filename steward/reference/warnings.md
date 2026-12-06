@@ -1,8 +1,9 @@
 ---
 title: 'Warnings'
-permalink: /steward/warnings/
-nav_order: 10
-parent: 'Steward'
+permalink: /steward/reference/warnings/
+nav_order: 2
+parent: 'Reference'
+grand_parent: 'Steward'
 ---
 
 # Warnings

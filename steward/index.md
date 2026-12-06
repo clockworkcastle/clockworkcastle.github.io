@@ -16,8 +16,8 @@ has_toc: false
 **Start:** [Install](/steward/install/) · [Set up](/steward/set-up/)<br>
 **Guide:** [Usage](/steward/usage/) · [How calls are counted](/steward/how-calls-are-counted/) ·
 [Rate limits](/steward/rate-limits/) · [Storage](/steward/storage/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/)<br>
-**Reference:** [Configuration](/steward/configuration/) · [Warnings](/steward/warnings/) · [Limitations](/steward/limitations/) ·
-[Example projects](/steward/example-projects/)
+**Reference:** [Configuration](/steward/reference/configuration/) · [Warnings](/steward/reference/warnings/) · [Limitations](/steward/reference/limitations/) ·
+[Example projects](/steward/reference/example-projects/)
 
 ### Overview
 
@@ -124,7 +124,7 @@ flowchart LR
 - **Before work** – what it will cost, whether it fits, what to offer the person, and which calls it's made of
   ([Estimates](/steward/usage/estimates/), [Ask first](/steward/usage/ask-first/), [What work calls](/steward/usage/what-work-calls/)).
 - **After work** – what runs really cost, and each period as it ended ([Learnt costs](/steward/usage/learnt-costs/)).
-- **Watching** – what doesn't add up, whether it'll last, and how heavy your settings are ([Warnings](/steward/warnings/),
+- **Watching** – what doesn't add up, whether it'll last, and how heavy your settings are ([Warnings](/steward/reference/warnings/),
   [Usage level](/steward/usage/usage-level/)), for your screens, your metrics and Actuator ([Monitoring](/steward/monitoring/)).
 
 ### Example

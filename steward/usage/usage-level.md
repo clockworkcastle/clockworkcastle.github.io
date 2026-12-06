@@ -26,5 +26,5 @@ steward.level(FOLLOWED_MATCH, refreshes, settings, Level.Bands.of(10, 5));   // 
 
 To know whether an allowance will last the period, `steward.forecast("odds-api")` gives when it would run out at the
 rate spent so far (`runsOutAt`, null when it lasts or it's too early to tell) and what the period would spend in all.
-The same shows as a [warning](/steward/warnings/) once it's heading for empty.
+The same shows as a [warning](/steward/reference/warnings/) once it's heading for empty.
 {% endraw %}

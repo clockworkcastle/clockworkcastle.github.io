@@ -1,8 +1,9 @@
 ---
 title: 'Example projects'
-permalink: /steward/example-projects/
-nav_order: 12
-parent: 'Steward'
+permalink: /steward/reference/example-projects/
+nav_order: 4
+parent: 'Reference'
+grand_parent: 'Steward'
 ---
 
 # Example projects

@@ -1,8 +1,9 @@
 ---
 title: 'Limitations'
-permalink: /steward/limitations/
-nav_order: 11
-parent: 'Steward'
+permalink: /steward/reference/limitations/
+nav_order: 3
+parent: 'Reference'
+grand_parent: 'Steward'
 ---
 
 # Limitations

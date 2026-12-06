@@ -24,5 +24,5 @@ steward.all();     // every allowance, in the order declared
 ```
 
 These are plain reads: they never call the API. Where the count comes from is in
-[How calls are counted](/steward/how-calls-are-counted/), and what each warning means in [Warnings](/steward/warnings/).
+[How calls are counted](/steward/how-calls-are-counted/), and what each warning means in [Warnings](/steward/reference/warnings/).
 {% endraw %}

@@ -16,5 +16,5 @@ Three steps, using the football app from [Example](/steward/#example):
 3. **[Handle a refused call](/steward/set-up/3-handle-a-refused-call/)** – what your app does when there isn't enough left.
 
 For anything that isn't a `RestClient` (another client, a database, an AI model), see [Other clients](/steward/set-up/other-clients/).
-Every option is in [Configuration](/steward/configuration/).
+Every option is in [Configuration](/steward/reference/configuration/).
 {% endraw %}

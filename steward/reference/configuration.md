@@ -1,8 +1,9 @@
 ---
 title: 'Configuration'
-permalink: /steward/configuration/
-nav_order: 9
-parent: 'Steward'
+permalink: /steward/reference/configuration/
+nav_order: 1
+parent: 'Reference'
+grand_parent: 'Steward'
 ---
 
 # Configuration
@@ -55,7 +56,7 @@ class ScoresAllowance implements Allowance {
 }
 ```
 
-The same allowance can go in `application.yaml` instead, with no class ([below](/steward/configuration/#in-applicationyaml)).
+The same allowance can go in `application.yaml` instead, with no class ([below](/steward/reference/configuration/#in-applicationyaml)).
 
 What each one does:
 

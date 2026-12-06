@@ -64,6 +64,6 @@ Fixtures f = scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtur
 steward.said("scores-api", f.rateLimit().remaining(), f.rateLimit().limit(), f.rateLimit().resetsAt());
 ```
 
-An API that says nothing in its answers can still have a usage endpoint ([Configuration](/steward/configuration/)), or
+An API that says nothing in its answers can still have a usage endpoint ([Configuration](/steward/reference/configuration/)), or
 Steward counts the calls itself.
 {% endraw %}
