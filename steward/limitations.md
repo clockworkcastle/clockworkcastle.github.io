@@ -21,7 +21,7 @@ Where Steward falls short, and what to do about it:
   across them. Give each app its own key where the API allows.
 - **Spring Boot gets the most** – in other Java apps, allowances are declared in code, a client other than Java's
   `HttpClient` is wrapped call by call (`spend`), and there's no Actuator endpoint
-  ([Without Spring](/steward/set-up/#without-spring)).
+  ([Without Spring](/steward/set-up/without-spring/)).
 
 For what Steward deliberately doesn't do, see [What it isn't](/steward/#what-it-isnt).
 {% endraw %}

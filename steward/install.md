@@ -30,7 +30,7 @@ Steward is one jar, and needs only Java 25. It isn't on Maven Central yet:
 Then:
 
 - **Spring Boot 4** – you have a `Steward` bean, set up for you.
-- **Any other Java app** (plain Java, Dropwizard, Quarkus) – create it in a few lines: [Without Spring](/steward/set-up/#without-spring).
+- **Any other Java app** (plain Java, Dropwizard, Quarkus) – create it in a few lines: [Without Spring](/steward/set-up/without-spring/).
   Steward's Spring dependencies are optional, so you get none of them.
 - **[Quartermaster](https://github.com/clockworkcastle/quartermaster)** – Steward is already included.
 {% endraw %}

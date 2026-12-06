@@ -15,7 +15,7 @@ python3 tools/build-docs.py
 
 Then commit and push. Edit the libraries' own docs, not these pages.
 
-A README's long parts can be split: list them in `SPLIT` in `tools/build-docs.py` (Steward's "Usage"), and
+A README's long parts can be split: list them in `SPLIT` in `tools/build-docs.py` (Steward's Set up, Usage, How calls are counted and Storage), and
 each of their `### ` parts becomes a page of its own beneath them in the sidebar. The README stays one file on GitHub.
 
 ## What's where

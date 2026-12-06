@@ -14,7 +14,7 @@ PROJECTS = os.path.dirname(HERE)
 
 # "## " parts too long for one page: each of their "### " parts becomes a page of its own beneath them in the sidebar
 SPLIT = {
-    'Steward': ['Usage'],
+    'Steward': ['Set up', 'Usage', 'How calls are counted', 'Storage'],
 }
 
 LIBRARIES = [

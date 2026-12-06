@@ -69,13 +69,13 @@ What each one does:
 | `headers()` | where its answers say what's left | none: Steward counts |
 | `charges()` | which answers cost, when its headers don't say ([How calls are counted](/steward/how-calls-are-counted/)) | every answer |
 | `pace()` | a rate limit too ([Rate limits](/steward/rate-limits/)) | none |
-| `usage()` | how to ask the API's own count, if it has a usage endpoint ([Where "left" comes from](/steward/how-calls-are-counted/#where-left-comes-from)) | none |
+| `usage()` | how to ask the API's own count, if it has a usage endpoint ([Where "left" comes from](/steward/how-calls-are-counted/where-left-comes-from/)) | none |
 | `recheckAfter()` | how old the API's number may get before the usage check is asked again | 15 minutes |
 | `askAbove()` | ask the person before work costing more than this share of what's left ([Ask first](/steward/usage/ask-first/)) | 0.1 (10%) |
 | `usageCost()` | what one usage check costs, counted each time | 0 |
 | `mode()` | `INDIVIDUAL` (one person's or app's key) or `POOLED` (one key for everyone: [Pooled allowances](/steward/usage/pooled-allowances/)) | `INDIVIDUAL` |
 | `perUser()` | pooled: each person's ceiling and its period, e.g. 50 a day | none |
-| `usedUp(status, retryAfter)` | which answers mean the API refused a call as used up ([When the API refuses a call](/steward/how-calls-are-counted/#when-the-api-refuses-a-call)) | a 429 with `Retry-After` over a minute |
+| `usedUp(status, retryAfter)` | which answers mean the API refused a call as used up ([When the API refuses a call](/steward/how-calls-are-counted/when-the-api-refuses-a-call/)) | a 429 with `Retry-After` over a minute |
 
 ### In application.yaml
 

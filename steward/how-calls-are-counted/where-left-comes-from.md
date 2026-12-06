@@ -1,0 +1,33 @@
+---
+title: 'Where "left" comes from'
+permalink: /steward/how-calls-are-counted/where-left-comes-from/
+nav_order: 1
+parent: 'How calls are counted'
+grand_parent: 'Steward'
+---
+
+# Where "left" comes from
+
+{% raw %}
+Steward takes what's left from the best source it has:
+
+- **Usage headers** (the example sends them) – every answer says what's left, and Steward keeps that number, whatever
+  the API charged for the call. After each call, Steward's count is the API's.
+- **No headers** – Steward counts each call itself, from the declared cost and `charges()` (below). That's a guess at
+  how the API counts, and it can drift ([When the count can drift](/steward/how-calls-are-counted/when-the-count-can-drift/)).
+- **The usage check** (`usage()`, the example's `GET /usage`) – puts it right.
+
+Steward asks the usage check:
+
+- **At start-up** – when it keeps its count in memory and doesn't know.
+- **When the API refuses a call.**
+- **Before a decision** (a call, an estimate, how many more fit, spare capacity, a plan) – once the API's own number
+  is older than `recheckAfter()`: 15 minutes by default.
+
+It never asks for a plain read (`now`, `all`, `available`), or while answers keep bringing the API's number. If the
+API bills past its free amount rather than refusing, make `recheckAfter()` a minute or two, as long as its usage check
+is free.
+
+The limit you declare works the same way: it's the fallback until the API says its own, in its headers or its usage
+check. Buy a bigger plan, and Steward follows the API.
+{% endraw %}
