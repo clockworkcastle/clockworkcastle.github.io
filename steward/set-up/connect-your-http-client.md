@@ -1,7 +1,7 @@
 ---
 title: 'Connect your HTTP client'
 permalink: /steward/set-up/connect-your-http-client/
-nav_order: 3
+nav_order: 2
 parent: 'Set up'
 grand_parent: 'Steward'
 ---

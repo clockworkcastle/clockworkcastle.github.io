@@ -1,7 +1,7 @@
 ---
 title: 'Handle a refused call'
 permalink: /steward/set-up/handle-a-refused-call/
-nav_order: 4
+nav_order: 3
 parent: 'Set up'
 grand_parent: 'Steward'
 ---

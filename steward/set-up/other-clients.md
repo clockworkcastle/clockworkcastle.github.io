@@ -1,7 +1,7 @@
 ---
 title: 'Other clients'
 permalink: /steward/set-up/other-clients/
-nav_order: 5
+nav_order: 4
 parent: 'Set up'
 grand_parent: 'Steward'
 ---

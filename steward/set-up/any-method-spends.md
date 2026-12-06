@@ -1,7 +1,7 @@
 ---
 title: 'Any method: @Spends'
 permalink: /steward/set-up/any-method-spends/
-nav_order: 6
+nav_order: 5
 parent: 'Set up'
 grand_parent: 'Steward'
 ---
