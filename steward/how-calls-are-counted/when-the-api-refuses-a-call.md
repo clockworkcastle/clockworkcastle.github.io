@@ -25,9 +25,9 @@ public boolean usedUp(int status, Long retryAfterSeconds) { return status == 401
 
 ### Options
 
-| In a class | What it sets | Default |
-|---|---|---|
-| `usedUp(status, retryAfter)` | which responses mean the API refused a call as used up | a 429 with `Retry-After` over a minute |
+| In a class | What it sets | Required | Default |
+|---|---|---|---|
+| `usedUp(status, retryAfter)` | which responses mean the API refused a call as used up | no | a 429 with `Retry-After` over a minute |
 {% endraw %}
 
 <hr>

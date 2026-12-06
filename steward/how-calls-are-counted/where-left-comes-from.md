@@ -43,12 +43,12 @@ check. Buy a bigger plan, and Steward follows the API.
 
 ### Options
 
-| In `application.yaml` | In a class | What it sets | Default |
-|---|---|---|---|
-| `recheck-after` | `recheckAfter()` | how old the API's number may get before the usage check is asked again | 15 minutes |
-| – | `usage()` | how to ask the API's own count | none |
-| – | `usageCost()` | what one usage check costs, counted each time | 0 |
-| `steward.catch-up-on-start` | – | ask each API's usage check at start-up; `false` in tests | `true` |
+| In `application.yaml` | In a class | What it sets | Required | Default |
+|---|---|---|---|---|
+| `recheck-after` | `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
+| – | `usage()` | how to ask the API's own count | no | none |
+| – | `usageCost()` | what one usage check costs, counted each time | no | 0 |
+| `steward.catch-up-on-start` | – | ask each API's usage check at start-up; `false` in tests | no | `true` |
 {% endraw %}
 
 <hr>

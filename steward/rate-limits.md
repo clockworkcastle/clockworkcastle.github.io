@@ -28,10 +28,10 @@ beside Steward.
 
 ### Options
 
-| In `application.yaml` | In a class | What it sets | Default |
-|---|---|---|---|
-| `pace` (`10/minute`, `2/second`) | `pace()` (`Pace.perMinute(10)`) | a speed limit as well as the total | none |
-| – | `.waitingAtMost(Duration)` | the longest a call waits for a free slot | a minute |
+| In `application.yaml` | In a class | What it sets | Required | Default |
+|---|---|---|---|---|
+| `pace` (`10/minute`, `2/second`) | `pace()` (`Pace.perMinute(10)`) | a speed limit as well as the total | no | none |
+| – | `.waitingAtMost(Duration)` | the longest a call waits for a free slot | no | a minute |
 {% endraw %}
 
 <hr>

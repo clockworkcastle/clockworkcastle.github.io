@@ -31,9 +31,9 @@ A `429 Too Many Requests` never counts: the call was refused, not used.
 
 ### Options
 
-| In `application.yaml` | In a class | What it sets | Default |
-|---|---|---|---|
-| `charges` | `charges()` | which responses cost: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | `always` |
+| In `application.yaml` | In a class | What it sets | Required | Default |
+|---|---|---|---|---|
+| `charges` | `charges()` | which responses cost: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
 {% endraw %}
 
 <hr>

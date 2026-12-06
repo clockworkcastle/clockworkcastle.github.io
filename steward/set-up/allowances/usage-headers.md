@@ -80,11 +80,11 @@ Steward counts the calls itself.
 
 ### Options
 
-| In `application.yaml` | In a class | What it sets | Default |
-|---|---|---|---|
-| `headers` | `headers()` | which standard headers it sends: `x-ratelimit`, `ietf`, `ietf-structured`, `none` | `none`: Steward counts |
-| `left-header`, `limit-header`, `used-header`, `cost-header` | `Headers.left(...)`, `.withLimit`, `.withUsed`, `.withCost` | its own header names | none |
-| – | `.withReset(name, Headers.Reset...)` | the header saying when it starts again, and its format | none |
+| In `application.yaml` | In a class | What it sets | Required | Default |
+|---|---|---|---|---|
+| `headers` | `headers()` | which standard headers it sends: `x-ratelimit`, `ietf`, `ietf-structured`, `none` | no | `none`: Steward counts |
+| `left-header`, `limit-header`, `used-header`, `cost-header` | `Headers.left(...)`, `.withLimit`, `.withUsed`, `.withCost` | its own header names | no | none |
+| – | `.withReset(name, Headers.Reset...)` | the header saying when it starts again, and its format | no | none |
 {% endraw %}
 
 <hr>

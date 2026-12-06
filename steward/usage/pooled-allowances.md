@@ -40,11 +40,11 @@ steward.run(GAME, windows, settings, () -> follow(match));   // holds its likely
 
 ### Options
 
-| In `application.yaml` | In a class | What it sets | Default |
-|---|---|---|---|
-| `mode` | `mode()` | `individual` or `pooled` | `individual` |
-| `per-user-limit`, `per-user-period` | `perUser()` | each person's ceiling and how often it starts again | none; the allowance's period |
-| `steward.pooled.user-from-principal` | – | run each web request as its signed-in user | `false` |
+| In `application.yaml` | In a class | What it sets | Required | Default |
+|---|---|---|---|---|
+| `mode` | `mode()` | `individual` or `pooled` | no | `individual` |
+| `per-user-limit`, `per-user-period` | `perUser()` | each person's ceiling and how often it starts again | no | none; the allowance's period |
+| `steward.pooled.user-from-principal` | – | run each web request as its signed-in user | no | `false` |
 {% endraw %}
 
 <hr>

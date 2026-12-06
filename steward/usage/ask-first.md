@@ -54,9 +54,9 @@ Match follow(@PathVariable long id, @RequestParam long units) {
 
 ### Options
 
-| In `application.yaml` | In a class | What it sets | Default |
-|---|---|---|---|
-| `ask-above` | `askAbove()` | ask the person before work costing more than this share of what's left; 0: every time | 0.1 (10%) |
+| In `application.yaml` | In a class | What it sets | Required | Default |
+|---|---|---|---|---|
+| `ask-above` | `askAbove()` | ask the person before work costing more than this share of what's left; 0: every time | no | 0.1 (10%) |
 {% endraw %}
 
 <hr>

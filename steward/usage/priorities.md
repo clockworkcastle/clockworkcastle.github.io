@@ -39,10 +39,10 @@ are set per allowance: see Options, below.
 
 ### Options
 
-| In `application.yaml` | In a class | What it sets | Default |
-|---|---|---|---|
-| `reserve` | `reserve()` | kept spare: only essential work may spend it | 0 |
-| `optional-floor` | `optionalFloor()` | optional work stops below this share of the limit | 0.3 (30%) |
+| In `application.yaml` | In a class | What it sets | Required | Default |
+|---|---|---|---|---|
+| `reserve` | `reserve()` | kept spare: only essential work may spend it | no | 0 |
+| `optional-floor` | `optionalFloor()` | optional work stops below this share of the limit | no | 0.3 (30%) |
 {% endraw %}
 
 <hr>
