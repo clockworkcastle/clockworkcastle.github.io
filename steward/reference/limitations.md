@@ -22,13 +22,13 @@ Where Steward falls short, and what to do about it:
   across them. Give each app its own key where the API allows.
 - **Spring Boot gets the most** – in other Java apps, allowances are declared in code, a client other than Java's
   `HttpClient` is wrapped call by call (`spend`), and there's no Actuator endpoint
-  ([As a plain Java class](/steward/set-up/allowances/#as-a-plain-java-class)).
+  ([As A Plain Java Class](/steward/set-up/allowances/#as-a-plain-java-class)).
 
-For what Steward deliberately doesn't do, see [What it isn't](/steward/#what-it-isnt).
+For what Steward deliberately doesn't do, see [What It Isn't](/steward/#what-it-isnt).
 {% endraw %}
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/reference/warnings/">&larr; Warnings</a>
-<a href="/steward/reference/example-projects/">Example projects &rarr;</a>
+<a href="/steward/reference/example-projects/">Example Projects &rarr;</a>
 </nav>

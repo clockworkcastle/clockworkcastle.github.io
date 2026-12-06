@@ -1,12 +1,12 @@
 ---
-title: 'Spare capacity'
+title: 'Spare Capacity'
 permalink: /steward/usage/spare-capacity/
 nav_order: 9
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
 
-# Spare capacity
+# Spare Capacity
 
 {% raw %}
 Background work that only needs to run when the calls are there (refreshing data nobody asked for yet, backfilling)
@@ -24,6 +24,6 @@ if (a.useItOrLoseIt()) refreshSquads();           // lots unused, and the reset 
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/learnt-costs/">&larr; Learnt costs</a>
+<a href="/steward/usage/learnt-costs/">&larr; Learnt Costs</a>
 <a href="/steward/usage/caching/">Caching &rarr;</a>
 </nav>

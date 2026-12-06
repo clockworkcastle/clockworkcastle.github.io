@@ -1,11 +1,11 @@
 ---
-title: 'Use cases'
+title: 'Use Cases'
 permalink: /sommelier/use-cases/
 nav_order: 9
 parent: 'Sommelier'
 ---
 
-# Use cases
+# Use Cases
 
 {% raw %}
 Anything with "baskets":
@@ -21,6 +21,6 @@ These are item-to-item recommendations: they need no user profiles, which keeps 
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/sommelier/using-it-as-a-library/">&larr; Using it as a library</a>
-<a href="/sommelier/design-decisions/">Design decisions &rarr;</a>
+<a href="/sommelier/using-it-as-a-library/">&larr; Using It As A Library</a>
+<a href="/sommelier/design-decisions/">Design Decisions &rarr;</a>
 </nav>

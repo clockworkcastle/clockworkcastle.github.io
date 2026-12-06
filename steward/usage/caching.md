@@ -55,6 +55,6 @@ public List<Result> results(String league, String season) {
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/spare-capacity/">&larr; Spare capacity</a>
-<a href="/steward/usage/usage-level/">Usage level &rarr;</a>
+<a href="/steward/usage/spare-capacity/">&larr; Spare Capacity</a>
+<a href="/steward/usage/usage-level/">Usage Level &rarr;</a>
 </nav>

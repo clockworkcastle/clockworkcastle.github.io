@@ -10,7 +10,7 @@ parent: 'Quartermaster'
 {% raw %}
 [← Contents](/quartermaster/)
 
-## The idea
+## The Idea
 
 Two kinds of project:
 
@@ -46,7 +46,7 @@ The template is switched on by having its jar on the classpath. Spring Boot auto
 (`META-INF/spring/...AutoConfiguration.imports` → `LocalAppAutoConfiguration`) scans `io.github.clockworkcastle.quartermaster`.
 Its beans then sit alongside the app's own.
 
-## Package layout: by role
+## Package Layout: By Role
 
 The template and the apps use the same layout, with the role at the top. A class's package says what kind of thing
 it is. Each layer only calls the one below it.
@@ -65,7 +65,7 @@ it is. Each layer only calls the one below it.
 Why role at the top and not feature at the top: the pieces of an app are easy to find by kind, the template and its
 apps read the same way, and each module stays small. That's modular without being one big monolith.
 
-## How a request flows
+## How A Request Flows
 
 ```mermaid
 sequenceDiagram
@@ -94,7 +94,7 @@ sequenceDiagram
 - **RepositorySupport** wraps every `@Repository`. Each call keeps the database's one connection for its whole
   duration, and is traced by its name (see [Storage](/quartermaster/storage/)).
 
-## Storage design
+## Storage Design
 
 - **One SQLite file** per app, in a place the user picks. Its location is kept in the per-user registry (Java
   Preferences), not in a file next to the app.
@@ -106,14 +106,14 @@ sequenceDiagram
   `flyway_local_app_history`) and the app's (`db/migration`, table `flyway_app_history`). Their version numbers
   never clash. The file is copied before any migration runs.
 
-## Settings and keys
+## Settings And Keys
 
 - All settings live in the `settings` table (lists in `setting_values`).
 - API keys live there too, as `key/<name>`. They're never written to a file, and never logged or put in a trace.
 - Defaults come from the app's beans (`AppSetting`, `SettingsDefaults`) and can be overridden in `application.yaml`
   under `settings.defaults`.
 
-## Our own data model, with vendors plugged in (apps)
+## Our Own Data Model, With Vendors Plugged In (Apps)
 
 An app's pages and services work with **the app's own records**. They never use an outside API's JSON directly.
 Each outside source (an API or a scraped page) lives under `vendor/<name>` and translates its answers into those
@@ -145,6 +145,6 @@ adapters themselves.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/quartermaster/api/">&larr; REST API and errors</a>
+<a href="/quartermaster/api/">&larr; REST API And Errors</a>
 <a href="/quartermaster/configuration/">Configuration &rarr;</a>
 </nav>

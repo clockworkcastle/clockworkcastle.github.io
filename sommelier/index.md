@@ -22,5 +22,5 @@ A sommelier tells you what goes with what. Point Sommelier at your sales (or any
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <span></span>
-<a href="/sommelier/how-it-works/">How it works &rarr;</a>
+<a href="/sommelier/how-it-works/">How It Works &rarr;</a>
 </nav>

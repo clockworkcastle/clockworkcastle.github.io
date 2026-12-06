@@ -1,12 +1,12 @@
 ---
-title: 'Ask first'
+title: 'Ask First'
 permalink: /steward/usage/ask-first/
 nav_order: 5
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
 
-# Ask first
+# Ask First
 
 {% raw %}
 Before costly work a person starts (a button, a page), ask them first, and offer something smaller if the whole job
@@ -56,5 +56,5 @@ Match follow(@PathVariable long id, @RequestParam long units) {
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/usage/estimates/">&larr; Estimates</a>
-<a href="/steward/usage/what-work-calls/">What work calls &rarr;</a>
+<a href="/steward/usage/what-work-calls/">What Work Calls &rarr;</a>
 </nav>

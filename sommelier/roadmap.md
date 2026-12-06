@@ -24,6 +24,6 @@ Ideas, roughly in order:
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/sommelier/design-decisions/">&larr; Design decisions</a>
+<a href="/sommelier/design-decisions/">&larr; Design Decisions</a>
 <a href="/sommelier/history/">History &rarr;</a>
 </nav>

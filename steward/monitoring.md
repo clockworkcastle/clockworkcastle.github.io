@@ -20,11 +20,11 @@ sets them up; without it, bind them yourself: `new StewardMetrics(steward).bindT
 - **`steward.refused`** – calls refused: too little left, or too fast.
 - **`steward.warnings`** – how many warnings there are now.
 
-### Actuator endpoint
+### Actuator Endpoint
 
 In an app with Spring Boot Actuator, `/actuator/steward` shows every allowance now, `/actuator/steward/{resource}`
 one, and `/actuator/steward/{resource}/{action}` the calls of an action your app declared a `Breakdown` bean for
-([What work calls](/steward/usage/what-work-calls/); 404 when there's none). It's read-only, and like any Actuator endpoint it's only served once you expose it:
+([What Work Calls](/steward/usage/what-work-calls/); 404 when there's none). It's read-only, and like any Actuator endpoint it's only served once you expose it:
 
 ```yaml
 management:
@@ -37,6 +37,6 @@ management:
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/storage/your-own-migrations-flyway-liquibase/">&larr; Your own migrations (Flyway, Liquibase)</a>
+<a href="/steward/storage/your-own-migrations-flyway-liquibase/">&larr; Your Own Migrations (Flyway, Liquibase)</a>
 <a href="/steward/testing/">Testing &rarr;</a>
 </nav>

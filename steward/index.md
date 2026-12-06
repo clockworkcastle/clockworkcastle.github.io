@@ -13,15 +13,15 @@ has_toc: false
 {% raw %}
 *In a castle, the steward keeps the provisions and decides how they're shared out.* Steward is part of [Clockwork Castle](https://github.com/clockworkcastle).
 
-**Start:** [Install](/steward/install/) · [Set up](/steward/set-up/)<br>
-**Guide:** [Usage](/steward/usage/) · [How calls are counted](/steward/how-calls-are-counted/) ·
-[Rate limits](/steward/rate-limits/) · [Storage](/steward/storage/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/)<br>
+**Start:** [Install](/steward/install/) · [Set Up](/steward/set-up/)<br>
+**Guide:** [Usage](/steward/usage/) · [How Calls Are Counted](/steward/how-calls-are-counted/) ·
+[Rate Limits](/steward/rate-limits/) · [Storage](/steward/storage/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/)<br>
 **Reference:** [Warnings](/steward/reference/warnings/) · [Limitations](/steward/reference/limitations/) ·
-[Example projects](/steward/reference/example-projects/)
+[Example Projects](/steward/reference/example-projects/)
 
 ### Overview
 
-#### What it is
+#### What It Is
 
 Steward is a lightweight Java library for managing the usage of strictly limited resources. Use it to:
 
@@ -30,7 +30,7 @@ Steward is a lightweight Java library for managing the usage of strictly limited
 - Cap AI token usage at a monthly allowance, or a budget you set.
 - Stop a billed service before you start paying, or before it gets too expensive.
 
-#### What it isn't
+#### What It Isn't
 
 Steward doesn't replace a gateway or a rate limiter. It won't:
 
@@ -41,18 +41,18 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 ### Features
 
 - **[Priorities](/steward/usage/priorities/)** – less important work stops first when a limit runs low.
-- **[Allowance tracking](/steward/usage/allowance-tracking/)** – what's spent and left, in sync with the provider's own count.
+- **[Allowance Tracking](/steward/usage/allowance-tracking/)** – what's spent and left, in sync with the provider's own count.
 - **[Estimates](/steward/usage/estimates/)** – what work will cost before it runs, and whether it fits.
-- **[Ask first](/steward/usage/ask-first/)** – checks with the person, and offers a smaller job if the whole won't fit.
-- **[What work calls](/steward/usage/what-work-calls/)** – the calls behind a cost, which are due now, and in what order.
-- **[Usage level](/steward/usage/usage-level/)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
-- **[Pooled allowances](/steward/usage/pooled-allowances/)** – one key for everyone: who used what, a ceiling per person, and
+- **[Ask First](/steward/usage/ask-first/)** – checks with the person, and offers a smaller job if the whole won't fit.
+- **[What Work Calls](/steward/usage/what-work-calls/)** – the calls behind a cost, which are due now, and in what order.
+- **[Usage Level](/steward/usage/usage-level/)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
+- **[Pooled Allowances](/steward/usage/pooled-allowances/)** – one key for everyone: who used what, a ceiling per person, and
   started work keeping its credits.
-- **[Learnt costs](/steward/usage/learnt-costs/)** – estimates improve from real runs.
-- **[Spare capacity](/steward/usage/spare-capacity/)** – background work uses what would otherwise go unused.
+- **[Learnt Costs](/steward/usage/learnt-costs/)** – estimates improve from real runs.
+- **[Spare Capacity](/steward/usage/spare-capacity/)** – background work uses what would otherwise go unused.
 - **[Caching](/steward/usage/caching/)** – a cached answer uses none of the limit.
 
-### How it works
+### How It Works
 
 On every call:
 
@@ -118,14 +118,14 @@ flowchart LR
 ```
 
 - **Guard** – every call through your HTTP client (or `@Spends`, or `spend`) is checked before it's sent and counted
-  from the answer ([Set up](/steward/set-up/)).
+  from the answer ([Set Up](/steward/set-up/)).
 - **Allowances** – what each API gives, what's kept spare, which work stops first, and in a pooled allowance each
-  person's share ([Priorities](/steward/usage/priorities/), [Pooled allowances](/steward/usage/pooled-allowances/)).
+  person's share ([Priorities](/steward/usage/priorities/), [Pooled Allowances](/steward/usage/pooled-allowances/)).
 - **Before work** – what it will cost, whether it fits, what to offer the person, and which calls it's made of
-  ([Estimates](/steward/usage/estimates/), [Ask first](/steward/usage/ask-first/), [What work calls](/steward/usage/what-work-calls/)).
-- **After work** – what runs really cost, and each period as it ended ([Learnt costs](/steward/usage/learnt-costs/)).
+  ([Estimates](/steward/usage/estimates/), [Ask First](/steward/usage/ask-first/), [What Work Calls](/steward/usage/what-work-calls/)).
+- **After work** – what runs really cost, and each period as it ended ([Learnt Costs](/steward/usage/learnt-costs/)).
 - **Watching** – what doesn't add up, whether it'll last, and how heavy your settings are ([Warnings](/steward/reference/warnings/),
-  [Usage level](/steward/usage/usage-level/)), for your screens, your metrics and Actuator ([Monitoring](/steward/monitoring/)).
+  [Usage Level](/steward/usage/usage-level/)), for your screens, your metrics and Actuator ([Monitoring](/steward/monitoring/)).
 
 ### Example
 

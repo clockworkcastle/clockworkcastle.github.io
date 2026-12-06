@@ -1,12 +1,12 @@
 ---
-title: 'Your own migrations (Flyway, Liquibase)'
+title: 'Your Own Migrations (Flyway, Liquibase)'
 permalink: /steward/storage/your-own-migrations-flyway-liquibase/
 nav_order: 4
 parent: 'Storage'
 grand_parent: 'Steward'
 ---
 
-# Your own migrations (Flyway, Liquibase)
+# Your Own Migrations (Flyway, Liquibase)
 
 {% raw %}
 Steward makes its tables itself; it doesn't use Flyway or Liquibase. This is only for an app whose own migrations
@@ -41,6 +41,6 @@ tables or columns; it never changes or removes them.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/storage/somewhere-else/">&larr; Somewhere else</a>
+<a href="/steward/storage/somewhere-else/">&larr; Somewhere Else</a>
 <a href="/steward/monitoring/">Monitoring &rarr;</a>
 </nav>

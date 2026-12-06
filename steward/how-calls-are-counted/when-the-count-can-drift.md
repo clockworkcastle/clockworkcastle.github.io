@@ -1,12 +1,12 @@
 ---
-title: 'When the count can drift'
+title: 'When The Count Can Drift'
 permalink: /steward/how-calls-are-counted/when-the-count-can-drift/
 nav_order: 3
-parent: 'How calls are counted'
+parent: 'How Calls Are Counted'
 grand_parent: 'Steward'
 ---
 
-# When the count can drift
+# When The Count Can Drift
 
 {% raw %}
 Steward's count is only as good as what it can see. Where the number comes from after each answer:
@@ -37,6 +37,6 @@ and keep its key to this app.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/how-calls-are-counted/which-answers-cost/">&larr; Which answers cost</a>
-<a href="/steward/how-calls-are-counted/when-the-api-refuses-a-call/">When the API refuses a call &rarr;</a>
+<a href="/steward/how-calls-are-counted/which-answers-cost/">&larr; Which Answers Cost</a>
+<a href="/steward/how-calls-are-counted/when-the-api-refuses-a-call/">When The API Refuses A Call &rarr;</a>
 </nav>

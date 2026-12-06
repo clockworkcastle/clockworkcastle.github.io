@@ -1,12 +1,12 @@
 ---
-title: 'Allowance tracking'
+title: 'Allowance Tracking'
 permalink: /steward/usage/allowance-tracking/
 nav_order: 2
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
 
-# Allowance tracking
+# Allowance Tracking
 
 {% raw %}
 What's been spent, what's left and when it starts again: for a settings page, a status bar or a usage box.
@@ -24,7 +24,7 @@ steward.all();     // every allowance, in the order declared
 ```
 
 These are plain reads: they never call the API. Where the count comes from is in
-[How calls are counted](/steward/how-calls-are-counted/), and what each warning means in [Warnings](/steward/reference/warnings/).
+[How Calls Are Counted](/steward/how-calls-are-counted/), and what each warning means in [Warnings](/steward/reference/warnings/).
 {% endraw %}
 
 <hr>

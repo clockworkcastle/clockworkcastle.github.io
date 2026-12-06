@@ -1,11 +1,11 @@
 ---
-title: 'Quick start'
+title: 'Quick Start'
 permalink: /sommelier/quick-start/
 nav_order: 3
 parent: 'Sommelier'
 ---
 
-# Quick start
+# Quick Start
 
 {% raw %}
 You need Java 21+ (and [Leiningen](https://leiningen.org/) to build from source).
@@ -39,6 +39,6 @@ LIMIT 5;
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/sommelier/why-it-exists/">&larr; Why it exists</a>
+<a href="/sommelier/why-it-exists/">&larr; Why It Exists</a>
 <a href="/sommelier/configuration/">Configuration &rarr;</a>
 </nav>

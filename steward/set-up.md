@@ -1,5 +1,5 @@
 ---
-title: 'Set up'
+title: 'Set Up'
 permalink: /steward/set-up/
 nav_order: 2
 parent: 'Steward'
@@ -7,7 +7,7 @@ has_children: true
 has_toc: false
 ---
 
-# Set up
+# Set Up
 
 {% raw %}
 After [installing](/steward/install/), set up these four steps, and every call your app makes is checked and counted. In
@@ -15,9 +15,9 @@ Spring Boot, the jar already gives you a `Steward` bean: ask for it in any const
 [Football App Example](/steward/#example).
 
 1. **[Allowances](/steward/set-up/allowances/)** – how much you may use of each API.
-2. **[Usage headers](/steward/set-up/usage-headers/)** – read what's left from the API's answers.
+2. **[Usage Headers](/steward/set-up/usage-headers/)** – read what's left from the API's answers.
 3. **[Clients](/steward/set-up/clients/)** – connect whatever makes the calls, once.
-4. **[Refused calls](/steward/set-up/refused-calls/)** – what happens when there isn't enough left.
+4. **[Refused Calls](/steward/set-up/refused-calls/)** – what happens when there isn't enough left.
 {% endraw %}
 
 <hr>

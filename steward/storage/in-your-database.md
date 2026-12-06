@@ -1,12 +1,12 @@
 ---
-title: 'In your database'
+title: 'In Your Database'
 permalink: /steward/storage/in-your-database/
 nav_order: 1
 parent: 'Storage'
 grand_parent: 'Steward'
 ---
 
-# In your database
+# In Your Database
 
 {% raw %}
 ```yaml
@@ -29,5 +29,5 @@ Oracle), make the tables with [your own migrations](/steward/storage/your-own-mi
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/storage/">&larr; Storage</a>
-<a href="/steward/storage/in-memory/">In memory &rarr;</a>
+<a href="/steward/storage/in-memory/">In Memory &rarr;</a>
 </nav>

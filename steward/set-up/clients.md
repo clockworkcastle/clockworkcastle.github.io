@@ -2,7 +2,7 @@
 title: 'Clients'
 permalink: /steward/set-up/clients/
 nav_order: 3
-parent: 'Set up'
+parent: 'Set Up'
 grand_parent: 'Steward'
 ---
 
@@ -35,7 +35,7 @@ HttpClient scores = new AllowanceHttpClient(HttpClient.newHttpClient(), steward,
 scores.send(request, BodyHandlers.ofString());                            // checked, sent, counted
 ```
 
-### Any other client
+### Any Other Client
 
 A vendor's SDK, `WebClient`, Jersey, OkHttp, or something that isn't an API at all (a database, an AI model): wrap
 each call in `spend`. The cost can come from the answer, such as the rows read:
@@ -46,7 +46,7 @@ Fixtures f = steward.spend("scores-api", 1, () -> sdk.fixtures("PL"));    // che
 List<Result> rows = steward.spend("football-db", 100, () -> repo.results(team), List::size);   // up to 100: the rows read
 ```
 
-### Any method: @Spends
+### Any Method: @Spends
 
 Put `@Spends` on a Spring bean's method, and every call to it is checked and counted. It works on a repository, an
 email sender, an AI client. A call that throws spends nothing.
@@ -59,6 +59,6 @@ public Fixtures fixtures(String league) { ... }
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/set-up/usage-headers/">&larr; Usage headers</a>
-<a href="/steward/set-up/refused-calls/">Refused calls &rarr;</a>
+<a href="/steward/set-up/usage-headers/">&larr; Usage Headers</a>
+<a href="/steward/set-up/refused-calls/">Refused Calls &rarr;</a>
 </nav>

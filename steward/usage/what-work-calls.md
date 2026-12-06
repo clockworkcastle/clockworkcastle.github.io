@@ -1,12 +1,12 @@
 ---
-title: 'What work calls'
+title: 'What Work Calls'
 permalink: /steward/usage/what-work-calls/
 nav_order: 6
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
 
-# What work calls
+# What Work Calls
 
 {% raw %}
 When a person wants to see what makes up a cost ("42 calls per squads refresh"), list the calls your work would make.
@@ -32,12 +32,12 @@ a.calls();      // Brentford · squad (not due: saved after their last game), 1.
   last argument, or leave it null.
 - **Nothing spent** – answering makes no calls and holds nothing.
 
-Declared as a Spring bean, a breakdown is also on the [Actuator endpoint](/steward/monitoring/#actuator-endpoint) at
+Declared as a Spring bean, a breakdown is also on the [Actuator Endpoint](/steward/monitoring/#actuator-endpoint) at
 `/actuator/steward/{resource}/{action}`.
 {% endraw %}
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/ask-first/">&larr; Ask first</a>
+<a href="/steward/usage/ask-first/">&larr; Ask First</a>
 <a href="/steward/usage/runs/">Runs &rarr;</a>
 </nav>

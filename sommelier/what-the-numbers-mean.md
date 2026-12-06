@@ -1,11 +1,11 @@
 ---
-title: 'What the numbers mean'
+title: 'What The Numbers Mean'
 permalink: /sommelier/what-the-numbers-mean/
 nav_order: 7
 parent: 'Sommelier'
 ---
 
-# What the numbers mean
+# What The Numbers Mean
 
 {% raw %}
 With 5 baskets, `{beer chips nuts}`, `{beer chips}`, `{beer nuts}`, `{chips}`, `{beer chips nuts}`:
@@ -20,6 +20,6 @@ With 5 baskets, `{beer chips nuts}`, `{beer chips}`, `{beer nuts}`, `{chips}`, `
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/sommelier/the-output-table/">&larr; The output table</a>
-<a href="/sommelier/using-it-as-a-library/">Using it as a library &rarr;</a>
+<a href="/sommelier/the-output-table/">&larr; The Output Table</a>
+<a href="/sommelier/using-it-as-a-library/">Using It As A Library &rarr;</a>
 </nav>

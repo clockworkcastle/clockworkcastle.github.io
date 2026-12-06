@@ -1,12 +1,12 @@
 ---
-title: 'Example projects'
+title: 'Example Projects'
 permalink: /steward/reference/example-projects/
 nav_order: 3
 parent: 'Reference'
 grand_parent: 'Steward'
 ---
 
-# Example projects
+# Example Projects
 
 {% raw %}
 Real projects that use Steward:

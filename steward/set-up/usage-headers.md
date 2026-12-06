@@ -1,19 +1,19 @@
 ---
-title: 'Usage headers'
+title: 'Usage Headers'
 permalink: /steward/set-up/usage-headers/
 nav_order: 2
-parent: 'Set up'
+parent: 'Set Up'
 grand_parent: 'Steward'
 ---
 
-# Usage headers
+# Usage Headers
 
 {% raw %}
 Many APIs say in every answer how much is left, in its HTTP headers. Steward reads them, so its count matches the
 API's. Without them, Steward counts each call itself, which can drift from the API's count
-([Where "left" comes from](/steward/how-calls-are-counted/where-left-comes-from/)).
+([Where "Left" Comes From](/steward/how-calls-are-counted/where-left-comes-from/)).
 
-### Which headers
+### Which Headers
 
 Check your API's documentation for which it sends, and set `headers` on its [allowance](/steward/set-up/allowances/):
 
@@ -24,9 +24,9 @@ Check your API's documentation for which it sends, and set `headers` on its [all
 | `ietf` | `Headers.IETF` | `RateLimit-Remaining`, `-Limit`, `-Reset`: the draft's earlier form |
 | `none` (default) | `Headers.NONE` | nothing: Steward counts each call itself |
 
-Name the headers for the **day's or month's** allowance, not a per-minute limit's ([Rate limits](/steward/rate-limits/)).
+Name the headers for the **day's or month's** allowance, not a per-minute limit's ([Rate Limits](/steward/rate-limits/)).
 
-### Its own header names
+### Its Own Header Names
 
 An API with its own names: name each one it sends. Every part is optional:
 
@@ -55,7 +55,7 @@ public Headers headers() {
 `Headers.Reset` is `EPOCH_SECONDS`, `SECONDS_FROM_NOW` or `ISO_8601`. An API that reports what's left and used, but
 not the limit (The Odds API), names both: the limit is the two added up.
 
-### Not in a header
+### Not In A Header
 
 Some APIs say what's left in the answer's body instead. The interceptor can't see the body, so pass the numbers on
 yourself; Steward treats them exactly like headers:

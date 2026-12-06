@@ -1,12 +1,12 @@
 ---
-title: 'Learnt costs'
+title: 'Learnt Costs'
 permalink: /steward/usage/learnt-costs/
 nav_order: 8
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
 
-# Learnt costs
+# Learnt Costs
 
 {% raw %}
 What work really costs, learnt from its runs, for work that can't be costed in advance. A live match is 2 calls a
@@ -38,5 +38,5 @@ Steward learns from the runs it has seen under the same settings label; you only
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/usage/runs/">&larr; Runs</a>
-<a href="/steward/usage/spare-capacity/">Spare capacity &rarr;</a>
+<a href="/steward/usage/spare-capacity/">Spare Capacity &rarr;</a>
 </nav>

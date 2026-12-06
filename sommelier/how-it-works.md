@@ -1,11 +1,11 @@
 ---
-title: 'How it works'
+title: 'How It Works'
 permalink: /sommelier/how-it-works/
 nav_order: 1
 parent: 'Sommelier'
 ---
 
-# How it works
+# How It Works
 
 {% raw %}
 ```
@@ -26,5 +26,5 @@ The algorithm itself is well known. What Sommelier adds is everything around it:
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/sommelier/">&larr; Sommelier</a>
-<a href="/sommelier/why-it-exists/">Why it exists &rarr;</a>
+<a href="/sommelier/why-it-exists/">Why It Exists &rarr;</a>
 </nav>

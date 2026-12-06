@@ -2,7 +2,7 @@
 title: 'Allowances'
 permalink: /steward/set-up/allowances/
 nav_order: 1
-parent: 'Set up'
+parent: 'Set Up'
 grand_parent: 'Steward'
 ---
 
@@ -28,7 +28,7 @@ steward:
       headers: x-ratelimit       # where its answers say what's left
 ```
 
-### As a Spring bean
+### As A Spring Bean
 
 The same allowance as a class that implements `Allowance`, overriding what it needs, made a bean with `@Component`:
 
@@ -58,7 +58,7 @@ mean it's used up (`usedUp`):
     }
 ```
 
-### As a plain Java class
+### As A Plain Java Class
 
 In plain Java, Dropwizard, Quarkus or any other app without Spring, nothing is made for you. It's the same class
 without `@Component`; create Steward with it once, and keep it for the app's life:
@@ -90,23 +90,23 @@ Only the name, `limit` and `period` are required.
 | `limit`, `period` | `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | required |
 | `reserve` | `reserve()` | kept spare: only essential work may spend it | 0 |
 | `optional-floor` | `optionalFloor()` | optional work stops below this share of the limit | 0.3 (30%) |
-| `headers` | `headers()` | where its answers say what's left: `x-ratelimit`, `ietf`, `ietf-structured` ([Usage headers](/steward/set-up/usage-headers/)) | none: Steward counts |
-| `left-header`, `limit-header`, `used-header`, `cost-header` | `Headers.left(...)` | the API's own header names ([Usage headers](/steward/set-up/usage-headers/#its-own-header-names)) | none |
-| `charges` | `charges()` | which answers cost, when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` ([Which answers cost](/steward/how-calls-are-counted/which-answers-cost/)) | `always` |
-| `pace` | `pace()` | a speed limit too, e.g. `10/minute` ([Rate limits](/steward/rate-limits/)) | none |
+| `headers` | `headers()` | where its answers say what's left: `x-ratelimit`, `ietf`, `ietf-structured` ([Usage Headers](/steward/set-up/usage-headers/)) | none: Steward counts |
+| `left-header`, `limit-header`, `used-header`, `cost-header` | `Headers.left(...)` | the API's own header names ([Usage Headers](/steward/set-up/usage-headers/#its-own-header-names)) | none |
+| `charges` | `charges()` | which answers cost, when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` ([Which Answers Cost](/steward/how-calls-are-counted/which-answers-cost/)) | `always` |
+| `pace` | `pace()` | a speed limit too, e.g. `10/minute` ([Rate Limits](/steward/rate-limits/)) | none |
 | `recheck-after` | `recheckAfter()` | how old the API's number may get before the usage check is asked again | 15 minutes |
-| `ask-above` | `askAbove()` | ask the person before work costing more than this share of what's left ([Ask first](/steward/usage/ask-first/)) | 0.1 (10%) |
-| `mode` | `mode()` | `individual` (one person's or app's key) or `pooled` (one key for everyone: [Pooled allowances](/steward/usage/pooled-allowances/)) | `individual` |
+| `ask-above` | `askAbove()` | ask the person before work costing more than this share of what's left ([Ask First](/steward/usage/ask-first/)) | 0.1 (10%) |
+| `mode` | `mode()` | `individual` (one person's or app's key) or `pooled` (one key for everyone: [Pooled Allowances](/steward/usage/pooled-allowances/)) | `individual` |
 | `per-user-limit`, `per-user-period` | `perUser()` | pooled: each person's ceiling and how often it starts again, e.g. 50 a day | none |
-| – | `usage()` | how to ask the API's own count ([Where "left" comes from](/steward/how-calls-are-counted/where-left-comes-from/)) | none |
+| – | `usage()` | how to ask the API's own count ([Where "Left" Comes From](/steward/how-calls-are-counted/where-left-comes-from/)) | none |
 | – | `usageCost()` | what one usage check costs, counted each time | 0 |
-| – | `usedUp(status, retryAfter)` | which answers mean the API refused a call as used up ([When the API refuses a call](/steward/how-calls-are-counted/when-the-api-refuses-a-call/)) | a 429 with `Retry-After` over a minute |
+| – | `usedUp(status, retryAfter)` | which answers mean the API refused a call as used up ([When The API Refuses A Call](/steward/how-calls-are-counted/when-the-api-refuses-a-call/)) | a 429 with `Retry-After` over a minute |
 
 Declaring the same name both ways stops the app at start-up.
 {% endraw %}
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/set-up/">&larr; Set up</a>
-<a href="/steward/set-up/usage-headers/">Usage headers &rarr;</a>
+<a href="/steward/set-up/">&larr; Set Up</a>
+<a href="/steward/set-up/usage-headers/">Usage Headers &rarr;</a>
 </nav>

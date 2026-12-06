@@ -1,16 +1,16 @@
 ---
-title: 'Desktop mode and packaging'
+title: 'Desktop Mode And Packaging'
 permalink: /quartermaster/desktop/
 nav_order: 9
 parent: 'Quartermaster'
 ---
 
-# Desktop mode and packaging
+# Desktop Mode And Packaging
 
 {% raw %}
 [← Contents](/quartermaster/)
 
-## Desktop mode
+## Desktop Mode
 
 Started from its jar (double-clicked) or from the `.exe` made from it, an app runs as a desktop program
 (`DesktopMode`):
@@ -54,7 +54,7 @@ The app's pom sets:
 
 Make `app.upgradeUuid` once and never change it, or Windows will treat each new installer as a different app.
 
-## Upgrades and data
+## Upgrades And Data
 
 Installing a new version keeps the user's data, because the database lives where they chose, not inside the
 install folder. On the first start after an upgrade, pending migrations run, with a copy of the file made first.
@@ -63,5 +63,5 @@ install folder. On the first start after an upgrade, pending migrations run, wit
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/quartermaster/decisions/">&larr; Decisions</a>
-<a href="/quartermaster/extending/">Extending: the app's own pieces &rarr;</a>
+<a href="/quartermaster/extending/">Extending: The App's Own Pieces &rarr;</a>
 </nav>

@@ -1,11 +1,11 @@
 ---
-title: 'Rate limits'
+title: 'Rate Limits'
 permalink: /steward/rate-limits/
 nav_order: 5
 parent: 'Steward'
 ---
 
-# Rate limits
+# Rate Limits
 
 {% raw %}
 Some APIs limit speed as well as the total: 1,000 a day **and** 10 a minute. Declare it:
@@ -29,6 +29,6 @@ beside Steward.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/how-calls-are-counted/a-jump-in-the-count/">&larr; A jump in the count</a>
+<a href="/steward/how-calls-are-counted/a-jump-in-the-count/">&larr; A Jump In The Count</a>
 <a href="/steward/storage/">Storage &rarr;</a>
 </nav>

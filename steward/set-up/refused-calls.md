@@ -1,12 +1,12 @@
 ---
-title: 'Refused calls'
+title: 'Refused Calls'
 permalink: /steward/set-up/refused-calls/
 nav_order: 4
-parent: 'Set up'
+parent: 'Set Up'
 grand_parent: 'Steward'
 ---
 
-# Refused calls
+# Refused Calls
 
 {% raw %}
 A refused call throws `Steward.Refused` (an `IllegalStateException`) where your code made it, before anything is

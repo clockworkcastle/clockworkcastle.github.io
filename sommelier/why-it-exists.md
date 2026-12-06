@@ -1,11 +1,11 @@
 ---
-title: 'Why it exists'
+title: 'Why It Exists'
 permalink: /sommelier/why-it-exists/
 nav_order: 2
 parent: 'Sommelier'
 ---
 
-# Why it exists
+# Why It Exists
 
 {% raw %}
 Market basket analysis usually means a data scientist exporting data, running a notebook (Python's mlxtend, or Spark's FP-Growth) and building a pipeline around it. Shops with a developer but no data team rarely get that far.
@@ -15,6 +15,6 @@ The closest ready-made tool was the association rules function in [Apache MADlib
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/sommelier/how-it-works/">&larr; How it works</a>
-<a href="/sommelier/quick-start/">Quick start &rarr;</a>
+<a href="/sommelier/how-it-works/">&larr; How It Works</a>
+<a href="/sommelier/quick-start/">Quick Start &rarr;</a>
 </nav>

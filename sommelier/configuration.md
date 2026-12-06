@@ -46,6 +46,6 @@ java -cp sommelier.jar:mysql-connector-j.jar sommelier.main run
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/sommelier/quick-start/">&larr; Quick start</a>
+<a href="/sommelier/quick-start/">&larr; Quick Start</a>
 <a href="/sommelier/scheduling/">Scheduling &rarr;</a>
 </nav>

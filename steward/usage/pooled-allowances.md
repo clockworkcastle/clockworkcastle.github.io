@@ -1,12 +1,12 @@
 ---
-title: 'Pooled allowances'
+title: 'Pooled Allowances'
 permalink: /steward/usage/pooled-allowances/
 nav_order: 12
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
 
-# Pooled allowances
+# Pooled Allowances
 
 {% raw %}
 When one paid key serves everyone (a hosted app), mark its allowance pooled, give each person a ceiling if you want
@@ -51,6 +51,6 @@ steward.run(GAME, windows, settings, () -> follow(match));   // holds its likely
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/usage-level/">&larr; Usage level</a>
-<a href="/steward/how-calls-are-counted/">How calls are counted &rarr;</a>
+<a href="/steward/usage/usage-level/">&larr; Usage Level</a>
+<a href="/steward/how-calls-are-counted/">How Calls Are Counted &rarr;</a>
 </nav>

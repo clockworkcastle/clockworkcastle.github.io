@@ -1,20 +1,20 @@
 ---
-title: 'Where "left" comes from'
+title: 'Where "Left" Comes From'
 permalink: /steward/how-calls-are-counted/where-left-comes-from/
 nav_order: 1
-parent: 'How calls are counted'
+parent: 'How Calls Are Counted'
 grand_parent: 'Steward'
 ---
 
-# Where "left" comes from
+# Where "Left" Comes From
 
 {% raw %}
 Steward takes what's left from the best source it has:
 
-- **[Usage headers](/steward/set-up/usage-headers/)** (the example sends them) – every answer says what's left, and Steward keeps that number, whatever
+- **[Usage Headers](/steward/set-up/usage-headers/)** (the example sends them) – every answer says what's left, and Steward keeps that number, whatever
   the API charged for the call. After each call, Steward's count is the API's.
 - **No headers** – Steward counts each call itself, from the declared cost and `charges()` (below). That's a guess at
-  how the API counts, and it can drift ([When the count can drift](/steward/how-calls-are-counted/when-the-count-can-drift/)).
+  how the API counts, and it can drift ([When The Count Can Drift](/steward/how-calls-are-counted/when-the-count-can-drift/)).
 - **The usage check** (`usage()`, the example's `GET /usage`) – puts it right.
 
 Steward asks the usage check:
@@ -35,6 +35,6 @@ check. Buy a bigger plan, and Steward follows the API.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/how-calls-are-counted/">&larr; How calls are counted</a>
-<a href="/steward/how-calls-are-counted/which-answers-cost/">Which answers cost &rarr;</a>
+<a href="/steward/how-calls-are-counted/">&larr; How Calls Are Counted</a>
+<a href="/steward/how-calls-are-counted/which-answers-cost/">Which Answers Cost &rarr;</a>
 </nav>

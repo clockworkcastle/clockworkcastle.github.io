@@ -1,11 +1,11 @@
 ---
-title: 'Design decisions'
+title: 'Design Decisions'
 permalink: /sommelier/design-decisions/
 nav_order: 10
 parent: 'Sommelier'
 ---
 
-# Design decisions
+# Design Decisions
 
 {% raw %}
 - **A tool, not a service.** Sommelier runs on *your* data, on *your* schedule, and writes to *your* database, in the same family as Flyway or dbt. The interface is "SQL in, table out" rather than an HTTP API.
@@ -18,6 +18,6 @@ parent: 'Sommelier'
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/sommelier/use-cases/">&larr; Use cases</a>
+<a href="/sommelier/use-cases/">&larr; Use Cases</a>
 <a href="/sommelier/roadmap/">Roadmap &rarr;</a>
 </nav>

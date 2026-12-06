@@ -1,16 +1,16 @@
 ---
-title: 'Ideas for later'
+title: 'Ideas For Later'
 permalink: /quartermaster/ideas/
 nav_order: 12
 parent: 'Quartermaster'
 ---
 
-# Ideas for later
+# Ideas For Later
 
 {% raw %}
 Not planned yet: noted so they aren't lost. Each becomes an OpenSpec change when it's wanted.
 
-## The usage box draws what Steward answers
+## The Usage Box Draws What Steward Answers
 
 Steward gives values (see its `docs/ideas.md`: "Two ways an app uses a key"); the template picks the words, colours
 and layout, the same for every app.
@@ -43,6 +43,6 @@ and layout, the same for every app.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/quartermaster/getting-started/">&larr; Getting started</a>
-<a href="/quartermaster/rebuild/">Rebuilding Quartermaster from its specs &rarr;</a>
+<a href="/quartermaster/getting-started/">&larr; Getting Started</a>
+<a href="/quartermaster/rebuild/">Rebuilding Quartermaster From Its Specs &rarr;</a>
 </nav>

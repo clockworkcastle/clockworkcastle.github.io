@@ -1,12 +1,12 @@
 ---
-title: 'Which answers cost'
+title: 'Which Answers Cost'
 permalink: /steward/how-calls-are-counted/which-answers-cost/
 nav_order: 2
-parent: 'How calls are counted'
+parent: 'How Calls Are Counted'
 grand_parent: 'Steward'
 ---
 
-# Which answers cost
+# Which Answers Cost
 
 {% raw %}
 If the API says what a call cost (in its headers), Steward uses that. If not, every answer counts as the declared
@@ -32,6 +32,6 @@ A `429 Too Many Requests` never counts: the call was refused, not used.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/how-calls-are-counted/where-left-comes-from/">&larr; Where "left" comes from</a>
-<a href="/steward/how-calls-are-counted/when-the-count-can-drift/">When the count can drift &rarr;</a>
+<a href="/steward/how-calls-are-counted/where-left-comes-from/">&larr; Where "Left" Comes From</a>
+<a href="/steward/how-calls-are-counted/when-the-count-can-drift/">When The Count Can Drift &rarr;</a>
 </nav>

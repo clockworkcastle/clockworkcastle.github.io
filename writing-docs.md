@@ -1,15 +1,15 @@
 ---
-title: Writing docs
+title: Writing Docs
 nav_order: 5
 permalink: /writing-docs/
 ---
 
-# Writing docs
+# Writing Docs
 
 How every Clockwork Castle README and docs page is written, so they all read the same. Each library's `CLAUDE.md`
 points here.
 
-## The order
+## The Order
 
 Three parts, in this order:
 
@@ -22,9 +22,9 @@ Three parts, in this order:
    each does; every warning or error with what it usually means and what to do; the limitations; example projects
    (only real ones that use it, never a list of things it might suit).
 
-## A guide section
+## A Guide Section
 
-The heading is the feature's name, as in the first page's list: "Usage tracking", not "The Now record".
+The heading is the feature's name, as in the first page's list: "Allowance Tracking", not "The Now Record".
 
 1. **When you need it:** one or two sentences.
 2. **The shortest code that does it,** with what it returns in a comment: `// "5 calls · 902 left"`.
@@ -41,14 +41,14 @@ Every page and section is laid out the same way, so a reader can scan it:
 5. **Tables only for reference data** – three or more columns: endpoints, every option, warnings. A two-column
    "name | meaning" table is a dash list instead.
 
-## Code samples
+## Code Samples
 
 - Every argument says what it is. Not `estimate(LIVE_MATCH, 60, "every 2 min")` but a named
   `int refreshes = 120 / 2;   // a 2-hour match, one refresh every 2 minutes`.
 - What a call returns goes in a comment beside it.
 - Numbers agree across sections: pick one moment (952 left, 50 kept spare) and keep to it.
 
-## The example
+## The Example
 
 - One running example through all the docs, with real values: never "foo", "some" or "a value".
 - Say once that it's only an illustration.
@@ -60,7 +60,8 @@ Every page and section is laid out the same way, so a reader can scan it:
 - Names say what something does for the reader, and no two things share a name (a section called "Usage" beside
   "the usage check" confuses).
 - Say when a number is an estimate ("about 132 calls"), how it's worked out, and that it's never a promise.
-- Headings in sentence case, a few words each. Anything longer than a line gets a subheading, not a bold label.
+- Headings with a capital for every word ("From Source", "How Calls Are Counted"), except code and file names
+  (`application.yaml`); a few words each. Anything longer than a line gets a subheading, not a bold label.
 - Each fact in one place; link to it from anywhere else.
 - Leave other projects' setup to their own docs, and link to them (Spring Boot's Redis setup, say).
 - A diagram (Mermaid) where a flow is easier seen than read; it must read well on the site's dark pages.

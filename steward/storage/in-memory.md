@@ -1,12 +1,12 @@
 ---
-title: 'In memory'
+title: 'In Memory'
 permalink: /steward/storage/in-memory/
 nav_order: 2
 parent: 'Storage'
 grand_parent: 'Steward'
 ---
 
-# In memory
+# In Memory
 
 {% raw %}
 ```yaml
@@ -24,6 +24,6 @@ An API that says nothing about what's left is safest in the database.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/storage/in-your-database/">&larr; In your database</a>
-<a href="/steward/storage/somewhere-else/">Somewhere else &rarr;</a>
+<a href="/steward/storage/in-your-database/">&larr; In Your Database</a>
+<a href="/steward/storage/somewhere-else/">Somewhere Else &rarr;</a>
 </nav>

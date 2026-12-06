@@ -1,12 +1,12 @@
 ---
-title: 'A jump in the count'
+title: 'A Jump In The Count'
 permalink: /steward/how-calls-are-counted/a-jump-in-the-count/
 nav_order: 5
-parent: 'How calls are counted'
+parent: 'How Calls Are Counted'
 grand_parent: 'Steward'
 ---
 
-# A jump in the count
+# A Jump In The Count
 
 {% raw %}
 When the API's count falls well beyond what Steward counted since its last answer (more than 10, or 5% of the
@@ -22,6 +22,6 @@ own key if the API allows.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/how-calls-are-counted/when-the-api-refuses-a-call/">&larr; When the API refuses a call</a>
-<a href="/steward/rate-limits/">Rate limits &rarr;</a>
+<a href="/steward/how-calls-are-counted/when-the-api-refuses-a-call/">&larr; When The API Refuses A Call</a>
+<a href="/steward/rate-limits/">Rate Limits &rarr;</a>
 </nav>

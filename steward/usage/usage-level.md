@@ -1,12 +1,12 @@
 ---
-title: 'Usage level'
+title: 'Usage Level'
 permalink: /steward/usage/usage-level/
 nav_order: 11
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
 
-# Usage level
+# Usage Level
 
 {% raw %}
 To show a person how heavy their settings are on an allowance ("High Usage"), give Steward what one run costs and your
@@ -32,5 +32,5 @@ The same shows as a [warning](/steward/reference/warnings/) once it's heading fo
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/usage/caching/">&larr; Caching</a>
-<a href="/steward/usage/pooled-allowances/">Pooled allowances &rarr;</a>
+<a href="/steward/usage/pooled-allowances/">Pooled Allowances &rarr;</a>
 </nav>

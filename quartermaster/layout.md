@@ -30,6 +30,6 @@ parent/pom.xml                                    the parent pom apps use
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/quartermaster/quick-start/">&larr; Quick start</a>
-<a href="/quartermaster/api-allowance/">API allowances (Steward) &rarr;</a>
+<a href="/quartermaster/quick-start/">&larr; Quick Start</a>
+<a href="/quartermaster/api-allowance/">API Allowances (Steward) &rarr;</a>
 </nav>

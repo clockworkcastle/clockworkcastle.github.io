@@ -12,7 +12,7 @@ parent: 'Quartermaster'
 
 Every change comes with a test that would have caught the problem.
 
-## Running them
+## Running Them
 
 ```
 mvn test                        # Java
@@ -30,7 +30,7 @@ tests everything in order:
 
 Tests mirror the main code's packages (`controller`, `service`, `repository`...).
 
-### A database for a test
+### A Database For A Test
 
 `support/TestApp` gives a real SQLite database in JUnit's temporary folder, with Flyway run:
 
@@ -57,7 +57,7 @@ migrations somewhere else, use `new Store(file, schema, "classpath:db/test-app")
 Other helpers in `TestApp`: `APP` (an `AppInfo`), `settings(store, defaults...)`, and `prefs()` / `location(prefs)`
 (a throwaway registry node, so tests never touch the real one).
 
-### A whole app
+### A Whole App
 
 `PagesTest` starts a small app with pieces of its own (in `web/apptest`) and checks that the template's pages draw
 them. Use `@SpringBootTest` with `MockMvc` the same way for an app's controllers:
@@ -114,6 +114,6 @@ must stay fixed. Each test names what it protects.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/quartermaster/storage/">&larr; Storage: database, migrations, repositories</a>
-<a href="/quartermaster/ui/">UI: pages, slots and the kit &rarr;</a>
+<a href="/quartermaster/storage/">&larr; Storage: Database, Migrations, Repositories</a>
+<a href="/quartermaster/ui/">UI: Pages, Slots And The Kit &rarr;</a>
 </nav>

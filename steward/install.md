@@ -22,7 +22,7 @@ Not yet: Steward isn't on Maven Central. Once it is, this will be all you need:
 </dependency>
 ```
 
-### From source
+### From Source
 
 1. **Clone** – this repo, and check out the `v0.6.0` tag.
 2. **Build** – into your local Maven repository:
@@ -37,5 +37,5 @@ Not yet: Steward isn't on Maven Central. Once it is, this will be all you need:
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/">&larr; Steward</a>
-<a href="/steward/set-up/">Set up &rarr;</a>
+<a href="/steward/set-up/">Set Up &rarr;</a>
 </nav>

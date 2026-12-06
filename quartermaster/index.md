@@ -34,5 +34,5 @@ settings). An app gets these ready made, and kept up to date in one place:
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <span></span>
-<a href="/quartermaster/quick-start/">Quick start &rarr;</a>
+<a href="/quartermaster/quick-start/">Quick Start &rarr;</a>
 </nav>

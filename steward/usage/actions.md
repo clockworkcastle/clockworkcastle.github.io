@@ -31,6 +31,6 @@ You choose the unit: a competition, a page, a refresh.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/allowance-tracking/">&larr; Allowance tracking</a>
+<a href="/steward/usage/allowance-tracking/">&larr; Allowance Tracking</a>
 <a href="/steward/usage/estimates/">Estimates &rarr;</a>
 </nav>

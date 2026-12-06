@@ -13,7 +13,7 @@ parent: 'Quartermaster'
 Everything is set in the app's `src/main/resources/application.yaml`. Every setting has a default, so an app only
 writes what it changes. Values on the command line (`--server.port=9000`) win over the file.
 
-## Who the app is: `local-app`
+## Who The App Is: `local-app`
 
 ```yaml
 local-app:
@@ -39,7 +39,7 @@ Where things end up, for `name: Notes` and `publisher: yourname`:
 | Its location | the registry: `HKEY_CURRENT_USER\Software\JavaSoft\Prefs\yourname\notes` (Windows) |
 | Log file (desktop mode) | `~/.yourname/notes/app.log` |
 
-## The server
+## The Server
 
 ```yaml
 server:
@@ -49,7 +49,7 @@ server:
 `server.address` defaults to `127.0.0.1`, so only this computer can open the app. Leave it as it is unless you
 really mean to open the app to others.
 
-## Setting defaults: `settings.defaults`
+## Setting Defaults: `settings.defaults`
 
 Any setting's default, whether the template's or one the app declares, can be changed here:
 
@@ -63,7 +63,7 @@ settings:
 
 These apply to a new database and to Reset Default Settings. Values someone has already saved stay as they are.
 
-## Debug tools: `local-app.debug`
+## Debug Tools: `local-app.debug`
 
 ```yaml
 local-app:
@@ -91,7 +91,7 @@ store:
 
 Usually left out, so the user picks the place in Setup.
 
-## Spring settings the template sets for you
+## Spring Settings The Template Sets For You
 
 `LocalApp.run` sets these unless the app's own config says otherwise:
 
@@ -112,7 +112,7 @@ spring:
       enabled: true           # background jobs and requests on virtual threads
 ```
 
-## An app's own settings
+## An App's Own Settings
 
 Put them in a `@ConfigurationProperties` record in the app's `config` package:
 
@@ -138,5 +138,5 @@ API keys never go in `application.yaml`. Declare an `ApiKey` bean, and the user 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/quartermaster/architecture/">&larr; Architecture</a>
-<a href="/quartermaster/debugging/">Debugging and tracing &rarr;</a>
+<a href="/quartermaster/debugging/">Debugging And Tracing &rarr;</a>
 </nav>

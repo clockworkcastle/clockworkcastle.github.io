@@ -1,11 +1,11 @@
 ---
-title: 'Quick start'
+title: 'Quick Start'
 permalink: /quartermaster/quick-start/
 nav_order: 1
 parent: 'Quartermaster'
 ---
 
-# Quick start
+# Quick Start
 
 {% raw %}
 ```

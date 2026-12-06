@@ -1,11 +1,11 @@
 ---
-title: 'The output table'
+title: 'The Output Table'
 permalink: /sommelier/the-output-table/
 nav_order: 6
 parent: 'Sommelier'
 ---
 
-# The output table
+# The Output Table
 
 {% raw %}
 This table is Sommelier's public contract: columns are only ever added, never renamed or removed, without a major version.
@@ -27,5 +27,5 @@ This table is Sommelier's public contract: columns are only ever added, never re
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/sommelier/scheduling/">&larr; Scheduling</a>
-<a href="/sommelier/what-the-numbers-mean/">What the numbers mean &rarr;</a>
+<a href="/sommelier/what-the-numbers-mean/">What The Numbers Mean &rarr;</a>
 </nav>

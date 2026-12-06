@@ -1,11 +1,11 @@
 ---
-title: 'Using it as a library'
+title: 'Using It As A Library'
 permalink: /sommelier/using-it-as-a-library/
 nav_order: 8
 parent: 'Sommelier'
 ---
 
-# Using it as a library
+# Using It As A Library
 
 {% raw %}
 Most people will use the CLI, but the core is a library.
@@ -39,6 +39,6 @@ In a Spring app you could call `Sommelier.run(...)` from a `@Scheduled` method i
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/sommelier/what-the-numbers-mean/">&larr; What the numbers mean</a>
-<a href="/sommelier/use-cases/">Use cases &rarr;</a>
+<a href="/sommelier/what-the-numbers-mean/">&larr; What The Numbers Mean</a>
+<a href="/sommelier/use-cases/">Use Cases &rarr;</a>
 </nav>

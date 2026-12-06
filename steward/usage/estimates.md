@@ -22,12 +22,12 @@ steward.estimate(LIVE_MATCH, refreshes, settings).text();     // "about 132 call
 
 - **Units** – how many: here 60 refreshes, spread over the match, not 60 calls at once.
 - **Settings label** – any text naming the settings the cost depends on, or `null`.
-- **"Up to"** – a ranged action, at its most. **"About"** – a learnt cost ([Learnt costs](/steward/usage/learnt-costs/)).
+- **"Up to"** – a ranged action, at its most. **"About"** – a learnt cost ([Learnt Costs](/steward/usage/learnt-costs/)).
 - **Doesn't fit** – it reads "1000 calls needed, 902 left until it resets", and `estimate(...).fits()` is `false`.
 
 For a single cost with no action: `steward.estimate("scores-api", 12).text()` gives "12 calls · 902 left".
 
-### How many more fit
+### How Many More Fit
 
 For a line like "you can watch about 6 more matches today": what's left at the action's priority, divided by what
 one run costs (the learnt cost once there is one).
@@ -37,7 +37,7 @@ steward.room(LIVE_MATCH, refreshes, settings).text();         // "about 6 more (
 steward.room(LIVE_MATCH, refreshes, settings).times();        // 6
 ```
 
-### A day's work
+### A Day's Work
 
 Before starting several jobs, check they all fit together:
 
@@ -52,5 +52,5 @@ steward.plan("scores-api")
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/usage/actions/">&larr; Actions</a>
-<a href="/steward/usage/ask-first/">Ask first &rarr;</a>
+<a href="/steward/usage/ask-first/">Ask First &rarr;</a>
 </nav>
