@@ -57,9 +57,9 @@ email sender, an AI client. A call that throws spends nothing.
 public Fixtures fixtures(String league) { ... }
 ```
 
-### Options
+### Arguments
 
-The client, `spend` and `@Spends` take them in code.
+What the client, `spend` and `@Spends` take, in code.
 
 | In `application.yaml` | In code | What it sets | Default |
 |---|---|---|---|

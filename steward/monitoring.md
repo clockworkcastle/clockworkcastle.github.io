@@ -34,7 +34,7 @@ management:
         include: steward
 ```
 
-### Options
+### Recommended Values
 
 | In `application.yaml` | In a class | What it sets | Default |
 |---|---|---|---|

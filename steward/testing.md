@@ -32,7 +32,7 @@ steward.said("scores-api", 52L, 1000L, null);   // as if the API said 52 left
 
 <div class="tabs-end"></div>
 
-### Options
+### Recommended Values
 
 | In `application.yaml` | Without Spring | What it sets | Default |
 |---|---|---|---|
