@@ -9,7 +9,28 @@ grand_parent: 'Steward'
 # Declare an allowance
 
 {% raw %}
-One per API, as a bean:
+One per API: its name, its limit and how often the limit starts again. Declare it in `application.yaml` or as a
+class, whichever you prefer; both give the same allowance.
+
+### In application.yaml
+
+The simplest way, with no code (Spring Boot only):
+
+```yaml
+steward:
+  allowances:
+    scores-api:                  # its name, used everywhere else
+      label: Football Scores API
+      limit: 1000                # a day: the fallback until the API says its own
+      period: day                # starts again at midnight UTC
+      reserve: 50                # only essential work may spend these
+      headers: x-ratelimit       # where its answers say what's left
+```
+
+### As a class
+
+The same allowance as a bean. Use a class when an option needs code: a usage check that asks the API what's left,
+or `usedUp` ([Configuration](/steward/reference/configuration/)), or [without Spring](/steward/set-up/without-spring/):
 
 ```java
 @Component
@@ -22,6 +43,9 @@ class ScoresAllowance implements Allowance {
     public Headers headers() { return Headers.X_RATELIMIT; }   // where its answers say what's left
 }
 ```
+
+Declaring the same name both ways stops the app at start-up. Every option, both ways, is in
+[Configuration](/steward/reference/configuration/).
 
 ### Usage headers
 
