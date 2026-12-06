@@ -86,6 +86,8 @@ Every page and section is laid out the same way, so a reader can scan it:
   them as tabs. Each tab is complete on its own (never "the rest as above"); what applies to all of them goes before
   or after the tabs. No line introducing the tabs ("pick a tab"): they speak for themselves.
 - No "next, see…" lines at the end of a page: the site's Previous and Next links do that.
+- No version history ("0.1 called this…", "until 1.0"): the docs say how it works now; what changed, and when, is
+  in the changelog.
 - Each fact in one place; link to it from anywhere else.
 - Leave other projects' setup to their own docs, and link to them (Spring Boot's Redis setup, say).
 - A diagram (Mermaid) where a flow is easier seen than read; it must read well on the site's dark pages.
