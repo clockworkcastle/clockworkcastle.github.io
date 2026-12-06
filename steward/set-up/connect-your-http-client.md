@@ -1,12 +1,12 @@
 ---
-title: '2. Connect your HTTP client'
-permalink: /steward/set-up/2-connect-your-http-client/
+title: 'Connect your HTTP client'
+permalink: /steward/set-up/connect-your-http-client/
 nav_order: 2
 parent: 'Set up'
 grand_parent: 'Steward'
 ---
 
-# 2. Connect your HTTP client
+# Connect your HTTP client
 
 {% raw %}
 Add Steward to your `RestClient` once. It watches the calls **your app makes** (not calls coming in to it): every

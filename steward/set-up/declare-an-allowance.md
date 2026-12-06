@@ -1,12 +1,12 @@
 ---
-title: '1. Declare an allowance'
-permalink: /steward/set-up/1-declare-an-allowance/
+title: 'Declare an allowance'
+permalink: /steward/set-up/declare-an-allowance/
 nav_order: 1
 parent: 'Set up'
 grand_parent: 'Steward'
 ---
 
-# 1. Declare an allowance
+# Declare an allowance
 
 {% raw %}
 One per API, as a bean:
