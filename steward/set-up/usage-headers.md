@@ -72,5 +72,5 @@ Steward counts the calls itself.
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/set-up/allowances/">&larr; Allowances</a>
-<a href="/steward/set-up/http-client/">HTTP client &rarr;</a>
+<a href="/steward/set-up/clients/">Clients &rarr;</a>
 </nav>

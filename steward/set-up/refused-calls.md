@@ -32,6 +32,6 @@ Content-Type: application/problem+json
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/set-up/http-client/">&larr; HTTP client</a>
-<a href="/steward/set-up/other-clients/">Other clients &rarr;</a>
+<a href="/steward/set-up/clients/">&larr; Clients</a>
+<a href="/steward/usage/">Usage &rarr;</a>
 </nav>
