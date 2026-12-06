@@ -11,7 +11,8 @@ has_toc: false
 
 {% raw %}
 After [installing](/steward/install/), set up these four steps, and every call your app makes is checked and counted. In
-Spring Boot, the jar already gives you a `Steward` bean: ask for it in any constructor. The examples use the football app from [Example](/steward/#example).
+Spring Boot, the jar already gives you a `Steward` bean: ask for it in any constructor. The examples here use the
+[Football App Example](/steward/#example).
 
 1. **[Allowances](/steward/set-up/allowances/)** – how much you may use of each API.
 2. **[Usage headers](/steward/set-up/usage-headers/)** – read what's left from the API's answers.
