@@ -56,7 +56,7 @@ class ScoresAllowance implements Allowance {
 }
 ```
 
-The same allowance can go in `application.yaml` instead, with no class ([below](/steward/set-up/declare-an-allowance/#in-applicationyaml)).
+The same allowance can go in `application.yaml` instead, with no class ([below](/steward/set-up/allowances/#in-applicationyaml)).
 
 What each one does:
 

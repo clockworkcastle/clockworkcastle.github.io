@@ -1,12 +1,12 @@
 ---
-title: 'Declare an allowance'
-permalink: /steward/set-up/declare-an-allowance/
+title: 'Allowances'
+permalink: /steward/set-up/allowances/
 nav_order: 1
 parent: 'Set up'
 grand_parent: 'Steward'
 ---
 
-# Declare an allowance
+# Allowances
 
 {% raw %}
 One per API: its name, its limit and how often the limit starts again. Declare it in `application.yaml` or as a

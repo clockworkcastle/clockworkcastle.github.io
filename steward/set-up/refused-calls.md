@@ -1,12 +1,12 @@
 ---
-title: 'Handle a refused call'
-permalink: /steward/set-up/handle-a-refused-call/
+title: 'Refused calls'
+permalink: /steward/set-up/refused-calls/
 nav_order: 3
 parent: 'Set up'
 grand_parent: 'Steward'
 ---
 
-# Handle a refused call
+# Refused calls
 
 {% raw %}
 A refused call throws `Steward.Refused` (an `IllegalStateException`) where your code made it, before anything is
