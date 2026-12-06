@@ -84,7 +84,7 @@ Every page and section is laid out the same way, so a reader can scan it:
   (`application.yaml`); one to three words where they can be. Anything longer than a line gets a subheading, not a bold label.
 - The same thing done several ways: one heading each, inside `<!-- tabs -->` and `<!-- /tabs -->`, so the site shows
   them as tabs. Each tab is complete on its own (never "the rest as above"); what applies to all of them goes before
-  or after the tabs.
+  or after the tabs. No line introducing the tabs ("pick a tab"): they speak for themselves.
 - No "next, see…" lines at the end of a page: the site's Previous and Next links do that.
 - Each fact in one place; link to it from anywhere else.
 - Leave other projects' setup to their own docs, and link to them (Spring Boot's Redis setup, say).
