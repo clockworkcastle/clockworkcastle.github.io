@@ -80,14 +80,23 @@ Each needs an [allowance](/steward/set-up/allowances/) of its own: `football-db`
 
 ### Arguments
 
-What the client, `spend` and `@Spends` take, in code.
+What the client and `spend` take.
 
 | In code | What it sets | Default |
 |---|---|---|
 | `resource` (`"scores-api"`) | which allowance the calls spend | required |
-| `cost` (`1`) | what each call costs, until the API says | required; `@Spends`: 1 |
+| `cost` (`1`) | what each call costs, until the API says | required |
 | `spend(..., cost)` (`List::size`, the tokens used) | the cost worked out from the response | the given cost |
-| `@Spends(priority = ...)` | the method's own priority ([Priorities](/steward/usage/priorities/)) | the caller's, else `NORMAL` |
+
+### Annotations
+
+What `@Spends` takes.
+
+| Attribute | What it sets | Default |
+|---|---|---|
+| `resource` (`"scores-api"`) | which allowance the method's calls spend | required |
+| `cost` (`1`) | what each call costs | 1 |
+| `priority` (`Priority.OPTIONAL`) | the method's own priority ([Priorities](/steward/usage/priorities/)) | the caller's, else `NORMAL` |
 {% endraw %}
 
 <hr>
