@@ -42,7 +42,8 @@ scores.send(request, BodyHandlers.ofString());                            // che
 
 ### Other Clients
 
-A vendor's SDK, `WebClient`, Jersey, OkHttp: wrap each call in `spend`.
+A vendor's SDK, Jersey, OkHttp or any other client that waits for its response: wrap each call in `spend`. A
+reactive `WebClient` only with `.block()` inside `spend`: it counts when the call returns.
 
 ```java
 Fixtures f = steward.spend("scores-api", 1, () -> sdk.fixtures("PL"));    // checked, run, counted
