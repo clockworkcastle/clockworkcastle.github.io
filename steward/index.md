@@ -45,6 +45,7 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 - **[Estimates](/steward/using-steward/#estimates)** – what work will cost before it runs, and whether it fits.
 - **[Ask first](/steward/using-steward/#ask-first)** – checks with the person, and offers a smaller job if the whole won't fit.
 - **[What work calls](/steward/using-steward/#what-work-calls)** – the calls behind a cost, which are due now, and in what order.
+- **[Usage level](/steward/using-steward/#usage-level)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
 - **[Pooled allowances](/steward/using-steward/#pooled-allowances)** – one key for everyone: who used what, a ceiling per person, and
   started work keeping its credits.
 - **[Learnt costs](/steward/using-steward/#learnt-costs)** – estimates improve from real runs.

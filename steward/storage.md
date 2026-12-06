@@ -28,6 +28,7 @@ Steward makes its tables itself at start-up, if they aren't there:
 - **`steward_allowance`** – one row per allowance.
 - **`steward_run`** – what each run of an action cost, for learnt costs.
 - **`steward_share`** – each person's spend on a pooled allowance this period (an id the app passes, not personal data).
+- **`steward_period`** – each period as it ended (spent, refused, when it ran out), for the "keeps running out" warning.
 
 They're in `steward/schema.sql`, in the jar. The SQL is plain (no database-specific upserts) and tested on SQLite. The
 schema uses `TEXT` and `INTEGER`, which SQLite and PostgreSQL accept. On a database that wants other types (MySQL,

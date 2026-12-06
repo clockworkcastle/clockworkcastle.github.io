@@ -10,7 +10,7 @@ parent: 'Steward'
 {% raw %}
 Steward is one jar, and needs only Java 25. It isn't on Maven Central yet:
 
-1. **Clone** – this repo, and check out the `v0.5.0` tag.
+1. **Clone** – this repo, and check out the `v0.6.0` tag.
 2. **Build** – into your local Maven repository:
 
    ```
@@ -23,7 +23,7 @@ Steward is one jar, and needs only Java 25. It isn't on Maven Central yet:
    <dependency>
      <groupId>io.github.clockworkcastle</groupId>
      <artifactId>steward</artifactId>
-     <version>0.5.0</version>
+     <version>0.6.0</version>
    </dependency>
    ```
 
