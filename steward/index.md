@@ -16,7 +16,7 @@ has_toc: false
 **Start:** [Install](/steward/install/) · [Set up](/steward/set-up/)<br>
 **Guide:** [Usage](/steward/usage/) · [How calls are counted](/steward/how-calls-are-counted/) ·
 [Rate limits](/steward/rate-limits/) · [Storage](/steward/storage/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/)<br>
-**Reference:** [Configuration](/steward/reference/configuration/) · [Warnings](/steward/reference/warnings/) · [Limitations](/steward/reference/limitations/) ·
+**Reference:** [Warnings](/steward/reference/warnings/) · [Limitations](/steward/reference/limitations/) ·
 [Example projects](/steward/reference/example-projects/)
 
 ### Overview

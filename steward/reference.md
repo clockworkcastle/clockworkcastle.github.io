@@ -9,5 +9,6 @@ has_children: true
 # Reference
 
 {% raw %}
-What to look up: every option, every warning, what Steward doesn't do, and projects that use it.
+What to look up: every warning, what Steward doesn't do, and projects that use it. Every allowance option is in
+[Allowances](/steward/set-up/allowances/#every-option).
 {% endraw %}

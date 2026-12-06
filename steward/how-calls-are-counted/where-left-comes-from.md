@@ -19,7 +19,8 @@ Steward takes what's left from the best source it has:
 
 Steward asks the usage check:
 
-- **At start-up** – when it keeps its count in memory and doesn't know.
+- **At start-up** – when it keeps its count in memory and doesn't know (`steward.catch-up-on-start: false` turns
+  this off, for tests).
 - **When the API refuses a call.**
 - **Before a decision** (a call, an estimate, how many more fit, spare capacity, a plan) – once the API's own number
   is older than `recheckAfter()`: 15 minutes by default.

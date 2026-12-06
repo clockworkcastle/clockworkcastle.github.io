@@ -10,11 +10,11 @@ grand_parent: 'Steward'
 
 {% raw %}
 One per API: its name, its limit and how often the limit starts again. Declare it in `application.yaml` or as a
-class, whichever you prefer; both give the same allowance.
+class; both give the same allowance, with the same [options](/steward/set-up/allowances/#every-option).
 
 ### In application.yaml
 
-The simplest way, with no code (Spring Boot only):
+The simplest way, with no code (Spring Boot only). Under `steward.allowances`, by its name:
 
 ```yaml
 steward:
@@ -29,8 +29,7 @@ steward:
 
 ### As a class
 
-The same allowance as a bean. Use a class when an option needs code: a usage check that asks the API what's left,
-or `usedUp` ([Configuration](/steward/reference/configuration/)), or [without Spring](/steward/set-up/without-spring/):
+The same allowance as a bean that implements `Allowance`, overriding what it needs:
 
 ```java
 @Component
@@ -44,8 +43,44 @@ class ScoresAllowance implements Allowance {
 }
 ```
 
-Declaring the same name both ways stops the app at start-up. Every option, both ways, is in
-[Configuration](/steward/reference/configuration/).
+Use a class when you're [not using Spring](/steward/set-up/without-spring/), or for the two options that need code: asking the API
+what's left (`usage()`), and which refusals mean it's used up (`usedUp`):
+
+```java
+    public Count usage() {                                     // GET /usage: what the API says is left
+        Usage u = usageClient.get().uri("/usage").retrieve().body(Usage.class);   // a client without the interceptor
+        return new Count(u.left(), u.limit(), u.resetsAt());
+    }
+
+    public boolean usedUp(int status, Long retryAfterSeconds) { // a 429 that means "come back tomorrow"
+        return status == 429 && retryAfterSeconds != null && retryAfterSeconds > 60;
+    }
+```
+
+Declaring the same name both ways stops the app at start-up.
+
+### Every option
+
+Only the name, `limit` and `period` are required.
+
+| In `application.yaml` | In a class | What it sets | Default |
+|---|---|---|---|
+| (its name) | `resource()` | its name, used everywhere else | required |
+| `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API", "calls" or "credits" | the name; "calls" |
+| `limit`, `period` | `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | required |
+| `reserve` | `reserve()` | kept spare: only essential work may spend it | 0 |
+| `optional-floor` | `optionalFloor()` | optional work stops below this share of the limit | 0.3 (30%) |
+| `headers` | `headers()` | where its answers say what's left: `x-ratelimit`, `ietf`, `ietf-structured` ([below](/steward/set-up/allowances/#usage-headers)) | none: Steward counts |
+| `left-header`, `limit-header`, `used-header`, `cost-header` | `Headers.left(...)` | the API's own header names ([below](/steward/set-up/allowances/#its-own-header-names)) | none |
+| `charges` | `charges()` | which answers cost, when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` ([Which answers cost](/steward/how-calls-are-counted/which-answers-cost/)) | `always` |
+| `pace` | `pace()` | a speed limit too, e.g. `10/minute` ([Rate limits](/steward/rate-limits/)) | none |
+| `recheck-after` | `recheckAfter()` | how old the API's number may get before the usage check is asked again | 15 minutes |
+| `ask-above` | `askAbove()` | ask the person before work costing more than this share of what's left ([Ask first](/steward/usage/ask-first/)) | 0.1 (10%) |
+| `mode` | `mode()` | `individual` (one person's or app's key) or `pooled` (one key for everyone: [Pooled allowances](/steward/usage/pooled-allowances/)) | `individual` |
+| `per-user-limit`, `per-user-period` | `perUser()` | pooled: each person's ceiling and how often it starts again, e.g. 50 a day | none |
+| – | `usage()` | how to ask the API's own count ([Where "left" comes from](/steward/how-calls-are-counted/where-left-comes-from/)) | none |
+| – | `usageCost()` | what one usage check costs, counted each time | 0 |
+| – | `usedUp(status, retryAfter)` | which answers mean the API refused a call as used up ([When the API refuses a call](/steward/how-calls-are-counted/when-the-api-refuses-a-call/)) | a 429 with `Retry-After` over a minute |
 
 ### Usage headers
 
@@ -88,6 +123,6 @@ Fixtures f = scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtur
 steward.said("scores-api", f.rateLimit().remaining(), f.rateLimit().limit(), f.rateLimit().resetsAt());
 ```
 
-An API that says nothing in its answers can still have a usage endpoint ([Configuration](/steward/reference/configuration/)), or
+An API that says nothing in its answers can still have a usage endpoint ([`usage()`](/steward/set-up/allowances/#as-a-class)), or
 Steward counts the calls itself.
 {% endraw %}

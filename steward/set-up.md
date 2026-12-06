@@ -18,5 +18,5 @@ constructor, like any other bean.
 3. **[Refused calls](/steward/set-up/refused-calls/)** – what your app does when there isn't enough left.
 
 For anything that isn't a `RestClient` (another client, a database, an AI model), see [Other clients](/steward/set-up/other-clients/).
-Not using Spring? See [Without Spring](/steward/set-up/without-spring/). Every option is in [Configuration](/steward/reference/configuration/).
+Not using Spring? See [Without Spring](/steward/set-up/without-spring/).
 {% endraw %}
