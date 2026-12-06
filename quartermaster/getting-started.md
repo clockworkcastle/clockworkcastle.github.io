@@ -158,3 +158,9 @@ to Setup.
 
 Next: [Architecture](/quartermaster/architecture/) for how the pieces fit, or [Extending](/quartermaster/extending/) for every bean an app can add.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/extending/">&larr; Extending: the app's own pieces</a>
+<a href="/quartermaster/ideas/">Ideas for later &rarr;</a>
+</nav>

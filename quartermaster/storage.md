@@ -182,3 +182,9 @@ Optional<String> title = Sql.first(db.sql("SELECT title FROM notes WHERE id = ?"
 
 The older `store.update / query / first` helpers are **internal since 0.2.0** (they were deprecated in 0.1.0): `Store` uses them for its own tables only. An app runs all its SQL in repositories with `JdbcClient`.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/rebuild/">&larr; Rebuilding Quartermaster from its specs</a>
+<a href="/quartermaster/testing/">Testing &rarr;</a>
+</nav>

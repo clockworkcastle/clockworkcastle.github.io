@@ -19,3 +19,9 @@ The API's count fell 100 more than our 1 call since its last answer: is another 
 The usual cause is the same key in another program: a laptop and a server, a test script, a colleague. Give each its
 own key if the API allows.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/how-calls-are-counted/when-the-api-refuses-a-call/">&larr; When the API refuses a call</a>
+<a href="/steward/rate-limits/">Rate limits &rarr;</a>
+</nav>

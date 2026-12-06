@@ -28,3 +28,9 @@ To know whether an allowance will last the period, `steward.forecast("odds-api")
 rate spent so far (`runsOutAt`, null when it lasts or it's too early to tell) and what the period would spend in all.
 The same shows as a [warning](/steward/reference/warnings/) once it's heading for empty.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/usage/caching/">&larr; Caching</a>
+<a href="/steward/usage/pooled-allowances/">Pooled allowances &rarr;</a>
+</nav>

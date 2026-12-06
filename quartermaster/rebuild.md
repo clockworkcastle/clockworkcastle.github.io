@@ -53,3 +53,9 @@ These look like details, but existing apps and databases rely on them:
 - The "by hand" checks in the specs (themes readable, the icon by the clock, packaging) look right.
 - The betting app builds on it unchanged and its own tests pass.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/ideas/">&larr; Ideas for later</a>
+<a href="/quartermaster/storage/">Storage: database, migrations, repositories &rarr;</a>
+</nav>

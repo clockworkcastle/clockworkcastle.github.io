@@ -40,3 +40,9 @@ and layout, the same for every app.
   the 1st"); the owner's view shows Steward's warnings ("at this rate the pool runs out on the 24th"; "about 1,400
   calls a day would cover your usage").
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/getting-started/">&larr; Getting started</a>
+<a href="/quartermaster/rebuild/">Rebuilding Quartermaster from its specs &rarr;</a>
+</nav>

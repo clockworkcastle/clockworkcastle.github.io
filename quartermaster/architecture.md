@@ -142,3 +142,9 @@ adapters themselves.
 | springdoc-openapi 3 | API docs and Swagger UI |
 | jpackage | Windows .exe and .msi |
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/api/">&larr; REST API and errors</a>
+<a href="/quartermaster/configuration/">Configuration &rarr;</a>
+</nav>

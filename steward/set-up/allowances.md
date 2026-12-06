@@ -82,3 +82,9 @@ Only the name, `limit` and `period` are required.
 
 Declaring the same name both ways stops the app at start-up.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/set-up/">&larr; Set up</a>
+<a href="/steward/set-up/usage-headers/">Usage headers &rarr;</a>
+</nav>

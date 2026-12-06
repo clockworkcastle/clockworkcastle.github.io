@@ -34,3 +34,9 @@ What can put it out of step, and what puts it right:
 An API with neither usage headers nor a usage check can only be counted by Steward. Give it the right `charges()`,
 and keep its key to this app.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/how-calls-are-counted/which-answers-cost/">&larr; Which answers cost</a>
+<a href="/steward/how-calls-are-counted/when-the-api-refuses-a-call/">When the API refuses a call &rarr;</a>
+</nav>

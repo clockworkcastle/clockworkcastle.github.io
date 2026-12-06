@@ -29,3 +29,9 @@ List<Result> results = steward.spend("football-db", 100, () -> repo.results(team
 The cost can come from the answer, as here: at most 100 is checked before it runs, and the rows read are counted.
 Priorities, actions, learnt costs and caching all work the same as for an API.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/set-up/any-method-spends/">&larr; Any method: @Spends</a>
+<a href="/steward/set-up/without-spring/">Without Spring &rarr;</a>
+</nav>

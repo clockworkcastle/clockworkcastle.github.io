@@ -30,3 +30,9 @@ get:
 
 Metrics work with any Micrometer registry ([Metrics](/steward/monitoring/#metrics)).
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/set-up/databases-ai-tokens-and-more/">&larr; Databases, AI tokens and more</a>
+<a href="/steward/usage/">Usage &rarr;</a>
+</nav>

@@ -12,3 +12,9 @@ parent: 'Sommelier'
 
 **v2 (2026)** is a clean rewrite as a small tool that runs on your own database. No accounts, queue, MongoDB or cloud infrastructure: one jar, one config file, one output table.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/sommelier/roadmap/">&larr; Roadmap</a>
+<a href="/sommelier/developing/">Developing &rarr;</a>
+</nav>

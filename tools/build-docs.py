@@ -3,7 +3,8 @@
 Run from this repo:  python3 tools/build-docs.py
 Each README becomes a section in the sidebar: its intro is the section's first page, and each "## " part a page of its
 own (Quartermaster's docs/ folder too). Links between parts become links between pages; links to other files in a
-repo go to that file on GitHub. GitHub Pages (Jekyll, the Just the Docs theme) does the rest, search included.
+repo go to that file on GitHub. Each page ends with links to the one before and after it, in the
+sidebar's order. GitHub Pages (Jekyll, the Just the Docs theme) does the rest, search included.
 """
 import os
 import re
@@ -47,6 +48,15 @@ def front(title, permalink, order, parent=None, has_children=False, own_links=Fa
 def raw(markdown):
     """Liquid would read {{ and {% in code; the page's text is kept as it is."""
     return '{% raw %}\n' + markdown.strip() + '\n{% endraw %}\n'
+
+
+def turn(before, after):
+    """Previous and next links at the foot of a page, in the sidebar's order."""
+    esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;')
+    left = f'<a href="{before[2]}">&larr; {esc(before[1])}</a>' if before else '<span></span>'
+    right = f'<a href="{after[2]}">{esc(after[1])} &rarr;</a>' if after else '<span></span>'
+    return ('\n<hr>\n<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">\n'
+            f'{left}\n{right}\n</nav>\n')
 
 
 def build(folder, name, repo, order):
@@ -122,23 +132,30 @@ def build(folder, name, repo, order):
     intro = re.sub(r'(?ms)^---\s*$.*', '', intro) if '](#' in intro else intro
     head = (f'<img src="/assets/logos/{key}-wordmark.svg" alt="{name}" height="96">\n\n'
             f'[{name} on GitHub](https://github.com/{repo}){{: .btn .btn-primary }}\n\n')
-    open(os.path.join(out, 'index.md'), 'w', encoding='utf-8').write(
-        front(name, f'/{key}/', order, has_children=True, own_links='**Start:**' in intro) + head + raw(links(intro)))
+    # every page in the sidebar's order, so each can link to the one before and after it
+    reading = [('index.md', name, f'/{key}/',
+                front(name, f'/{key}/', order, has_children=True, own_links='**Start:**' in intro) + head + raw(links(intro)))]
     n = 1
     for title, s, body in pages:
         kids = children.get(s, [])
-        open(os.path.join(out, f'{s}.md'), 'w', encoding='utf-8').write(
-            front(title, f'/{key}/{s}/', n, parent=name, has_children=bool(kids)) + f'# {title}\n\n' + raw(links(body)))
+        reading.append((f'{s}.md', title, f'/{key}/{s}/',
+                        front(title, f'/{key}/{s}/', n, parent=name, has_children=bool(kids))
+                        + f'# {title}\n\n' + raw(links(body))))
         if kids:
             os.makedirs(os.path.join(out, s), exist_ok=True)
         for m, (t, k, text) in enumerate(kids, 1):
-            open(os.path.join(out, s, f'{k}.md'), 'w', encoding='utf-8').write(
-                front(t, f'/{key}/{s}/{k}/', m, parent=title, grand_parent=name) + f'# {t}\n\n' + raw(links(text)))
+            reading.append((os.path.join(s, f'{k}.md'), t, f'/{key}/{s}/{k}/',
+                            front(t, f'/{key}/{s}/{k}/', m, parent=title, grand_parent=name)
+                            + f'# {t}\n\n' + raw(links(text))))
         n += 1
     for title, s, body in guides:
-        open(os.path.join(out, f'{s}.md'), 'w', encoding='utf-8').write(
-            front(title, f'/{key}/{s}/', n, parent=name) + f'# {title}\n\n' + raw(links(body)))
+        reading.append((f'{s}.md', title, f'/{key}/{s}/',
+                        front(title, f'/{key}/{s}/', n, parent=name) + f'# {title}\n\n' + raw(links(body))))
         n += 1
+    for i, (path, _, _, text) in enumerate(reading):
+        before = reading[i - 1] if i > 0 else None
+        after = reading[i + 1] if i + 1 < len(reading) else None
+        open(os.path.join(out, path), 'w', encoding='utf-8').write(text + turn(before, after))
     return len(pages) + len(guides) + sum(len(k) for k in children.values())
 
 

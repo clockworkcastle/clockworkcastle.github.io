@@ -21,3 +21,9 @@ constructor, like any other bean.
 For anything that isn't a `RestClient` (another client, a database, an AI model), see [Other clients](/steward/set-up/other-clients/).
 Not using Spring? See [Without Spring](/steward/set-up/without-spring/).
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/install/">&larr; Install</a>
+<a href="/steward/set-up/allowances/">Allowances &rarr;</a>
+</nav>

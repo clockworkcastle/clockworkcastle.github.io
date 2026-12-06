@@ -48,3 +48,9 @@ static final Action GAME = Action.of("odds-api", "followed game", Cost.each(1)).
 steward.run(GAME, windows, settings, () -> follow(match));   // holds its likely cost; what's unspent is released at the end
 ```
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/usage/usage-level/">&larr; Usage level</a>
+<a href="/steward/how-calls-are-counted/">How calls are counted &rarr;</a>
+</nav>

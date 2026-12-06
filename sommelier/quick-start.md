@@ -36,3 +36,9 @@ ORDER BY lift DESC
 LIMIT 5;
 ```
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/sommelier/why-it-exists/">&larr; Why it exists</a>
+<a href="/sommelier/configuration/">Configuration &rarr;</a>
+</nav>

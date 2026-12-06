@@ -21,3 +21,9 @@ A restart forgets what was spent, so:
 
 An API that says nothing about what's left is safest in the database.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/storage/in-your-database/">&larr; In your database</a>
+<a href="/steward/storage/somewhere-else/">Somewhere else &rarr;</a>
+</nav>

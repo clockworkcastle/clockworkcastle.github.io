@@ -134,3 +134,9 @@ While you're developing, the pages check `GET /api/app/status` and show **Restar
 The trace is built on Micrometer Observation, Spring's standard. If the app is ever deployed, the same observations
 can be sent to Grafana Cloud (or any OpenTelemetry backend) by adding an exporter, without changing the app's code.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/configuration/">&larr; Configuration</a>
+<a href="/quartermaster/decisions/">Decisions &rarr;</a>
+</nav>

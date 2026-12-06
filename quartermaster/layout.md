@@ -27,3 +27,9 @@ src/main/resources/
 parent/pom.xml                                    the parent pom apps use
 ```
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/quick-start/">&larr; Quick start</a>
+<a href="/quartermaster/api-allowance/">API allowances (Steward) &rarr;</a>
+</nav>

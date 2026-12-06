@@ -21,3 +21,9 @@ Ideas, roughly in order:
 - [ ] A GraalVM native binary: one file, no Java needed
 - [ ] Announce: Show HN, r/Clojure, r/PostgreSQL, Clojurians Slack, Clojure Deref
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/sommelier/design-decisions/">&larr; Design decisions</a>
+<a href="/sommelier/history/">History &rarr;</a>
+</nav>

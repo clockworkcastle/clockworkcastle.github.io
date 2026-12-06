@@ -25,3 +25,9 @@ They're in `steward/schema.sql`, in the jar. The SQL is plain (no database-speci
 schema uses `TEXT` and `INTEGER`, which SQLite and PostgreSQL accept. On a database that wants other types (MySQL,
 Oracle), make the tables with [your own migrations](/steward/storage/your-own-migrations-flyway-liquibase/).
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/storage/">&larr; Storage</a>
+<a href="/steward/storage/in-memory/">In memory &rarr;</a>
+</nav>

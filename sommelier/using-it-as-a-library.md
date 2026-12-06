@@ -36,3 +36,9 @@ List<Map<String, Object>> rules = Sommelier.mine(
 
 In a Spring app you could call `Sommelier.run(...)` from a `@Scheduled` method instead of running the CLI.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/sommelier/what-the-numbers-mean/">&larr; What the numbers mean</a>
+<a href="/sommelier/use-cases/">Use cases &rarr;</a>
+</nav>

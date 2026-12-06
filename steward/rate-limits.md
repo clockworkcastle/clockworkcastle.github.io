@@ -26,3 +26,9 @@ Too fast: 10 calls a minute, the next can go in 40 s
 It's a simple window, for one app. For bursts, several windows or retries, use a rate limiter such as Bucket4j
 beside Steward.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/how-calls-are-counted/a-jump-in-the-count/">&larr; A jump in the count</a>
+<a href="/steward/storage/">Storage &rarr;</a>
+</nav>

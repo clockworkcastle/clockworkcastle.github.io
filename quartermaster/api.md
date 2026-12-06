@@ -154,3 +154,9 @@ The page script reads `detail` and shows it in a toast: `App.sendJson(...)` reje
 
 Error messages say what went wrong in plain words. They never contain keys, SQL or a stack trace.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/api-allowance/">&larr; API allowances (Steward)</a>
+<a href="/quartermaster/architecture/">Architecture &rarr;</a>
+</nav>

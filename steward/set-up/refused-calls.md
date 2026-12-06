@@ -29,3 +29,9 @@ Content-Type: application/problem+json
 {"type": "about:blank", "title": "Service Unavailable", "status": 503, "detail": "1 call needed, 0 left (50 kept spare) until it resets"}
 ```
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/set-up/http-client/">&larr; HTTP client</a>
+<a href="/steward/set-up/other-clients/">Other clients &rarr;</a>
+</nav>

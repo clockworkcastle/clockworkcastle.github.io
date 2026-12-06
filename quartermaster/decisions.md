@@ -207,3 +207,9 @@ the pop-up and the clickable rows.
 warnings, the usage level from `/api/allowances/level`, a Pooled badge), so apps say only what their work costs and
 their bands; the betting app's own bar lines and `usageLevel` went.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/debugging/">&larr; Debugging and tracing</a>
+<a href="/quartermaster/desktop/">Desktop mode and packaging &rarr;</a>
+</nav>

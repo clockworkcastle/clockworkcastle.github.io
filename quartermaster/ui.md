@@ -144,3 +144,9 @@ Click a name to open its example on the Templates or Components page. Every kit 
 - Titles have a capital for every word ("Card Table", "A Card With Search"). The kit does this for its own titles.
 - A short line above each setting or choice says what it's for.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/testing/">&larr; Testing</a>
+<span></span>
+</nav>

@@ -29,3 +29,9 @@ steward.spend("scores-api", 1, () -> client.results(team), r -> r.isEmpty() ? 0 
 
 A `429 Too Many Requests` never counts: the call was refused, not used.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/how-calls-are-counted/where-left-comes-from/">&larr; Where "left" comes from</a>
+<a href="/steward/how-calls-are-counted/when-the-count-can-drift/">When the count can drift &rarr;</a>
+</nav>

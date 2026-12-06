@@ -17,3 +17,9 @@ Where Steward keeps its count of what's been spent:
 
 In a Spring Boot app, pick with `steward.store` (`database` or `memory`). Without Spring, pass the store to `new Steward(...)`.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/rate-limits/">&larr; Rate limits</a>
+<a href="/steward/storage/in-your-database/">In your database &rarr;</a>
+</nav>

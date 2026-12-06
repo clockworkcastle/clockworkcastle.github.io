@@ -23,3 +23,9 @@ scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtures.class);   
 Using Java's own `HttpClient`, or another client? See [Other clients](/steward/set-up/other-clients/). (Steward 0.1 called this
 `StewardGuard`; that name still works until 1.0.)
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/set-up/usage-headers/">&larr; Usage headers</a>
+<a href="/steward/set-up/refused-calls/">Refused calls &rarr;</a>
+</nav>

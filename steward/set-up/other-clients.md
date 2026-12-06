@@ -22,3 +22,9 @@ scores.send(request, BodyHandlers.ofString());                            // che
 Fixtures f = steward.spend("scores-api", 1, () -> sdk.fixtures("PL"));    // GET /fixtures/PL: checked, run, counted
 ```
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/set-up/refused-calls/">&larr; Refused calls</a>
+<a href="/steward/set-up/any-method-spends/">Any method: @Spends &rarr;</a>
+</nav>

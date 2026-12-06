@@ -24,3 +24,9 @@ public class NotesApplication {
 }
 ```
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/">&larr; Quartermaster</a>
+<a href="/quartermaster/layout/">Layout &rarr;</a>
+</nav>

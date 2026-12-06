@@ -34,3 +34,9 @@ management:
         include: steward
 ```
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/storage/your-own-migrations-flyway-liquibase/">&larr; Your own migrations (Flyway, Liquibase)</a>
+<a href="/steward/testing/">Testing &rarr;</a>
+</nav>

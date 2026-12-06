@@ -48,3 +48,9 @@ steward.plan("scores-api")
         .total().text();   // "309 calls · fits · 593 to spare"
 ```
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/usage/actions/">&larr; Actions</a>
+<a href="/steward/usage/ask-first/">Ask first &rarr;</a>
+</nav>

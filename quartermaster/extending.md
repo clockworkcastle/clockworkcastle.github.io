@@ -178,3 +178,9 @@ ReadyCheck profileChosen(Settings settings) {
 
 Pair it with a Setup step (a `UiSlot` in `setupSteps`) where the user does what's missing. See [UI](/quartermaster/ui/).
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/desktop/">&larr; Desktop mode and packaging</a>
+<a href="/quartermaster/getting-started/">Getting started &rarr;</a>
+</nav>

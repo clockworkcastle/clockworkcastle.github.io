@@ -111,3 +111,9 @@ test('the notes page lists the newest first', () => {
 An app's tests use the template's loader the same way. Keep a `regressions.test.js` for things that were fixed and
 must stay fixed. Each test names what it protects.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/storage/">&larr; Storage: database, migrations, repositories</a>
+<a href="/quartermaster/ui/">UI: pages, slots and the kit &rarr;</a>
+</nav>

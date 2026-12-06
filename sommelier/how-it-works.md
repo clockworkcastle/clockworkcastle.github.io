@@ -22,3 +22,9 @@ your database ──► read baskets ──► Apriori ──► rules table ─
 
 The algorithm itself is well known. What Sommelier adds is everything around it: mapping to *your* schema, the rolling window, publishing safely to a table, and the measures done correctly, all out of the box.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/sommelier/">&larr; Sommelier</a>
+<a href="/sommelier/why-it-exists/">Why it exists &rarr;</a>
+</nav>

@@ -23,3 +23,9 @@ minute away (a shorter one is a [rate limit](/steward/rate-limits/)'s). An API t
 public boolean usedUp(int status, Long retryAfterSeconds) { return status == 401; }   // The Odds API's way
 ```
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/how-calls-are-counted/when-the-count-can-drift/">&larr; When the count can drift</a>
+<a href="/steward/how-calls-are-counted/a-jump-in-the-count/">A jump in the count &rarr;</a>
+</nav>

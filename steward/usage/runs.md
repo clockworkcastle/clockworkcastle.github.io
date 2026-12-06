@@ -22,3 +22,9 @@ ran.stopped();   // null, or "Stopped: 1 call needed, 0 left (50 kept spare) unt
 
 Only runs that finish are learnt from.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/usage/what-work-calls/">&larr; What work calls</a>
+<a href="/steward/usage/learnt-costs/">Learnt costs &rarr;</a>
+</nav>

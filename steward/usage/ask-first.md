@@ -52,3 +52,9 @@ Match follow(@PathVariable long id, @RequestParam long units) {
 }
 ```
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/usage/estimates/">&larr; Estimates</a>
+<a href="/steward/usage/what-work-calls/">What work calls &rarr;</a>
+</nav>

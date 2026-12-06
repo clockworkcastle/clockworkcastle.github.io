@@ -23,3 +23,9 @@ This table is Sommelier's public contract: columns are only ever added, never re
 | `conviction` | double, nullable | How rarely the rule is wrong compared with chance; `NULL` when confidence is 1 |
 | `generated_at` | text | When this run happened (ISO-8601, UTC) |
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/sommelier/scheduling/">&larr; Scheduling</a>
+<a href="/sommelier/what-the-numbers-mean/">What the numbers mean &rarr;</a>
+</nav>

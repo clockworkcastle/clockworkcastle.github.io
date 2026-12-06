@@ -134,3 +134,9 @@ to a configuration class, and inject the record wherever it's needed.
 API keys never go in `application.yaml`. Declare an `ApiKey` bean, and the user enters the key in Setup (see
 [Extending](/quartermaster/extending/#an-api-the-app-needs-a-key-for)).
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/architecture/">&larr; Architecture</a>
+<a href="/quartermaster/debugging/">Debugging and tracing &rarr;</a>
+</nav>

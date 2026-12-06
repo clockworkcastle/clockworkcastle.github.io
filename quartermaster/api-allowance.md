@@ -108,3 +108,9 @@ App.getJson('/api/allowances').then(function (a) {
 
 Passing `used`, `limit`, `text`, `notes` and `level: [label, kind, tip]` yourself still works.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/layout/">&larr; Layout</a>
+<a href="/quartermaster/api/">REST API and errors &rarr;</a>
+</nav>

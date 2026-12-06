@@ -35,3 +35,9 @@ a.calls();      // Brentford · squad (not due: saved after their last game), 1.
 Declared as a Spring bean, a breakdown is also on the [Actuator endpoint](/steward/monitoring/#actuator-endpoint) at
 `/actuator/steward/{resource}/{action}`.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/usage/ask-first/">&larr; Ask first</a>
+<a href="/steward/usage/runs/">Runs &rarr;</a>
+</nav>

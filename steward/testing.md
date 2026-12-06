@@ -24,3 +24,9 @@ Steward steward = new Steward(List.of(new ScoresAllowance()), new MemoryAllowanc
 steward.said("scores-api", 52L, 1000L, null);   // as if the API said 52 left
 ```
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/monitoring/">&larr; Monitoring</a>
+<a href="/steward/reference/">Reference &rarr;</a>
+</nav>

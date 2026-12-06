@@ -34,3 +34,9 @@ Steward learns from the runs it has seen under the same settings label; you only
 - **Only estimates change** – never a limit, the reserve or your settings.
 - **Known costs need no learning** – 5 competitions = 5 calls: give it its exact units.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/usage/runs/">&larr; Runs</a>
+<a href="/steward/usage/spare-capacity/">Spare capacity &rarr;</a>
+</nav>

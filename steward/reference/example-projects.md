@@ -20,3 +20,9 @@ Using Steward? Open a pull request to add your project.
 
 Rules: `CLAUDE.md`. What it must do: `openspec/specs/`. MIT licence.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/reference/limitations/">&larr; Limitations</a>
+<span></span>
+</nav>

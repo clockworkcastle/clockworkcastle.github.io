@@ -21,3 +21,9 @@ if (a.useItOrLoseIt()) refreshSquads();           // lots unused, and the reset 
 - **`yes()`** – there's plenty left at that priority.
 - **`useItOrLoseIt()`** – lots is unused and the reset is near: it would go to waste anyway.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/usage/learnt-costs/">&larr; Learnt costs</a>
+<a href="/steward/usage/caching/">Caching &rarr;</a>
+</nav>

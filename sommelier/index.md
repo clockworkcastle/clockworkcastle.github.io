@@ -18,3 +18,9 @@ A sommelier tells you what goes with what. Point Sommelier at your sales (or any
 
 > **Status:** v2, a rewrite in progress. v1 (2017–21) was a hosted service; see [History](/sommelier/history/).
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<span></span>
+<a href="/sommelier/how-it-works/">How it works &rarr;</a>
+</nav>

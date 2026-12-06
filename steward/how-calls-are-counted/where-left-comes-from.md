@@ -32,3 +32,9 @@ is free.
 The limit you declare works the same way: it's the fallback until the API says its own, in its headers or its usage
 check. Buy a bigger plan, and Steward follows the API.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/how-calls-are-counted/">&larr; How calls are counted</a>
+<a href="/steward/how-calls-are-counted/which-answers-cost/">Which answers cost &rarr;</a>
+</nav>

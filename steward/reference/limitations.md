@@ -26,3 +26,9 @@ Where Steward falls short, and what to do about it:
 
 For what Steward deliberately doesn't do, see [What it isn't](/steward/#what-it-isnt).
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/reference/warnings/">&larr; Warnings</a>
+<a href="/steward/reference/example-projects/">Example projects &rarr;</a>
+</nav>

@@ -37,3 +37,9 @@ At 0 Steward stops, even for essential work. It doesn't send calls and wait for 
 APIs don't refuse past their free amount: they bill for it (Google Maps Platform, for one). The reserve and the 30%
 are set per allowance (`reserve()`, `optionalFloor()`: [Every option](/steward/set-up/allowances/#every-option)).
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/usage/">&larr; Usage</a>
+<a href="/steward/usage/allowance-tracking/">Allowance tracking &rarr;</a>
+</nav>

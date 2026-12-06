@@ -24,3 +24,9 @@ lein run -- run --config sommelier.edn
 | `sommelier.main` | The command line |
 | `sommelier.java` | The `sommelier.Sommelier` class for Java callers |
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/sommelier/history/">&larr; History</a>
+<a href="/sommelier/license/">License &rarr;</a>
+</nav>

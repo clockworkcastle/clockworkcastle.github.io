@@ -59,3 +59,9 @@ Make `app.upgradeUuid` once and never change it, or Windows will treat each new 
 Installing a new version keeps the user's data, because the database lives where they chose, not inside the
 install folder. On the first start after an upgrade, pending migrations run, with a copy of the file made first.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/quartermaster/decisions/">&larr; Decisions</a>
+<a href="/quartermaster/extending/">Extending: the app's own pieces &rarr;</a>
+</nav>

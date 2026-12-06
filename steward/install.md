@@ -35,3 +35,9 @@ Not yet: Steward isn't on Maven Central. Once it is, this will be all you need:
 
 Then [set it up](/steward/set-up/): next, declare an [allowance](/steward/set-up/allowances/) for each API.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/">&larr; Steward</a>
+<a href="/steward/set-up/">Set up &rarr;</a>
+</nav>

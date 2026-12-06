@@ -38,3 +38,9 @@ must be the only thing that changes its database:
 When the test fails, add a migration with what's new (`V8__steward_more.sql`) and compare both. Steward only ever adds
 tables or columns; it never changes or removes them.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/storage/somewhere-else/">&larr; Somewhere else</a>
+<a href="/steward/monitoring/">Monitoring &rarr;</a>
+</nav>

@@ -68,3 +68,9 @@ steward.said("scores-api", f.rateLimit().remaining(), f.rateLimit().limit(), f.r
 An API that says nothing in its answers can still have a usage endpoint ([`usage()`](/steward/set-up/allowances/#as-a-class)), or
 Steward counts the calls itself.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/set-up/allowances/">&larr; Allowances</a>
+<a href="/steward/set-up/http-client/">HTTP client &rarr;</a>
+</nav>

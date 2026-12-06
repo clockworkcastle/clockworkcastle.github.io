@@ -15,3 +15,9 @@ parent: 'Sommelier'
 - **One language.** Clojure throughout: the job is mostly transforming data (baskets → counts → rules), which Clojure is good at.
 - **Support done right.** A rule's support is the share of baskets containing *both* sides together. v1 used `min(support(A), support(C))`, which overstated every measure for weakly linked items.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/sommelier/use-cases/">&larr; Use cases</a>
+<a href="/sommelier/roadmap/">Roadmap &rarr;</a>
+</nav>

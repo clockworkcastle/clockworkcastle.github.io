@@ -30,3 +30,9 @@ settings). An app gets these ready made, and kept up to date in one place:
 - **Desktop mode**: double-click the jar and it opens the browser, with an icon by the clock. It can be packaged as a
   Windows .exe or .msi.
 {% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<span></span>
+<a href="/quartermaster/quick-start/">Quick start &rarr;</a>
+</nav>
