@@ -10,7 +10,7 @@ grand_parent: 'Steward'
 
 {% raw %}
 One per API: its name, its limit and how often the limit starts again. Declare it in `application.yaml`, as a
-Spring bean or as a plain Java class. Each gives the same allowance, with the same [options](/steward/set-up/allowances/#every-option), except two
+Spring bean or as a plain Java class. Each gives the same allowance, with the same [options](/steward/set-up/allowances/#options), except two
 that need code, so only a class has them.
 
 ### In application.yaml
@@ -73,7 +73,7 @@ class ScoresAllowance implements Allowance {
 Steward steward = new Steward(List.of(new ScoresAllowance()), store);
 ```
 
-### Every option
+### Options
 
 Only the name, `limit` and `period` are required.
 
