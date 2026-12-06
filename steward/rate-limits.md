@@ -30,7 +30,7 @@ beside Steward.
 
 | In `application.yaml` | In a class | What it sets | Required | Default |
 |---|---|---|---|---|
-| `pace` (`10/minute`, `2/second`) | `pace()` (`Pace.perMinute(10)`) | a speed limit as well as the total | no | none |
+| `pace` | `pace()` | a speed limit as well as the total (such as `10/minute`, `2/second`; `Pace.perMinute(10)`) | no | none |
 | – | `.waitingAtMost(Duration)` | the longest a call waits for a free slot | no | a minute |
 {% endraw %}
 

@@ -84,9 +84,9 @@ What the client and `spend` take.
 
 | In code | What it sets | Required | Default |
 |---|---|---|---|
-| `resource` (`"scores-api"`) | which allowance the calls spend | yes | – |
-| `cost` (`1`) | what each call costs, until the API says | yes | – |
-| `spend(..., cost)` (`List::size`, the tokens used) | the cost worked out from the response | no | the given cost |
+| `resource` | which allowance the calls spend (such as `"scores-api"`) | yes | – |
+| `cost` | what each call costs, until the API says (such as `1`) | yes | – |
+| `spend(resource, most, call, cost)` | the cost worked out from the response (such as `List::size`, the tokens used) | no | the given cost |
 
 ### Annotations
 

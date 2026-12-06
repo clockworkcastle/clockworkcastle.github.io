@@ -81,7 +81,7 @@ sends in [Usage Headers](/steward/set-up/allowances/usage-headers/).
 
 | In `application.yaml` | In a class (bean or plain) | What it sets | Required | Default |
 |---|---|---|---|---|
-| (its name) | `resource()` | its name, used everywhere else | yes | – |
+| `steward.allowances.<name>` | `resource()` | its name, used everywhere else | yes | – |
 | `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits", "tokens", "reads" | no | the name; "calls" |
 | `limit`, `period` | `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | yes | – |
 | `reserve` | `reserve()` | kept spare: only essential work may spend it | no | 0 |
