@@ -9,36 +9,9 @@ grand_parent: 'Steward'
 # Pooled Allowances
 
 {% raw %}
-When one paid key serves everyone (a hosted app), mark its allowance pooled, give each person a ceiling if you want
-one, and run each person's work as theirs. Work outside `as` (scheduled fetches, data everyone reads) is the pool's.
-
-<div class="tabs-begin"></div>
-
-### In application.yaml
-
-```yaml
-steward:
-  allowances:
-    scores-api:
-      limit: 100000
-      period: month
-      mode: pooled             # default: individual (one person's or one app's own key)
-      per-user-limit: 50       # optional: each person's ceiling...
-      per-user-period: day     # ...a day
-```
-
-### In A Class
-
-```java
-public long limit()      { return 100_000; }
-public Period period()   { return Period.MONTH; }
-public Mode mode()       { return Mode.POOLED; }                  // default: INDIVIDUAL (one person's or app's own key)
-public PerUser perUser() { return new PerUser(50, Period.DAY); }  // optional: each person's ceiling, a day
-```
-
-<div class="tabs-end"></div>
-
-Then run each person's work as theirs:
+When one paid key serves everyone (a hosted app), mark its allowance pooled (`mode: pooled`), and give each person a
+ceiling if you want one (`per-user-limit: 50` a day): both are in its [Options](/steward/set-up/allowances/#options). Then run each person's
+work as theirs. Work outside `as` (scheduled fetches, data everyone reads) is the pool's:
 
 ```java
 Steward.as("user-42", () -> scores.refresh(league));   // counts towards the pool and user-42
