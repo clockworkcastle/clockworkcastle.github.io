@@ -19,6 +19,10 @@ A README's long parts can be split: list them in `SPLIT` in `tools/build-docs.py
 each of their `### ` parts becomes a page of its own beneath them in the sidebar. The README stays one file on GitHub. One of those pages can
 go a level further down, beneath the page before it: list it in `UNDER` (Steward's Usage Headers, beneath Allowances).
 
+The same thing done several ways (Steward's allowance in YAML, as a Spring bean, as a plain class) can be tabs:
+put `<!-- tabs -->` and `<!-- /tabs -->` around its headings in the README. On the site each heading is a tab
+(`assets/js/tabs.js`); on GitHub they stay sections.
+
 Every library page ends with Previous and Next links, in the sidebar's order, so a section reads like a book from top
 to bottom. `build-docs.py` adds them; the READMEs don't need them.
 

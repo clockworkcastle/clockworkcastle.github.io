@@ -62,6 +62,8 @@ Every page and section is laid out the same way, so a reader can scan it:
 - Say when a number is an estimate ("about 132 calls"), how it's worked out, and that it's never a promise.
 - Headings with a capital for every word ("From Source", "How Calls Are Counted"), except code and file names
   (`application.yaml`); a few words each. Anything longer than a line gets a subheading, not a bold label.
+- The same thing done several ways: one heading each, inside `<!-- tabs -->` and `<!-- /tabs -->`, so the site shows
+  them as tabs.
 - Each fact in one place; link to it from anywhere else.
 - Leave other projects' setup to their own docs, and link to them (Spring Boot's Redis setup, say).
 - A diagram (Mermaid) where a flow is easier seen than read; it must read well on the site's dark pages.

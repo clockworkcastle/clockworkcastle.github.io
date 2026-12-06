@@ -52,7 +52,14 @@ def front(title, permalink, order, parent=None, has_children=False, own_links=Fa
 
 def raw(markdown):
     """Liquid would read {{ and {% in code; the page's text is kept as it is."""
-    return '{% raw %}\n' + markdown.strip() + '\n{% endraw %}\n'
+    return '{% raw %}\n' + tabs(markdown).strip() + '\n{% endraw %}\n'
+
+
+def tabs(markdown):
+    """A README's <!-- tabs --> ... <!-- /tabs --> parts: on the site, each heading inside is a tab
+    (assets/js/tabs.js). On GitHub they stay sections, one after another."""
+    markdown = re.sub(r'<!-- tabs\b[^>]*-->', '<div class="tabs-begin"></div>', markdown)
+    return markdown.replace('<!-- /tabs -->', '<div class="tabs-end"></div>')
 
 
 def turn(before, after):

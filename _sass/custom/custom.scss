@@ -5,3 +5,14 @@
 .libraries img { width: 64px; height: 64px; display: block; margin-bottom: .5rem; }
 .libraries strong { color: $body-heading-color; font-size: 1.1rem; }
 .libraries span { display: block; color: $body-text-color; font-size: .9rem; margin-top: .25rem; }
+
+// Tabs (assets/js/tabs.js): a row of buttons, then the chosen one's part.
+.tabs { margin: 1rem 0; }
+.tabs-bar { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid $border-color; }
+.tabs-bar button { padding: .4rem .8rem; border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0;
+  background: none; color: $body-text-color; font: inherit; cursor: pointer; margin-bottom: -1px; }
+.tabs-bar button:hover { color: $link-color; }
+.tabs-bar button[aria-selected="true"] { border-color: $border-color; background: $body-background-color;
+  color: $body-heading-color; font-weight: 500; }
+.tabs-panel { padding-top: .75rem; }
+.tabs-heading { display: none; }
