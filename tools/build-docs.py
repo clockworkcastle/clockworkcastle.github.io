@@ -18,6 +18,11 @@ SPLIT = {
     'Steward': ['Set Up', 'Usage', 'How Calls Are Counted', 'Storage', 'Reference'],
 }
 
+# a split part's page that goes one level further down, beneath the page before it in the README
+UNDER = {
+    'Steward': {'Usage Headers': 'Allowances'},
+}
+
 LIBRARIES = [
     # (folder beside this repo, name, GitHub repo, order in the sidebar)
     ('steward', 'Steward', 'clockworkcastle/steward', 2),
@@ -98,12 +103,15 @@ def build(folder, name, repo, order):
                 children[s].append((t.strip(), slug(t.strip()), re.sub(r'(?m)^#### ', '### ', text)))
             pages[i] = (title, s, bits[0])
 
+    under = {slug(t): slug(u) for t, u in UNDER.get(name, {}).items()}
+    place = lambda parent, k: f'{parent}/{under[k]}/{k}' if k in under else f'{parent}/{k}'
+
     anchors = {s: f'/{key}/{s}/' for _, s, _ in pages}
     for parent, kids in children.items():              # a split part's parts: their own pages
         for t, k, text in kids:
-            anchors[k] = f'/{key}/{parent}/{k}/'
+            anchors[k] = f'/{key}/{place(parent, k)}/'
             for h in re.findall(r'(?m)^#{3,4} (.+)$', text):
-                anchors.setdefault(slug(h), f'/{key}/{parent}/{k}/#{slug(h)}')
+                anchors.setdefault(slug(h), f'/{key}/{place(parent, k)}/#{slug(h)}')
     for _, s, body in pages:                           # a part of a page: that page, at its heading
         for h in re.findall(r'(?m)^#{3,4} (.+)$', body):
             anchors.setdefault(slug(h), f'/{key}/{s}/#{slug(h)}')
@@ -144,10 +152,20 @@ def build(folder, name, repo, order):
                         + f'# {title}\n\n' + raw(links(body))))
         if kids:
             os.makedirs(os.path.join(out, s), exist_ok=True)
-        for m, (t, k, text) in enumerate(kids, 1):
-            reading.append((os.path.join(s, f'{k}.md'), t, f'/{key}/{s}/{k}/',
-                            front(t, f'/{key}/{s}/{k}/', m, parent=title, grand_parent=name)
-                            + f'# {t}\n\n' + raw(links(text))))
+        titles = {k: t for t, k, _ in kids}
+        m = 0
+        for t, k, text in kids:
+            if k in under:                             # beneath the page before it
+                os.makedirs(os.path.join(out, s, under[k]), exist_ok=True)
+                head_of = [x for x in kids if under.get(x[1]) == under[k]]
+                fm = front(t, f'/{key}/{place(s, k)}/', head_of.index((t, k, text)) + 1,
+                           parent=titles[under[k]], grand_parent=title)
+            else:
+                m += 1
+                below = [x for x in kids if under.get(x[1]) == k]
+                fm = front(t, f'/{key}/{s}/{k}/', m, parent=title, grand_parent=name, has_children=bool(below),
+                           own_links=bool(below) and all(f'(#{x[1]})' in text for x in below))
+            reading.append((place(s, k) + '.md', t, f'/{key}/{place(s, k)}/', fm + f'# {t}\n\n' + raw(links(text))))
         n += 1
     for title, s, body in guides:
         reading.append((f'{s}.md', title, f'/{key}/{s}/',

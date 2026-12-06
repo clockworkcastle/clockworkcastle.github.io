@@ -11,7 +11,7 @@ grand_parent: 'Steward'
 {% raw %}
 Steward takes what's left from the best source it has:
 
-- **[Usage Headers](/steward/set-up/usage-headers/)** (the example sends them) – every answer says what's left, and Steward keeps that number, whatever
+- **[Usage Headers](/steward/set-up/allowances/usage-headers/)** (the example sends them) – every answer says what's left, and Steward keeps that number, whatever
   the API charged for the call. After each call, Steward's count is the API's.
 - **No headers** – Steward counts each call itself, from the declared cost and `charges()` (below). That's a guess at
   how the API counts, and it can drift ([When The Count Can Drift](/steward/how-calls-are-counted/when-the-count-can-drift/)).

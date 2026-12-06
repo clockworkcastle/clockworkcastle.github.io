@@ -1,9 +1,9 @@
 ---
 title: 'Usage Headers'
-permalink: /steward/set-up/usage-headers/
-nav_order: 2
-parent: 'Set Up'
-grand_parent: 'Steward'
+permalink: /steward/set-up/allowances/usage-headers/
+nav_order: 1
+parent: 'Allowances'
+grand_parent: 'Set Up'
 ---
 
 # Usage Headers

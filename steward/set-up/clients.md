@@ -1,7 +1,7 @@
 ---
 title: 'Clients'
 permalink: /steward/set-up/clients/
-nav_order: 3
+nav_order: 2
 parent: 'Set Up'
 grand_parent: 'Steward'
 ---
@@ -59,6 +59,6 @@ public Fixtures fixtures(String league) { ... }
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/set-up/usage-headers/">&larr; Usage Headers</a>
+<a href="/steward/set-up/allowances/usage-headers/">&larr; Usage Headers</a>
 <a href="/steward/set-up/refused-calls/">Refused Calls &rarr;</a>
 </nav>
