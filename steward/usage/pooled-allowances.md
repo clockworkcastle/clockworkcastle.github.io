@@ -37,6 +37,14 @@ static final Action GAME = Action.of("odds-api", "followed game", Cost.each(1)).
 
 steward.run(GAME, windows, settings, () -> follow(match));   // holds its likely cost; what's unspent is released at the end
 ```
+
+### Options
+
+| In `application.yaml` | In a class | What it sets | Default |
+|---|---|---|---|
+| `mode` | `mode()` | `individual` or `pooled` | `individual` |
+| `per-user-limit`, `per-user-period` | `perUser()` | each person's ceiling and how often it starts again | none; the allowance's period |
+| `steward.pooled.user-from-principal` | – | run each web request as its signed-in user | `false` |
 {% endraw %}
 
 <hr>

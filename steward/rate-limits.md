@@ -25,6 +25,13 @@ Too fast: 10 calls a minute, the next can go in 40 s
 
 It's a simple window, for one app. For bursts, several windows or retries, use a rate limiter such as Bucket4j
 beside Steward.
+
+### Options
+
+| In `application.yaml` | In a class | What it sets | Default |
+|---|---|---|---|
+| `pace` (`10/minute`, `2/second`) | `pace()` (`Pace.perMinute(10)`) | a speed limit as well as the total | none |
+| – | `.waitingAtMost(Duration)` | the longest a call waits for a free slot | a minute |
 {% endraw %}
 
 <hr>

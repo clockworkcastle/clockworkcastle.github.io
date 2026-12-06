@@ -40,6 +40,15 @@ is free.
 
 The limit you declare works the same way: it's the fallback until the API says its own, in its headers or its usage
 check. Buy a bigger plan, and Steward follows the API.
+
+### Options
+
+| In `application.yaml` | In a class | What it sets | Default |
+|---|---|---|---|
+| `recheck-after` | `recheckAfter()` | how old the API's number may get before the usage check is asked again | 15 minutes |
+| – | `usage()` | how to ask the API's own count | none |
+| – | `usageCost()` | what one usage check costs, counted each time | 0 |
+| `steward.catch-up-on-start` | – | ask each API's usage check at start-up; `false` in tests | `true` |
 {% endraw %}
 
 <hr>

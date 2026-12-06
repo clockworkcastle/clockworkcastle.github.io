@@ -17,6 +17,13 @@ Where Steward keeps its count of what's been spent:
 
 Pick one with `steward.store` in `application.yaml`, or, [without Spring](/steward/set-up/allowances/#as-a-plain-java-class), pass it to
 `new Steward(...)`.
+
+#### Options
+
+| In `application.yaml` | Without Spring | What it sets | Default |
+|---|---|---|---|
+| `steward.store` | `new JdbcAllowanceStore(dataSource)`, `new MemoryAllowanceStore()` | where the count is kept: `database` or `memory` | the database, if there is one |
+| `steward.create-tables` | `store.createTable()` | Steward makes its own tables; `false` if your migrations do | `true` |
 {% endraw %}
 
 <hr>

@@ -31,6 +31,9 @@ Three parts, in this order:
 - **A step's options on that step's page:** one table, the `application.yaml` name and the class method side by side,
   with each default. No separate Configuration page. A setting that isn't a step's (where the count is kept) goes on
   the page about that thing (Storage).
+- **Every page with settings ends with an Options table,** in the same columns: in `application.yaml`, in a class
+  (or in code, or without Spring), what it sets, its default. A setting can appear on more than one page (Allowances
+  lists them all; Priorities lists its two).
 - **A part of a step that needs its own page** goes beneath it (Usage Headers beneath Allowances), and the step links
   to it where the reader first meets it.
 

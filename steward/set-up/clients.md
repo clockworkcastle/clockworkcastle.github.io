@@ -56,6 +56,17 @@ email sender, an AI client. A call that throws spends nothing.
 @Spends(resource = "scores-api", cost = 1)
 public Fixtures fixtures(String league) { ... }
 ```
+
+### Options
+
+The client, `spend` and `@Spends` take them in code.
+
+| In `application.yaml` | In code | What it sets | Default |
+|---|---|---|---|
+| – | `resource` (`"scores-api"`) | which allowance the calls spend | required |
+| – | `cost` (`1`) | what each call costs, until the API says | required; `@Spends`: 1 |
+| – | `spend(..., costOf)` (`List::size`) | the cost worked out from the response | the given cost |
+| – | `@Spends(priority = ...)` | the method's own priority ([Priorities](/steward/usage/priorities/)) | the caller's, else `NORMAL` |
 {% endraw %}
 
 <hr>

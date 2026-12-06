@@ -35,7 +35,14 @@ flowchart LR
 
 At 0 Steward stops, even for essential work. It doesn't send calls and wait for the API to refuse them, because some
 APIs don't refuse past their free amount: they bill for it (Google Maps Platform, for one). The reserve and the 30%
-are set per allowance (`reserve()`, `optionalFloor()`: [Options](/steward/set-up/allowances/#options)).
+are set per allowance: see Options, below.
+
+### Options
+
+| In `application.yaml` | In a class | What it sets | Default |
+|---|---|---|---|
+| `reserve` | `reserve()` | kept spare: only essential work may spend it | 0 |
+| `optional-floor` | `optionalFloor()` | optional work stops below this share of the limit | 0.3 (30%) |
 {% endraw %}
 
 <hr>

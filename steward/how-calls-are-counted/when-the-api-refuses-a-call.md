@@ -22,6 +22,12 @@ minute away (a shorter one is a [rate limit](/steward/rate-limits/)'s). An API t
 ```java
 public boolean usedUp(int status, Long retryAfterSeconds) { return status == 401; }   // The Odds API's way
 ```
+
+### Options
+
+| In `application.yaml` | In a class | What it sets | Default |
+|---|---|---|---|
+| – | `usedUp(status, retryAfter)` | which responses mean the API refused a call as used up | a 429 with `Retry-After` over a minute |
 {% endraw %}
 
 <hr>

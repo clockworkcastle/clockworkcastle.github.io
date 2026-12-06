@@ -31,6 +31,13 @@ steward.said("scores-api", 52L, 1000L, null);   // as if the API said 52 left
 ```
 
 <div class="tabs-end"></div>
+
+### Options
+
+| In `application.yaml` | Without Spring | What it sets | Default |
+|---|---|---|---|
+| `steward.store: memory` | `new MemoryAllowanceStore()` | keep the count in memory | the database |
+| `steward.catch-up-on-start: false` | – | don't ask the APIs at start-up | `true` |
 {% endraw %}
 
 <hr>

@@ -28,6 +28,12 @@ steward.spend("scores-api", 1, () -> client.results(team), r -> r.isEmpty() ? 0 
 ```
 
 A `429 Too Many Requests` never counts: the call was refused, not used.
+
+### Options
+
+| In `application.yaml` | In a class | What it sets | Default |
+|---|---|---|---|
+| `charges` | `charges()` | which responses cost: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | `always` |
 {% endraw %}
 
 <hr>
