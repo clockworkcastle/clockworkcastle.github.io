@@ -9,7 +9,9 @@ grand_parent: 'Steward'
 # Create Steward
 
 {% raw %}
-**With Spring Boot 4** there's nothing to do: adding the jar gives your app a `Steward` bean, with its tables made in
+### With Spring Boot 4
+
+There's nothing to do: adding the jar gives your app a `Steward` bean, with its tables made in
 your database (or kept in memory if there isn't one). Use it wherever you need it:
 
 ```java
@@ -23,8 +25,10 @@ class Fixtures {
 }
 ```
 
-**Without Spring** (plain Java, Dropwizard, Quarkus or any other Java app), Steward's Spring dependencies are
-optional, so you get none of them. Create the `Steward` yourself and keep it for the app's life:
+### Without Spring
+
+In plain Java, Dropwizard, Quarkus or any other Java app, Steward's Spring dependencies are optional, so you get none
+of them. Create the `Steward` yourself and keep it for the app's life:
 
 ```java
 JdbcAllowanceStore saved = new JdbcAllowanceStore(dataSource);   // any DataSource, or new MemoryAllowanceStore()
