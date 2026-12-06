@@ -17,6 +17,15 @@ Steward takes what's left from the best source it has:
   how the API counts, and it can drift ([When The Count Can Drift](/steward/how-calls-are-counted/when-the-count-can-drift/)).
 - **The usage check** (`usage()`, the example's `GET /usage`) – puts it right.
 
+An allowance class names it (a client without the interceptor, as the check isn't a call):
+
+```java
+public Count usage() {
+    Usage u = usageClient.get().uri("/usage").retrieve().body(Usage.class);   // GET /usage: what the API says is left
+    return new Count(u.left(), u.limit(), u.resetsAt());
+}
+```
+
 Steward asks the usage check:
 
 - **At start-up** – when it keeps its count in memory and doesn't know (`steward.catch-up-on-start: false` turns
