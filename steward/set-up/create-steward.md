@@ -25,6 +25,15 @@ class Fixtures {
 }
 ```
 
+To change how it's made, in `application.yaml`:
+
+| Property | What it does | Default |
+|---|---|---|
+| `steward.store` | `database` or `memory` ([Storage](/steward/storage/)) | the database, if there is one |
+| `steward.create-tables` | `false`: your own migrations make its tables | `true` |
+| `steward.catch-up-on-start` | ask each API's `usage()` at start-up; `false` in tests | `true` |
+| `steward.pooled.user-from-principal` | run each web request as its signed-in user (pooled allowances) | `false` |
+
 ### Without Spring
 
 In plain Java, Dropwizard, Quarkus or any other Java app, Steward's Spring dependencies are optional, so you get none

@@ -9,7 +9,8 @@ grand_parent: 'Steward'
 # Configuration
 
 {% raw %}
-Every option in one place: each allowance's, as a class or in `application.yaml`, then the app's.
+Every option for an allowance, as a class or in `application.yaml`. The app's own settings (where Steward keeps its
+count, making its tables) are with [Create Steward](/steward/set-up/create-steward/).
 
 ### Each allowance
 
@@ -105,15 +106,4 @@ steward:
 Instead of `headers`, an API's own header names: `left-header`, `limit-header`, `used-header`, `cost-header`. The
 usage check and `usedUp` need code, so an allowance with them is a bean. A name declared both ways stops the app at
 start-up.
-
-### The app
-
-In a Spring Boot app's `application.yaml`:
-
-| Property | What it does | Default |
-|---|---|---|
-| `steward.store` | `database` or `memory` ([Storage](/steward/storage/)) | the database, if there is one |
-| `steward.create-tables` | `false`: your own migrations make its tables | `true` |
-| `steward.catch-up-on-start` | ask each API's `usage()` at start-up; `false` in tests | `true` |
-| `steward.pooled.user-from-principal` | run each web request as its signed-in user (pooled allowances) | `false` |
 {% endraw %}
