@@ -10,8 +10,7 @@ grand_parent: 'Steward'
 
 {% raw %}
 An allowance is how much you may use of one API, such as 1,000 calls a day, and Steward checks every call against it.
-Declare one for each API straight after [installing](/steward/install/): in `application.yaml`, as a Spring bean or as a plain
-Java class. All three have the same [options](/steward/set-up/allowances/#options), except two that only a class can have.
+Declare one for each API: in `application.yaml`, as a Spring bean or as a plain Java class. All three have the same [options](/steward/set-up/allowances/#options), except two that only a class can have.
 
 ### In application.yaml
 
