@@ -32,8 +32,6 @@ Not yet: Steward isn't on Maven Central. Once it is, this will be all you need:
    ```
 
 3. **Add** – it to your app, as above.
-
-Then [set it up](/steward/set-up/): next, declare an [allowance](/steward/set-up/allowances/) for each API.
 {% endraw %}
 
 <hr>
