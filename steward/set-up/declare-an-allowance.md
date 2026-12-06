@@ -1,7 +1,7 @@
 ---
 title: 'Declare an allowance'
 permalink: /steward/set-up/declare-an-allowance/
-nav_order: 1
+nav_order: 2
 parent: 'Set up'
 grand_parent: 'Steward'
 ---
