@@ -1,0 +1,39 @@
+---
+title: 'Priorities'
+permalink: /steward/using-steward/priorities/
+nav_order: 1
+parent: 'Using Steward'
+grand_parent: 'Steward'
+---
+
+# Priorities
+
+{% raw %}
+Run work at a priority, and when a limit runs low the less important work stops first: the live score someone is
+watching goes on, a backfill of last season's results waits.
+
+```java
+Steward.at(Priority.ESSENTIAL, () -> liveScore(matchId));    // GET /matches/{id}/live: may spend the 50 kept spare
+Steward.at(Priority.OPTIONAL, () -> loadLastSeason("PL"));   // GET /results pages: stops once 30% is left
+```
+
+Every call made inside `Steward.at(...)`, however deep in your code, is checked at that priority. Calls outside it
+are `NORMAL`.
+
+- **`ESSENTIAL`** – goes while anything's left, the reserve too. The live score of the match being watched.
+- **`NORMAL`** (default) – goes while more than the reserve is left. This week's fixtures.
+- **`OPTIONAL`** – goes while more than 30% is left. Last season's results, as a one-off backfill.
+
+With 1,000 a day, 50 kept spare and optional work stopping at 30%, each priority may spend down to its own line:
+
+```mermaid
+flowchart LR
+    A["1,000 left"] -->|optional work stops at 300| B["300 left"]
+    B -->|normal work stops at 50| C["50 left: the reserve"]
+    C -->|only essential work| D["0 left"]
+```
+
+At 0 Steward stops, even for essential work. It doesn't send calls and wait for the API to refuse them, because some
+APIs don't refuse past their free amount: they bill for it (Google Maps Platform, for one). The reserve and the 30%
+are set per allowance (`reserve()`, `optionalFloor()`: [Configuration](/steward/configuration/)).
+{% endraw %}

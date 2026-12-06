@@ -40,17 +40,17 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 
 ### Features
 
-- **[Priorities](/steward/using-steward/#priorities)** – less important work stops first when a limit runs low.
-- **[Usage tracking](/steward/using-steward/#usage-tracking)** – what's spent and left, in sync with the provider's own count.
-- **[Estimates](/steward/using-steward/#estimates)** – what work will cost before it runs, and whether it fits.
-- **[Ask first](/steward/using-steward/#ask-first)** – checks with the person, and offers a smaller job if the whole won't fit.
-- **[What work calls](/steward/using-steward/#what-work-calls)** – the calls behind a cost, which are due now, and in what order.
-- **[Usage level](/steward/using-steward/#usage-level)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
-- **[Pooled allowances](/steward/using-steward/#pooled-allowances)** – one key for everyone: who used what, a ceiling per person, and
+- **[Priorities](/steward/using-steward/priorities/)** – less important work stops first when a limit runs low.
+- **[Usage tracking](/steward/using-steward/usage-tracking/)** – what's spent and left, in sync with the provider's own count.
+- **[Estimates](/steward/using-steward/estimates/)** – what work will cost before it runs, and whether it fits.
+- **[Ask first](/steward/using-steward/ask-first/)** – checks with the person, and offers a smaller job if the whole won't fit.
+- **[What work calls](/steward/using-steward/what-work-calls/)** – the calls behind a cost, which are due now, and in what order.
+- **[Usage level](/steward/using-steward/usage-level/)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
+- **[Pooled allowances](/steward/using-steward/pooled-allowances/)** – one key for everyone: who used what, a ceiling per person, and
   started work keeping its credits.
-- **[Learnt costs](/steward/using-steward/#learnt-costs)** – estimates improve from real runs.
-- **[Spare capacity](/steward/using-steward/#spare-capacity)** – background work uses what would otherwise go unused.
-- **[Caching](/steward/using-steward/#caching)** – a cached answer uses none of the limit.
+- **[Learnt costs](/steward/using-steward/learnt-costs/)** – estimates improve from real runs.
+- **[Spare capacity](/steward/using-steward/spare-capacity/)** – background work uses what would otherwise go unused.
+- **[Caching](/steward/using-steward/caching/)** – a cached answer uses none of the limit.
 
 ### How it works
 
@@ -84,6 +84,48 @@ sequenceDiagram
         S-->>App: Steward.Refused: "1 call needed, 0 left until it resets"
     end
 ```
+
+The whole picture: what's in Steward around that call, and where each part shows up.
+
+```mermaid
+flowchart LR
+    subgraph App["Your app"]
+        Work["Your work<br/>actions and runs"]
+        Screens["Your screens<br/>costs, offers, usage"]
+    end
+    subgraph S["Steward"]
+        Guard["Guard<br/>every call checked and counted"]
+        Allow["Allowances<br/>limit, reserve, priorities, shares"]
+        Before["Before work<br/>estimates, offers, What Fits, breakdowns"]
+        After["After work<br/>learnt costs, history"]
+        Watch["Watching<br/>warnings, forecast, usage level"]
+    end
+    API["The API"]
+    Store[("Your database<br/>Steward's tables")]
+    Ops["Metrics and<br/>/actuator/steward"]
+    Work --> Guard --> API
+    API -- "the answer and its own count" --> Guard
+    Guard --> Allow
+    Work --> Before
+    Before --> Screens
+    Guard --> After
+    Allow --- Store
+    After --- Store
+    Allow --> Watch
+    After --> Watch
+    Watch --> Screens
+    Watch --> Ops
+```
+
+- **Guard** – every call through your HTTP client (or `@Spends`, or `spend`) is checked before it's sent and counted
+  from the answer ([Set up](/steward/set-up/)).
+- **Allowances** – what each API gives, what's kept spare, which work stops first, and in a pooled allowance each
+  person's share ([Priorities](/steward/using-steward/priorities/), [Pooled allowances](/steward/using-steward/pooled-allowances/)).
+- **Before work** – what it will cost, whether it fits, what to offer the person, and which calls it's made of
+  ([Estimates](/steward/using-steward/estimates/), [Ask first](/steward/using-steward/ask-first/), [What work calls](/steward/using-steward/what-work-calls/)).
+- **After work** – what runs really cost, and each period as it ended ([Learnt costs](/steward/using-steward/learnt-costs/)).
+- **Watching** – what doesn't add up, whether it'll last, and how heavy your settings are ([Warnings](/steward/warnings/),
+  [Usage level](/steward/using-steward/usage-level/)), for your screens, your metrics and Actuator ([Monitoring](/steward/monitoring/)).
 
 ### Example
 

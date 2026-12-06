@@ -12,6 +12,11 @@ import shutil
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECTS = os.path.dirname(HERE)
 
+# "## " parts too long for one page: each of their "### " parts becomes a page of its own beneath them in the sidebar
+SPLIT = {
+    'Steward': ['Using Steward'],
+}
+
 LIBRARIES = [
     # (folder beside this repo, name, GitHub repo, order in the sidebar)
     ('steward', 'Steward', 'clockworkcastle/steward', 2),
@@ -25,11 +30,13 @@ def slug(text):
     return re.sub(r'[^a-z0-9]+', '-', text).strip('-')
 
 
-def front(title, permalink, order, parent=None, has_children=False, own_links=False):
+def front(title, permalink, order, parent=None, has_children=False, own_links=False, grand_parent=None):
     q = lambda v: "'" + v.replace("'", "''") + "'"       # YAML, quotes and all
     lines = ['---', f'title: {q(title)}', f'permalink: {permalink}', f'nav_order: {order}']
     if parent:
         lines.append(f'parent: {q(parent)}')
+    if grand_parent:
+        lines.append(f'grand_parent: {q(grand_parent)}')
     if has_children:
         lines.append('has_children: true')
         if own_links:                                      # the README's own Start / Guide / Reference links list them
@@ -70,7 +77,23 @@ def build(folder, name, repo, order):
             title = m.group(1).strip() if m else f[:-3].replace('-', ' ').title()
             guides.append((title, f[:-3], text[m.end():] if m else text))
 
+    # a split part: its intro (before its first "### ") stays its page; each "### " becomes a page beneath it
+    children = {}                                      # slug of a split part -> [(title, slug, text)]
+    for i, (title, s, body) in enumerate(pages):
+        if title in SPLIT.get(name, []):
+            bits = re.split(r'(?m)^### ', body)
+            children[s] = []
+            for b in bits[1:]:
+                t, _, text = b.partition('\n')
+                children[s].append((t.strip(), slug(t.strip()), re.sub(r'(?m)^#### ', '### ', text)))
+            pages[i] = (title, s, bits[0])
+
     anchors = {s: f'/{key}/{s}/' for _, s, _ in pages}
+    for parent, kids in children.items():              # a split part's parts: their own pages
+        for t, k, text in kids:
+            anchors[k] = f'/{key}/{parent}/{k}/'
+            for h in re.findall(r'(?m)^#{3,4} (.+)$', text):
+                anchors.setdefault(slug(h), f'/{key}/{parent}/{k}/#{slug(h)}')
     for _, s, body in pages:                           # a part of a page: that page, at its heading
         for h in re.findall(r'(?m)^#{3,4} (.+)$', body):
             anchors.setdefault(slug(h), f'/{key}/{s}/#{slug(h)}')
@@ -103,14 +126,20 @@ def build(folder, name, repo, order):
         front(name, f'/{key}/', order, has_children=True, own_links='**Start:**' in intro) + head + raw(links(intro)))
     n = 1
     for title, s, body in pages:
+        kids = children.get(s, [])
         open(os.path.join(out, f'{s}.md'), 'w', encoding='utf-8').write(
-            front(title, f'/{key}/{s}/', n, parent=name) + f'# {title}\n\n' + raw(links(body)))
+            front(title, f'/{key}/{s}/', n, parent=name, has_children=bool(kids)) + f'# {title}\n\n' + raw(links(body)))
+        if kids:
+            os.makedirs(os.path.join(out, s), exist_ok=True)
+        for m, (t, k, text) in enumerate(kids, 1):
+            open(os.path.join(out, s, f'{k}.md'), 'w', encoding='utf-8').write(
+                front(t, f'/{key}/{s}/{k}/', m, parent=title, grand_parent=name) + f'# {t}\n\n' + raw(links(text)))
         n += 1
     for title, s, body in guides:
         open(os.path.join(out, f'{s}.md'), 'w', encoding='utf-8').write(
             front(title, f'/{key}/{s}/', n, parent=name) + f'# {title}\n\n' + raw(links(body)))
         n += 1
-    return len(pages) + len(guides)
+    return len(pages) + len(guides) + sum(len(k) for k in children.values())
 
 
 if __name__ == '__main__':
