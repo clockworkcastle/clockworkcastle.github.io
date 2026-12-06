@@ -75,7 +75,7 @@ no `application.yaml`, `@Spends`, 503 or Actuator endpoint ([Limitations](/stewa
 <div class="tabs-end"></div>
 
 `headers` is where the API's answers say what's left, so Steward's count matches the API's. Check which your API
-sends in [Usage Headers](/steward/set-up/allowances/usage-headers/). Declaring the same name both ways stops the app at start-up.
+sends in [Usage Headers](/steward/set-up/allowances/usage-headers/).
 
 ### Options
 
