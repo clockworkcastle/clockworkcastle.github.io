@@ -33,8 +33,8 @@ Three parts, in this order:
   the page about that thing (Storage).
 - **Every page with settings ends with a table,** in the same columns: in `application.yaml`, in a class (or in
   code, or without Spring), what it sets, its default. Its heading says what the rows are: **Options** (settings you
-  may change), **Arguments** (what you pass in code, required or not) or **Recommended Values** (the values to use
-  for a purpose, such as tests). A setting can appear on more than one page (Allowances lists them all; Priorities
+  may change) or **Arguments** (what you pass in code, required or not). No table that would only repeat the code
+  just above it. A setting can appear on more than one page (Allowances lists them all; Priorities
   lists its two).
 - **A part of a step that needs its own page** goes beneath it (Usage Headers beneath Allowances), and the step links
   to it where the reader first meets it.

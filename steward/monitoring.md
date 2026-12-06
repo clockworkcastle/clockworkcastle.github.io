@@ -33,12 +33,6 @@ management:
       exposure:
         include: steward
 ```
-
-### Recommended Values
-
-| In `application.yaml` | In a class | What it sets | Default |
-|---|---|---|---|
-| `management.endpoints.web.exposure.include: steward` | – | serves the Actuator endpoint | not served |
 {% endraw %}
 
 <hr>
