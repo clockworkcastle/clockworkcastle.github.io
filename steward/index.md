@@ -41,7 +41,7 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 ### Features
 
 - **[Priorities](/steward/usage/priorities/)** – less important work stops first when a limit runs low.
-- **[Resource usage tracking](/steward/usage/resource-usage-tracking/)** – what's spent and left, in sync with the provider's own count.
+- **[Allowance tracking](/steward/usage/allowance-tracking/)** – what's spent and left, in sync with the provider's own count.
 - **[Estimates](/steward/usage/estimates/)** – what work will cost before it runs, and whether it fits.
 - **[Ask first](/steward/usage/ask-first/)** – checks with the person, and offers a smaller job if the whole won't fit.
 - **[What work calls](/steward/usage/what-work-calls/)** – the calls behind a cost, which are due now, and in what order.
