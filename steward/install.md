@@ -27,10 +27,30 @@ Steward is one jar, and needs only Java 25. It isn't on Maven Central yet:
    </dependency>
    ```
 
-Then:
+### With Spring Boot
 
-- **Spring Boot 4** – you have a `Steward` bean, set up for you.
-- **Any other Java app** (plain Java, Dropwizard, Quarkus) – create it in a few lines: [Without Spring](/steward/set-up/without-spring/).
-  Steward's Spring dependencies are optional, so you get none of them.
-- **[Quartermaster](https://github.com/clockworkcastle/quartermaster)** – Steward is already included.
+Spring Boot 4 apps get a `Steward` bean, set up for you: go on to [Set up](/steward/set-up/).
+
+### Without Spring
+
+In plain Java, Dropwizard, Quarkus or any other Java app, Steward's Spring dependencies are optional, so you get none of
+them. Create the `Steward` yourself and keep it for the app's life:
+
+```java
+JdbcAllowanceStore saved = new JdbcAllowanceStore(dataSource);   // any DataSource, or new MemoryAllowanceStore()
+saved.createTable();                                              // its tables, if they aren't there
+Steward steward = new Steward(List.of(new ScoresAllowance()), saved);
+
+HttpClient scores = new AllowanceHttpClient(HttpClient.newHttpClient(), steward, "scores-api", 1);
+```
+
+Your allowance is the same class as in [Declare an allowance](/steward/set-up/declare-an-allowance/), without `@Component`, and
+everything in [Usage](/steward/usage/) works the same. Only Spring Boot apps get:
+
+- **Allowances in `application.yaml`**
+- **`@Spends`**
+- **The 503** for a refused call
+- **The Actuator endpoint**
+
+Metrics work with any Micrometer registry ([Metrics](/steward/monitoring/#metrics)).
 {% endraw %}
