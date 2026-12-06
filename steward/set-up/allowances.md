@@ -30,7 +30,7 @@ steward:
       limit: 1000                # a day: the fallback until the API says its own
       period: day                # starts again at midnight UTC
       reserve: 50                # only essential work may spend these
-      headers: x-ratelimit       # where its answers say what's left
+      headers: x-ratelimit       # where its responses say what's left
 ```
 
 ### As A Spring Bean
@@ -45,7 +45,7 @@ class ScoresAllowance implements Allowance {
     public long limit()      { return 1000; }                  // a day: the fallback until the API says its own
     public Period period()   { return Period.DAY; }            // starts again at midnight UTC
     public long reserve()    { return 50; }                    // only essential work may spend these
-    public Headers headers() { return Headers.X_RATELIMIT; }   // where its answers say what's left
+    public Headers headers() { return Headers.X_RATELIMIT; }   // where its responses say what's left
 }
 ```
 
@@ -61,7 +61,7 @@ class ScoresAllowance implements Allowance {
     public long limit()      { return 1000; }                  // a day: the fallback until the API says its own
     public Period period()   { return Period.DAY; }            // starts again at midnight UTC
     public long reserve()    { return 50; }                    // only essential work may spend these
-    public Headers headers() { return Headers.X_RATELIMIT; }   // where its answers say what's left
+    public Headers headers() { return Headers.X_RATELIMIT; }   // where its responses say what's left
 }
 
 JdbcAllowanceStore store = new JdbcAllowanceStore(dataSource);   // where the count is kept (Storage), or
@@ -74,7 +74,7 @@ no `application.yaml`, `@Spends`, 503 or Actuator endpoint ([Limitations](/stewa
 
 <div class="tabs-end"></div>
 
-`headers` is where the API's answers say what's left, so Steward's count matches the API's. Check which your API
+`headers` is where the API's responses say what's left, so Steward's count matches the API's. Check which your API
 sends in [Usage Headers](/steward/set-up/allowances/usage-headers/).
 
 ### Options
@@ -88,9 +88,9 @@ Only the name, `limit` and `period` are required.
 | `limit`, `period` | `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | required |
 | `reserve` | `reserve()` | kept spare: only essential work may spend it | 0 |
 | `optional-floor` | `optionalFloor()` | optional work stops below this share of the limit | 0.3 (30%) |
-| `headers` | `headers()` | where its answers say what's left: `x-ratelimit`, `ietf`, `ietf-structured` ([Usage Headers](/steward/set-up/allowances/usage-headers/)) | none: Steward counts |
+| `headers` | `headers()` | where its responses say what's left: `x-ratelimit`, `ietf`, `ietf-structured` ([Usage Headers](/steward/set-up/allowances/usage-headers/)) | none: Steward counts |
 | `left-header`, `limit-header`, `used-header`, `cost-header` | `Headers.left(...)` | the API's own header names ([Usage Headers](/steward/set-up/allowances/usage-headers/#its-own-header-names)) | none |
-| `charges` | `charges()` | which answers cost, when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` ([Which Answers Cost](/steward/how-calls-are-counted/which-answers-cost/)) | `always` |
+| `charges` | `charges()` | which responses cost, when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` ([Which Responses Cost](/steward/how-calls-are-counted/which-responses-cost/)) | `always` |
 | `pace` | `pace()` | a speed limit too, e.g. `10/minute` ([Rate Limits](/steward/rate-limits/)) | none |
 | `recheck-after` | `recheckAfter()` | how old the API's number may get before the usage check is asked again | 15 minutes |
 | `ask-above` | `askAbove()` | ask the person before work costing more than this share of what's left ([Ask First](/steward/usage/ask-first/)) | 0.1 (10%) |
@@ -98,7 +98,7 @@ Only the name, `limit` and `period` are required.
 | `per-user-limit`, `per-user-period` | `perUser()` | pooled: each person's ceiling and how often it starts again, e.g. 50 a day | none |
 | – | `usage()` | how to ask the API's own count ([Where "Left" Comes From](/steward/how-calls-are-counted/where-left-comes-from/)) | none |
 | – | `usageCost()` | what one usage check costs, counted each time | 0 |
-| – | `usedUp(status, retryAfter)` | which answers mean the API refused a call as used up ([When The API Refuses A Call](/steward/how-calls-are-counted/when-the-api-refuses-a-call/)) | a 429 with `Retry-After` over a minute |
+| – | `usedUp(status, retryAfter)` | which responses mean the API refused a call as used up ([When The API Refuses A Call](/steward/how-calls-are-counted/when-the-api-refuses-a-call/)) | a 429 with `Retry-After` over a minute |
 {% endraw %}
 
 <hr>

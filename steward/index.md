@@ -50,7 +50,7 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
   started work keeping its credits.
 - **[Learnt Costs](/steward/usage/learnt-costs/)** – estimates improve from real runs.
 - **[Spare Capacity](/steward/usage/spare-capacity/)** – background work uses what would otherwise go unused.
-- **[Caching](/steward/usage/caching/)** – a cached answer uses none of the limit.
+- **[Caching](/steward/usage/caching/)** – a cached response uses none of the limit.
 
 ### How It Works
 
@@ -60,7 +60,7 @@ On every call:
    old, and refuses the call, saying why, if not.
 2. **Wait** – for a free slot, if the resource also has a speed limit.
 3. **Send** – the request, untouched.
-4. **Count** – from the answer: the resource's own count, or the declared cost. A refused call isn't counted, and
+4. **Count** – from the response: the resource's own count, or the declared cost. A refused call isn't counted, and
    anything that doesn't add up becomes a warning.
 
 When a limit runs low, less important work stops first: optional work at 30% left (configurable), then normal work at
@@ -77,9 +77,9 @@ sequenceDiagram
     S->>S: enough left at this priority?
     alt yes
         S->>API: the request
-        API-->>S: the answer + X-RateLimit-Remaining: 587
+        API-->>S: the response + X-RateLimit-Remaining: 587
         S->>S: keep 587 (the API's own count)
-        S-->>App: the answer
+        S-->>App: the response
     else no
         S-->>App: Steward.Refused: "1 call needed, 0 left until it resets"
     end
@@ -104,7 +104,7 @@ flowchart LR
     Store[("Your database<br/>Steward's tables")]
     Ops["Metrics and<br/>/actuator/steward"]
     Work --> Guard --> API
-    API -- "the answer and its own count" --> Guard
+    API -- "the response and its own count" --> Guard
     Guard --> Allow
     Work --> Before
     Before --> Screens
@@ -117,8 +117,8 @@ flowchart LR
     Watch --> Ops
 ```
 
-- **Guard** – every call through your HTTP client (or `@Spends`, or `spend`) is checked before it's sent and counted
-  from the answer ([Set Up](/steward/set-up/)).
+- **Guard** – every call through a connected client (`RestClient`, `HttpClient`, `spend` or `@Spends`) is checked
+  before it's sent and counted from the response ([Clients](/steward/set-up/clients/)).
 - **Allowances** – what each API gives, what's kept spare, which work stops first, and in a pooled allowance each
   person's share ([Priorities](/steward/usage/priorities/), [Pooled Allowances](/steward/usage/pooled-allowances/)).
 - **Before work** – what it will cost, whether it fits, what to offer the person, and which calls it's made of
@@ -132,7 +132,7 @@ flowchart LR
 Every example in these docs is one football app calling an external API: a made-up **Football Scores API**, free for
 1,000 calls a day.
 
-- **Its answers** carry `X-RateLimit-*` headers saying what's left.
+- **Its responses** carry `X-RateLimit-*` headers saying what's left.
 - **Football is only there for concrete numbers.** Swap in your own API (weather, maps, an AI model) and everything
   works the same.
 

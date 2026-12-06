@@ -9,7 +9,7 @@ grand_parent: 'Steward'
 # A Jump In The Count
 
 {% raw %}
-When the API's count falls well beyond what Steward counted since its last answer (more than 10, or 5% of the
+When the API's count falls well beyond what Steward counted since its last response (more than 10, or 5% of the
 limit), Steward warns and logs it:
 
 ```

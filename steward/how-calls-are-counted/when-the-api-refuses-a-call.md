@@ -16,7 +16,7 @@ doesn't count the refused call, and puts its count right straight away:
 2. **Else from the usage check** – if there is one.
 3. **Else by sending nothing** – until the refusal's `Retry-After`, or the reset.
 
-Which answers mean "used up" is the allowance's to say. By default it's a `429` whose `Retry-After` is more than a
+Which responses mean "used up" is the allowance's to say. By default it's a `429` whose `Retry-After` is more than a
 minute away (a shorter one is a [rate limit](/steward/rate-limits/)'s). An API that says it differently names it:
 
 ```java

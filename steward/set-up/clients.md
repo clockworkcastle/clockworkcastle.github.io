@@ -38,7 +38,7 @@ scores.send(request, BodyHandlers.ofString());                            // che
 ### Any Other Client
 
 A vendor's SDK, `WebClient`, Jersey, OkHttp, or something that isn't an API at all (a database, an AI model): wrap
-each call in `spend`. The cost can come from the answer, such as the rows read:
+each call in `spend`. The cost can come from the response, such as the rows read:
 
 ```java
 Fixtures f = steward.spend("scores-api", 1, () -> sdk.fixtures("PL"));    // checked, run, counted

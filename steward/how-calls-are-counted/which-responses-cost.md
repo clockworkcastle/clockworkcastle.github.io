@@ -1,27 +1,27 @@
 ---
-title: 'Which Answers Cost'
-permalink: /steward/how-calls-are-counted/which-answers-cost/
+title: 'Which Responses Cost'
+permalink: /steward/how-calls-are-counted/which-responses-cost/
 nav_order: 2
 parent: 'How Calls Are Counted'
 grand_parent: 'Steward'
 ---
 
-# Which Answers Cost
+# Which Responses Cost
 
 {% raw %}
-If the API says what a call cost (in its headers), Steward uses that. If not, every answer counts as the declared
-cost, unless you say which answers are free:
+If the API says what a call cost (in its headers), Steward uses that. If not, every response counts as the declared
+cost, unless you say which responses are free:
 
 ```java
 public Charges charges() { return Charges.NOT_FOR_EMPTY; }
 ```
 
-- **`ALWAYS`** (default) – every answer costs.
+- **`ALWAYS`** (default) – every response costs.
 - **`NOT_FOR_ERRORS`** – errors (4xx, 5xx) are free.
-- **`NOT_FOR_EMPTY`** – empty answers (204, or no body) are free.
-- **`ONLY_WITH_DATA`** – errors and empty answers are free.
+- **`NOT_FOR_EMPTY`** – empty responses (204, or no body) are free.
+- **`ONLY_WITH_DATA`** – errors and empty responses are free.
 
-When only your app can tell, count from the answer:
+When only your app can tell, count from the response:
 
 ```java
 steward.spend("scores-api", 1, () -> client.results(team), r -> r.isEmpty() ? 0 : 1);

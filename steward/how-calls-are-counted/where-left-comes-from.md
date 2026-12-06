@@ -11,9 +11,9 @@ grand_parent: 'Steward'
 {% raw %}
 Steward takes what's left from the best source it has:
 
-- **[Usage Headers](/steward/set-up/allowances/usage-headers/)** (the example sends them) – every answer says what's left, and Steward keeps that number, whatever
+- **[Usage Headers](/steward/set-up/allowances/usage-headers/)** (the example sends them) – every response says what's left, and Steward keeps that number, whatever
   the API charged for the call. After each call, Steward's count is the API's.
-- **No headers** – Steward counts each call itself, from the declared cost and `charges()` (below). That's a guess at
+- **No headers** – Steward counts each call itself, from the declared cost and `charges()` ([Which Responses Cost](/steward/how-calls-are-counted/which-responses-cost/)). That's a guess at
   how the API counts, and it can drift ([When The Count Can Drift](/steward/how-calls-are-counted/when-the-count-can-drift/)).
 - **The usage check** (`usage()`, the example's `GET /usage`) – puts it right.
 
@@ -34,7 +34,7 @@ Steward asks the usage check:
 - **Before a decision** (a call, an estimate, how many more fit, spare capacity, a plan) – once the API's own number
   is older than `recheckAfter()`: 15 minutes by default.
 
-It never asks for a plain read (`now`, `all`, `available`), or while answers keep bringing the API's number. If the
+It never asks for a plain read (`now`, `all`, `available`), or while responses keep bringing the API's number. If the
 API bills past its free amount rather than refusing, make `recheckAfter()` a minute or two, as long as its usage check
 is free.
 
@@ -45,5 +45,5 @@ check. Buy a bigger plan, and Steward follows the API.
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/how-calls-are-counted/">&larr; How Calls Are Counted</a>
-<a href="/steward/how-calls-are-counted/which-answers-cost/">Which Answers Cost &rarr;</a>
+<a href="/steward/how-calls-are-counted/which-responses-cost/">Which Responses Cost &rarr;</a>
 </nav>

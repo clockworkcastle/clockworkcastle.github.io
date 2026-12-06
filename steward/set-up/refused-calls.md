@@ -16,7 +16,7 @@ sent. Its message says why, and `retryAfter()` says when it could go (the reset,
 1 call needed, 0 left (50 kept spare) until it resets
 ```
 
-- **In a web request** – nothing to write. Steward answers `503 Service Unavailable`, with the reason as a Problem
+- **In a web request** – nothing to write. Steward responds with `503 Service Unavailable`, with the reason as a Problem
   Detail (RFC 9457) and a `Retry-After`, so the page can show it. A handler of your own for `Steward.Refused` (or
   `IllegalStateException`) wins.
 - **In a background job** – catch it, and log it or try again after `retryAfter()`.

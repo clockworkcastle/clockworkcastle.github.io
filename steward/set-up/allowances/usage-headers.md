@@ -9,7 +9,7 @@ grand_parent: 'Set Up'
 # Usage Headers
 
 {% raw %}
-Many APIs say in every answer how much is left, in its HTTP headers. Steward reads them, so its count matches the
+Many APIs say in every response how much is left, in its HTTP headers. Steward reads them, so its count matches the
 API's. Without them, Steward counts each call itself, which can drift from the API's count
 ([Where "Left" Comes From](/steward/how-calls-are-counted/where-left-comes-from/)).
 
@@ -75,7 +75,7 @@ Fixtures f = scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtur
 steward.said("scores-api", f.rateLimit().remaining(), f.rateLimit().limit(), f.rateLimit().resetsAt());
 ```
 
-An API that says nothing in its answers can still have a usage endpoint ([`usage()`](/steward/set-up/allowances/#options)), or
+An API that says nothing in its responses can still have a usage endpoint ([`usage()`](/steward/set-up/allowances/#options)), or
 Steward counts the calls itself.
 {% endraw %}
 

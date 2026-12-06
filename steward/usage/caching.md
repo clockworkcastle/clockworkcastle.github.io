@@ -9,13 +9,13 @@ grand_parent: 'Steward'
 # Caching
 
 {% raw %}
-The cheapest call is the one you don't make. Your cache sits in front of Steward: a call it answers never reaches
+The cheapest call is the one you don't make. Your cache sits in front of Steward: a call it serves never reaches
 Steward or the API, so it costs nothing.
 
 ```mermaid
 flowchart LR
     A[Your code] --> C{"In your cache?"}
-    C -->|yes| R[The saved answer: no call]
+    C -->|yes| R[The saved response: no call]
     C -->|no| S{"Steward: enough left?"}
     S -->|yes| API[The API: counted] --> K[Saved in the cache]
     S -->|no| X[Refused, with the reason]
@@ -29,7 +29,7 @@ Where to keep what you fetch is your app's choice; Steward works with any of the
 | `@Cacheable` with Redis ([Spring Boot's caching docs](https://docs.spring.io/spring-boot/reference/io/caching.html)) | Yes | the same, shared by several copies of the app |
 | Your own database tables | Yes | past seasons' results: they never change |
 
-With `@Cacheable` (and `@EnableCaching` once), a repeated call with the same arguments gets the saved answer:
+With `@Cacheable` (and `@EnableCaching` once), a repeated call with the same arguments gets the saved response:
 
 ```java
 @Cacheable("fixtures")

@@ -15,7 +15,8 @@ Where Steward keeps its count of what's been spent:
 - **[In Memory](/steward/storage/in-memory/)** – nothing to set up, but a restart forgets.
 - **[Somewhere Else](/steward/storage/somewhere-else/)** – Redis, a file, another service.
 
-In a Spring Boot app, pick with `steward.store` (`database` or `memory`). Without Spring, pass the store to `new Steward(...)`.
+In a Spring Boot app, pick with `steward.store` (`database` or `memory`). Without Spring, pass the store to `new Steward(...)`
+([As A Plain Java Class](/steward/set-up/allowances/#as-a-plain-java-class)).
 {% endraw %}
 
 <hr>
