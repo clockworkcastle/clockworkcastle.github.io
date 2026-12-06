@@ -1,7 +1,7 @@
 ---
 title: 'Without Spring'
 permalink: /steward/set-up/without-spring/
-nav_order: 7
+nav_order: 8
 parent: 'Set up'
 grand_parent: 'Steward'
 ---

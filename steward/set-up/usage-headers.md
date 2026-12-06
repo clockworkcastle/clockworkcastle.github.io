@@ -1,0 +1,70 @@
+---
+title: 'Usage headers'
+permalink: /steward/set-up/usage-headers/
+nav_order: 2
+parent: 'Set up'
+grand_parent: 'Steward'
+---
+
+# Usage headers
+
+{% raw %}
+Many APIs say in every answer how much is left, in its HTTP headers. Steward reads them, so its count matches the
+API's. Without them, Steward counts each call itself, which can drift from the API's count
+([Where "left" comes from](/steward/how-calls-are-counted/where-left-comes-from/)).
+
+### Which headers
+
+Check your API's documentation for which it sends, and set `headers` on its [allowance](/steward/set-up/allowances/):
+
+| In `application.yaml` | In a class | What the API sends |
+|---|---|---|
+| `x-ratelimit` | `Headers.X_RATELIMIT` | `X-RateLimit-Remaining`, `-Limit`, `-Reset`: a convention many APIs follow (GitHub's, for one), not a formal standard |
+| `ietf-structured` | `Headers.IETF_STRUCTURED` | `RateLimit: "default";r=15;t=23`: the IETF's draft standard in its current form |
+| `ietf` | `Headers.IETF` | `RateLimit-Remaining`, `-Limit`, `-Reset`: the draft's earlier form |
+| `none` (default) | `Headers.NONE` | nothing: Steward counts each call itself |
+
+Name the headers for the **day's or month's** allowance, not a per-minute limit's ([Rate limits](/steward/rate-limits/)).
+
+### Its own header names
+
+An API with its own names: name each one it sends. Every part is optional:
+
+```yaml
+steward:
+  allowances:
+    scores-api:
+      left-header: x-calls-left    # what's left
+      limit-header: x-calls-limit  # the limit
+      used-header: x-calls-used    # or what's used: limit = left + used
+      cost-header: x-call-cost     # what this one call cost
+```
+
+Or in a class, which can also read when it starts again:
+
+```java
+public Headers headers() {
+    return Headers.left("x-calls-left")                                   // what's left
+            .withLimit("x-calls-limit")                                   // the limit
+            .withUsed("x-calls-used")                                     // or what's used: limit = left + used
+            .withReset("x-calls-reset", Headers.Reset.EPOCH_SECONDS)      // when it starts again
+            .withCost("x-call-cost");                                     // what this one call cost
+}
+```
+
+`Headers.Reset` is `EPOCH_SECONDS`, `SECONDS_FROM_NOW` or `ISO_8601`. An API that reports what's left and used, but
+not the limit (The Odds API), names both: the limit is the two added up.
+
+### Not in a header
+
+Some APIs say what's left in the answer's body instead. The interceptor can't see the body, so pass the numbers on
+yourself; Steward treats them exactly like headers:
+
+```java
+Fixtures f = scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtures.class);
+steward.said("scores-api", f.rateLimit().remaining(), f.rateLimit().limit(), f.rateLimit().resetsAt());
+```
+
+An API that says nothing in its answers can still have a usage endpoint ([`usage()`](/steward/set-up/allowances/#as-a-class)), or
+Steward counts the calls itself.
+{% endraw %}

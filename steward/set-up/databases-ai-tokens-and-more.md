@@ -1,7 +1,7 @@
 ---
 title: 'Databases, AI tokens and more'
 permalink: /steward/set-up/databases-ai-tokens-and-more/
-nav_order: 6
+nav_order: 7
 parent: 'Set up'
 grand_parent: 'Steward'
 ---
