@@ -18,8 +18,6 @@ Spring Boot, the jar already gives you a `Steward` bean: ask for it in any const
 2. **[Usage headers](/steward/set-up/usage-headers/)** – read what's left from the API's answers.
 3. **[Clients](/steward/set-up/clients/)** – connect whatever makes the calls, once.
 4. **[Refused calls](/steward/set-up/refused-calls/)** – what happens when there isn't enough left.
-
-Not using Spring? Declare your allowance [as a plain Java class](/steward/set-up/allowances/#as-a-plain-java-class); the rest is the same.
 {% endraw %}
 
 <hr>
