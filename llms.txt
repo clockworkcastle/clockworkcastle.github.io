@@ -1,7 +1,7 @@
 # Clockwork Castle
 
 > A household of small, focused Java libraries and tools, each named after a role in a castle's household. Steward
-> manages the usage of strictly limited resources (API calls, database reads, AI tokens, billed services);
+> manages the usage of strictly limited APIs (free tiers, billed APIs);
 > Quartermaster equips local Spring Boot apps; Sommelier finds what goes with what in your data.
 
 All three are open source (MIT) on GitHub at https://github.com/clockworkcastle. These docs are built from each
@@ -9,9 +9,8 @@ project's README.
 
 ## Steward
 
-Use Steward when a Java app spends something limited and must decide which work gets it: a free API tier (1,000
-requests a day, say), a free database plan's reads, an AI token allowance, or a billed API to stop before it costs
-money. Not a rate limiter (use Bucket4j for calls per second) and not a gateway (use Spring Cloud Gateway to protect
+Use Steward when a Java app calls a limited API and must decide which work gets the calls: a free API tier (1,000
+requests a day, say), or a billed API to stop before it costs money. Not a rate limiter (use Bucket4j for calls per second) and not a gateway (use Spring Cloud Gateway to protect
 your own API). Java 25; sets itself up in Spring Boot 4, and works in any Java app (no Spring needed).
 
 Key ideas and calls:

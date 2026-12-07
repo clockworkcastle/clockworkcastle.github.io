@@ -12,9 +12,7 @@ grand_parent: 'Steward'
 Where Steward falls short, and what to do about it:
 
 - **Reactive and streaming calls** – `spend` counts when a call returns, so a reactive `WebClient` (whose `Mono`
-  returns before anything is sent) needs `.block()` inside `spend`, and a streamed AI response's tokens arrive only
-  in its last chunk: pass them on yourself with `steward.said(...)`, or don't stream. There's no reactive
-  interceptor yet.
+  returns before anything is sent) needs `.block()` inside `spend`. There's no reactive interceptor yet.
 - **Used up, then upgraded** – if the free allowance runs out and you then buy a bigger plan, Steward has 0 remaining and
   sends nothing, so no response comes back with the new numbers. It catches up when the period resets, or sooner if the
   API has a usage check (asked again once its number is 15 minutes old).

@@ -23,12 +23,10 @@ has_toc: false
 
 #### What It Is
 
-Steward is a lightweight Java library for managing the usage of strictly limited resources. Use it to:
+Steward is a lightweight Java library for managing the usage of strictly limited APIs. Use it to:
 
 - Stay within a free API tier, often restricted to a small number of requests a day or a month.
-- Keep a free database plan within its limit on reads and writes.
-- Cap AI token usage at a monthly allowance, or a budget you set.
-- Stop a billed service before you start paying, or before it gets too expensive.
+- Stop a billed API before you start paying, or before it gets too expensive.
 
 #### What It Isn't
 
@@ -61,8 +59,8 @@ An allowance is one of two modes, set with its `mode` option; everything else wo
   that nobody else uses.
 - **[Pooled](/steward/usage/pooled-allowances/)** – one key shared by many people, each person's share counted and capped.
 
-An app can mix them, one per allowance: a paid API's key shared by everyone (pooled), beside a free database plan's
-reads that only the app itself spends (individual).
+An app can mix them, one per allowance: a paid API's key shared by everyone (pooled), beside a free API's key that
+only the app itself spends (individual).
 
 ### How It Works
 
@@ -145,7 +143,7 @@ Every example in these docs is one football app calling an external API: a made-
 1,000 calls a day.
 
 - **Its responses** carry `X-RateLimit-*` headers saying what's remaining.
-- **Football is only there for concrete numbers.** Swap in your own API (weather, maps, an AI model) and everything
+- **Football is only there for concrete numbers.** Swap in your own API (weather, maps, prices) and everything
   works the same.
 
 | Endpoint | Gives | Costs |

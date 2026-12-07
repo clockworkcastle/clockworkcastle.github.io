@@ -11,7 +11,7 @@ has_toc: false
 # Allowances
 
 {% raw %}
-An allowance is how much you may use of one API (or anything with a limit: database reads, AI tokens), such as 1,000
+An allowance is how much you may use of one API, such as 1,000
 calls a day, and Steward checks every call against it. Declare one for each: in `application.yaml`, as a Spring bean
 or as a plain Java class. All three have the same [options](/steward/set-up/allowances/#options). Only a usage check that needs something
 from outside your configuration, such as a key kept in your app's database, needs a class.
@@ -69,7 +69,7 @@ store.createTable();                                              //   new Memor
 Steward steward = new Steward(List.of(new ScoresAllowance()), store);
 ```
 
-The other steps work the same, with [Java's own `HttpClient`](#javas-httpclient). Without Spring there's
+The other steps work the same, with [Java's own `HttpClient`](/steward/set-up/clients/#javas-httpclient). Without Spring there's
 no `application.yaml`, `@Spends`, 503 or Actuator endpoint: one of Steward's [limitations](/steward/reference/limitations/).
 
 <div class="tabs-end"></div>
@@ -84,7 +84,7 @@ sends in [Usage Headers](/steward/set-up/allowances/usage-headers/).
 | `ask-above` | `askAbove()` | [check with the person](/steward/usage/confirmation/) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges` | `charges()` | [which responses cost](/steward/how-calls-are-counted/which-responses-cost/), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
 | `headers` | `headers()` | the [usage headers](/steward/set-up/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
-| `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits", "tokens", "reads" | no | the name; "calls" |
+| `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits" | no | the name; "calls" |
 | `remaining-header`, `limit-header`, `used-header`, `cost-header` | `Headers.remaining(...)` | the API's [own header names](/steward/set-up/allowances/usage-headers/#its-own-header-names) | no | none |
 | `limit`, `period` | `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | yes | – |
 | `mode` | `mode()` | [`individual`](/steward/#modes) (one person's or app's key) or [`pooled`](/steward/usage/pooled-allowances/) (one key for everyone) | no | `individual` |
