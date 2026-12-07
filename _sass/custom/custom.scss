@@ -16,3 +16,9 @@
   color: $body-heading-color; font-weight: 500; }
 .tabs-panel { padding-top: .75rem; }
 .tabs-heading { display: none; }
+
+// The temporary review tick (assets/js/review.js): only shown after ?review.
+.review-box { display: inline-flex; align-items: center; gap: .35rem; margin: -.5rem 0 1rem; padding: .2rem .6rem;
+  border: 1px solid $border-color; border-radius: 6px; font-size: .85rem; cursor: pointer; }
+.review-count { opacity: .7; }
+.review-mark { color: #2da44e; font-weight: 600; }
