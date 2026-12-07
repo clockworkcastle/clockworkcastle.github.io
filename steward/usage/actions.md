@@ -23,6 +23,10 @@ static final Action LIVE_MATCH  = Action.of("scores-api", "live match", Cost.eac
 You choose the unit: a competition, a page, a refresh. Without `.stepByStep()`, an action is all-or-nothing: refused
 before it starts unless its most fits.
 
+An action is a constant: declare it once, then pass it, with how many units this time, wherever that work comes up:
+[Estimates](/steward/usage/estimates/), [Ask First](/steward/usage/ask-first/), [Runs](/steward/usage/runs/) (which teach [Learnt Costs](/steward/usage/learnt-costs/)),
+[Usage Level](/steward/usage/usage-level/) and [What Work Calls](/steward/usage/what-work-calls/). The calls inside are counted either way.
+
 ### Arguments
 
 | In code | What it sets | Required | Default |
