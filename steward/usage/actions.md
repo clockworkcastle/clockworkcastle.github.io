@@ -29,11 +29,13 @@ An action is a constant: declare it once, then pass it, with how many units this
 
 ### Arguments
 
-| In code | What it sets | Required | Default |
+In the order `Action.of(...)` takes them:
+
+| # | Argument | What it sets | Required |
 |---|---|---|---|
-| `cost` | what it costs: `Cost.fixed(2)` (2 calls), `Cost.each(1)` (1 per unit), `Cost.each(1).plus(2)` (2 plus 1 per unit) | yes | – |
-| `name` | its name, shown in estimates, offers and breakdowns (such as `"live match"`) | yes | – |
-| `resource` | which allowance it spends (such as `"scores-api"`) | yes | – |
+| 1 | `resource` | which allowance it spends (such as `"scores-api"`) | yes |
+| 2 | `name` | its name, shown in estimates, offers and breakdowns (such as `"live match"`) | yes |
+| 3 | `cost` | what it costs: `Cost.fixed(2)` (2 calls), `Cost.each(1)` (1 per unit), `Cost.each(1).plus(2)` (2 plus 1 per unit) | yes |
 
 ### Options
 

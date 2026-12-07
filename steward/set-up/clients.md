@@ -125,13 +125,23 @@ Each needs an [allowance](/steward/set-up/allowances/) of its own: `football-db`
 
 ### Arguments
 
-What the client and `spend` take.
+In the order each call takes them:
 
-| In code | What it sets | Required | Default |
-|---|---|---|---|
-| `cost` | what each call costs, until the API says (such as `1`) | yes | – |
-| `resource` | which allowance the calls spend (such as `"scores-api"`) | yes | – |
-| `spend(resource, most, call, cost)` | the cost worked out from the response (such as `List::size`, the tokens used) | no | the given cost |
+| Call | 1st | 2nd | 3rd | 4th |
+|---|---|---|---|---|
+| `new AllowanceInterceptor(...)` | `steward` | `resource` | `cost` | |
+| `new AllowanceHttpClient(...)` | `client` | `steward` | `resource` | `cost` |
+| `steward.spend(...)` | `resource` | `cost` | `call` | |
+| `steward.spend(...)`, the cost from the response | `resource` | `most` | `call` | `cost` |
+
+| Argument | What it is | Required |
+|---|---|---|
+| `steward` | the `Steward` (in Spring Boot, the bean) | yes |
+| `client` | the `HttpClient` it wraps | yes |
+| `resource` | which allowance the calls spend (such as `"scores-api"`) | yes |
+| `cost` | what each call costs, until the API says (such as `1`); after `most`, a function working it out from the response (such as `List::size`, or the tokens used) | yes |
+| `most` | the most it may cost, checked before it runs (such as `100`) | yes |
+| `call` | the work itself, such as `() -> sdk.fixtures("PL")` | yes |
 
 ### Annotations
 
