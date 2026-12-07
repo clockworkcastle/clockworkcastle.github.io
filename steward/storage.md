@@ -22,8 +22,8 @@ Pick one with `steward.store` in `application.yaml`, or, [without Spring](/stewa
 
 | In `application.yaml` | Without Spring | What it sets | Required | Default |
 |---|---|---|---|---|
-| `steward.store` | `new JdbcAllowanceStore(dataSource)`, `new MemoryAllowanceStore()` | where the count is kept: `database` or `memory` | no | the database, if there is one |
 | `steward.create-tables` | `store.createTable()` | Steward makes its own tables; `false` if your migrations do | no | `true` |
+| `steward.store` | `new JdbcAllowanceStore(dataSource)`, `new MemoryAllowanceStore()` | where the count is kept: `database` or `memory` | no | the database, if there is one |
 {% endraw %}
 
 <hr>

@@ -81,22 +81,22 @@ sends in [Usage Headers](/steward/set-up/allowances/usage-headers/).
 
 | In `application.yaml` | In a class (bean or plain) | What it sets | Required | Default |
 |---|---|---|---|---|
-| `steward.allowances.<name>` | `resource()` | its name, used everywhere else | yes | – |
-| `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits", "tokens", "reads" | no | the name; "calls" |
-| `limit`, `period` | `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | yes | – |
-| `reserve` | `reserve()` | kept spare: only essential work may spend it | no | 0 |
-| `optional-floor` | `optionalFloor()` | optional work stops below this share of the limit | no | 0.3 (30%) |
-| `headers` | `headers()` | where its responses say what's left: `x-ratelimit`, `ietf`, `ietf-structured` ([Usage Headers](/steward/set-up/allowances/usage-headers/)) | no | none: Steward counts |
-| `left-header`, `limit-header`, `used-header`, `cost-header` | `Headers.left(...)` | the API's own header names ([Usage Headers](/steward/set-up/allowances/usage-headers/#its-own-header-names)) | no | none |
+| `ask-above` | `askAbove()` | ask the person before work costing more than this share of what's left ([Ask First](/steward/usage/ask-first/)) | no | 0.1 (10%) |
 | `charges` | `charges()` | which responses cost, when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` ([Which Responses Cost](/steward/how-calls-are-counted/which-responses-cost/)) | no | `always` |
+| `headers` | `headers()` | where its responses say what's left: `x-ratelimit`, `ietf`, `ietf-structured` ([Usage Headers](/steward/set-up/allowances/usage-headers/)) | no | none: Steward counts |
+| `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits", "tokens", "reads" | no | the name; "calls" |
+| `left-header`, `limit-header`, `used-header`, `cost-header` | `Headers.left(...)` | the API's own header names ([Usage Headers](/steward/set-up/allowances/usage-headers/#its-own-header-names)) | no | none |
+| `limit`, `period` | `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | yes | – |
+| `mode` | `mode()` | `individual` (one person's or app's key) or `pooled` (one key for everyone: [Pooled Allowances](/steward/usage/pooled-allowances/)) | no | `individual` |
+| `optional-floor` | `optionalFloor()` | optional work stops below this share of the limit | no | 0.3 (30%) |
 | `pace` | `pace()` | a speed limit too, e.g. `10/minute` ([Rate Limits](/steward/rate-limits/)) | no | none |
 | `pace-wait` | `pace().waitingAtMost(...)` | the longest a call waits for a free slot | no | a minute |
-| `recheck-after` | `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
-| `ask-above` | `askAbove()` | ask the person before work costing more than this share of what's left ([Ask First](/steward/usage/ask-first/)) | no | 0.1 (10%) |
-| `mode` | `mode()` | `individual` (one person's or app's key) or `pooled` (one key for everyone: [Pooled Allowances](/steward/usage/pooled-allowances/)) | no | `individual` |
 | `per-user-limit`, `per-user-period` | `perUser()` | pooled: each person's ceiling and how often it starts again, e.g. 50 a day | no | none |
-| `usage-url` | `usage()` | the API's usage endpoint, asked for its own count ([Where "Left" Comes From](/steward/how-calls-are-counted/where-left-comes-from/)); a class when it needs a key from outside configuration | no | none |
+| `recheck-after` | `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
+| `reserve` | `reserve()` | kept spare: only essential work may spend it | no | 0 |
+| `steward.allowances.<name>` | `resource()` | its name, used everywhere else | yes | – |
 | `usage-cost` | `usageCost()` | what one usage check costs, counted each time | no | 0 |
+| `usage-url` | `usage()` | the API's usage endpoint, asked for its own count ([Where "Left" Comes From](/steward/how-calls-are-counted/where-left-comes-from/)); a class when it needs a key from outside configuration | no | none |
 | `used-up-status`, `used-up-retry-after` | `usedUp(status, retryAfter)` | which responses mean the API refused a call as used up ([When The API Refuses A Call](/steward/how-calls-are-counted/when-the-api-refuses-a-call/)) | no | 429, over 60s |
 {% endraw %}
 

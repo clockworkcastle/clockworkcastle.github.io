@@ -35,7 +35,7 @@ Three parts, in this order:
   code, or without Spring), what it sets, required (yes or no), its default (– when required). The
   code columns hold only code; an example value goes in what it sets ("such as `10/minute`"). Its heading says what the rows are: **Options** (settings you
   may change), **Arguments** (what you pass in code, required or not) or **Annotations** (an annotation's
-  attributes). A column with nothing in it is left out
+  attributes). Rows go A to Z by their first column. A column with nothing in it is left out
   (Arguments have no `application.yaml` column). No table that would only repeat the code just above it. A setting can appear on more than one page (Allowances lists them all; Priorities
   lists its two).
 - **A part of a step that needs its own page** goes beneath it (Usage Headers beneath Allowances), and the step links

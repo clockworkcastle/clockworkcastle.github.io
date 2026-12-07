@@ -129,17 +129,17 @@ What the client and `spend` take.
 
 | In code | What it sets | Required | Default |
 |---|---|---|---|
-| `resource` | which allowance the calls spend (such as `"scores-api"`) | yes | – |
 | `cost` | what each call costs, until the API says (such as `1`) | yes | – |
+| `resource` | which allowance the calls spend (such as `"scores-api"`) | yes | – |
 | `spend(resource, most, call, cost)` | the cost worked out from the response (such as `List::size`, the tokens used) | no | the given cost |
 
 ### Annotations
 
 | Annotation | What it sets | Required | Default |
 |---|---|---|---|
-| `@Spends(resource = "scores-api")` | which allowance the method's calls spend | yes | – |
 | `@Spends(cost = 1)` | what each call costs | no | 1 |
 | `@Spends(priority = Priority.OPTIONAL)` | the method's own priority ([Priorities](/steward/usage/priorities/)) | no | the caller's, else `NORMAL` |
+| `@Spends(resource = "scores-api")` | which allowance the method's calls spend | yes | – |
 {% endraw %}
 
 <hr>
