@@ -12,7 +12,8 @@ grand_parent: 'Steward'
 Run work through Steward, so every call inside counts towards it and its actual cost is learnt.
 
 ```java
-Steward.Ran<Match> ran = steward.run(LIVE_MATCH, refreshes, settings, () -> followMatch(id));
+Job match = LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHours(2));   // a 2-hour match, 60 refreshes
+Steward.Ran<Match> ran = steward.run(match, () -> followMatch(id));
 ran.spent();     // 129
 ran.stopped();   // null, or "Stopped: 1 call needed, 0 remaining (50 kept spare) until it resets"
 ```
@@ -27,7 +28,7 @@ Work that mustn't stop half way can hold its likely cost while it runs, so other
 ```java
 static final Action LIVE_MATCH = Action.of("scores-api", "live match", Cost.each(2)).stepByStep().reserved();
 
-steward.run(LIVE_MATCH, refreshes, settings, () -> followMatch(id));   // holds about 132 calls; what's unspent is released at the end
+steward.run(match, () -> followMatch(id));   // holds about 132 calls; what's unspent is released at the end
 ```
 {% endraw %}
 

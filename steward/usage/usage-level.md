@@ -15,10 +15,10 @@ own bands, in runs per period. Steward answers the level and a line; the words a
 ```java
 Level l = steward.level("scores-api", 132, Level.Bands.of(10, 5));   // a live match: about 132 calls
 l.kind();    // MEDIUM (10 or more a day is LOW, 5 or more MEDIUM, fewer HIGH)
-l.times();   // 7
+l.howMany(); // 7
 l.text();    // "about 7 a day at 132 calls each"
 
-steward.level(LIVE_MATCH, refreshes, settings, Level.Bands.of(10, 5));   // at a run's likely cost
+steward.level(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHours(2)), Level.Bands.of(10, 5));   // at a run's likely cost
 ```
 
 - **A run that costs nothing** is LOW.

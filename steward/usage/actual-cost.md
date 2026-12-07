@@ -14,11 +14,11 @@ example, a live match is 2 calls a refresh (`/live` and `/stats`), plus one for 
 knows how many there will be.
 
 ```java
-steward.likely(LIVE_MATCH, refreshes, settings);   // 132: the average of recent runs
-steward.most(LIVE_MATCH, refreshes, settings);     // 141: the highest, for a cautious "does a busy one fit?"
+steward.plan().add(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))
+        .estimate().cost();   // 132: the average of recent runs
 ```
 
-Steward learns from the runs it has seen under the same settings label; you only read the result:
+Steward learns from the runs it has seen at the same frequency; you only read the result:
 
 | | Actual cost | Estimate for the next run |
 |---|---|---|
@@ -28,11 +28,11 @@ Steward learns from the runs it has seen under the same settings label; you only
 | Run 3 (6) | 126 | **about 132**: the average of 129, 141 and 126 |
 | Run 11 on | | the average of the last 10 runs |
 
-- **New settings** – change them (refresh every 60 s, a new label) and it starts again from your estimated cost.
+- **A new frequency** – refresh every 60 s instead, and it starts again from your estimated cost.
 - **An estimate, never a promise** – a busy run costs more than the average, a quiet one less. The calls *remaining* are
   exact; what work *will* cost is not. That's why the lines say "about", and why the reserve exists.
 - **Only estimates change** – never a limit, the reserve or your settings.
-- **Known costs need no learning** – 5 items = 5 calls: give it its exact units.
+- **Known costs need no learning** – 5 items = 5 calls: give it its exact count.
 {% endraw %}
 
 <hr>

@@ -42,7 +42,7 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 
 - **[Priorities](/steward/usage/priorities/)** – less important work stops first when a limit runs low.
 - **[Balance](/steward/usage/balance/)** – what's spent and remaining, in sync with the provider's own count.
-- **[Estimates](/steward/usage/estimates/)** – what work will cost before it runs, and whether it fits.
+- **[Plans](/steward/usage/plans/)** – what work will cost before it runs, whether it fits and how many times.
 - **[Confirmation](/steward/usage/confirmation/)** – whether to check with the person before costly work, and a smaller job if the
   whole won't fit.
 - **[What Work Calls](/steward/usage/what-work-calls/)** – the calls behind a cost, which are due now, and in what order.
@@ -103,12 +103,12 @@ The whole picture: what's in Steward around that call, and where each part shows
 flowchart LR
     subgraph App["Your app"]
         Work["Your work<br/>actions and runs"]
-        Screens["Your screens<br/>costs, offers, usage"]
+        Screens["Your screens<br/>costs, confirmations, usage"]
     end
     subgraph S["Steward"]
         Guard["Guard<br/>every call checked and counted"]
         Allow["Allowances<br/>limit, reserve, priorities, shares"]
-        Before["Before work<br/>estimates, offers, What Fits, breakdowns"]
+        Before["Before work<br/>plans, confirmations, What Fits, breakdowns"]
         After["After work<br/>actual costs, history"]
         Watch["Watching<br/>warnings, forecast, usage level"]
     end
@@ -133,7 +133,7 @@ flowchart LR
   before it's sent and counted from the response.
 - **Allowances** – what each API gives, what's kept spare, which work stops [first](/steward/usage/priorities/), and in a
   [pooled allowance](/steward/usage/pooled-allowances/) each person's share.
-- **Before work** – what it will [cost](/steward/usage/estimates/), whether it fits, whether to [check with the person](/steward/usage/confirmation/), and
+- **Before work** – what it will [cost](/steward/usage/plans/), whether it fits, whether to [check with the person](/steward/usage/confirmation/), and
   [which calls it's made of](/steward/usage/what-work-calls/).
 - **After work** – what runs [really cost](/steward/usage/actual-cost/), and each period as it ended.
 - **Watching** – [warnings](/steward/reference/warnings/) when something doesn't add up or won't last, and how heavy your settings are

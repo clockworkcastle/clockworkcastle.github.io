@@ -10,10 +10,12 @@ grand_parent: 'Steward'
 
 {% raw %}
 Before costly work, whether it should be confirmed first, why, and the choices, including something smaller if the
-whole job won't fit (`steward.offer(...)`).
+whole job won't fit. Build the [plan](/steward/usage/plans/) as for an estimate, then read it with `confirmation()`:
 
 ```java
-Offer offer = steward.offer(LIVE_MATCH, refreshes, settings);
+Offer offer = steward.plan()
+        .add(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))
+        .confirmation();
 offer.ask();       // true
 offer.why();       // "about 132 calls is 15% of the 902 remaining"
 offer.choices();   // "about 132 calls · 902 remaining"
@@ -29,26 +31,26 @@ It asks when:
 Otherwise `ask()` is false, and the one choice is all of it. The choices:
 
 - **`ALL`** – when it fits: "about 132 calls · 902 remaining".
-- **`WHAT_FITS`** – when an "up to" or step-by-step action doesn't fit whole: "20 of the 40 · 20 calls". For a plan,
-  its parts in order (optional ones last), cutting down the one that can be: "902 calls · squads 302 of the 500".
-- **`IMPORTANT_ONLY`** – when a plan doesn't fit, but does without its optional work (`plan.offer()`): "Only the
-  important parts: 137 calls".
+- **`WHAT_FITS`** – when an "up to" or step-by-step job doesn't fit whole: "20 of the 40 · 20 calls". For several jobs,
+  their parts in order (optional ones last), cutting down the one that can be: "902 calls · squads 302 of the 500".
+- **`IMPORTANT_ONLY`** – when several jobs don't fit, but do without their optional work: "Only the important parts:
+  137 calls".
 - **`NOT_NOW`** – always: "Not now: starts again at 00:00 UTC".
 
-Each choice has its `units()` (or a plan's `items()`) to run. An offer holds nothing: whatever is picked is
+Each choice has its `units()` (or several jobs' `items()`) to run. Confirming holds nothing: whatever is picked is
 checked again when it runs, so if other work spent the calls meanwhile, the run is refused with its reason.
 
-In a web app, that's two requests: one for the offer, one to run the choice.
+In a web app, that's two requests: one for the choices, one to run the one picked.
 
 ```java
-@GetMapping("/api/matches/{id}/follow/offer")       // the pop-up: why, and the choices
-Offer offer(@PathVariable long id) {
-    return steward.offer(LIVE_MATCH, refreshes, settings);
+@GetMapping("/api/matches/{id}/follow/confirmation")   // the pop-up: why, and the choices
+Offer confirmation(@PathVariable long id) {
+    return steward.plan().add(LIVE_MATCH.every(Duration.ofSeconds(seconds)).over(Duration.ofHours(2))).confirmation();
 }
 
-@PostMapping("/api/matches/{id}/follow")            // the person chose: run it
-Match follow(@PathVariable long id, @RequestParam long units) {
-    return steward.run(LIVE_MATCH, units, settings, () -> followMatch(id, units)).result();
+@PostMapping("/api/matches/{id}/follow")               // the person chose: run it
+Match follow(@PathVariable long id, @RequestParam long count) {
+    return steward.run(LIVE_MATCH.times(count), () -> followMatch(id, count)).result();
 }
 ```
 
@@ -62,5 +64,5 @@ Match follow(@PathVariable long id, @RequestParam long units) {
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/usage/balance/">&larr; Balance</a>
-<a href="/steward/usage/estimates/">Estimates &rarr;</a>
+<a href="/steward/usage/plans/">Plans &rarr;</a>
 </nav>
