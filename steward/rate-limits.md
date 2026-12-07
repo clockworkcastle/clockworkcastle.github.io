@@ -31,7 +31,7 @@ beside Steward.
 | In `application.yaml` | In a class | What it sets | Required | Default |
 |---|---|---|---|---|
 | `pace` | `pace()` | a speed limit as well as the total (such as `10/minute`, `2/second`; `Pace.perMinute(10)`) | no | none |
-| – | `.waitingAtMost(Duration)` | the longest a call waits for a free slot | no | a minute |
+| `pace-wait` | `.waitingAtMost(Duration)` | the longest a call waits for a free slot (such as `5s`) | no | a minute |
 {% endraw %}
 
 <hr>

@@ -42,11 +42,11 @@ steward:
       limit-header: x-calls-limit  # the limit
       used-header: x-calls-used    # or what's used: limit = left + used
       cost-header: x-call-cost     # what this one call cost
+      reset-header: x-calls-reset  # when it starts again ...
+      reset-format: epoch-seconds  # ... as epoch-seconds, seconds-from-now or iso-8601
 ```
 
 ##### In A Class
-
-A class can also read when it starts again:
 
 ```java
 public Headers headers() {
@@ -84,7 +84,7 @@ Steward counts the calls itself.
 |---|---|---|---|---|
 | `headers` | `headers()` | which standard headers it sends: `x-ratelimit`, `ietf`, `ietf-structured`, `none` | no | `none`: Steward counts |
 | `left-header`, `limit-header`, `used-header`, `cost-header` | `Headers.left(...)`, `.withLimit`, `.withUsed`, `.withCost` | its own header names | no | none |
-| – | `.withReset(name, Headers.Reset...)` | the header saying when it starts again, and its format | no | none |
+| `reset-header`, `reset-format` | `.withReset(name, Headers.Reset...)` | the header saying when it starts again, and its format: `epoch-seconds`, `seconds-from-now`, `iso-8601` | no | none; `epoch-seconds` |
 {% endraw %}
 
 <hr>

@@ -25,9 +25,9 @@ public boolean usedUp(int status, Long retryAfterSeconds) { return status == 401
 
 ### Options
 
-| In a class | What it sets | Required | Default |
-|---|---|---|---|
-| `usedUp(status, retryAfter)` | which responses mean the API refused a call as used up | no | a 429 with `Retry-After` over a minute |
+| In `application.yaml` | In a class | What it sets | Required | Default |
+|---|---|---|---|---|
+| `used-up-status`, `used-up-retry-after` | `usedUp(status, retryAfter)` | which responses mean the API refused a call as used up (such as `401`, `0s`: any `Retry-After`) | no | 429, over 60s |
 {% endraw %}
 
 <hr>

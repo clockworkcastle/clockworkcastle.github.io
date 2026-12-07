@@ -17,7 +17,25 @@ Steward takes what's left from the best source it has:
   how the API counts, and it can drift ([When The Count Can Drift](/steward/how-calls-are-counted/when-the-count-can-drift/)).
 - **The usage check** (`usage()`, the example's `GET /usage`) – puts it right.
 
-An allowance class names it (a client without the interceptor, as the check isn't a call):
+<div class="tabs-begin"></div>
+
+### In application.yaml
+
+Its address; Steward sends a GET there (not counted as a call) and reads the response with the allowance's own
+headers:
+
+```yaml
+steward:
+  allowances:
+    scores-api:
+      headers: x-ratelimit
+      usage-url: https://api.football-scores.example/usage
+```
+
+### In A Class
+
+For a check that needs more, such as a key kept in your app's database, with a client that isn't connected to
+Steward (the check isn't a call):
 
 ```java
 public Count usage() {
@@ -25,6 +43,8 @@ public Count usage() {
     return new Count(u.left(), u.limit(), u.resetsAt());
 }
 ```
+
+<div class="tabs-end"></div>
 
 Steward asks the usage check:
 
@@ -46,8 +66,8 @@ check. Buy a bigger plan, and Steward follows the API.
 | In `application.yaml` | In a class | What it sets | Required | Default |
 |---|---|---|---|---|
 | `recheck-after` | `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
-| – | `usage()` | how to ask the API's own count | no | none |
-| – | `usageCost()` | what one usage check costs, counted each time | no | 0 |
+| `usage-url` | `usage()` | the API's usage endpoint, asked for its own count | no | none |
+| `usage-cost` | `usageCost()` | what one usage check costs, counted each time | no | 0 |
 | `steward.catch-up-on-start` | – | ask each API's usage check at start-up; `false` in tests | no | `true` |
 {% endraw %}
 

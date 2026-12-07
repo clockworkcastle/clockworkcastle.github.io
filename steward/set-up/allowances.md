@@ -13,8 +13,8 @@ has_toc: false
 {% raw %}
 An allowance is how much you may use of one API (or anything with a limit: database reads, AI tokens), such as 1,000
 calls a day, and Steward checks every call against it. Declare one for each: in `application.yaml`, as a Spring bean
-or as a plain Java class. All three have the same [options](/steward/set-up/allowances/#options), except the two that need code (asking
-the API what's left, and which refusals mean it's used up): only the Spring bean and the plain class can have those.
+or as a plain Java class. All three have the same [options](/steward/set-up/allowances/#options). Only a usage check that needs something
+from outside your configuration, such as a key kept in your app's database, needs a class.
 
 <div class="tabs-begin"></div>
 
@@ -90,13 +90,14 @@ sends in [Usage Headers](/steward/set-up/allowances/usage-headers/).
 | `left-header`, `limit-header`, `used-header`, `cost-header` | `Headers.left(...)` | the API's own header names ([Usage Headers](/steward/set-up/allowances/usage-headers/#its-own-header-names)) | no | none |
 | `charges` | `charges()` | which responses cost, when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` ([Which Responses Cost](/steward/how-calls-are-counted/which-responses-cost/)) | no | `always` |
 | `pace` | `pace()` | a speed limit too, e.g. `10/minute` ([Rate Limits](/steward/rate-limits/)) | no | none |
+| `pace-wait` | `pace().waitingAtMost(...)` | the longest a call waits for a free slot | no | a minute |
 | `recheck-after` | `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
 | `ask-above` | `askAbove()` | ask the person before work costing more than this share of what's left ([Ask First](/steward/usage/ask-first/)) | no | 0.1 (10%) |
 | `mode` | `mode()` | `individual` (one person's or app's key) or `pooled` (one key for everyone: [Pooled Allowances](/steward/usage/pooled-allowances/)) | no | `individual` |
 | `per-user-limit`, `per-user-period` | `perUser()` | pooled: each person's ceiling and how often it starts again, e.g. 50 a day | no | none |
-| – | `usage()` | how to ask the API's own count ([Where "Left" Comes From](/steward/how-calls-are-counted/where-left-comes-from/)) | no | none |
-| – | `usageCost()` | what one usage check costs, counted each time | no | 0 |
-| – | `usedUp(status, retryAfter)` | which responses mean the API refused a call as used up ([When The API Refuses A Call](/steward/how-calls-are-counted/when-the-api-refuses-a-call/)) | no | a 429 with `Retry-After` over a minute |
+| `usage-url` | `usage()` | the API's usage endpoint, asked for its own count ([Where "Left" Comes From](/steward/how-calls-are-counted/where-left-comes-from/)); a class when it needs a key from outside configuration | no | none |
+| `usage-cost` | `usageCost()` | what one usage check costs, counted each time | no | 0 |
+| `used-up-status`, `used-up-retry-after` | `usedUp(status, retryAfter)` | which responses mean the API refused a call as used up ([When The API Refuses A Call](/steward/how-calls-are-counted/when-the-api-refuses-a-call/)) | no | 429, over 60s |
 {% endraw %}
 
 <hr>
