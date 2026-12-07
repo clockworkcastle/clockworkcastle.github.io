@@ -1,12 +1,12 @@
 ---
-title: 'Pooled'
-permalink: /steward/modes/pooled/
-nav_order: 2
-parent: 'Modes'
+title: 'Pooled Allowances'
+permalink: /steward/usage/pooled-allowances/
+nav_order: 6
+parent: 'Usage'
 grand_parent: 'Steward'
 ---
 
-# Pooled
+# Pooled Allowances
 
 {% raw %}
 One paid key serves everyone (a hosted app). Mark its allowance pooled (`mode: pooled`), give each person a ceiling if
@@ -40,6 +40,6 @@ s.available();   // 6: the pool can only give 6 now, so that's what they can do
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/modes/individual/">&larr; Individual</a>
-<a href="/steward/usage/">Usage &rarr;</a>
+<a href="/steward/usage/learnt-costs/">&larr; Learnt Costs</a>
+<a href="/steward/usage/priorities/">Priorities &rarr;</a>
 </nav>

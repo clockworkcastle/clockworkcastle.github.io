@@ -39,5 +39,5 @@ Declared as a Spring bean, a breakdown is also on the [Actuator Endpoint](/stewa
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/usage/usage-level/">&larr; Usage Level</a>
-<a href="/steward/how-calls-are-counted/">How Calls Are Counted &rarr;</a>
+<a href="/steward/caching/">Caching &rarr;</a>
 </nav>

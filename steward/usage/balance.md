@@ -29,5 +29,5 @@ steward.all();   // every allowance's balance, in the order declared
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/usage/ask-first/">&larr; Ask First</a>
-<a href="/steward/usage/caching/">Caching &rarr;</a>
+<a href="/steward/usage/estimates/">Estimates &rarr;</a>
 </nav>

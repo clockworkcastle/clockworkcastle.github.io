@@ -87,7 +87,7 @@ sends in [Usage Headers](/steward/set-up/allowances/usage-headers/).
 | `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits", "tokens", "reads" | no | the name; "calls" |
 | `remaining-header`, `limit-header`, `used-header`, `cost-header` | `Headers.remaining(...)` | the API's [own header names](/steward/set-up/allowances/usage-headers/#its-own-header-names) | no | none |
 | `limit`, `period` | `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | yes | – |
-| `mode` | `mode()` | [`individual`](/steward/modes/individual/) (one person's or app's key) or [`pooled`](/steward/modes/pooled/) (one key for everyone) | no | `individual` |
+| `mode` | `mode()` | [`individual`](/steward/#modes) (one person's or app's key) or [`pooled`](/steward/usage/pooled-allowances/) (one key for everyone) | no | `individual` |
 | `optional-floor` | `optionalFloor()` | optional work stops below this share of the limit | no | 0.3 (30%) |
 | `pace` | `pace()` | a [speed limit](/steward/rate-limits/) too, e.g. `10/minute` | no | none |
 | `pace-wait` | `pace().waitingAtMost(...)` | the longest a call waits for a free slot | no | a minute |

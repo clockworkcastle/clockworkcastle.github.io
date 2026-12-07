@@ -46,11 +46,11 @@ Key ideas and calls:
 Not on Maven Central yet: build from source (`mvn install` on the `v0.8.0` tag), then depend on
 `io.github.clockworkcastle:steward:0.8.0`.
 
-- [Steward overview](https://clockworkcastle.github.io/steward/): what it is and isn't, features, how it works, the example
+- [Steward overview](https://clockworkcastle.github.io/steward/): what it is and isn't, features, its two modes (individual, pooled), how it works, the example
 - [Install](https://clockworkcastle.github.io/steward/install/): from Maven Central (not yet) or from source
 - [Set up](https://clockworkcastle.github.io/steward/set-up/): allowances (in YAML, as a Spring bean or a plain Java class; every option; usage headers), clients (an API, a database, an AI agent, anything else; by client, in code or by annotation), refused calls
-- [Modes](https://clockworkcastle.github.io/steward/modes/): individual (the default: one person's or app's key) or pooled (one key for everyone, a ceiling per person)
-- [Usage](https://clockworkcastle.github.io/steward/usage/): priorities, balance, actions, estimates, ask first, what work calls, usage level, runs, learnt costs, spare capacity, caching
+- [Usage](https://clockworkcastle.github.io/steward/usage/): priorities, balance, actions, estimates, ask first, what work calls, usage level, runs, learnt costs, spare capacity, pooled allowances
+- [Caching](https://clockworkcastle.github.io/steward/caching/): your cache in front of Steward, so a repeated call costs nothing
 - [How calls are counted](https://clockworkcastle.github.io/steward/how-calls-are-counted/): where the count comes from, drift, refusals
 - [Limitations](https://clockworkcastle.github.io/steward/reference/limitations/)
 - [Source](https://github.com/clockworkcastle/steward)

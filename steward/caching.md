@@ -1,9 +1,8 @@
 ---
 title: 'Caching'
-permalink: /steward/usage/caching/
+permalink: /steward/caching/
 nav_order: 4
-parent: 'Usage'
-grand_parent: 'Steward'
+parent: 'Steward'
 ---
 
 # Caching
@@ -55,6 +54,6 @@ public List<Result> results(String league, String season) {
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/balance/">&larr; Balance</a>
-<a href="/steward/usage/estimates/">Estimates &rarr;</a>
+<a href="/steward/usage/what-work-calls/">&larr; What Work Calls</a>
+<a href="/steward/how-calls-are-counted/">How Calls Are Counted &rarr;</a>
 </nav>

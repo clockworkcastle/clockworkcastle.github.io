@@ -1,7 +1,7 @@
 ---
 title: 'Learnt Costs'
 permalink: /steward/usage/learnt-costs/
-nav_order: 6
+nav_order: 5
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
@@ -38,5 +38,5 @@ Steward learns from the runs it has seen under the same settings label; you only
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/usage/estimates/">&larr; Estimates</a>
-<a href="/steward/usage/priorities/">Priorities &rarr;</a>
+<a href="/steward/usage/pooled-allowances/">Pooled Allowances &rarr;</a>
 </nav>

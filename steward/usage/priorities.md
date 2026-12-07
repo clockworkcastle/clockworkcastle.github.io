@@ -47,6 +47,6 @@ are set per allowance: see Options, below.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/learnt-costs/">&larr; Learnt Costs</a>
+<a href="/steward/usage/pooled-allowances/">&larr; Pooled Allowances</a>
 <a href="/steward/usage/runs/">Runs &rarr;</a>
 </nav>
