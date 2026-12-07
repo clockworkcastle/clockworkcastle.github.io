@@ -13,10 +13,11 @@ has_toc: false
 After [installing](/steward/install/), set up the following steps. Every call your app makes is then checked and counted. The
 examples here use the [Football App Example](/steward/#example).
 
-1. **[Allowances](/steward/set-up/allowances/)** – how much you may use of each API, and its [usage headers](/steward/set-up/allowances/usage-headers/).
-2. **[API](/steward/set-up/api/)** – its calls, described once as an HTTP interface, so Steward knows them all.
-3. **[Clients](/steward/set-up/clients/)** – or, for calls made any other way, connect whatever makes them.
-4. **[Refused Calls](/steward/set-up/refused-calls/)** – what happens when there isn't enough remaining.
+1. **[Allowances](/steward/set-up/allowances/)** – how much you may use of each API, its [usage headers](/steward/set-up/allowances/usage-headers/), and how long
+   its calls stay fresh.
+2. **[Clients](/steward/set-up/clients/)** – connect what makes the calls, once: best, the API described as an
+   [HTTP interface](/steward/set-up/clients/#http-interface).
+3. **[Refused Calls](/steward/set-up/refused-calls/)** – what happens when there isn't enough remaining.
 {% endraw %}
 
 <hr>

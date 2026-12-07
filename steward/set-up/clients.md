@@ -1,7 +1,7 @@
 ---
 title: 'Clients'
 permalink: /steward/set-up/clients/
-nav_order: 3
+nav_order: 2
 parent: 'Set Up'
 grand_parent: 'Steward'
 ---
@@ -9,14 +9,71 @@ grand_parent: 'Steward'
 # Clients
 
 {% raw %}
-For calls that aren't an [API](/steward/set-up/api/) interface's: connect whatever makes them, once. Steward watches the calls **your app makes** (not calls coming in to it):
-each is checked before it runs, and counted after. In Spring Boot, `steward` below is the bean the jar gives you: ask
-for it in a constructor.
-
-Connect the API's HTTP client where you can: only the client sees each response's usage headers, and every request
-through it is counted.
+Connect what makes the API's calls, once. Steward watches the calls **your app makes** (not calls coming in to it):
+each is checked before it's sent, and counted after. Connect the HTTP client where you can: only the client sees each
+response's usage headers. In Spring Boot, `steward` below is the bean the jar gives you: ask for it in a constructor.
 
 <div class="tabs-begin"></div>
+
+### HTTP Interface
+
+The recommended way: describe the API's calls once, as a Spring HTTP service interface, and Steward knows every call
+your app can make, which are due, what they'll cost and whether they fit, with no costs or counts to write down
+([Endpoints](/steward/endpoints/)).
+
+```java
+@HttpExchange
+public interface ScoresApi {
+
+    @GetExchange("/fixtures/{league}")
+    @ForEach(param = "league", values = "@settings.leagues()")           // one call per ticked league
+    @SaveWith("@fixtureRepository.saveAll(#response)")                  // where the response goes
+    List<Fixture> fixtures(@PathVariable String league);
+
+    @GetExchange("/teams/{id}/squad")
+    @ForEach(param = "id", values = "@settings.teamIds()")
+    @SaveWith("@squadSaver.save(#id, #response)")
+    Squad squad(@PathVariable long id);
+}
+```
+
+**In Spring Boot**, register the interface in an HTTP service group named like its allowance:
+
+```java
+@Configuration(proxyBeanMethods = false)
+@ImportHttpServices(group = "scores-api", types = ScoresApi.class)
+class ApiConfig { }
+```
+
+```yaml
+spring:
+  http:
+    serviceclient:
+      scores-api:
+        base-url: https://api.football-scores.example
+```
+
+Steward counts the group's calls for the allowance, and the `ScoresApi` bean your code is given is Steward's: its
+calls are checked, counted, saved and noted. The `Endpoints` bean [reads](/steward/endpoints/reading/) and gives a
+[plan](/steward/endpoints/plans-from-endpoints/) its calls.
+
+**Without Spring Boot**, build the client with Spring's `HttpServiceProxyFactory`, connect Steward to it, and use the
+client `register` gives back:
+
+```java
+RestClient client = RestClient.builder()
+        .baseUrl("https://api.football-scores.example")
+        .requestInterceptor(new AllowanceInterceptor(steward, "scores-api", 1))
+        .build();
+ScoresApi raw = HttpServiceProxyFactory.builderFor(RestClientAdapter.create(client)).build()
+        .createClient(ScoresApi.class);
+
+Endpoints endpoints = new Endpoints(steward, Map.of(                    // the beans its expressions name
+        "settings", settings, "fixtureRepository", fixtures, "squadSaver", squads));
+ScoresApi api = endpoints.register(ScoresApi.class, raw, "scores-api");
+```
+
+The app needs Spring's `spring-web`, `spring-expression` and `spring-tx` jars: the libraries, not a Spring app.
 
 ### RestClient
 
@@ -57,6 +114,35 @@ public Fixtures fixtures(String league) { ... }   // checked, run, counted
 
 <div class="tabs-end"></div>
 
+### API Keys
+
+A key is never in a file, so add it to each request as it's sent, from wherever your app keeps it: a header, or a
+query parameter.
+
+```java
+@Bean
+RestClientHttpServiceGroupConfigurer scoresApiKey(SettingsService settings) {
+    return groups -> groups.filterByName("scores-api").forEachClient((group, builder) ->
+            builder.requestInterceptor((request, body, execution) -> {
+                request.getHeaders().set("X-Api-Key", settings.apiKey("scores-api"));   // read on each call
+                return execution.execute(request, body);
+            }));
+}
+```
+
+For a key in the query (`?apiKey=`), wrap the request with the key added to its URI:
+
+```java
+URI withKey = UriComponentsBuilder.fromUri(request.getURI())
+        .queryParam("apiKey", settings.apiKey("odds-api")).build(true).toUri();
+return execution.execute(new HttpRequestWrapper(request) {
+    @Override public URI getURI() { return withKey; }
+}, body);
+```
+
+The key isn't one of the interface's parameters, so it never reaches Steward's note of what was fetched; a parameter
+named `key`, `apiKey`, `api_key` or `token` is left out of it anyway.
+
 ### Arguments
 
 In the order each call takes them:
@@ -88,6 +174,6 @@ In the order each call takes them:
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/set-up/api/">&larr; API</a>
+<a href="/steward/set-up/allowances/usage-headers/">&larr; Usage Headers</a>
 <a href="/steward/set-up/refused-calls/">Refused Calls &rarr;</a>
 </nav>

@@ -31,6 +31,12 @@ steward:
       period: day                # starts again at midnight UTC
       reserve: 50                # only essential work may spend these
       headers: x-ratelimit       # where its responses say what's remaining
+      fetch:                     # when an endpoint's calls are due again
+        - path: /fixtures/**
+          fresh-for: 6h
+        - path: /teams/*/squad
+          fresh-for: 1d
+      stale-if-low: 24h          # only the reserve left: a due read uses what's saved, up to a day old
 ```
 
 ### As A Spring Bean
@@ -46,6 +52,10 @@ class ScoresAllowance implements Allowance {
     public Period period()   { return Period.DAY; }            // starts again at midnight UTC
     public long reserve()    { return 50; }                    // only essential work may spend these
     public Headers headers() { return Headers.X_RATELIMIT; }   // where its responses say what's remaining
+    public Map<String, Duration> freshFor() {                  // when an endpoint's calls are due again
+        return Map.of("/fixtures/**", Duration.ofHours(6), "/teams/*/squad", Duration.ofDays(1));
+    }
+    public Duration staleIfLow() { return Duration.ofHours(24); }   // only the reserve left: what's saved, up to a day old
 }
 ```
 
@@ -62,6 +72,10 @@ class ScoresAllowance implements Allowance {
     public Period period()   { return Period.DAY; }            // starts again at midnight UTC
     public long reserve()    { return 50; }                    // only essential work may spend these
     public Headers headers() { return Headers.X_RATELIMIT; }   // where its responses say what's remaining
+    public Map<String, Duration> freshFor() {                  // when an endpoint's calls are due again
+        return Map.of("/fixtures/**", Duration.ofHours(6), "/teams/*/squad", Duration.ofDays(1));
+    }
+    public Duration staleIfLow() { return Duration.ofHours(24); }   // only the reserve left: what's saved, up to a day old
 }
 
 JdbcAllowanceStore store = new JdbcAllowanceStore(dataSource);   // where the count is kept (Storage), or
@@ -75,7 +89,9 @@ no `application.yaml`, `@Spends`, 503 or Actuator endpoint: one of Steward's [li
 <div class="tabs-end"></div>
 
 `headers` is where the API's responses say what's remaining, so Steward's count matches the API's. Check which your API
-sends in [Usage Headers](/steward/set-up/allowances/usage-headers/).
+sends in [Usage Headers](/steward/set-up/allowances/usage-headers/). `fetch` says how long each [endpoint](/steward/endpoints/)'s calls stay fresh, by path
+(first match wins; a duration or `forever`); a path with no rule is always due. (`freshFor()` in a class keeps the
+order you give with a `LinkedHashMap`.)
 
 ### Options
 
@@ -83,6 +99,7 @@ sends in [Usage Headers](/steward/set-up/allowances/usage-headers/).
 |---|---|---|---|---|
 | `ask-above` | `askAbove()` | [check with the person](/steward/usage/confirmation/) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges` | `charges()` | [which responses cost](/steward/how-calls-are-counted/which-responses-cost/), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
+| `fetch` (`path`, `fresh-for`) | `freshFor()` | when an [endpoint](/steward/endpoints/)'s calls are due again, by path, first match wins: a duration or `forever` | no | none: always due |
 | `headers` | `headers()` | the [usage headers](/steward/set-up/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
 | `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits" | no | the name; "calls" |
 | `remaining-header`, `limit-header`, `used-header`, `cost-header` | `Headers.remaining(...)` | the API's [own header names](/steward/set-up/allowances/usage-headers/#its-own-header-names) | no | none |
@@ -94,6 +111,7 @@ sends in [Usage Headers](/steward/set-up/allowances/usage-headers/).
 | `per-user-limit`, `per-user-period` | `perUser()` | pooled: each person's ceiling and how often it starts again, e.g. 50 a day | no | none |
 | `recheck-after` | `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
 | `reserve` | `reserve()` | kept spare: only essential work may spend it | no | 0 |
+| `stale-if-low` | `staleIfLow()` | when only the reserve is left, how old saved data a due [read](/steward/endpoints/reading/) may use rather than refusing | no | never |
 | `steward.allowances.<name>` | `resource()` | its name, used everywhere else | yes | – |
 | `usage-cost` | `usageCost()` | what one usage check costs, counted each time | no | 0 |
 | `usage-url` | `usage()` | the API's usage endpoint, asked for [its own count](/steward/how-calls-are-counted/where-remaining-comes-from/); a class when it needs a key from outside configuration | no | none |
