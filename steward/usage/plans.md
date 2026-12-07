@@ -9,8 +9,28 @@ grand_parent: 'Steward'
 # Plans
 
 {% raw %}
-The work you're about to do, job by job: what it will cost, whether it fits and how many times, before it runs. To
-check work before starting it, or to show its cost in your app.
+The work you're about to do, piece by piece, read before it runs: what it will cost and whether it fits, what it's made
+of, or what to ask the person. To check work before starting it, or to show its cost in your app.
+
+```
+steward.plan()                 an empty plan
+   .add(...)  .add(...)        what you're about to do: calls, times(count), every(…).over(…), or an action (once)
+   .afterTheReset(...)         work for after the allowance starts again
+   .all()                      count every listed call, not only the due ones
+   then read it as
+   .estimate()                 what it costs, whether it fits, how many times
+   .breakdown()                each piece, and for calls every call, due or not
+   .confirmation()             the choices to put to the person
+```
+
+A plan starts empty and `add` is the one way in, so it can be built step by step:
+
+```java
+Plan plan = steward.plan();
+if (settings.fixtures()) plan.add(fixtures);
+if (settings.live())     plan.add(LIVE_MATCH.every(Duration.ofSeconds(seconds)).over(Duration.ofHours(2)));
+plan.estimate();
+```
 
 Reading a plan is free: it never spends anything. If Steward's number is more than 15 minutes old, it may first ask
 the API's [usage endpoint](/steward/how-calls-are-counted/where-remaining-comes-from/). Most APIs don't count that against the allowance, but check
@@ -52,6 +72,27 @@ steward.plan()
 Every job in a plan must be on the same allowance; read the same plan with [`confirmation()`](/steward/usage/confirmation/) to ask
 the person first.
 
+### What It's Made Of
+
+`breakdown()` reads the plan piece by piece, in the order added, for a person who wants to see what makes up a cost:
+
+```java
+steward.plan()
+        .add(fixtures)                                                               // calls: 3 listed, 2 due
+        .add(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))   // a job
+        .breakdown();
+// fixtures     2 calls (2 due of 3)   1. Premier League · fixtures, 2. Championship · fixtures,
+//                                     FA Cup · fixtures (not due: saved today)
+// live match   about 132 calls (60)   no calls listed: none are known in advance
+```
+
+- **[Calls](/steward/usage/calls/)** – every call, the due ones numbered and the others with why not; after `all()`, all of them.
+- **A job or an action** – its count and cost, with no calls.
+- **After the reset** – its cost line says so: "40 calls after the reset".
+
+Each piece is the same answer [calls](/steward/usage/calls/) give on their own (`Calls.Answer`), so whatever shows one can show a
+plan's. Like every read of a plan, it makes no calls and holds nothing.
+
 ### Arguments
 
 | Method | Takes | What it adds |
@@ -59,6 +100,9 @@ the person first.
 | `add` | a [job](/steward/usage/actions/#jobs), an action on its own (once), or [calls](/steward/usage/calls/) | work to do now |
 | `afterTheReset` | a [job](/steward/usage/actions/#jobs), an action on its own (once), or [calls](/steward/usage/calls/) | work to do after the allowance starts again |
 | `all` | – | count every listed call, not only the due ones |
+
+Then read it with `estimate()` (below), `breakdown()` (a list of `Calls.Answer`, one per piece) or
+[`confirmation()`](/steward/usage/confirmation/).
 
 For a single cost with no action, `steward.estimate(resource, cost)` takes an allowance's name and a plain cost instead:
 `steward.estimate("scores-api", 12).text()` gives "12 calls · 902 remaining".
