@@ -1,7 +1,7 @@
 ---
 title: 'Confirmation'
 permalink: /steward/usage/confirmation/
-nav_order: 4
+nav_order: 5
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
@@ -63,6 +63,6 @@ Match follow(@PathVariable long id, @RequestParam long count) {
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/balance/">&larr; Balance</a>
+<a href="/steward/usage/calls/">&larr; Calls</a>
 <a href="/steward/usage/plans/">Plans &rarr;</a>
 </nav>

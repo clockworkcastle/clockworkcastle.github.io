@@ -1,7 +1,7 @@
 ---
 title: 'Plans'
 permalink: /steward/usage/plans/
-nav_order: 5
+nav_order: 6
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
@@ -56,8 +56,9 @@ the person first.
 
 | Method | Takes | What it adds |
 |---|---|---|
-| `add` | a [job](/steward/usage/actions/#jobs), or an action on its own (once) | work to do now |
-| `afterTheReset` | a [job](/steward/usage/actions/#jobs), or an action on its own (once) | work to do after the allowance starts again |
+| `add` | a [job](/steward/usage/actions/#jobs), an action on its own (once), or [calls](/steward/usage/calls/) | work to do now |
+| `afterTheReset` | a [job](/steward/usage/actions/#jobs), an action on its own (once), or [calls](/steward/usage/calls/) | work to do after the allowance starts again |
+| `all` | – | count every listed call, not only the due ones |
 
 For a single cost with no action, `steward.estimate(resource, cost)` takes an allowance's name and a plain cost instead:
 `steward.estimate("scores-api", 12).text()` gives "12 calls · 902 remaining".

@@ -54,6 +54,6 @@ public List<Result> results(String league, String season) {
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/what-work-calls/">&larr; What Work Calls</a>
+<a href="/steward/usage/usage-level/">&larr; Usage Level</a>
 <a href="/steward/how-calls-are-counted/">How Calls Are Counted &rarr;</a>
 </nav>

@@ -25,11 +25,18 @@ before it starts unless its most fits.
 
 An action is a constant: declare it once, then say how many times as a [job](/steward/usage/actions/#jobs) wherever that work comes up:
 [Plans](/steward/usage/plans/), [Confirmation](/steward/usage/confirmation/), [Runs](/steward/usage/runs/) (which learn the [actual cost](/steward/usage/actual-cost/)),
-[Usage Level](/steward/usage/usage-level/) and [What Work Calls](/steward/usage/what-work-calls/). The calls inside are counted either way.
+[Usage Level](/steward/usage/usage-level/) and [Calls](/steward/usage/calls/). The calls inside are counted either way.
 
 ### Jobs
 
-The action is what one costs; the job is how many:
+The action is what one costs; the job is how many. Say it the way you know it:
+
+| You know | Write | Such as |
+|---|---|---|
+| the exact calls | [`Calls`](/steward/usage/calls/) | the competitions due for a refresh: Steward counts them |
+| just how many | `.times(count)` | 5 pages of last season |
+| how often, for how long | `.every(frequency).over(span)` | a live match: nobody knows its calls in advance |
+
 
 ```java
 int count = 5;                                                  // how many this time: 5 competitions

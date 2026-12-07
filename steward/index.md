@@ -45,7 +45,7 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 - **[Plans](/steward/usage/plans/)** – what work will cost before it runs, whether it fits and how many times.
 - **[Confirmation](/steward/usage/confirmation/)** – whether to check with the person before costly work, and a smaller job if the
   whole won't fit.
-- **[What Work Calls](/steward/usage/what-work-calls/)** – the calls behind a cost, which are due now, and in what order.
+- **[Calls](/steward/usage/calls/)** – the calls behind a cost, which are due now, and in what order.
 - **[Usage Level](/steward/usage/usage-level/)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
 - **[Pooled Allowances](/steward/usage/pooled-allowances/)** – one key for everyone: who used what, a ceiling per person, and
   started work keeping what it needs.
@@ -134,7 +134,7 @@ flowchart LR
 - **Allowances** – what each API gives, what's kept spare, which work stops [first](/steward/usage/priorities/), and in a
   [pooled allowance](/steward/usage/pooled-allowances/) each person's share.
 - **Before work** – what it will [cost](/steward/usage/plans/), whether it fits, whether to [check with the person](/steward/usage/confirmation/), and
-  [which calls it's made of](/steward/usage/what-work-calls/).
+  [which calls it's made of](/steward/usage/calls/).
 - **After work** – what runs [really cost](/steward/usage/actual-cost/), and each period as it ended.
 - **Watching** – [warnings](/steward/reference/warnings/) when something doesn't add up or won't last, and how heavy your settings are
   as a [usage level](/steward/usage/usage-level/), for your screens, your metrics and [Actuator](/steward/monitoring/).

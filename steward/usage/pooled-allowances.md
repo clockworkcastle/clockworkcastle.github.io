@@ -1,7 +1,7 @@
 ---
 title: 'Pooled Allowances'
 permalink: /steward/usage/pooled-allowances/
-nav_order: 6
+nav_order: 7
 parent: 'Usage'
 grand_parent: 'Steward'
 ---

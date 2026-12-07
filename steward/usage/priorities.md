@@ -1,7 +1,7 @@
 ---
 title: 'Priorities'
 permalink: /steward/usage/priorities/
-nav_order: 7
+nav_order: 8
 parent: 'Usage'
 grand_parent: 'Steward'
 ---

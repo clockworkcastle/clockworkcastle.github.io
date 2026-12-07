@@ -32,5 +32,5 @@ To ask the API itself now, call `steward.catchUp("scores-api")`. It asks the all
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/usage/actual-cost/">&larr; Actual Cost</a>
-<a href="/steward/usage/confirmation/">Confirmation &rarr;</a>
+<a href="/steward/usage/calls/">Calls &rarr;</a>
 </nav>
