@@ -24,7 +24,7 @@ You choose the unit: an item, a page, a refresh. Without `.stepByStep()`, an act
 before it starts unless its most fits.
 
 An action is a constant: declare it once, then pass it, with how many units this time, wherever that work comes up:
-[Estimates](/steward/usage/estimates/), [Confirmation](/steward/usage/confirmation/), [Runs](/steward/usage/runs/) (which teach [Learnt Costs](/steward/usage/learnt-costs/)),
+[Estimates](/steward/usage/estimates/), [Confirmation](/steward/usage/confirmation/), [Runs](/steward/usage/runs/) (which learn the [actual cost](/steward/usage/actual-cost/)),
 [Usage Level](/steward/usage/usage-level/) and [What Work Calls](/steward/usage/what-work-calls/). The calls inside are counted either way.
 
 ### Arguments
@@ -35,7 +35,7 @@ In the order `Action.of(...)` takes them:
 |---|---|---|---|
 | 1 | `resource` | which allowance it spends (such as `"scores-api"`) | yes |
 | 2 | `name` | its name, shown in estimates, offers and breakdowns (such as `"live match"`) | yes |
-| 3 | `estimatedCost` | your estimated cost: `Cost.fixed(2)` (2 calls), `Cost.each(1)` (1 per unit), `Cost.each(1).plus(2)` (2 plus 1 per unit); runs then learn the [actual cost](/steward/usage/learnt-costs/) | yes |
+| 3 | `estimatedCost` | your estimated cost: `Cost.fixed(2)` (2 calls), `Cost.each(1)` (1 per unit), `Cost.each(1).plus(2)` (2 plus 1 per unit); runs then learn the [actual cost](/steward/usage/actual-cost/) | yes |
 
 ### Options
 
@@ -50,5 +50,5 @@ In the order `Action.of(...)` takes them:
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/usage/">&larr; Usage</a>
-<a href="/steward/usage/balance/">Balance &rarr;</a>
+<a href="/steward/usage/actual-cost/">Actual Cost &rarr;</a>
 </nav>

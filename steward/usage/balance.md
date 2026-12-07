@@ -1,7 +1,7 @@
 ---
 title: 'Balance'
 permalink: /steward/usage/balance/
-nav_order: 2
+nav_order: 3
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
@@ -31,6 +31,6 @@ To ask the API itself now, call `steward.catchUp("scores-api")`. It asks the all
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/actions/">&larr; Actions</a>
+<a href="/steward/usage/actual-cost/">&larr; Actual Cost</a>
 <a href="/steward/usage/confirmation/">Confirmation &rarr;</a>
 </nav>

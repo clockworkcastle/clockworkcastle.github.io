@@ -31,7 +31,7 @@ Steward steward = new Steward(allowances, store);
 Steward makes its tables itself at start-up, if they aren't there:
 
 - **`steward_allowance`** – one row per allowance.
-- **`steward_run`** – what each run of an action cost, for learnt costs.
+- **`steward_run`** – what each run of an action cost, for the actual cost.
 - **`steward_share`** – each person's spend on a pooled allowance this period (an id the app passes, not personal data).
 - **`steward_period`** – each period as it ended (spent, refused, when it ran out), for the "keeps running out" warning.
 

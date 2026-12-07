@@ -40,6 +40,6 @@ s.available();   // 6: the pool can only give 6 now, so that's what they can do
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/learnt-costs/">&larr; Learnt Costs</a>
+<a href="/steward/usage/estimates/">&larr; Estimates</a>
 <a href="/steward/usage/priorities/">Priorities &rarr;</a>
 </nav>

@@ -1,12 +1,12 @@
 ---
-title: 'Learnt Costs'
-permalink: /steward/usage/learnt-costs/
-nav_order: 5
+title: 'Actual Cost'
+permalink: /steward/usage/actual-cost/
+nav_order: 2
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
 
-# Learnt Costs
+# Actual Cost
 
 {% raw %}
 The actual cost of work, learnt from its runs, in place of your estimated cost, for work that can't be costed in advance: how many calls it makes depends on what happens while it runs. In the
@@ -37,6 +37,6 @@ Steward learns from the runs it has seen under the same settings label; you only
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/estimates/">&larr; Estimates</a>
-<a href="/steward/usage/pooled-allowances/">Pooled Allowances &rarr;</a>
+<a href="/steward/usage/actions/">&larr; Actions</a>
+<a href="/steward/usage/balance/">Balance &rarr;</a>
 </nav>

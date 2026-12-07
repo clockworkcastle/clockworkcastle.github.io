@@ -49,7 +49,7 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 - **[Usage Level](/steward/usage/usage-level/)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
 - **[Pooled Allowances](/steward/usage/pooled-allowances/)** – one key for everyone: who used what, a ceiling per person, and
   started work keeping what it needs.
-- **[Learnt Costs](/steward/usage/learnt-costs/)** – estimates improve from real runs.
+- **[Actual Cost](/steward/usage/actual-cost/)** – what runs really cost, used in place of your estimate.
 - **[Spare Capacity](/steward/usage/spare-capacity/)** – background work uses what would otherwise go unused.
 - **[Caching](/steward/caching/)** – a cached response uses none of the limit.
 
@@ -109,7 +109,7 @@ flowchart LR
         Guard["Guard<br/>every call checked and counted"]
         Allow["Allowances<br/>limit, reserve, priorities, shares"]
         Before["Before work<br/>estimates, offers, What Fits, breakdowns"]
-        After["After work<br/>learnt costs, history"]
+        After["After work<br/>actual costs, history"]
         Watch["Watching<br/>warnings, forecast, usage level"]
     end
     API["The API"]
@@ -135,7 +135,7 @@ flowchart LR
   [pooled allowance](/steward/usage/pooled-allowances/) each person's share.
 - **Before work** – what it will [cost](/steward/usage/estimates/), whether it fits, whether to [check with the person](/steward/usage/confirmation/), and
   [which calls it's made of](/steward/usage/what-work-calls/).
-- **After work** – what runs [really cost](/steward/usage/learnt-costs/), and each period as it ended.
+- **After work** – what runs [really cost](/steward/usage/actual-cost/), and each period as it ended.
 - **Watching** – [warnings](/steward/reference/warnings/) when something doesn't add up or won't last, and how heavy your settings are
   as a [usage level](/steward/usage/usage-level/), for your screens, your metrics and [Actuator](/steward/monitoring/).
 

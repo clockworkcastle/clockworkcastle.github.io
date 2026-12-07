@@ -1,7 +1,7 @@
 ---
 title: 'Confirmation'
 permalink: /steward/usage/confirmation/
-nav_order: 3
+nav_order: 4
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
