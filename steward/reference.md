@@ -1,7 +1,7 @@
 ---
 title: 'Reference'
 permalink: /steward/reference/
-nav_order: 11
+nav_order: 10
 parent: 'Steward'
 has_children: true
 ---

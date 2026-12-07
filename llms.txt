@@ -50,7 +50,6 @@ Not on Maven Central yet: build from source (`mvn install` on the `v0.8.0` tag),
 - [Set up](https://clockworkcastle.github.io/steward/set-up/): allowances (in YAML, as a Spring bean or a plain Java class; every option; usage headers), clients (an API, a database, an AI agent, anything else; by client, in code or by annotation), refused calls
 - [Usage](https://clockworkcastle.github.io/steward/usage/): priorities, balance, actions, plans, confirmation, calls, usage level, runs, actual cost, spare capacity, pooled allowances
 - [Endpoints](https://clockworkcastle.github.io/steward/endpoints/): an API described once as a Spring HTTP interface: every call known (@ForEach, @With, @Pages, @Cost), a fetch log with fresh-for rules, @SaveWith, reads (endpoints.read), plans from endpoints (due, run)
-- [Caching](https://clockworkcastle.github.io/steward/caching/): your cache in front of Steward, so a repeated call costs nothing
 - [How calls are counted](https://clockworkcastle.github.io/steward/how-calls-are-counted/): where the count comes from, drift, refusals
 - [Limitations](https://clockworkcastle.github.io/steward/reference/limitations/)
 - [Source](https://github.com/clockworkcastle/steward)

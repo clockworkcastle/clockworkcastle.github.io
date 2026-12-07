@@ -18,5 +18,5 @@ grand_parent: 'Steward'
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/endpoints/annotations/">&larr; Annotations</a>
-<a href="/steward/caching/">Caching &rarr;</a>
+<a href="/steward/how-calls-are-counted/">How Calls Are Counted &rarr;</a>
 </nav>

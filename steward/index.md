@@ -14,7 +14,7 @@ has_toc: false
 *In a castle, the steward keeps the provisions and decides how they're shared out.* Steward is part of [Clockwork Castle](https://github.com/clockworkcastle).
 
 **Start:** [Install](/steward/install/) · [Set Up](/steward/set-up/)<br>
-**Guide:** [Usage](/steward/usage/) · [Caching](/steward/caching/) · [How Calls Are Counted](/steward/how-calls-are-counted/) ·
+**Guide:** [Usage](/steward/usage/) · [Endpoints](/steward/endpoints/) · [How Calls Are Counted](/steward/how-calls-are-counted/) ·
 [Rate Limits](/steward/rate-limits/) · [Storage](/steward/storage/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/)<br>
 **Reference:** [Warnings](/steward/reference/warnings/) · [Limitations](/steward/reference/limitations/) ·
 [Example Projects](/steward/reference/example-projects/)
@@ -51,7 +51,6 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
   started work keeping what it needs.
 - **[Actual Cost](/steward/usage/actual-cost/)** – what runs really cost, used in place of your estimate.
 - **[Spare Capacity](/steward/usage/spare-capacity/)** – background work uses what would otherwise go unused.
-- **[Caching](/steward/caching/)** – a cached response uses none of the limit.
 
 ### Modes
 
