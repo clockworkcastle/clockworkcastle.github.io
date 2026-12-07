@@ -10,7 +10,7 @@ grand_parent: 'Steward'
 
 {% raw %}
 The default: one person's or one app's own key, so every call counts towards the one allowance, whoever makes it. For
-an app where each person brings their own key (the betting app: each user enters their own GOAL API key), or a
+an app where each person brings their own key (a desktop app where each user enters their own), or a
 service with a key of its own. Nothing to set.
 {% endraw %}
 

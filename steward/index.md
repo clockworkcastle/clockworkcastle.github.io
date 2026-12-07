@@ -47,7 +47,7 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 - **[What Work Calls](/steward/usage/what-work-calls/)** – the calls behind a cost, which are due now, and in what order.
 - **[Usage Level](/steward/usage/usage-level/)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
 - **[Pooled Allowances](/steward/modes/pooled/)** – one key for everyone: who used what, a ceiling per person, and
-  started work keeping its credits.
+  started work keeping what it needs.
 - **[Learnt Costs](/steward/usage/learnt-costs/)** – estimates improve from real runs.
 - **[Spare Capacity](/steward/usage/spare-capacity/)** – background work uses what would otherwise go unused.
 - **[Caching](/steward/usage/caching/)** – a cached response uses none of the limit.

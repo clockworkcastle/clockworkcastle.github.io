@@ -25,9 +25,9 @@ Only runs that finish are learnt from.
 Work that mustn't stop half way can hold its likely cost while it runs, so other work can't take it:
 
 ```java
-static final Action GAME = Action.of("odds-api", "followed game", Cost.each(1)).stepByStep().reserved();
+static final Action LIVE_MATCH = Action.of("scores-api", "live match", Cost.each(2)).stepByStep().reserved();
 
-steward.run(GAME, windows, settings, () -> follow(match));   // holds its likely cost; what's unspent is released at the end
+steward.run(LIVE_MATCH, refreshes, settings, () -> followMatch(id));   // holds about 132 calls; what's unspent is released at the end
 ```
 {% endraw %}
 

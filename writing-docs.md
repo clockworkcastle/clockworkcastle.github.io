@@ -75,6 +75,7 @@ Every page and section is laid out the same way, so a reader can scan it:
 - One running example through all the docs, with real values: never "foo", "some" or "a value".
 - Say once that it's only an illustration.
 - Every code sample uses it, unless the section is about something else (a database, say).
+- Never a real app's names, APIs or numbers (a reader can't know them): those go only in Example Projects.
 
 ## Writing
 

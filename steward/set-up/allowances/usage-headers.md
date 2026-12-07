@@ -62,8 +62,7 @@ public Headers headers() {
 
 <div class="tabs-end"></div>
 
-An API that reports what's left and used, but not the limit (The Odds API), names both: the limit is the two added
-up.
+An API that reports what's left and used, but not the limit, names both: the limit is the two added up.
 
 ### Not In A Header
 

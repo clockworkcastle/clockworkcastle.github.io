@@ -20,7 +20,7 @@ Which responses mean "used up" is the allowance's to say. By default it's a `429
 minute away (a shorter one is a [rate limit](/steward/rate-limits/)'s). An API that says it differently names it:
 
 ```java
-public boolean usedUp(int status, Long retryAfterSeconds) { return status == 401; }   // The Odds API's way
+public boolean usedUp(int status, Long retryAfterSeconds) { return status == 401; }   // an API that answers 401
 ```
 
 ### Options
