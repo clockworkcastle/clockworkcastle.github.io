@@ -1,7 +1,7 @@
 ---
 title: 'Clients'
 permalink: /steward/set-up/clients/
-nav_order: 2
+nav_order: 3
 parent: 'Set Up'
 grand_parent: 'Steward'
 ---
@@ -9,7 +9,7 @@ grand_parent: 'Steward'
 # Clients
 
 {% raw %}
-Connect whatever makes the calls, once. Steward watches the calls **your app makes** (not calls coming in to it):
+For calls that aren't an [API](/steward/set-up/api/) interface's: connect whatever makes them, once. Steward watches the calls **your app makes** (not calls coming in to it):
 each is checked before it runs, and counted after. In Spring Boot, `steward` below is the bean the jar gives you: ask
 for it in a constructor.
 
@@ -88,6 +88,6 @@ In the order each call takes them:
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/set-up/allowances/usage-headers/">&larr; Usage Headers</a>
+<a href="/steward/set-up/api/">&larr; API</a>
 <a href="/steward/set-up/refused-calls/">Refused Calls &rarr;</a>
 </nav>

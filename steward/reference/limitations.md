@@ -22,6 +22,10 @@ Where Steward falls short, and what to do about it:
 - **Several apps on one key** – each keeps its own count. With usage headers they stay close to the API's count,
   since every response brings it; without them, each only counts its own calls. Priorities apply within one app, not
   across them. Give each app its own key where the API allows.
+- **Endpoints need Spring's `RestClient`** – an HTTP service group whose client is `WebClient` isn't counted, and
+  each endpoint must be one method (two with the same name and number of parameters stop the start).
+- **Repeated work isn't an endpoint yet** – a live match's refreshes still go through an [action](/steward/usage/actions/)
+  (`every(…).over(…)`), and several endpoints can't yet be one unit of work.
 - **Spring Boot gets the most** – in other Java apps, [without Spring](/steward/set-up/allowances/#as-a-plain-java-class), allowances are declared in code, a client other than Java's
   `HttpClient` is wrapped call by call (`spend`), and there's no Actuator endpoint.
 

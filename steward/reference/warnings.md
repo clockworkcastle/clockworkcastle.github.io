@@ -34,6 +34,9 @@ API said.
 | "The API refused a call as its allowance is used up: nothing is sent until …" | the [API said no](/steward/how-calls-are-counted/when-the-api-refuses-a-call/) | nothing: it clears at that time |
 | "Couldn't read the API's count: its usage check failed, …" | the usage endpoint is down or `usage()` is wrong | check `usage()`; Steward counts on meanwhile |
 | "At this rate it runs out around 24 Dec, 7 days before it resets." | spending faster than the allowance lasts (once a tenth of the period has gone) | spend less, or a bigger plan |
+| "Possibly \"ScoresApi.odds\" costs about 8 credits, not 4 as its @Cost says." | an [endpoint](/steward/endpoints/)'s `@Cost` is wrong | fix the expression |
+| "3 calls through scores-api's client today weren't any ScoresApi method" | code calls the API around the interface | call it through the interface |
+| "ScoresApi.fixtures(PL) called 12 times today while fresh: read it from where it's saved" | code calls the API where it should [read](/steward/endpoints/reading/) | `endpoints.read(...)`, or your own store |
 | "Ran out on 4 of the last 7 days (around 18:10): about 1,400 calls a day would cover what was asked for." | the allowance keeps running out (3 or more of the last 7 periods) | a plan of about that size, or less work; it counts what was refused, so it may be a little low |
 {% endraw %}
 

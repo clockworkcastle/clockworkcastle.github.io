@@ -31,6 +31,31 @@ steward.said("scores-api", 52L, 1000L, null);   // as if the API said 52 remaini
 ```
 
 <div class="tabs-end"></div>
+
+### Testing Endpoints
+
+Bind Spring's `MockRestServiceServer` to the group's client, so the interface's calls get your canned responses, and
+the saver, the note of what was fetched and plans all run as they would:
+
+```java
+static MockRestServiceServer server;
+
+@Bean
+RestClientHttpServiceGroupConfigurer testServer() {
+    return groups -> groups.filterByName("scores-api").forEachClient((group, builder) ->
+            server = MockRestServiceServer.bindTo(builder).build());
+}
+
+@Test
+void refreshSavesWhatsDue() {
+    server.expect(requestTo("https://api.football-scores.example/fixtures/PL"))
+          .andRespond(withSuccess("[{\"id\": 1, \"home\": \"Arsenal\"}]", MediaType.APPLICATION_JSON));
+    steward.plan().add(endpoints.calls(ScoresApi::fixtures)).run();
+    assertThat(fixtures.findByLeague("PL")).hasSize(1);
+}
+```
+
+To test code that reads without any calls, run it inside `Endpoints.savedOnly(() -> …)`.
 {% endraw %}
 
 <hr>

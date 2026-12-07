@@ -36,7 +36,9 @@ must be the only thing that changes its database:
    ```
 
 When the test fails, add a migration with what's new (`V8__steward_more.sql`) and compare both. Steward only ever adds
-tables or columns; it never changes or removes them.
+tables or columns; it never changes or removes them. 0.12 added `steward_fetch`, its note of when each
+[endpoint](/steward/endpoints/) call was fetched: if your app ever wipes its data, empty `steward_fetch` too, or those calls
+look fresh while their data is gone.
 {% endraw %}
 
 <hr>
