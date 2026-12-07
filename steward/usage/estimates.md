@@ -25,8 +25,7 @@ steward.estimate(LAST_SEASON, 40, null).text();               // "up to 40 calls
 steward.estimate(LIVE_MATCH, refreshes, settings).text();     // "about 132 calls · 902 remaining"
 ```
 
-- **The number** – your [estimated cost](/steward/usage/actions/) × the units, until runs give an [actual cost](/steward/usage/actual-cost/); then
-  "about" and the average of recent runs. **"Up to"** – a ranged action, at its most.
+- **"About"** – the [actual cost](/steward/usage/actual-cost/) of recent runs. **"Up to"** – a ranged action, at its most.
 - **Doesn't fit** – it reads "1000 calls needed, 902 remaining until it resets", and `estimate(...).fits()` is `false`.
 
 ### How Many More Fit
