@@ -10,7 +10,7 @@ grand_parent: 'Steward'
 
 {% raw %}
 Name each kind of work once, with your estimate of what it costs per unit, and Steward can price it, check it and learn what it
-really costs. Most work is more than one call: a refresh across five competitions, following a match for two hours.
+really costs. Most work is more than one call: a batch across several items, or a job that keeps calling for an hour or two.
 
 ```java
 static final Action FIXTURES    = Action.of("scores-api", "fixtures", Cost.each(1));    // 1 per competition
@@ -20,7 +20,7 @@ static final Action LIVE_MATCH  = Action.of("scores-api", "live match", Cost.eac
         .stepByStep();
 ```
 
-You choose the unit: a competition, a page, a refresh. Without `.stepByStep()`, an action is all-or-nothing: refused
+You choose the unit: an item, a page, a refresh. Without `.stepByStep()`, an action is all-or-nothing: refused
 before it starts unless its most fits.
 
 An action is a constant: declare it once, then pass it, with how many units this time, wherever that work comes up:

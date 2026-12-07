@@ -9,8 +9,8 @@ grand_parent: 'Steward'
 # Priorities
 
 {% raw %}
-Run work at a priority, and when a limit runs low the less important work stops first: the live score someone is
-watching goes on, a backfill of last season's results waits.
+Run work at a priority, and when a limit runs low the less important work stops first: what a person is waiting for
+goes on, background work waits.
 
 ```java
 Steward.at(Priority.ESSENTIAL, () -> liveScore(matchId));    // GET /matches/{id}/live: may spend the 50 kept spare
@@ -20,9 +20,9 @@ Steward.at(Priority.OPTIONAL, () -> loadLastSeason("PL"));   // GET /results pag
 Every call made inside `Steward.at(...)`, however deep in your code, is checked at that priority. Calls outside it
 are `NORMAL`.
 
-- **`ESSENTIAL`** – goes while anything's remaining, the reserve too. The live score of the match being watched.
-- **`NORMAL`** (default) – goes while more than the reserve is remaining. This week's fixtures.
-- **`OPTIONAL`** – goes while more than 30% is remaining. Last season's results, as a one-off backfill.
+- **`ESSENTIAL`** – goes while anything's remaining, the reserve too. What a person is waiting for right now.
+- **`NORMAL`** (default) – goes while more than the reserve is remaining. Everyday work.
+- **`OPTIONAL`** – goes while more than 30% is remaining. Work that can wait, such as a one-off backfill.
 
 With 1,000 a day, 50 kept spare and optional work stopping at 30%, each priority may spend down to its own line:
 

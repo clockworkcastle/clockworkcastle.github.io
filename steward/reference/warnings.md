@@ -14,7 +14,7 @@ sentence for a person, saying what looks wrong. Warnings never block a call; the
 
 Where to see them:
 
-- **In code** – `steward.now("scores-api").warnings()`.
+- **In code** – `steward.balance("scores-api").warnings()`.
 - **Actuator** – `/actuator/steward`.
 - **Metrics** – the `steward.warnings` meter.
 - **[Quartermaster](https://github.com/clockworkcastle/quartermaster)** – under each API's usage bar.

@@ -9,7 +9,7 @@ grand_parent: 'Steward'
 # What Work Calls
 
 {% raw %}
-When a person wants to see what makes up a cost ("42 calls per squads refresh"), list the calls your work would make.
+When a person wants to see what makes up a cost ("42 calls for this refresh"), list the calls your work would make.
 Only your app knows them; Steward answers the rest: the action's priority, the unit, how many are due, their order and
 what the due ones cost. Showing it is your app's job.
 

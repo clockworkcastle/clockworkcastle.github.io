@@ -76,6 +76,8 @@ Every page and section is laid out the same way, so a reader can scan it:
 - Say once that it's only an illustration.
 - Every code sample uses it, unless the section is about something else (a database, say).
 - Never a real app's names, APIs or numbers (a reader can't know them): those go only in Example Projects.
+- Prose says what a feature is for in general terms ("what a person is waiting for", "a run"); the example's own
+  words (matches, fixtures) stay in its code, comments and numbers.
 
 ## Writing
 

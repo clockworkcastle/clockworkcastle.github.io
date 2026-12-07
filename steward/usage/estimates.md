@@ -20,7 +20,7 @@ steward.estimate(LAST_SEASON, 40, null).text();               // "up to 40 calls
 steward.estimate(LIVE_MATCH, refreshes, settings).text();     // "about 132 calls · 902 remaining"
 ```
 
-- **Units** – how many: here 60 refreshes, spread over the match, not 60 calls at once.
+- **Units** – how many: here 60 refreshes, spread over the run, not 60 calls at once.
 - **Settings label** – any text naming the settings the cost depends on, or `null`.
 - **"Up to"** – a ranged action, at its most. **"About"** – a [learnt cost](/steward/usage/learnt-costs/).
 - **Doesn't fit** – it reads "1000 calls needed, 902 remaining until it resets", and `estimate(...).fits()` is `false`.
@@ -29,7 +29,7 @@ For a single cost with no action: `steward.estimate("scores-api", 12).text()` gi
 
 ### How Many More Fit
 
-For a line like "you can watch about 6 more matches today": what's remaining at the action's priority, divided by what
+For a line like "you can do this about 6 more times today": what's remaining at the action's priority, divided by what
 one run costs (the learnt cost once there is one).
 
 ```java
