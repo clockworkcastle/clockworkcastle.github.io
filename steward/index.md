@@ -43,7 +43,8 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 - **[Priorities](/steward/usage/priorities/)** – less important work stops first when a limit runs low.
 - **[Balance](/steward/usage/balance/)** – what's spent and remaining, in sync with the provider's own count.
 - **[Estimates](/steward/usage/estimates/)** – what work will cost before it runs, and whether it fits.
-- **[Ask First](/steward/usage/ask-first/)** – checks with the person, and offers a smaller job if the whole won't fit.
+- **[Confirmation](/steward/usage/confirmation/)** – whether to check with the person before costly work, and a smaller job if the
+  whole won't fit.
 - **[What Work Calls](/steward/usage/what-work-calls/)** – the calls behind a cost, which are due now, and in what order.
 - **[Usage Level](/steward/usage/usage-level/)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
 - **[Pooled Allowances](/steward/usage/pooled-allowances/)** – one key for everyone: who used what, a ceiling per person, and
@@ -129,7 +130,7 @@ flowchart LR
   before it's sent and counted from the response.
 - **Allowances** – what each API gives, what's kept spare, which work stops [first](/steward/usage/priorities/), and in a
   [pooled allowance](/steward/usage/pooled-allowances/) each person's share.
-- **Before work** – what it will [cost](/steward/usage/estimates/), whether it fits, what to [offer the person](/steward/usage/ask-first/), and
+- **Before work** – what it will [cost](/steward/usage/estimates/), whether it fits, whether to [check with the person](/steward/usage/confirmation/), and
   [which calls it's made of](/steward/usage/what-work-calls/).
 - **After work** – what runs [really cost](/steward/usage/learnt-costs/), and each period as it ended.
 - **Watching** – [warnings](/steward/reference/warnings/) when something doesn't add up or won't last, and how heavy your settings are

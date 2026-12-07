@@ -1,7 +1,7 @@
 ---
 title: 'Balance'
 permalink: /steward/usage/balance/
-nav_order: 3
+nav_order: 2
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
@@ -28,6 +28,6 @@ steward.all();   // every allowance's balance, in the order declared
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/ask-first/">&larr; Ask First</a>
-<a href="/steward/usage/estimates/">Estimates &rarr;</a>
+<a href="/steward/usage/actions/">&larr; Actions</a>
+<a href="/steward/usage/confirmation/">Confirmation &rarr;</a>
 </nav>

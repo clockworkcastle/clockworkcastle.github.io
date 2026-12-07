@@ -24,7 +24,7 @@ You choose the unit: an item, a page, a refresh. Without `.stepByStep()`, an act
 before it starts unless its most fits.
 
 An action is a constant: declare it once, then pass it, with how many units this time, wherever that work comes up:
-[Estimates](/steward/usage/estimates/), [Ask First](/steward/usage/ask-first/), [Runs](/steward/usage/runs/) (which teach [Learnt Costs](/steward/usage/learnt-costs/)),
+[Estimates](/steward/usage/estimates/), [Confirmation](/steward/usage/confirmation/), [Runs](/steward/usage/runs/) (which teach [Learnt Costs](/steward/usage/learnt-costs/)),
 [Usage Level](/steward/usage/usage-level/) and [What Work Calls](/steward/usage/what-work-calls/). The calls inside are counted either way.
 
 ### Arguments
@@ -50,5 +50,5 @@ In the order `Action.of(...)` takes them:
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/usage/">&larr; Usage</a>
-<a href="/steward/usage/ask-first/">Ask First &rarr;</a>
+<a href="/steward/usage/balance/">Balance &rarr;</a>
 </nav>

@@ -81,7 +81,7 @@ sends in [Usage Headers](/steward/set-up/allowances/usage-headers/).
 
 | In `application.yaml` | In a class (bean or plain) | What it sets | Required | Default |
 |---|---|---|---|---|
-| `ask-above` | `askAbove()` | [ask the person](/steward/usage/ask-first/) before work costing more than this share of what's remaining | no | 0.1 (10%) |
+| `ask-above` | `askAbove()` | [check with the person](/steward/usage/confirmation/) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges` | `charges()` | [which responses cost](/steward/how-calls-are-counted/which-responses-cost/), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
 | `headers` | `headers()` | the [usage headers](/steward/set-up/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
 | `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits", "tokens", "reads" | no | the name; "calls" |

@@ -1,16 +1,17 @@
 ---
-title: 'Ask First'
-permalink: /steward/usage/ask-first/
-nav_order: 2
+title: 'Confirmation'
+permalink: /steward/usage/confirmation/
+nav_order: 3
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
 
-# Ask First
+# Confirmation
 
 {% raw %}
-Before costly work a person starts (a button, a page), ask them first, and offer something smaller if the whole job
-won't fit. Steward says whether to ask, why, and the choices; showing them is your app's job.
+Before costly work a person starts (a button, a page), whether to check with them first, like a "This will use about
+132 calls: go ahead?" dialog, and something smaller if the whole job won't fit. Steward says whether to ask, why, and
+the choices (`steward.offer(...)`); showing them is your app's job.
 
 ```java
 Offer offer = steward.offer(LIVE_MATCH, refreshes, settings);
@@ -61,6 +62,6 @@ Match follow(@PathVariable long id, @RequestParam long units) {
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/actions/">&larr; Actions</a>
-<a href="/steward/usage/balance/">Balance &rarr;</a>
+<a href="/steward/usage/balance/">&larr; Balance</a>
+<a href="/steward/usage/estimates/">Estimates &rarr;</a>
 </nav>

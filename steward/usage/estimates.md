@@ -51,6 +51,6 @@ steward.plan("scores-api")
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/balance/">&larr; Balance</a>
+<a href="/steward/usage/confirmation/">&larr; Confirmation</a>
 <a href="/steward/usage/learnt-costs/">Learnt Costs &rarr;</a>
 </nav>
