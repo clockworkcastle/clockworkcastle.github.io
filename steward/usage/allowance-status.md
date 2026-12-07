@@ -9,7 +9,9 @@ grand_parent: 'Steward'
 # Allowance Status
 
 {% raw %}
-What's been spent, what's left and when it starts again: for a settings page, a status bar or a usage box.
+What's been spent and what's left. These are plain reads: they never call the API.
+[Where the count comes from](/steward/how-calls-are-counted/) and [what each warning means](/steward/reference/warnings/) are explained
+elsewhere.
 
 ```java
 Steward.Now now = steward.now("scores-api");
@@ -22,9 +24,6 @@ now.warnings();    // anything that doesn't add up (Warnings)
 
 steward.all();     // every allowance, in the order declared
 ```
-
-These are plain reads: they never call the API. Where the count comes from is in
-[How Calls Are Counted](/steward/how-calls-are-counted/), and what each warning means in [Warnings](/steward/reference/warnings/).
 {% endraw %}
 
 <hr>
