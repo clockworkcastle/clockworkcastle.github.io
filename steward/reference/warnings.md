@@ -25,12 +25,12 @@ API said.
 | Warning | Usually means | What to do |
 |---|---|---|
 | "The API says its limit is 500; declared 1000." | the declared limit is wrong | fix `limit()` |
-| "Possibly calls cost about 2 calls each lately, not 1 as declared." | the estimated cost is wrong | fix the cost in the client or action |
+| "Possibly calls cost about 2 calls each lately, not 1 as estimated." | the estimated cost is wrong | fix the cost in the client or action |
 | "Possibly something else is using this key: …" | another program shares the key | give each program its own key |
-| "No usage headers read in the last 20 answers: …" | `headers()` names the wrong ones | check the API's docs, fix `headers()` |
+| "No usage headers read in the last 20 responses: …" | `headers()` names the wrong ones | check the API's docs, fix `headers()` |
 | "Possibly these headers are a rate limit's, not the allowance: …" | they're per-minute headers | name the day's or month's headers |
 | "Not checked since the restart: …" | kept in memory, waiting for the API's count | nothing: it clears on the next response |
-| "The API's count fell 100 more than our 1 call since its last answer: …" | another app used some of the allowance | give each program its own key |
+| "The API's count fell 100 more than our 1 call since its last response: …" | another app used some of the allowance | give each program its own key |
 | "The API refused a call as its allowance is used up: nothing is sent until …" | the [API said no](/steward/how-calls-are-counted/when-the-api-refuses-a-call/) | nothing: it clears at that time |
 | "Couldn't read the API's count: its usage check failed, …" | the usage endpoint is down or `usage()` is wrong | check `usage()`; Steward counts on meanwhile |
 | "At this rate it runs out around 24 Dec, 7 days before it resets." | spending faster than the allowance lasts (once a tenth of the period has gone) | spend less, or a bigger plan |

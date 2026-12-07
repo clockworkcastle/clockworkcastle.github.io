@@ -15,7 +15,7 @@ examples here use the [Football App Example](/steward/#example).
 
 1. **[Allowances](/steward/set-up/allowances/)** – how much you may use of each API, and its [usage headers](/steward/set-up/allowances/usage-headers/).
 2. **[Clients](/steward/set-up/clients/)** – connect whatever makes the calls, once.
-3. **[Refused Calls](/steward/set-up/refused-calls/)** – what happens when there isn't enough left.
+3. **[Refused Calls](/steward/set-up/refused-calls/)** – what happens when there isn't enough remaining.
 {% endraw %}
 
 <hr>

@@ -30,7 +30,7 @@ steward:
       limit: 1000                # a day: the fallback until the API says its own
       period: day                # starts again at midnight UTC
       reserve: 50                # only essential work may spend these
-      headers: x-ratelimit       # where its responses say what's left
+      headers: x-ratelimit       # where its responses say what's remaining
 ```
 
 ### As A Spring Bean
@@ -45,7 +45,7 @@ class ScoresAllowance implements Allowance {
     public long limit()      { return 1000; }                  // a day: the fallback until the API says its own
     public Period period()   { return Period.DAY; }            // starts again at midnight UTC
     public long reserve()    { return 50; }                    // only essential work may spend these
-    public Headers headers() { return Headers.X_RATELIMIT; }   // where its responses say what's left
+    public Headers headers() { return Headers.X_RATELIMIT; }   // where its responses say what's remaining
 }
 ```
 
@@ -61,7 +61,7 @@ class ScoresAllowance implements Allowance {
     public long limit()      { return 1000; }                  // a day: the fallback until the API says its own
     public Period period()   { return Period.DAY; }            // starts again at midnight UTC
     public long reserve()    { return 50; }                    // only essential work may spend these
-    public Headers headers() { return Headers.X_RATELIMIT; }   // where its responses say what's left
+    public Headers headers() { return Headers.X_RATELIMIT; }   // where its responses say what's remaining
 }
 
 JdbcAllowanceStore store = new JdbcAllowanceStore(dataSource);   // where the count is kept (Storage), or
@@ -74,18 +74,18 @@ no `application.yaml`, `@Spends`, 503 or Actuator endpoint: one of Steward's [li
 
 <div class="tabs-end"></div>
 
-`headers` is where the API's responses say what's left, so Steward's count matches the API's. Check which your API
+`headers` is where the API's responses say what's remaining, so Steward's count matches the API's. Check which your API
 sends in [Usage Headers](/steward/set-up/allowances/usage-headers/).
 
 ### Options
 
 | In `application.yaml` | In a class (bean or plain) | What it sets | Required | Default |
 |---|---|---|---|---|
-| `ask-above` | `askAbove()` | [ask the person](/steward/usage/ask-first/) before work costing more than this share of what's left | no | 0.1 (10%) |
+| `ask-above` | `askAbove()` | [ask the person](/steward/usage/ask-first/) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges` | `charges()` | [which responses cost](/steward/how-calls-are-counted/which-responses-cost/), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
-| `headers` | `headers()` | the [usage headers](/steward/set-up/allowances/usage-headers/) its responses say what's left in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
+| `headers` | `headers()` | the [usage headers](/steward/set-up/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
 | `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits", "tokens", "reads" | no | the name; "calls" |
-| `left-header`, `limit-header`, `used-header`, `cost-header` | `Headers.left(...)` | the API's [own header names](/steward/set-up/allowances/usage-headers/#its-own-header-names) | no | none |
+| `remaining-header`, `limit-header`, `used-header`, `cost-header` | `Headers.remaining(...)` | the API's [own header names](/steward/set-up/allowances/usage-headers/#its-own-header-names) | no | none |
 | `limit`, `period` | `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | yes | – |
 | `mode` | `mode()` | [`individual`](/steward/modes/individual/) (one person's or app's key) or [`pooled`](/steward/modes/pooled/) (one key for everyone) | no | `individual` |
 | `optional-floor` | `optionalFloor()` | optional work stops below this share of the limit | no | 0.3 (30%) |
@@ -96,7 +96,7 @@ sends in [Usage Headers](/steward/set-up/allowances/usage-headers/).
 | `reserve` | `reserve()` | kept spare: only essential work may spend it | no | 0 |
 | `steward.allowances.<name>` | `resource()` | its name, used everywhere else | yes | – |
 | `usage-cost` | `usageCost()` | what one usage check costs, counted each time | no | 0 |
-| `usage-url` | `usage()` | the API's usage endpoint, asked for [its own count](/steward/how-calls-are-counted/where-left-comes-from/); a class when it needs a key from outside configuration | no | none |
+| `usage-url` | `usage()` | the API's usage endpoint, asked for [its own count](/steward/how-calls-are-counted/where-remaining-comes-from/); a class when it needs a key from outside configuration | no | none |
 | `used-up-status`, `used-up-retry-after` | `usedUp(status, retryAfter)` | which responses mean the API [refused a call](/steward/how-calls-are-counted/when-the-api-refuses-a-call/) as used up | no | 429, over 60s |
 {% endraw %}
 

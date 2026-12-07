@@ -14,11 +14,11 @@ can ask whether now is a good time:
 
 ```java
 Steward.Affordable a = steward.affordable("scores-api", 40, Priority.OPTIONAL);
-if (a.yes()) loadLastSeason("PL");                // plenty left: go ahead
+if (a.yes()) loadLastSeason("PL");                // plenty remaining: go ahead
 if (a.useItOrLoseIt()) refreshSquads();           // lots unused, and the reset is near
 ```
 
-- **`yes()`** – there's plenty left at that priority.
+- **`yes()`** – there's plenty remaining at that priority.
 - **`useItOrLoseIt()`** – lots is unused and the reset is near: it would go to waste anyway.
 {% endraw %}
 

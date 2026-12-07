@@ -15,9 +15,9 @@ To watch the allowances from outside the app: on a dashboard, with alerts, or fr
 Each allowance becomes Micrometer meters tagged with its `resource`, ready for a dashboard and alerts. Spring Boot
 sets them up; without it, bind them yourself: `new StewardMetrics(steward).bindTo(registry)`.
 
-- **`steward.left`, `steward.spent`, `steward.limit`** – this period.
+- **`steward.remaining`, `steward.spent`, `steward.limit`** – this period.
 - **`steward.available`** (tag `priority`) – what work at each priority may still spend.
-- **`steward.refused`** – calls refused: too little left, or too fast.
+- **`steward.refused`** – calls refused: too little remaining, or too fast.
 - **`steward.warnings`** – how many warnings there are now.
 
 ### Actuator Endpoint

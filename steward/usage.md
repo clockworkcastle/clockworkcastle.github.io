@@ -9,7 +9,7 @@ has_children: true
 # Usage
 
 {% raw %}
-One part per feature, each the same in either [mode](/steward/modes/). The numbers are the football app part way through a day: 952 of its 1,000 calls left, 50 of them kept spare.
+One part per feature, each the same in either [mode](/steward/modes/). The numbers are the football app part way through a day: 952 of its 1,000 calls remaining, 50 of them kept spare.
 {% endraw %}
 
 <hr>

@@ -9,8 +9,8 @@ grand_parent: 'Set Up'
 # Usage Headers
 
 {% raw %}
-Many APIs say in every response how much is left, in its HTTP headers. Steward reads them, so its count matches the
-API's. Without them, Steward counts each call itself, which can [drift](/steward/how-calls-are-counted/where-left-comes-from/) from the API's
+Many APIs say in every response how much is remaining, in its HTTP headers. Steward reads them, so its count matches the
+API's. Without them, Steward counts each call itself, which can [drift](/steward/how-calls-are-counted/where-remaining-comes-from/) from the API's
 count.
 
 ### Which Headers
@@ -38,9 +38,9 @@ An API with its own names: name each one it sends. Every part is optional.
 steward:
   allowances:
     scores-api:
-      left-header: x-calls-left    # what's left
+      remaining-header: x-calls-remaining    # what's remaining
       limit-header: x-calls-limit  # the limit
-      used-header: x-calls-used    # or what's used: limit = left + used
+      used-header: x-calls-used    # or what's used: limit = remaining + used
       cost-header: x-call-cost     # what this one call cost
       reset-header: x-calls-reset  # when it starts again ...
       reset-format: epoch-seconds  # ... as epoch-seconds, seconds-from-now or iso-8601
@@ -50,9 +50,9 @@ steward:
 
 ```java
 public Headers headers() {
-    return Headers.left("x-calls-left")                                   // what's left
+    return Headers.remaining("x-calls-remaining")                                   // what's remaining
             .withLimit("x-calls-limit")                                   // the limit
-            .withUsed("x-calls-used")                                     // or what's used: limit = left + used
+            .withUsed("x-calls-used")                                     // or what's used: limit = remaining + used
             .withReset("x-calls-reset", Headers.Reset.EPOCH_SECONDS)      // when it starts again
             .withCost("x-call-cost");                                     // what this one call cost
 }
@@ -62,11 +62,11 @@ public Headers headers() {
 
 <div class="tabs-end"></div>
 
-An API that reports what's left and used, but not the limit, names both: the limit is the two added up.
+An API that reports what's remaining and used, but not the limit, names both: the limit is the two added up.
 
 ### Not In A Header
 
-Some APIs say what's left in the response body instead. The interceptor can't see the body, so pass the numbers on
+Some APIs say what's remaining in the response body instead. The interceptor can't see the body, so pass the numbers on
 yourself; Steward treats them exactly like headers:
 
 ```java
@@ -82,7 +82,7 @@ Steward counts the calls itself.
 | In `application.yaml` | In a class | What it sets | Required | Default |
 |---|---|---|---|---|
 | `headers` | `headers()` | which standard headers it sends: `x-ratelimit`, `ietf`, `ietf-structured`, `none` | no | `none`: Steward counts |
-| `left-header`, `limit-header`, `used-header`, `cost-header` | `Headers.left(...)`, `.withLimit`, `.withUsed`, `.withCost` | its own header names | no | none |
+| `remaining-header`, `limit-header`, `used-header`, `cost-header` | `Headers.remaining(...)`, `.withLimit`, `.withUsed`, `.withCost` | its own header names | no | none |
 | `reset-header`, `reset-format` | `.withReset(name, Headers.Reset...)` | the header saying when it starts again, and its format: `epoch-seconds`, `seconds-from-now`, `iso-8601` | no | none; `epoch-seconds` |
 {% endraw %}
 

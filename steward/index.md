@@ -41,7 +41,7 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 ### Features
 
 - **[Priorities](/steward/usage/priorities/)** – less important work stops first when a limit runs low.
-- **[Allowance Status](/steward/usage/allowance-status/)** – what's spent and left, in sync with the provider's own count.
+- **[Balance](/steward/usage/balance/)** – what's spent and remaining, in sync with the provider's own count.
 - **[Estimates](/steward/usage/estimates/)** – what work will cost before it runs, and whether it fits.
 - **[Ask First](/steward/usage/ask-first/)** – checks with the person, and offers a smaller job if the whole won't fit.
 - **[What Work Calls](/steward/usage/what-work-calls/)** – the calls behind a cost, which are due now, and in what order.
@@ -56,14 +56,14 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 
 On every call:
 
-1. **Check** – is there enough left at the call's priority? It asks the usage check first if the resource's count is
+1. **Check** – is there enough remaining at the call's priority? It asks the usage check first if the resource's count is
    old, and refuses the call, saying why, if not.
 2. **Wait** – for a free slot, if the resource also has a speed limit.
 3. **Send** – the request, untouched.
 4. **Count** – from the response: the resource's own count, or your estimated cost. A refused call isn't counted, and
    anything that doesn't add up becomes a warning.
 
-When a limit runs low, less important work stops first: optional work at 30% left (configurable), then normal work at
+When a limit runs low, less important work stops first: optional work at 30% remaining (configurable), then normal work at
 the reserve. Essential work may spend everything.
 
 One call, from your code to the API and back:
@@ -74,14 +74,14 @@ sequenceDiagram
     participant S as Steward
     participant API as The API
     App->>S: a call (essential)
-    S->>S: enough left at this priority?
+    S->>S: enough remaining at this priority?
     alt yes
         S->>API: the request
         API-->>S: the response + X-RateLimit-Remaining: 587
         S->>S: keep 587 (the API's own count)
         S-->>App: the response
     else no
-        S-->>App: Steward.Refused: "1 call needed, 0 left until it resets"
+        S-->>App: Steward.Refused: "1 call needed, 0 remaining until it resets"
     end
 ```
 
@@ -132,7 +132,7 @@ flowchart LR
 Every example in these docs is one football app calling an external API: a made-up **Football Scores API**, free for
 1,000 calls a day.
 
-- **Its responses** carry `X-RateLimit-*` headers saying what's left.
+- **Its responses** carry `X-RateLimit-*` headers saying what's remaining.
 - **Football is only there for concrete numbers.** Swap in your own API (weather, maps, an AI model) and everything
   works the same.
 
@@ -144,7 +144,7 @@ Every example in these docs is one football app calling an external API: a made-
 | `GET /matches/{id}/live` | a live match's score and minute | 1 call |
 | `GET /matches/{id}/stats` | a live match's stats | 1 call |
 | `GET /matches/{id}/events/{n}` | a goal, card or substitution's details | 1 call each |
-| `GET /usage` | calls left today | free |
+| `GET /usage` | calls remaining today | free |
 {% endraw %}
 
 <hr>

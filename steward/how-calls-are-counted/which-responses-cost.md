@@ -38,6 +38,6 @@ A `429 Too Many Requests` never counts: the call was refused, not used.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/how-calls-are-counted/where-left-comes-from/">&larr; Where "Left" Comes From</a>
+<a href="/steward/how-calls-are-counted/where-remaining-comes-from/">&larr; Where "Remaining" Comes From</a>
 <a href="/steward/how-calls-are-counted/when-the-count-can-drift/">When The Count Can Drift &rarr;</a>
 </nav>

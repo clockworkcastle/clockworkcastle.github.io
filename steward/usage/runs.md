@@ -14,7 +14,7 @@ Run work through Steward, so every call inside counts towards it and its real co
 ```java
 Steward.Ran<Match> ran = steward.run(LIVE_MATCH, refreshes, settings, () -> followMatch(id));
 ran.spent();     // 129
-ran.stopped();   // null, or "Stopped: 1 call needed, 0 left (50 kept spare) until it resets"
+ran.stopped();   // null, or "Stopped: 1 call needed, 0 remaining (50 kept spare) until it resets"
 ```
 
 - **All-or-nothing** – refused before it starts unless its most fits.

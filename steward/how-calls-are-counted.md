@@ -16,5 +16,5 @@ doesn't send usage headers.
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/usage/what-work-calls/">&larr; What Work Calls</a>
-<a href="/steward/how-calls-are-counted/where-left-comes-from/">Where "Left" Comes From &rarr;</a>
+<a href="/steward/how-calls-are-counted/where-remaining-comes-from/">Where "Remaining" Comes From &rarr;</a>
 </nav>

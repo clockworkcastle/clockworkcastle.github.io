@@ -1,7 +1,7 @@
 ---
 title: 'Ask First'
 permalink: /steward/usage/ask-first/
-nav_order: 3
+nav_order: 2
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
@@ -15,20 +15,20 @@ won't fit. Steward says whether to ask, why, and the choices; showing them is yo
 ```java
 Offer offer = steward.offer(LIVE_MATCH, refreshes, settings);
 offer.ask();       // true
-offer.why();       // "about 132 calls is 15% of the 902 left"
-offer.choices();   // "about 132 calls · 902 left"
+offer.why();       // "about 132 calls is 15% of the 902 remaining"
+offer.choices();   // "about 132 calls · 902 remaining"
                    // "Not now: starts again at 00:00 UTC"
 ```
 
 It asks when:
 
 - **It doesn't fit** – at the work's priority.
-- **It crosses a line** – it would spend the reserve, or take what's left below where optional work stops.
-- **It costs a lot** – more than 10% of what's left (`askAbove()`; 0 asks every time).
+- **It crosses a line** – it would spend the reserve, or take what's remaining below where optional work stops.
+- **It costs a lot** – more than 10% of what's remaining (`askAbove()`; 0 asks every time).
 
 Otherwise `ask()` is false, and the one choice is all of it. The choices:
 
-- **`ALL`** – when it fits: "about 132 calls · 902 left".
+- **`ALL`** – when it fits: "about 132 calls · 902 remaining".
 - **`WHAT_FITS`** – when an "up to" or step-by-step action doesn't fit whole: "20 of the 40 · 20 calls". For a plan,
   its parts in order (optional ones last), cutting down the one that can be: "902 calls · squads 302 of the 500".
 - **`IMPORTANT_ONLY`** – when a plan doesn't fit, but does without its optional work (`plan.offer()`): "Only the
@@ -56,11 +56,11 @@ Match follow(@PathVariable long id, @RequestParam long units) {
 
 | In `application.yaml` | In a class | What it sets | Required | Default |
 |---|---|---|---|---|
-| `ask-above` | `askAbove()` | ask the person before work costing more than this share of what's left; 0: every time | no | 0.1 (10%) |
+| `ask-above` | `askAbove()` | ask the person before work costing more than this share of what's remaining; 0: every time | no | 0.1 (10%) |
 {% endraw %}
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/allowance-status/">&larr; Allowance Status</a>
-<a href="/steward/usage/caching/">Caching &rarr;</a>
+<a href="/steward/usage/actions/">&larr; Actions</a>
+<a href="/steward/usage/balance/">Balance &rarr;</a>
 </nav>

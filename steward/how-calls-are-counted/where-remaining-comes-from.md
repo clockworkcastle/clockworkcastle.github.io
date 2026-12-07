@@ -1,17 +1,17 @@
 ---
-title: 'Where "Left" Comes From'
-permalink: /steward/how-calls-are-counted/where-left-comes-from/
+title: 'Where "Remaining" Comes From'
+permalink: /steward/how-calls-are-counted/where-remaining-comes-from/
 nav_order: 1
 parent: 'How Calls Are Counted'
 grand_parent: 'Steward'
 ---
 
-# Where "Left" Comes From
+# Where "Remaining" Comes From
 
 {% raw %}
-Steward takes what's left from the best source it has:
+Steward takes what's remaining from the best source it has:
 
-- **[Usage Headers](/steward/set-up/allowances/usage-headers/)** (the example sends them) – every response says what's left, and Steward keeps that number, whatever
+- **[Usage Headers](/steward/set-up/allowances/usage-headers/)** (the example sends them) – every response says what's remaining, and Steward keeps that number, whatever
   the API charged for the call. After each call, Steward's count is the API's.
 - **No headers** – Steward counts each call itself, from your estimated cost and [`charges()`](/steward/how-calls-are-counted/which-responses-cost/). That's a guess at
   how the API counts, and it can [drift](/steward/how-calls-are-counted/when-the-count-can-drift/).
@@ -39,8 +39,8 @@ Steward (the check isn't a call):
 
 ```java
 public Count usage() {
-    Usage u = usageClient.get().uri("/usage").retrieve().body(Usage.class);   // GET /usage: what the API says is left
-    return new Count(u.left(), u.limit(), u.resetsAt());
+    Usage u = usageClient.get().uri("/usage").retrieve().body(Usage.class);   // GET /usage: what the API says is remaining
+    return new Count(u.remaining(), u.limit(), u.resetsAt());
 }
 ```
 

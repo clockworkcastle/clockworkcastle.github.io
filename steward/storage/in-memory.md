@@ -31,7 +31,7 @@ A restart forgets what was spent, so:
 - **Steward catches up** from the API's next response, or at start-up if the API has a usage check.
 - **Until then, optional work waits.** Normal and essential work go on.
 
-An API that says nothing about what's left is safest in the database.
+An API that says nothing about what's remaining is safest in the database.
 {% endraw %}
 
 <hr>

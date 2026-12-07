@@ -13,7 +13,7 @@ A refused call throws `Steward.Refused` (an `IllegalStateException`) where your 
 sent. Its message says why, and `retryAfter()` says when it could go (the reset, or the next free slot):
 
 ```
-1 call needed, 0 left (50 kept spare) until it resets
+1 call needed, 0 remaining (50 kept spare) until it resets
 ```
 
 - **In a web request** – nothing to write. Steward responds with `503 Service Unavailable`, with the reason as a Problem
@@ -26,7 +26,7 @@ HTTP/1.1 503 Service Unavailable
 Retry-After: 3600
 Content-Type: application/problem+json
 
-{"type": "about:blank", "title": "Service Unavailable", "status": 503, "detail": "1 call needed, 0 left (50 kept spare) until it resets"}
+{"type": "about:blank", "title": "Service Unavailable", "status": 503, "detail": "1 call needed, 0 remaining (50 kept spare) until it resets"}
 ```
 {% endraw %}
 

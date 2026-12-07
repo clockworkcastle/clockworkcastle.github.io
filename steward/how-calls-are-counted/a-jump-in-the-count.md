@@ -13,7 +13,7 @@ When the API's count falls well beyond what Steward counted since its last respo
 limit), Steward warns and logs it:
 
 ```
-The API's count fell 100 more than our 1 call since its last answer: is another app using this key?
+The API's count fell 100 more than our 1 call since its last response: is another app using this key?
 ```
 
 The usual cause is the same key in another program: a laptop and a server, a test script, a colleague. Give each its

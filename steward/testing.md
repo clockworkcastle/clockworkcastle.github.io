@@ -27,7 +27,7 @@ With a fixed clock, too:
 ```java
 Steward steward = new Steward(List.of(new ScoresAllowance()), new MemoryAllowanceStore(),
         Clock.fixed(tenAm, ZoneOffset.UTC));
-steward.said("scores-api", 52L, 1000L, null);   // as if the API said 52 left
+steward.said("scores-api", 52L, 1000L, null);   // as if the API said 52 remaining
 ```
 
 <div class="tabs-end"></div>

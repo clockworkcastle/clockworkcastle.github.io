@@ -16,7 +16,7 @@ Steward or the API, so it costs nothing.
 flowchart LR
     A[Your code] --> C{"In your cache?"}
     C -->|yes| R[The saved response: no call]
-    C -->|no| S{"Steward: enough left?"}
+    C -->|no| S{"Steward: enough remaining?"}
     S -->|yes| API[The API: counted] --> K[Saved in the cache]
     S -->|no| X[Refused, with the reason]
 ```
@@ -55,6 +55,6 @@ public List<Result> results(String league, String season) {
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/ask-first/">&larr; Ask First</a>
+<a href="/steward/usage/balance/">&larr; Balance</a>
 <a href="/steward/usage/estimates/">Estimates &rarr;</a>
 </nav>
