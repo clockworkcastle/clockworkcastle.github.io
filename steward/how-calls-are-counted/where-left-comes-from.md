@@ -13,8 +13,8 @@ Steward takes what's left from the best source it has:
 
 - **[Usage Headers](/steward/set-up/allowances/usage-headers/)** (the example sends them) – every response says what's left, and Steward keeps that number, whatever
   the API charged for the call. After each call, Steward's count is the API's.
-- **No headers** – Steward counts each call itself, from the declared cost and `charges()` ([Which Responses Cost](/steward/how-calls-are-counted/which-responses-cost/)). That's a guess at
-  how the API counts, and it can drift ([When The Count Can Drift](/steward/how-calls-are-counted/when-the-count-can-drift/)).
+- **No headers** – Steward counts each call itself, from the declared cost and [`charges()`](/steward/how-calls-are-counted/which-responses-cost/). That's a guess at
+  how the API counts, and it can [drift](/steward/how-calls-are-counted/when-the-count-can-drift/).
 - **The usage check** (`usage()`, the example's `GET /usage`) – puts it right.
 
 <div class="tabs-begin"></div>

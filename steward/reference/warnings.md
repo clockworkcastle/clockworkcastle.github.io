@@ -31,7 +31,7 @@ API said.
 | "Possibly these headers are a rate limit's, not the allowance: …" | they're per-minute headers | name the day's or month's headers |
 | "Not checked since the restart: …" | kept in memory, waiting for the API's count | nothing: it clears on the next response |
 | "The API's count fell 100 more than our 1 call since its last answer: …" | another app used some of the allowance | give each program its own key |
-| "The API refused a call as its allowance is used up: nothing is sent until …" | the API said no ([When The API Refuses A Call](/steward/how-calls-are-counted/when-the-api-refuses-a-call/)) | nothing: it clears at that time |
+| "The API refused a call as its allowance is used up: nothing is sent until …" | the [API said no](/steward/how-calls-are-counted/when-the-api-refuses-a-call/) | nothing: it clears at that time |
 | "Couldn't read the API's count: its usage check failed, …" | the usage endpoint is down or `usage()` is wrong | check `usage()`; Steward counts on meanwhile |
 | "At this rate it runs out around 24 Dec, 7 days before it resets." | spending faster than the allowance lasts (once a tenth of the period has gone) | spend less, or a bigger plan |
 | "Ran out on 4 of the last 7 days (around 18:10): about 1,400 calls a day would cover what was asked for." | the allowance keeps running out (3 or more of the last 7 periods) | a plan of about that size, or less work; it counts what was refused, so it may be a little low |

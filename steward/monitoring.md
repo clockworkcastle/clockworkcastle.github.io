@@ -1,7 +1,7 @@
 ---
 title: 'Monitoring'
 permalink: /steward/monitoring/
-nav_order: 7
+nav_order: 8
 parent: 'Steward'
 ---
 
@@ -23,8 +23,8 @@ sets them up; without it, bind them yourself: `new StewardMetrics(steward).bindT
 ### Actuator Endpoint
 
 In an app with Spring Boot Actuator, `/actuator/steward` shows every allowance now, `/actuator/steward/{resource}`
-one, and `/actuator/steward/{resource}/{action}` the calls of an action your app declared a `Breakdown` bean for
-([What Work Calls](/steward/usage/what-work-calls/); 404 when there's none). It's read-only, and like any Actuator endpoint it's only served once you expose it:
+one, and `/actuator/steward/{resource}/{action}` the calls of an action your app declared a [`Breakdown`](/steward/usage/what-work-calls/) bean for
+(404 when there's none). It's read-only, and like any Actuator endpoint it's only served once you expose it:
 
 ```yaml
 management:

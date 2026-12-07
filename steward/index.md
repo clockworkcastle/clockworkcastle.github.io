@@ -14,7 +14,7 @@ has_toc: false
 *In a castle, the steward keeps the provisions and decides how they're shared out.* Steward is part of [Clockwork Castle](https://github.com/clockworkcastle).
 
 **Start:** [Install](/steward/install/) · [Set Up](/steward/set-up/)<br>
-**Guide:** [Usage](/steward/usage/) · [How Calls Are Counted](/steward/how-calls-are-counted/) ·
+**Guide:** [Modes](/steward/modes/) · [Usage](/steward/usage/) · [How Calls Are Counted](/steward/how-calls-are-counted/) ·
 [Rate Limits](/steward/rate-limits/) · [Storage](/steward/storage/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/)<br>
 **Reference:** [Warnings](/steward/reference/warnings/) · [Limitations](/steward/reference/limitations/) ·
 [Example Projects](/steward/reference/example-projects/)
@@ -46,7 +46,7 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 - **[Ask First](/steward/usage/ask-first/)** – checks with the person, and offers a smaller job if the whole won't fit.
 - **[What Work Calls](/steward/usage/what-work-calls/)** – the calls behind a cost, which are due now, and in what order.
 - **[Usage Level](/steward/usage/usage-level/)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
-- **[Pooled Allowances](/steward/usage/pooled-allowances/)** – one key for everyone: who used what, a ceiling per person, and
+- **[Pooled Allowances](/steward/modes/pooled/)** – one key for everyone: who used what, a ceiling per person, and
   started work keeping its credits.
 - **[Learnt Costs](/steward/usage/learnt-costs/)** – estimates improve from real runs.
 - **[Spare Capacity](/steward/usage/spare-capacity/)** – background work uses what would otherwise go unused.
@@ -117,15 +117,15 @@ flowchart LR
     Watch --> Ops
 ```
 
-- **Guard** – every call through a connected client (`RestClient`, `HttpClient`, `spend` or `@Spends`) is checked
-  before it's sent and counted from the response ([Clients](/steward/set-up/clients/)).
-- **Allowances** – what each API gives, what's kept spare, which work stops first, and in a pooled allowance each
-  person's share ([Priorities](/steward/usage/priorities/), [Pooled Allowances](/steward/usage/pooled-allowances/)).
-- **Before work** – what it will cost, whether it fits, what to offer the person, and which calls it's made of
-  ([Estimates](/steward/usage/estimates/), [Ask First](/steward/usage/ask-first/), [What Work Calls](/steward/usage/what-work-calls/)).
-- **After work** – what runs really cost, and each period as it ended ([Learnt Costs](/steward/usage/learnt-costs/)).
-- **Watching** – what doesn't add up, whether it'll last, and how heavy your settings are ([Warnings](/steward/reference/warnings/),
-  [Usage Level](/steward/usage/usage-level/)), for your screens, your metrics and Actuator ([Monitoring](/steward/monitoring/)).
+- **Guard** – every call through a connected [client](/steward/set-up/clients/) (`RestClient`, `HttpClient`, `spend` or `@Spends`) is checked
+  before it's sent and counted from the response.
+- **Allowances** – what each API gives, what's kept spare, which work stops [first](/steward/usage/priorities/), and in a
+  [pooled allowance](/steward/modes/pooled/) each person's share.
+- **Before work** – what it will [cost](/steward/usage/estimates/), whether it fits, what to [offer the person](/steward/usage/ask-first/), and
+  [which calls it's made of](/steward/usage/what-work-calls/).
+- **After work** – what runs [really cost](/steward/usage/learnt-costs/), and each period as it ended.
+- **Watching** – [warnings](/steward/reference/warnings/) when something doesn't add up or won't last, and how heavy your settings are
+  as a [usage level](/steward/usage/usage-level/), for your screens, your metrics and [Actuator](/steward/monitoring/).
 
 ### Example
 

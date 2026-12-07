@@ -39,9 +39,9 @@ An action is a constant: declare it once, then pass it, with how many units this
 
 | In code | What it sets | Required | Default |
 |---|---|---|---|
-| `.at(priority)` | the priority it runs at ([Priorities](/steward/usage/priorities/)) | no | `NORMAL` |
+| `.at(priority)` | the [priority](/steward/usage/priorities/) it runs at | no | `NORMAL` |
 | `.ranged()` | the units are the most: "up to 40 calls" | no | exactly the units |
-| `.reserved()` | holds its likely cost while it runs, so other work can't take it ([Pooled Allowances](/steward/usage/pooled-allowances/)) | no | holds nothing |
+| `.reserved()` | [holds its likely cost](/steward/usage/runs/) while it runs, so other work can't take it | no | holds nothing |
 | `.stepByStep()` | each call checked; it stops when the next won't fit | no | all-or-nothing |
 {% endraw %}
 

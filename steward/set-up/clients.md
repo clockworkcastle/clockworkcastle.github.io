@@ -97,7 +97,7 @@ ChatResponse r = steward.spend("ai-tokens", 2_000,                       // up t
         res -> res.getMetadata().getUsage().getTotalTokens());           // then the tokens it used are counted
 ```
 
-A streamed response's tokens arrive only at its end ([Limitations](/steward/reference/limitations/)).
+A streamed response's tokens arrive only at its end, one of Steward's [limitations](/steward/reference/limitations/).
 
 ### Other
 
@@ -138,7 +138,7 @@ What the client and `spend` take.
 | Annotation | What it sets | Required | Default |
 |---|---|---|---|
 | `@Spends(cost = 1)` | what each call costs | no | 1 |
-| `@Spends(priority = Priority.OPTIONAL)` | the method's own priority ([Priorities](/steward/usage/priorities/)) | no | the caller's, else `NORMAL` |
+| `@Spends(priority = Priority.OPTIONAL)` | the method's own [priority](/steward/usage/priorities/) | no | the caller's, else `NORMAL` |
 | `@Spends(resource = "scores-api")` | which allowance the method's calls spend | yes | – |
 {% endraw %}
 

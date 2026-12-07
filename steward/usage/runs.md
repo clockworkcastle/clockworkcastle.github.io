@@ -1,7 +1,7 @@
 ---
 title: 'Runs'
 permalink: /steward/usage/runs/
-nav_order: 9
+nav_order: 8
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
@@ -21,6 +21,14 @@ ran.stopped();   // null, or "Stopped: 1 call needed, 0 left (50 kept spare) unt
 - **Step-by-step** – stops part way when the next call won't fit, and `stopped()` says why.
 
 Only runs that finish are learnt from.
+
+Work that mustn't stop half way can hold its likely cost while it runs, so other work can't take it:
+
+```java
+static final Action GAME = Action.of("odds-api", "followed game", Cost.each(1)).stepByStep().reserved();
+
+steward.run(GAME, windows, settings, () -> follow(match));   // holds its likely cost; what's unspent is released at the end
+```
 {% endraw %}
 
 <hr>

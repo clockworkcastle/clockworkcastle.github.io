@@ -1,17 +1,16 @@
 ---
-title: 'Pooled Allowances'
-permalink: /steward/usage/pooled-allowances/
-nav_order: 7
-parent: 'Usage'
+title: 'Pooled'
+permalink: /steward/modes/pooled/
+nav_order: 2
+parent: 'Modes'
 grand_parent: 'Steward'
 ---
 
-# Pooled Allowances
+# Pooled
 
 {% raw %}
-When one paid key serves everyone (a hosted app), mark its allowance pooled (`mode: pooled`), and give each person a
-ceiling if you want one (`per-user-limit: 50` a day): both are in its [Options](/steward/set-up/allowances/#options). Then run each person's
-work as theirs. Work outside `as` (scheduled fetches, data everyone reads) is the pool's:
+One paid key serves everyone (a hosted app). Mark its allowance pooled (`mode: pooled`), give each person a ceiling if
+you want one (`per-user-limit: 50` a day), and run each person's work as theirs. Work outside `as` (scheduled fetches, data everyone reads) is the pool's:
 
 ```java
 Steward.as("user-42", () -> scores.refresh(league));   // counts towards the pool and user-42
@@ -30,14 +29,6 @@ s.available();   // 6: the pool can only give 6 now, so that's what they can do
 - **Only need "N a day each"?** That's a table and a check; you may not need Steward for it. Pooled allowances earn
   their place for keeping the pool in step with the API, priorities across people, and every answer being per person.
 
-Work that mustn't stop half way can hold its likely cost while it runs, so other work can't take it:
-
-```java
-static final Action GAME = Action.of("odds-api", "followed game", Cost.each(1)).stepByStep().reserved();
-
-steward.run(GAME, windows, settings, () -> follow(match));   // holds its likely cost; what's unspent is released at the end
-```
-
 ### Options
 
 | In `application.yaml` | In a class | What it sets | Required | Default |
@@ -49,6 +40,6 @@ steward.run(GAME, windows, settings, () -> follow(match));   // holds its likely
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/learnt-costs/">&larr; Learnt Costs</a>
-<a href="/steward/usage/priorities/">Priorities &rarr;</a>
+<a href="/steward/modes/individual/">&larr; Individual</a>
+<a href="/steward/usage/">Usage &rarr;</a>
 </nav>

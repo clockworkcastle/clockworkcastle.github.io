@@ -24,11 +24,10 @@ Where Steward falls short, and what to do about it:
 - **Several apps on one key** – each keeps its own count. With usage headers they stay close to the API's count,
   since every response brings it; without them, each only counts its own calls. Priorities apply within one app, not
   across them. Give each app its own key where the API allows.
-- **Spring Boot gets the most** – in other Java apps, allowances are declared in code, a client other than Java's
-  `HttpClient` is wrapped call by call (`spend`), and there's no Actuator endpoint
-  ([As A Plain Java Class](/steward/set-up/allowances/#as-a-plain-java-class)).
+- **Spring Boot gets the most** – in other Java apps, [without Spring](/steward/set-up/allowances/#as-a-plain-java-class), allowances are declared in code, a client other than Java's
+  `HttpClient` is wrapped call by call (`spend`), and there's no Actuator endpoint.
 
-For what Steward deliberately doesn't do, see [What It Isn't](/steward/#what-it-isnt).
+Some things Steward [deliberately doesn't do](/steward/#what-it-isnt).
 {% endraw %}
 
 <hr>

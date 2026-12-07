@@ -10,8 +10,8 @@ grand_parent: 'Set Up'
 
 {% raw %}
 Many APIs say in every response how much is left, in its HTTP headers. Steward reads them, so its count matches the
-API's. Without them, Steward counts each call itself, which can drift from the API's count
-([Where "Left" Comes From](/steward/how-calls-are-counted/where-left-comes-from/)).
+API's. Without them, Steward counts each call itself, which can [drift](/steward/how-calls-are-counted/where-left-comes-from/) from the API's
+count.
 
 ### Which Headers
 
@@ -24,7 +24,7 @@ Check your API's documentation for which it sends, and set `headers` on its [all
 | `ietf` | `Headers.IETF` | `RateLimit-Remaining`, `-Limit`, `-Reset`: the draft's earlier form |
 | `none` (default) | `Headers.NONE` | nothing: Steward counts each call itself |
 
-Name the headers for the **day's or month's** allowance, not a per-minute limit's ([Rate Limits](/steward/rate-limits/)).
+Name the headers for the **day's or month's** allowance, not a per-minute [rate limit](/steward/rate-limits/)'s.
 
 ### Its Own Header Names
 
@@ -75,7 +75,7 @@ Fixtures f = scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtur
 steward.said("scores-api", f.rateLimit().remaining(), f.rateLimit().limit(), f.rateLimit().resetsAt());
 ```
 
-An API that says nothing in its responses can still have a usage endpoint ([`usage()`](/steward/set-up/allowances/#options)), or
+An API that says nothing in its responses can still have a [usage endpoint](/steward/set-up/allowances/#options), or
 Steward counts the calls itself.
 
 ### Options
