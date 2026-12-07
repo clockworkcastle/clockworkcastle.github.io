@@ -44,6 +44,8 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 - **[Confirmation](/steward/usage/confirmation/)** – whether to check with the person before costly work, and a smaller job if the
   whole won't fit.
 - **[Calls](/steward/usage/calls/)** – the calls behind a cost, which are due now, and in what order.
+- **[Endpoints](/steward/endpoints/)** – an API described once, as a Spring HTTP interface: every call known, estimates
+  worked out, responses saved with the fetch.
 - **[Usage Level](/steward/usage/usage-level/)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
 - **[Pooled Allowances](/steward/usage/pooled-allowances/)** – one key for everyone: who used what, a ceiling per person, and
   started work keeping what it needs.

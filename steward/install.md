@@ -18,13 +18,13 @@ Not yet: Steward isn't on Maven Central. Once it is, this will be all you need:
 <dependency>
   <groupId>io.github.clockworkcastle</groupId>
   <artifactId>steward</artifactId>
-  <version>0.11.0</version>
+  <version>0.12.0</version>
 </dependency>
 ```
 
 ### From Source
 
-1. **Clone** – this repo, and check out the `v0.11.0` tag.
+1. **Clone** – this repo, and check out the `v0.12.0` tag.
 2. **Build** – into your local Maven repository:
 
    ```

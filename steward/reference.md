@@ -1,7 +1,7 @@
 ---
 title: 'Reference'
 permalink: /steward/reference/
-nav_order: 10
+nav_order: 11
 parent: 'Steward'
 has_children: true
 ---
@@ -10,7 +10,7 @@ has_children: true
 
 {% raw %}
 What to look up: every warning, what Steward doesn't do, and projects that use it. Every allowance option is in
-[Allowances](/steward/set-up/allowances/#options).
+[Allowances](/steward/endpoints/options/).
 {% endraw %}
 
 <hr>

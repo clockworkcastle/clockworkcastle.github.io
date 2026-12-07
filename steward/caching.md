@@ -1,7 +1,7 @@
 ---
 title: 'Caching'
 permalink: /steward/caching/
-nav_order: 4
+nav_order: 5
 parent: 'Steward'
 ---
 
@@ -10,6 +10,9 @@ parent: 'Steward'
 {% raw %}
 The cheapest call is the one you don't make. Your cache sits in front of Steward: a call it serves never reaches
 Steward or the API, so it costs nothing.
+
+With [endpoints](/steward/endpoints/), Steward already skips calls that are still fresh and hands each response to your saver;
+this page is for calls made any other way.
 
 ```mermaid
 flowchart LR
@@ -54,6 +57,6 @@ public List<Result> results(String league, String season) {
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/usage-level/">&larr; Usage Level</a>
+<a href="/steward/endpoints/options/">&larr; Options</a>
 <a href="/steward/how-calls-are-counted/">How Calls Are Counted &rarr;</a>
 </nav>
