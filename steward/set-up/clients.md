@@ -10,8 +10,9 @@ grand_parent: 'Steward'
 
 {% raw %}
 Connect whatever makes the calls, once. Steward watches the calls **your app makes** (not calls coming in to it):
-each is checked before it runs, and counted after. In Spring Boot, `steward` below is the bean the jar gives you: ask
-for it in a constructor.
+each is checked before it runs, and counted after. For an API, connect its HTTP client where you can: only the
+client sees each response's usage headers. In Spring Boot, `steward` below is the bean the jar gives you: ask for it
+in a constructor.
 
 <div class="tabs-begin"></div>
 
