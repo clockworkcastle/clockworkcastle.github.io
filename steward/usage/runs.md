@@ -9,7 +9,7 @@ grand_parent: 'Steward'
 # Runs
 
 {% raw %}
-Run work through Steward, so every call inside counts towards it and its real cost is learnt.
+Run work through Steward, so every call inside counts towards it and its actual cost is learnt.
 
 ```java
 Steward.Ran<Match> ran = steward.run(LIVE_MATCH, refreshes, settings, () -> followMatch(id));
