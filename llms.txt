@@ -23,7 +23,7 @@ Key ideas and calls:
   `new AllowanceHttpClient(httpClient, steward, "scores-api", 1)` for the JDK's `HttpClient`;
   `steward.spend("scores-api", 1, () -> call())` for anything else; `@Spends` on a Spring bean's method.
 - Priorities: `Steward.at(Priority.ESSENTIAL | NORMAL | OPTIONAL, () -> work())`. When a limit runs low, optional work
-  stops first (at 30% left), then normal work (at the reserve); essential work may spend everything. A refused call
+  stops first (at 30% remaining), then normal work (at the reserve); essential work may spend everything. A refused call
   throws `Steward.Refused` (an `IllegalStateException`) before anything is sent; in Spring web apps it becomes a 503.
 - Before work: `steward.estimate(action, units, settings)`, `steward.room(...)` (how many more fit),
   `steward.plan(resource)...total()` (several jobs together), `steward.offer(...)` (whether to ask the person first,
@@ -33,7 +33,7 @@ Key ideas and calls:
   `Breakdown` beans are on `/actuator/steward/{resource}/{action}`.
 - Run and learn: `steward.run(action, units, settings, () -> work())`; `steward.likely(...)` and `steward.most(...)`
   give costs learnt from real runs.
-- Read: `steward.now(resource)` (left, spent, resets at, warnings); `steward.affordable(...)` for background work that
+- Read: `steward.balance(resource)` (remaining, spent, resets at, warnings); `steward.affordable(...)` for background work that
   should only run when calls are spare.
 - Pooled allowances (one key for everyone): `mode()` `POOLED` (or `mode: pooled`), an optional per-user ceiling
   (`perUser()`, `per-user-limit`), `Steward.as(userId, () -> work())`, and `steward.share(resource, userId)` (what's
