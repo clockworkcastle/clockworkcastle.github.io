@@ -175,5 +175,5 @@ In the order each call takes them:
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/set-up/allowances/usage-headers/">&larr; Usage Headers</a>
-<a href="/steward/set-up/refused-calls/">Refused Calls &rarr;</a>
+<a href="/steward/usage/">Usage &rarr;</a>
 </nav>

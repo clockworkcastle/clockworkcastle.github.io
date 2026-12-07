@@ -64,5 +64,5 @@ Match follow(@PathVariable long id, @RequestParam long count) {
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/usage/calls/">&larr; Calls</a>
-<a href="/steward/usage/plans/">Plans &rarr;</a>
+<a href="/steward/usage/exception-handling/">Exception Handling &rarr;</a>
 </nav>

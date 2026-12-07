@@ -1,7 +1,7 @@
 ---
 title: 'Spare Capacity'
 permalink: /steward/usage/spare-capacity/
-nav_order: 10
+nav_order: 11
 parent: 'Usage'
 grand_parent: 'Steward'
 ---

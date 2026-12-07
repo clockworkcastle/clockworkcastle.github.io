@@ -1,7 +1,7 @@
 ---
 title: 'Plans'
 permalink: /steward/usage/plans/
-nav_order: 6
+nav_order: 7
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
@@ -124,6 +124,6 @@ What `estimate()` returns:
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/confirmation/">&larr; Confirmation</a>
+<a href="/steward/usage/exception-handling/">&larr; Exception Handling</a>
 <a href="/steward/usage/pooled-allowances/">Pooled Allowances &rarr;</a>
 </nav>

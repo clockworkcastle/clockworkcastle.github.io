@@ -14,6 +14,6 @@ One part per feature, each the same in either [mode](/steward/#modes). The numbe
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/set-up/refused-calls/">&larr; Refused Calls</a>
+<a href="/steward/set-up/clients/">&larr; Clients</a>
 <a href="/steward/usage/actions/">Actions &rarr;</a>
 </nav>
