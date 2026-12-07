@@ -31,6 +31,6 @@ The same shows as a [warning](/steward/reference/warnings/) once it's heading fo
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/caching/">&larr; Caching</a>
-<a href="/steward/usage/pooled-allowances/">Pooled Allowances &rarr;</a>
+<a href="/steward/usage/spare-capacity/">&larr; Spare Capacity</a>
+<a href="/steward/usage/what-work-calls/">What Work Calls &rarr;</a>
 </nav>

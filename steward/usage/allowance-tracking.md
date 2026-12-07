@@ -29,6 +29,6 @@ These are plain reads: they never call the API. Where the count comes from is in
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/priorities/">&larr; Priorities</a>
-<a href="/steward/usage/actions/">Actions &rarr;</a>
+<a href="/steward/usage/actions/">&larr; Actions</a>
+<a href="/steward/usage/ask-first/">Ask First &rarr;</a>
 </nav>

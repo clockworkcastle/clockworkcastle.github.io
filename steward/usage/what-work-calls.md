@@ -1,7 +1,7 @@
 ---
 title: 'What Work Calls'
 permalink: /steward/usage/what-work-calls/
-nav_order: 6
+nav_order: 12
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
@@ -38,6 +38,6 @@ Declared as a Spring bean, a breakdown is also on the [Actuator Endpoint](/stewa
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/ask-first/">&larr; Ask First</a>
-<a href="/steward/usage/runs/">Runs &rarr;</a>
+<a href="/steward/usage/usage-level/">&larr; Usage Level</a>
+<a href="/steward/how-calls-are-counted/">How Calls Are Counted &rarr;</a>
 </nav>

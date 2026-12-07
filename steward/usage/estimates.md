@@ -1,7 +1,7 @@
 ---
 title: 'Estimates'
 permalink: /steward/usage/estimates/
-nav_order: 4
+nav_order: 5
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
@@ -51,6 +51,6 @@ steward.plan("scores-api")
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/actions/">&larr; Actions</a>
-<a href="/steward/usage/ask-first/">Ask First &rarr;</a>
+<a href="/steward/usage/caching/">&larr; Caching</a>
+<a href="/steward/usage/learnt-costs/">Learnt Costs &rarr;</a>
 </nav>

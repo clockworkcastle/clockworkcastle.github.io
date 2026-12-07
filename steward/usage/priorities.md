@@ -1,7 +1,7 @@
 ---
 title: 'Priorities'
 permalink: /steward/usage/priorities/
-nav_order: 1
+nav_order: 8
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
@@ -47,6 +47,6 @@ are set per allowance: see Options, below.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/">&larr; Usage</a>
-<a href="/steward/usage/allowance-tracking/">Allowance Tracking &rarr;</a>
+<a href="/steward/usage/pooled-allowances/">&larr; Pooled Allowances</a>
+<a href="/steward/usage/runs/">Runs &rarr;</a>
 </nav>

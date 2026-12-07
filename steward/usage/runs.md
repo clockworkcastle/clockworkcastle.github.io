@@ -1,7 +1,7 @@
 ---
 title: 'Runs'
 permalink: /steward/usage/runs/
-nav_order: 7
+nav_order: 9
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
@@ -25,6 +25,6 @@ Only runs that finish are learnt from.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/what-work-calls/">&larr; What Work Calls</a>
-<a href="/steward/usage/learnt-costs/">Learnt Costs &rarr;</a>
+<a href="/steward/usage/priorities/">&larr; Priorities</a>
+<a href="/steward/usage/spare-capacity/">Spare Capacity &rarr;</a>
 </nav>

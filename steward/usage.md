@@ -16,5 +16,5 @@ through a day: 952 of its 1,000 calls left, 50 of them kept spare.
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/set-up/refused-calls/">&larr; Refused Calls</a>
-<a href="/steward/usage/priorities/">Priorities &rarr;</a>
+<a href="/steward/usage/actions/">Actions &rarr;</a>
 </nav>

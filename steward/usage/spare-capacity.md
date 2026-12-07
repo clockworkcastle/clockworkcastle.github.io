@@ -1,7 +1,7 @@
 ---
 title: 'Spare Capacity'
 permalink: /steward/usage/spare-capacity/
-nav_order: 9
+nav_order: 10
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
@@ -24,6 +24,6 @@ if (a.useItOrLoseIt()) refreshSquads();           // lots unused, and the reset 
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/learnt-costs/">&larr; Learnt Costs</a>
-<a href="/steward/usage/caching/">Caching &rarr;</a>
+<a href="/steward/usage/runs/">&larr; Runs</a>
+<a href="/steward/usage/usage-level/">Usage Level &rarr;</a>
 </nav>

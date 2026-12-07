@@ -18,6 +18,11 @@ SPLIT = {
     'Steward': ['Set Up', 'Usage', 'How Calls Are Counted', 'Storage', 'Reference'],
 }
 
+# split parts whose pages are listed A to Z in the sidebar (and read in that order), not in the README's order
+ALPHABETICAL = {
+    'Steward': ['Usage'],
+}
+
 # a split part's page that goes one level further down, beneath the page before it in the README
 UNDER = {
     'Steward': {'Usage Headers': 'Allowances'},
@@ -108,6 +113,8 @@ def build(folder, name, repo, order):
             for b in bits[1:]:
                 t, _, text = b.partition('\n')
                 children[s].append((t.strip(), slug(t.strip()), re.sub(r'(?m)^#### ', '### ', text)))
+            if title in ALPHABETICAL.get(name, []):
+                children[s].sort(key=lambda kid: kid[0].lower())
             pages[i] = (title, s, bits[0])
 
     under = {slug(t): slug(u) for t, u in UNDER.get(name, {}).items()}

@@ -17,7 +17,8 @@ Then commit and push. Edit the libraries' own docs, not these pages.
 
 A README's long parts can be split: list them in `SPLIT` in `tools/build-docs.py` (Steward's Set Up, Usage, How Calls Are Counted, Storage and Reference), and
 each of their `### ` parts becomes a page of its own beneath them in the sidebar. The README stays one file on GitHub. One of those pages can
-go a level further down, beneath the page before it: list it in `UNDER` (Steward's Usage Headers, beneath Allowances).
+go a level further down, beneath the page before it: list it in `UNDER` (Steward's Usage Headers, beneath Allowances). A split part's pages can be listed A to Z
+instead of in the README's order: list it in `ALPHABETICAL` (Steward's Usage).
 
 The same thing done several ways (Steward's allowance in YAML, as a Spring bean, as a plain class) can be tabs:
 put `<!-- tabs -->` and `<!-- /tabs -->` around its headings in the README. On the site each heading is a tab

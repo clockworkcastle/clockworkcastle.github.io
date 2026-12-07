@@ -16,8 +16,8 @@ Three parts, in this order:
 1. **Start:** the first page (an overview of what it is and isn't, its features, each linked to its guide section,
    how it works on one call, in general terms, and last the running example that every later page uses), how to
    install it (requirements, then building from source if it isn't published), then how to set it up.
-2. **Guide:** one section per feature, named and ordered as the first page's feature list, plus the sections they
-   rely on (such as how work is named), placed just before they're needed.
+2. **Guide:** one section per feature, named as in the first page's feature list, plus the sections they rely on
+   (such as how work is named). On the site, a guide's pages are listed A to Z.
 3. **Reference:** every warning or error with what it usually means and what to do; the limitations; example
    projects (only real ones that use it, never a list of things it might suit).
 

@@ -1,7 +1,7 @@
 ---
 title: 'Actions'
 permalink: /steward/usage/actions/
-nav_order: 3
+nav_order: 1
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
@@ -31,6 +31,6 @@ You choose the unit: a competition, a page, a refresh.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/allowance-tracking/">&larr; Allowance Tracking</a>
-<a href="/steward/usage/estimates/">Estimates &rarr;</a>
+<a href="/steward/usage/">&larr; Usage</a>
+<a href="/steward/usage/allowance-tracking/">Allowance Tracking &rarr;</a>
 </nav>
