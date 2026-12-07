@@ -61,6 +61,6 @@ Match follow(@PathVariable long id, @RequestParam long units) {
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/allowance-tracking/">&larr; Allowance Tracking</a>
+<a href="/steward/usage/allowance-status/">&larr; Allowance Status</a>
 <a href="/steward/usage/caching/">Caching &rarr;</a>
 </nav>

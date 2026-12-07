@@ -44,7 +44,7 @@ Three parts, in this order:
 
 ## A Guide Section
 
-The heading is the feature's name, as in the first page's list: "Allowance Tracking", not "The Now Record".
+The heading is the feature's name, as in the first page's list: "Allowance Status", not "The Now Record".
 A guide section shows the code your app runs; its settings are set up once, so it links to their options rather than
 showing them again (no `application.yaml` tabs in the guide).
 

@@ -1,12 +1,12 @@
 ---
-title: 'Allowance Tracking'
-permalink: /steward/usage/allowance-tracking/
+title: 'Allowance Status'
+permalink: /steward/usage/allowance-status/
 nav_order: 2
 parent: 'Usage'
 grand_parent: 'Steward'
 ---
 
-# Allowance Tracking
+# Allowance Status
 
 {% raw %}
 What's been spent, what's left and when it starts again: for a settings page, a status bar or a usage box.
