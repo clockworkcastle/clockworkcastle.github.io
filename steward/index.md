@@ -60,7 +60,7 @@ On every call:
    old, and refuses the call, saying why, if not.
 2. **Wait** – for a free slot, if the resource also has a speed limit.
 3. **Send** – the request, untouched.
-4. **Count** – from the response: the resource's own count, or the declared cost. A refused call isn't counted, and
+4. **Count** – from the response: the resource's own count, or your estimated cost. A refused call isn't counted, and
    anything that doesn't add up becomes a warning.
 
 When a limit runs low, less important work stops first: optional work at 30% left (configurable), then normal work at

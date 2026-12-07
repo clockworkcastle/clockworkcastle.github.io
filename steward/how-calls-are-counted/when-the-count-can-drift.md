@@ -15,7 +15,7 @@ Steward's count is only as good as what it can see. Where the number comes from 
 flowchart TD
     A[A response comes back] --> B{Usage headers?}
     B -->|yes| C["Keep the API's number<br/>(in sync)"]
-    B -->|no| D["Count it ourselves:<br/>declared cost and charges()"]
+    B -->|no| D["Count it ourselves:<br/>estimated cost and charges()"]
     D --> E["A guess at how the API counts<br/>(can drift)"]
     E --> F["Put right by the usage check:<br/>asked again when the number is 15 minutes old"]
     F --> C

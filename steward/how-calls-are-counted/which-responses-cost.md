@@ -9,7 +9,7 @@ grand_parent: 'Steward'
 # Which Responses Cost
 
 {% raw %}
-If the API says what a call cost (in its headers), Steward uses that. If not, every response counts as the declared
+If the API says what a call cost (in its headers), Steward uses that. If not, every response counts as your estimated
 cost, unless you say which responses are free:
 
 ```java

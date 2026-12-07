@@ -25,7 +25,7 @@ API said.
 | Warning | Usually means | What to do |
 |---|---|---|
 | "The API says its limit is 500; declared 1000." | the declared limit is wrong | fix `limit()` |
-| "Possibly calls cost about 2 calls each lately, not 1 as declared." | the declared cost is wrong | fix the cost in the client or action |
+| "Possibly calls cost about 2 calls each lately, not 1 as declared." | the estimated cost is wrong | fix the cost in the client or action |
 | "Possibly something else is using this key: …" | another program shares the key | give each program its own key |
 | "No usage headers read in the last 20 answers: …" | `headers()` names the wrong ones | check the API's docs, fix `headers()` |
 | "Possibly these headers are a rate limit's, not the allowance: …" | they're per-minute headers | name the day's or month's headers |

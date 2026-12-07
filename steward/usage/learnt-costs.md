@@ -9,7 +9,7 @@ grand_parent: 'Steward'
 # Learnt Costs
 
 {% raw %}
-What work really costs, learnt from its runs, for work that can't be costed in advance. A live match is 2 calls a
+The actual cost of work, learnt from its runs, in place of your estimated cost, for work that can't be costed in advance. A live match is 2 calls a
 refresh (`/live` and `/stats`), but each goal, card or substitution needs one more (`/events/{n}`), and nobody knows
 how many there will be.
 
@@ -20,16 +20,16 @@ steward.most(LIVE_MATCH, refreshes, settings);     // 141: the highest, for a ca
 
 Steward learns from the runs it has seen under the same settings label; you only read the result:
 
-| | Calls it really made | Estimate for the next match |
+| | Actual cost | Estimate for the next match |
 |---|---|---|
-| Before any match | | **120**: the declared cost, 2 × 60 refreshes |
-| Match 1 (9 goals, cards and subs) | 129 | 120: fewer than 3 runs, still the declared cost |
+| Before any match | | **120**: your estimated cost, 2 × 60 refreshes |
+| Match 1 (9 goals, cards and subs) | 129 | 120: fewer than 3 runs, still your estimate |
 | Match 2 (21) | 141 | 120 |
 | Match 3 (6) | 126 | **about 132**: the average of 129, 141 and 126 |
 | Match 11 on | | the average of the last 10 matches |
 
-- **New settings** – change them (refresh every 60 s, a new label) and it starts again from the declared cost.
-- **An estimate, never a promise** – a busy match costs more than the average, a quiet one less. The calls *left* are
+- **New settings** – change them (refresh every 60 s, a new label) and it starts again from your estimated cost.
+- **An estimate, never a promise** – a busy match costs more than the average, a quiet one less. The calls *remaining* are
   exact; what work *will* cost is not. That's why the lines say "about", and why the reserve exists.
 - **Only estimates change** – never a limit, the reserve or your settings.
 - **Known costs need no learning** – 5 competitions = 5 calls: give it its exact units.

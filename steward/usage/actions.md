@@ -9,7 +9,7 @@ grand_parent: 'Steward'
 # Actions
 
 {% raw %}
-Name each kind of work once, with what it costs per unit, and Steward can price it, check it and learn what it
+Name each kind of work once, with your estimate of what it costs per unit, and Steward can price it, check it and learn what it
 really costs. Most work is more than one call: a refresh across five competitions, following a match for two hours.
 
 ```java
@@ -35,7 +35,7 @@ In the order `Action.of(...)` takes them:
 |---|---|---|---|
 | 1 | `resource` | which allowance it spends (such as `"scores-api"`) | yes |
 | 2 | `name` | its name, shown in estimates, offers and breakdowns (such as `"live match"`) | yes |
-| 3 | `cost` | what it costs: `Cost.fixed(2)` (2 calls), `Cost.each(1)` (1 per unit), `Cost.each(1).plus(2)` (2 plus 1 per unit) | yes |
+| 3 | `cost` | your estimated cost: `Cost.fixed(2)` (2 calls), `Cost.each(1)` (1 per unit), `Cost.each(1).plus(2)` (2 plus 1 per unit); runs then learn the [actual cost](/steward/usage/learnt-costs/) | yes |
 
 ### Options
 
