@@ -209,6 +209,8 @@ record OddsRequest(String event, List<String> markets, List<String> regions) { }
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
+##### Methods
+
 | Method | What it says | Default |
 |---|---|---|
 | `steward.call(resource, name)` | which allowance its calls spend, and its name (Steward's record of when it was fetched, and `call:` [rules](/steward/fetching/when-its-due/)) | – |
@@ -299,6 +301,8 @@ record OddsRequest(String event, List<String> markets, List<String> regions) { }
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
+##### Methods
 
 | Method | What it says | Default |
 |---|---|---|
