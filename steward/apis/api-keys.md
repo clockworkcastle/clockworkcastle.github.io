@@ -77,7 +77,10 @@ For a key in the query (`?apiKey=`), the interceptor wraps the request with the 
     URI withKey = UriComponentsBuilder.fromUri(request.getURI())
             .queryParam("apiKey", settings.apiKey("odds-api")).build(true).toUri();
     return execution.execute(new HttpRequestWrapper(request) {
-        @Override public URI getURI() { return withKey; }
+        @Override
+        public URI getURI() {
+            return withKey;
+        }
     }, body);
 }
 ```

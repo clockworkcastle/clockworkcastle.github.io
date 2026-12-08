@@ -157,44 +157,71 @@ save responses for you, or plan from the endpoints themselves: for those, use th
 
 ##### Define The API's Endpoints
 
-You never see the SDK's HTTP requests, so wrap each of its calls you use in `spend`, with what it costs, in a class of
-your own:
-
-```java
-class ScoresClient {
-    private final Steward steward;
-    private final ScoresSdk sdk;                    // the API's own library, not yours or Steward's
-
-    ScoresClient(Steward steward, ScoresSdk sdk) { this.steward = steward; this.sdk = sdk; }
-
-    List<Fixture> fixtures(String league)    { return steward.spend("scores-api", 1, () -> sdk.fixtures(league)); }
-    Results results(String league, int page) { return steward.spend("scores-api", 1, () -> sdk.results(league, page)); }
-    Squad squad(long id)                     { return steward.spend("scores-api", 1, () -> sdk.squad(id)); }
-
-    EventOdds odds(String event, List<String> markets, List<String> regions) {
-        return steward.spend("scores-api", markets.size() * regions.size(),           // its cost, known before
-                () -> sdk.odds(event, markets, regions));
-    }
-
-    Live live(long id)               { return steward.spend("scores-api", 1, () -> sdk.live(id)); }
-    Stats stats(long id)             { return steward.spend("scores-api", 1, () -> sdk.stats(id)); }
-    MatchEvent event(long id, int n) { return steward.spend("scores-api", 1, () -> sdk.event(id, n)); }
-}
-```
-
-<div class="code-source">Source: <a href="/steward/#example">Football Example</a></div>
+You never see the SDK's HTTP requests, so Steward can't watch them. Instead, wrap each SDK call you use in
+`steward.spend`: it checks the call fits before it runs, and counts it after.
 
 ```java
 steward.spend(resource, cost, call)
+steward.spend(resource, cost, priority, call)      // at this priority, not the caller's
 steward.spend(resource, most, call, cost)          // the cost worked out from the response
 ```
 
 | Argument | What it is | Required |
 |---|---|---|
 | `resource` | which allowance the call spends (such as `"scores-api"`) | yes |
-| `cost` | what the call costs (such as `1`); in the second form, a function working it out from the response (such as nothing for an empty one) | yes |
-| `most` | the most it may cost, checked before it runs (such as `100`) | yes |
+| `cost` | what the call costs (such as `1`); in the last form, a function working it out from the response (such as nothing for an empty one) | yes |
+| `priority` | how important the call is: the [priority](/steward/usage/priorities/) it runs at (such as `Priority.OPTIONAL`) | no: the caller's, else `NORMAL` |
+| `most` | the most it may cost, checked before it runs (such as `100`) | yes, in the last form |
 | `call` | the SDK call itself, such as `() -> sdk.fixtures("PL")` | yes |
+
+Each endpoint you use, as a method of a class of your own:
+
+```java
+class ScoresClient {
+    private final Steward steward;
+    private final ScoresSdk sdk;                    // the API's own library, not yours or Steward's
+
+    ScoresClient(Steward steward, ScoresSdk sdk) {
+        this.steward = steward;
+        this.sdk = sdk;
+    }
+
+    List<Fixture> fixtures(String league) {
+        return steward.spend("scores-api", 1, () -> sdk.fixtures(league));
+    }
+
+    Results results(String league, int page) {                      // one page: your own loop for the rest
+        return steward.spend("scores-api", 1, Priority.OPTIONAL,     // only while plenty is left
+                () -> sdk.results(league, page));
+    }
+
+    Squad squad(long id) {
+        return steward.spend("scores-api", 1, () -> sdk.squad(id));
+    }
+
+    EventOdds odds(String event, List<String> markets, List<String> regions) {
+        return steward.spend("scores-api", markets.size() * regions.size(),   // its cost, known before
+                () -> sdk.odds(event, markets, regions));
+    }
+
+    Live live(long id) {
+        return steward.spend("scores-api", 1, () -> sdk.live(id));
+    }
+
+    Stats stats(long id) {
+        return steward.spend("scores-api", 1, () -> sdk.stats(id));
+    }
+
+    MatchEvent event(long id, int n) {
+        return steward.spend("scores-api", 1, () -> sdk.event(id, n));
+    }
+}
+```
+
+<div class="code-source">Source: <a href="/steward/#example">Football Example</a></div>
+
+Cost and importance carry over from the interface. What doesn't: there's no `@StaleAfter`, so every call is sent
+(keep your own "fetched at" if you want to skip some), and no `@Pages` (loop over the pages yourself).
 
 A reactive `WebClient` works only with `.block()` inside `spend`, as it counts when the call returns.
 
@@ -221,10 +248,20 @@ So `odds`, whose cost depends on its arguments, is better with `spend`.
 class ScoresClient {
     private final ScoresSdk sdk;
 
-    ScoresClient(ScoresSdk sdk) { this.sdk = sdk; }
+    ScoresClient(ScoresSdk sdk) {
+        this.sdk = sdk;
+    }
 
     @Spends(resource = "scores-api")
-    List<Fixture> fixtures(String league) { return sdk.fixtures(league); }   // checked, run, counted
+    List<Fixture> fixtures(String league) {                          // checked, run, counted
+        return sdk.fixtures(league);
+    }
+
+    @Spends(resource = "scores-api", priority = Priority.OPTIONAL)
+    Results results(String league, int page) {
+        return sdk.results(league, page);
+    }
+
     // ... and the same on each other method
 }
 ```
@@ -277,7 +314,7 @@ save responses for you, or plan from the endpoints themselves: for those, use th
 
 ##### Define The API's Endpoints
 
-Each endpoint you use as a method of a class of your own:
+Each endpoint you use, as a method of a class of your own:
 
 ```java
 class ScoresClient {
@@ -285,20 +322,40 @@ class ScoresClient {
     private final HttpClient http;
     private final JsonMapper json;
 
-    ScoresClient(HttpClient http, JsonMapper json) { this.http = http; this.json = json; }
+    ScoresClient(HttpClient http, JsonMapper json) {
+        this.http = http;
+        this.json = json;
+    }
 
-    List<Fixture> fixtures(String league)    { return get("/fixtures/" + league, new TypeReference<>() {}); }
-    Results results(String league, int page) { return get("/results/" + league + "?page=" + page, new TypeReference<>() {}); }
-    Squad squad(long id)                     { return get("/teams/" + id + "/squad", new TypeReference<>() {}); }
+    List<Fixture> fixtures(String league) {
+        return get("/fixtures/" + league, new TypeReference<>() {});
+    }
+
+    Results results(String league, int page) {                      // one page: your own loop for the rest
+        return Steward.at(Priority.OPTIONAL,                         // only while plenty is left
+                () -> get("/results/" + league + "?page=" + page, new TypeReference<>() {}));
+    }
+
+    Squad squad(long id) {
+        return get("/teams/" + id + "/squad", new TypeReference<>() {});
+    }
 
     EventOdds odds(String event, List<String> markets, List<String> regions) {   // checked at 1, the headers say more
         return get("/odds/" + event + "?markets=" + String.join(",", markets)
                 + "&regions=" + String.join(",", regions), new TypeReference<>() {});
     }
 
-    Live live(long id)               { return get("/matches/" + id + "/live", new TypeReference<>() {}); }
-    Stats stats(long id)             { return get("/matches/" + id + "/stats", new TypeReference<>() {}); }
-    MatchEvent event(long id, int n) { return get("/matches/" + id + "/events/" + n, new TypeReference<>() {}); }
+    Live live(long id) {
+        return get("/matches/" + id + "/live", new TypeReference<>() {});
+    }
+
+    Stats stats(long id) {
+        return get("/matches/" + id + "/stats", new TypeReference<>() {});
+    }
+
+    MatchEvent event(long id, int n) {
+        return get("/matches/" + id + "/events/" + n, new TypeReference<>() {});
+    }
 
     private <T> T get(String path, TypeReference<T> type) {
         HttpRequest request = HttpRequest.newBuilder(URI.create(BASE + path)).build();
@@ -312,6 +369,10 @@ class ScoresClient {
 ```
 
 <div class="code-source">Source: <a href="/steward/#example">Football Example</a></div>
+
+Importance carries over from the interface, with `Steward.at`. What doesn't: there's no `@StaleAfter`, so every call
+is sent; no `@Pages` (loop over the pages yourself); and each request is checked at the one cost the client was given,
+so `odds`, whose cost depends on its arguments, is put right by the API's headers only after it's sent.
 
 ##### Register It
 
