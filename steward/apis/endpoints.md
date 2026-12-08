@@ -9,13 +9,13 @@ grand_parent: 'Steward'
 # Endpoints
 
 {% raw %}
-Define each endpoint of the API you're using. Every call to it then goes through Steward, so you can then
-[estimate](/steward/planning/plans/#estimate) how many calls a task will use, see its [breakdown](/steward/planning/plans/#breakdown), [confirm](/steward/planning/plans/#confirmation) with
-the user before spending, and [run](/steward/planning/plans/#run) it so only calls that are due (stale) are spent.
+Define each endpoint of the API you're using. Every call your app makes to it then goes through Steward. This lets you
+[estimate](/steward/planning/plans/#estimate) how many calls a task will use, see its [breakdown](/steward/planning/plans/#breakdown), [confirm](/steward/planning/plans/#confirmation) with the
+user before spending, and [run](/steward/planning/plans/#run) the task, making only the calls that are due (stale).
 
-Set it up in one of three ways:
+Define them in one of three ways:
 
-- **Spring HTTP interface** (recommended) – the least code.
+- **Spring HTTP interface** (recommended) – needs the least code.
 - **Java's `HttpClient`** – for apps without Spring.
 - **Vendor SDK** – the API's own Java library.
 
