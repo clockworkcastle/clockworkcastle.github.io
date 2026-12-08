@@ -21,8 +21,6 @@ the reset, the API's `Retry-After`, or the next free slot.
 1 call needed, 0 remaining (50 kept spare) until it resets
 ```
 
-<div class="tabs-begin"></div>
-
 ##### In A Web Request
 
 Nothing to write: Steward answers `503 Service Unavailable`, with the reason as a Problem Detail (RFC 9457) and a
@@ -79,8 +77,6 @@ r.stale();          // true: the allowance was low, so this is the saved copy
 Steward.Ran<Integer> ran = steward.plan().add(endpoints.calls(ScoresApi::squad)).run();
 ran.stopped();      // "Stopped: 1 call needed, 0 remaining until it resets", or null
 ```
-
-<div class="tabs-end"></div>
 
 ### At Start-Up
 

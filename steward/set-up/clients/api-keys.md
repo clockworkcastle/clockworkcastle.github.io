@@ -115,5 +115,5 @@ For a key in the query (`?apiKey=`), the interceptor wraps the request with the 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/set-up/clients/">&larr; Clients</a>
-<a href="/steward/usage/">Usage &rarr;</a>
+<a href="/steward/set-up/clients/other-clients/">Other Clients &rarr;</a>
 </nav>

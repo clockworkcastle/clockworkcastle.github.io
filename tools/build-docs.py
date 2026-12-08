@@ -25,7 +25,7 @@ ALPHABETICAL = {
 
 # a split part's page that goes one level further down, beneath the page before it in the README
 UNDER = {
-    'Steward': {'Usage Headers': 'Allowances', 'API Keys': 'Clients'},
+    'Steward': {'Usage Headers': 'Allowances', 'API Keys': 'Clients', 'Other Clients': 'Clients'},
 }
 
 LIBRARIES = [
@@ -62,7 +62,8 @@ def raw(markdown):
 
 def tabs(markdown):
     """A README's <!-- tabs --> ... <!-- /tabs --> parts: on the site, each heading inside is a tab
-    (assets/js/tabs.js). On GitHub they stay sections, one after another."""
+    (assets/js/tabs.js). On GitHub they stay sections, one after another. Tabs are only for the same thing done
+    different ways (application.yaml or a class, Spring Boot or not), never for different things."""
     markdown = re.sub(r'<!-- tabs\b[^>]*-->', '<div class="tabs-begin"></div>', markdown)
     return markdown.replace('<!-- /tabs -->', '<div class="tabs-end"></div>')
 

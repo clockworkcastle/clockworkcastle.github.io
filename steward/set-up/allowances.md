@@ -89,7 +89,7 @@ store.createTable();                                              //   new Memor
 Steward steward = new Steward(List.of(new ScoresAllowance()), store);
 ```
 
-The other steps work the same, with [Java's own `HttpClient`](/steward/set-up/clients/#javas-httpclient). Without Spring there's
+The other steps work the same, with [Java's own `HttpClient`](/steward/set-up/clients/other-clients/). Without Spring there's
 no `application.yaml`, `@Spends`, 503 or Actuator endpoint: one of Steward's [limitations](/steward/reference/limitations/).
 
 <div class="tabs-end"></div>
