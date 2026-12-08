@@ -9,7 +9,8 @@ grand_parent: 'Steward'
 # Keeping The Data
 
 {% raw %}
-Steward never keeps or maps your data: `@SaveWith` hands each response to your code, then notes the fetch, in one
+Steward never keeps or maps your data: `@SaveWith` hands each response to your own code (here
+`@fixtureRepository`, your app's repository), then notes the fetch, in one
 short transaction after the call. A save that fails notes nothing, so the call stays due. Keep it however suits you:
 
 <div class="tabs-begin"></div>

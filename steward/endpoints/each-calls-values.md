@@ -9,8 +9,8 @@ grand_parent: 'Steward'
 # Each Call's Values
 
 {% raw %}
-Where each parameter's values come from, as expressions over your beans, read each time they're needed, so a changed
-setting changes the calls:
+Where each parameter's values come from, as expressions over your own beans (here `@settings`, your app's settings),
+read each time they're needed, so a changed setting changes the calls. Steward only calls them:
 
 ```java
 @GetExchange("/teams/{id}/squad")
@@ -38,6 +38,12 @@ EventOdds odds(@PathVariable String event, @RequestParam List<String> markets, @
   count is learnt.
 - **Costs** – `@Cost` when you know it before the call; otherwise learnt from the API's headers (1 until then). The
   headers are read after every call either way, and Steward warns when they disagree with `@Cost`.
+
+In Spring Boot, `@name` is any bean. Without Spring Boot, give `Endpoints` the objects the expressions name:
+
+```java
+Endpoints endpoints = new Endpoints(steward, Map.of("settings", settings, "fixtureRepository", fixtureRepository));
+```
 {% endraw %}
 
 <hr>
