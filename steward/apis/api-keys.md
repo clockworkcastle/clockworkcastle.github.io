@@ -55,7 +55,7 @@ HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.football-sc
 scores.send(request, BodyHandlers.ofString());
 ```
 
-### Vendor SDK
+### The API's Own SDK
 
 Give the SDK the key the way it asks for one, read when you build it or on each call. **In Spring Boot** and
 **without**, the same:
