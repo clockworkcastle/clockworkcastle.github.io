@@ -1,7 +1,7 @@
 ---
 title: 'Clients'
 permalink: /steward/set-up/clients/
-nav_order: 2
+nav_order: 1
 parent: 'Set Up'
 grand_parent: 'Steward'
 has_children: true
@@ -73,7 +73,7 @@ public interface ScoresApi {
 
 ##### In Spring Boot
 
-Put the interface in an HTTP service group named like its allowance, with the API's address:
+Put the interface in an HTTP service group named like its [allowance](/steward/set-up/allowances/) (the next step), with the API's address:
 
 ```java
 @Configuration(proxyBeanMethods = false)
@@ -104,7 +104,7 @@ RestClient client = RestClient.builder()
 ScoresApi raw = HttpServiceProxyFactory.builderFor(RestClientAdapter.create(client)).build()
         .createClient(ScoresApi.class);
 
-Endpoints endpoints = new Endpoints(steward, Map.of(
+Endpoints endpoints = new Endpoints(steward, Map.of(                      // steward: see Allowances
         "settings", settings, "fixtureRepository", fixtures, "resultRepository", results,
         "squadSaver", squads, "oddsRepository", odds));
 ScoresApi scoresApi = endpoints.register(ScoresApi.class, raw, "scores-api");   // use this one, not raw
@@ -151,6 +151,6 @@ need a key: [API Keys](/steward/set-up/clients/api-keys/).
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/set-up/allowances/usage-headers/">&larr; Usage Headers</a>
+<a href="/steward/set-up/">&larr; Set Up</a>
 <a href="/steward/set-up/clients/api-keys/">API Keys &rarr;</a>
 </nav>

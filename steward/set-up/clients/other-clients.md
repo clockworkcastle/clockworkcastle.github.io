@@ -227,5 +227,5 @@ In the order each call takes them:
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/set-up/clients/api-keys/">&larr; API Keys</a>
-<a href="/steward/usage/">Usage &rarr;</a>
+<a href="/steward/set-up/allowances/">Allowances &rarr;</a>
 </nav>
