@@ -1,7 +1,7 @@
 ---
 title: 'Options'
 permalink: /steward/fetching/options/
-nav_order: 8
+nav_order: 9
 parent: 'Fetching'
 grand_parent: 'Steward'
 ---
