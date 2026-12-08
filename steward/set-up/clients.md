@@ -19,7 +19,7 @@ they cost, and makes [plans](/steward/endpoints/plans-from-endpoints/) from them
 Can't describe it as an interface, such as a vendor's SDK? See [Other Clients](/steward/set-up/clients/other-clients/): its calls are checked
 and counted, but nothing more.
 
-### Describe The API
+### Describe The External API
 
 One method per call, with where each call's values come from and where its response goes
 ([annotations](/steward/endpoints/annotations/)):
