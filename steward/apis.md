@@ -16,7 +16,7 @@ The APIs your app calls, such as the Football Scores API in the [example](/stewa
 1. **[Endpoints](/steward/apis/endpoints/)** – define the endpoints you use once, as an interface, register it and call it.
 2. **[API Keys](/steward/apis/api-keys/)** – add each API's key to its requests.
 3. **[Allowances](/steward/apis/allowances/)** – how much of each API you may use, its [usage headers](/steward/apis/allowances/usage-headers/), and how long
-   its calls stay fresh.
+   its calls go stale.
 {% endraw %}
 
 <hr>

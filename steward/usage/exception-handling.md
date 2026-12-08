@@ -86,8 +86,8 @@ A mistake in how Steward is set up stops the app as it starts, naming what's wro
 |---|---|
 | two allowances with one name | "Two allowances are named scores-api" |
 | an allowance with no limit or period | "steward.allowances.scores-api needs a limit and a period (day or month)" |
-| a `@FreshFor` that isn't a duration | "ScoresApi.fixtures: @FreshFor is a duration (6h, 30m, 1d) or forever, not often" |
-| a `fresh-for` that isn't a duration | "steward.allowances.scores-api.fetch /fixtures/**: fresh-for is a duration (6h, 30m, 1d) or forever, not often" |
+| a `@StaleAfter` that isn't a duration | "ScoresApi.fixtures: @StaleAfter is a duration (6h, 30m, 1d) or forever, not often" |
+| a `stale-after` that isn't a duration | "steward.allowances.scores-api.fetch /fixtures/**: stale-after is a duration (6h, 30m, 1d) or forever, not often" |
 | an endpoint expression naming a missing method | "ScoresApi.fixtures: @ForEach values: no method leages() on bean settings" |
 | `@ForEach after` naming no method | "ScoresApi.squad: @ForEach after names no method of ScoresApi: fixturs" |
 | two endpoint methods with one name and number of parameters | "ScoresApi.odds: two methods with 2 parameters; Steward needs each endpoint to be one method (rename one)" |

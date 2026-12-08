@@ -9,17 +9,17 @@ grand_parent: 'Steward'
 # When It's Due
 
 {% raw %}
-A call is due when it's never been fetched, when it was fetched longer ago than it stays fresh, or when its `has` check
-says the data is gone. How long it stays fresh is on the endpoint, with `@FreshFor`: a duration (`6h`, `30m`, `1d`) or
+A call is due when it's never been fetched, when its data has gone stale, or when its `has` check says the data is gone.
+When it goes stale is on the endpoint, with `@StaleAfter`: a duration (`6h`, `30m`, `1d`) or
 `forever`. With none, every call is due.
 
 ```java
 @GetExchange("/fixtures/{league}")
-@FreshFor("6h")                                    // fetched within 6 hours: not due
+@StaleAfter("6h")                                    // fetched within 6 hours: not due
 List<Fixture> fixtures(@PathVariable String league);
 
 @GetExchange("/results/{league}")
-@FreshFor("forever")                               // last season never changes
+@StaleAfter("forever")                               // last season never changes
 Results results(@PathVariable String league, @RequestParam int page);
 ```
 
@@ -31,10 +31,10 @@ steward:
     scores-api:
       fetch:
         - path: /fixtures/**
-          fresh-for: 30m
+          stale-after: 30m
 ```
 
-Freshness that needs logic, such as "a past season never changes", is a `FreshnessPolicy` bean, asked before both.
+Staleness that needs logic, such as "a past season never changes", is a `StalenessPolicy` bean, asked before both.
 {% endraw %}
 
 <hr>

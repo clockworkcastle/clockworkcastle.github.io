@@ -79,7 +79,7 @@ no `application.yaml`, `@Spends`, 503 or Actuator endpoint: one of Steward's [li
 
 `headers` is where the API's responses say what's remaining, so Steward's count matches the API's. Check which your API
 sends in [Usage Headers](/steward/apis/allowances/usage-headers/). An allowance is about the whole API: what's
-true of one endpoint, such as what it costs or how long its data stays fresh, is on the endpoint
+true of one endpoint, such as what it costs or when its data goes stale, is on the endpoint
 ([Fetching](/steward/fetching/)).
 
 ### Options
@@ -88,7 +88,7 @@ true of one endpoint, such as what it costs or how long its data stays fresh, is
 |---|---|---|---|---|
 | `ask-above` | `askAbove()` | [check with the person](/steward/usage/confirmation/) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges` | `charges()` | [which responses cost](/steward/how-calls-are-counted/which-responses-cost/), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
-| `fetch` (`path`, `fresh-for`) | `freshFor()` | overrides endpoints' [`@FreshFor`](/steward/fetching/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@FreshFor` |
+| `fetch` (`path`, `stale-after`) | `staleAfter()` | overrides endpoints' [`@StaleAfter`](/steward/fetching/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter` |
 | `headers` | `headers()` | the [usage headers](/steward/apis/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
 | `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits" | no | the name; "calls" |
 | `remaining-header`, `limit-header`, `used-header`, `cost-header` | `Headers.remaining(...)` | the API's [own header names](/steward/apis/allowances/usage-headers/#its-own-header-names) | no | none |

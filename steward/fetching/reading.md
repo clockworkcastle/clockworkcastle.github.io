@@ -17,7 +17,7 @@ List<Fixture> pl = endpoints.read(ScoresApi::fixtures, "PL", () -> fixtures.find
 Endpoints.Read<List<Fixture>> r = endpoints.readWithInfo(ScoresApi::fixtures, "PL", () -> fixtures.findByLeague("PL"));
 r.age();       // 2h: "updated 2 hours ago"
 r.fetched();   // whether it called the API just now
-r.stale();     // older than its @FreshFor, because the allowance was low
+r.stale();     // older than its @StaleAfter, because the allowance was low
 ```
 
 | To | Write |
@@ -25,7 +25,7 @@ r.stale();     // older than its @FreshFor, because the allowance was low
 | fetch whatever its age (a Refresh button) | `Endpoints.refetch(() -> …)` |
 | never fetch (offline, or saving calls) | `Endpoints.savedOnly(() -> …)` |
 | make it due now (you know it changed) | `endpoints.evict(ScoresApi::fixtures, "PL")` |
-| a different freshness this time (match day) | `endpoints.read(ScoresApi::fixtures, "PL", Duration.ofMinutes(10), reader)` |
+| stale sooner this time (match day) | `endpoints.read(ScoresApi::fixtures, "PL", Duration.ofMinutes(10), reader)` |
 
 When only the reserve is left, a due read uses what's saved, up to `stale-if-low` old, rather than refusing.
 {% endraw %}

@@ -14,9 +14,9 @@ grand_parent: 'Steward'
 | `@At(priority)` | the [priority](/steward/usage/priorities/) its calls run at | no | `NORMAL` |
 | `@Cost("…")` | what one call costs: a number, or an expression over its arguments | no | learnt; 1 until then |
 | `@ForEach(param, values, atMost, after)` | one call per value; `atMost` while not known yet; the call that makes them known | no | one call |
-| `@FreshFor("6h")` | how long its data stays fresh: a duration or `forever` | no | always due |
 | `@Pages(param, atMost, until)` | a page loop whose length the responses say | no | one page |
 | `@SaveWith(value, has)` | where the response goes; whether it's still there | no | not saved |
+| `@StaleAfter("6h")` | how long after it's fetched its data goes stale: a duration or `forever` | no | always due |
 | `@StepByStep` | a plan may make some of its calls, in order | no | all or none |
 | `@With(param, value)` | a parameter the same for every call | no | none |
 {% endraw %}
