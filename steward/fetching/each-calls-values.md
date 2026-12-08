@@ -32,6 +32,8 @@ Results results(@PathVariable String league, @RequestParam int page);
 EventOdds odds(@PathVariable String event, @RequestParam List<String> markets, @RequestParam List<String> regions);
 ```
 
+<sub>Source: [Football Example](/steward/#example)</sub>
+
 - **Not known yet** – with no values yet, `atMost` is counted, as "up to 92 calls"; a plan makes the `after` call
   first, then lists the real values.
 - **Pages** – called until `until` says it was the last, or `atMost`; estimates count `atMost` until a call's page

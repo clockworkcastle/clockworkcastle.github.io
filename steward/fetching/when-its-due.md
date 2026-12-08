@@ -23,6 +23,8 @@ List<Fixture> fixtures(@PathVariable String league);
 Results results(@PathVariable String league, @RequestParam int page);
 ```
 
+<sub>Source: [Football Example](/steward/#example)</sub>
+
 To change it without a rebuild (busier on match days, say), an allowance's `fetch` rule overrides it, by path:
 
 ```yaml
