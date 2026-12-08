@@ -58,7 +58,7 @@ public interface ScoresApi {
 }
 ```
 
-<div class="code-source">Source: <a href="/steward/#example">Football Example</a></div>
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 ###### Annotations
 
@@ -218,7 +218,7 @@ class ScoresClient {
 }
 ```
 
-<div class="code-source">Source: <a href="/steward/#example">Football Example</a></div>
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 Cost and importance carry over from the interface. What doesn't: there's no `@StaleAfter`, so every call is sent
 (keep your own "fetched at" if you want to skip some), and no `@Pages` (loop over the pages yourself).
@@ -266,7 +266,7 @@ class ScoresClient {
 }
 ```
 
-<div class="code-source">Source: <a href="/steward/#example">Football Example</a></div>
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 | Annotation | What it sets | Required | Default |
 |---|---|---|---|
@@ -368,7 +368,7 @@ class ScoresClient {
 }
 ```
 
-<div class="code-source">Source: <a href="/steward/#example">Football Example</a></div>
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 Importance carries over from the interface, with `Steward.at`. What doesn't: there's no `@StaleAfter`, so every call
 is sent; no `@Pages` (loop over the pages yourself); and each request is checked at the one cost the client was given,

@@ -32,7 +32,7 @@ Results results(@PathVariable String league, @RequestParam int page);
 EventOdds odds(@PathVariable String event, @RequestParam List<String> markets, @RequestParam List<String> regions);
 ```
 
-<div class="code-source">Source: <a href="/steward/#example">Football Example</a></div>
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 - **Not known yet** – with no values yet, `atMost` is counted, as "up to 92 calls"; a plan makes the `after` call
   first, then lists the real values.

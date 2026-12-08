@@ -63,7 +63,7 @@ public interface ScoresApi {
 }
 ```
 
-<div class="code-source">Source: <a href="/steward/#example">Football Example</a></div>
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 These are Steward's annotations, added to the methods of Spring's interface, as `@Cacheable` or `@Transactional` are
 added to a method: Spring reads its own (the path, the parameters) and Steward reads its own. Without them, the

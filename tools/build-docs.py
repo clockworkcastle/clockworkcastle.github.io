@@ -151,9 +151,9 @@ def build(folder, name, repo, order):
         text = text.replace('src="docs/logo.svg"', f'src="/assets/logos/{key}-wordmark.svg"')
         # annotations in tables (`@Pages(...)`): highlighted as Java, as in a code block
         text = re.sub(r'(?m)^\|.*$', lambda row: re.sub(r'`(@[^`|]+)`(?!\{)', r'`\1`{:.language-java .highlight}', row.group(0)), text)
-        # a code block's source line (<sub>Source: [..](..)</sub> under it): the block's own footer on the site
-        text = re.sub(r'(?m)^<sub>Source: \[([^\]]+)\]\(([^)\s]+)\)</sub>$',
-                      r'<div class="code-source">Source: <a href="\2">\1</a></div>', text)
+        # a code block's footer (<sub>Example: [..](..)</sub> under it): joined to the block on the site
+        text = re.sub(r'(?m)^<sub>(\w+): \[([^\]]+)\]\(([^)\s]+)\)</sub>$',
+                      r'<div class="code-source">\1: <a href="\3">\2</a></div>', text)
         return text
 
     intro = re.sub(r'(?m)^<h1>.*</h1>\s*', '', intro)          # the banner: shown below instead

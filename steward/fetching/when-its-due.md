@@ -23,7 +23,7 @@ List<Fixture> fixtures(@PathVariable String league);
 Results results(@PathVariable String league, @RequestParam int page);
 ```
 
-<div class="code-source">Source: <a href="/steward/#example">Football Example</a></div>
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 To change it without a rebuild (busier on match days, say), an allowance's `fetch` rule overrides it, by path:
 
