@@ -9,11 +9,8 @@ grand_parent: 'Steward'
 # Endpoints
 
 {% raw %}
-How your app calls the API. Best, define the endpoints you use once, as a Spring HTTP service interface: Steward then
-knows every call your app can make to the API. It checks and counts each one, knows which are due, saves the responses
-with your code, works out what they cost, and makes [plans](/steward/planning/plans/#run) from them, with no costs or counts
-to write down ([Fetching](/steward/fetching/)). Where you can't, such as with a vendor's SDK, its calls are checked and counted,
-but nothing more.
+Define the endpoints of each API you use, once. Steward then checks every call before it's sent, counts it after, and
+knows what your app's calls will cost. Pick the tab for how your app calls the API.
 
 <div class="tabs-begin"></div>
 
