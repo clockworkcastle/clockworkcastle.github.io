@@ -89,7 +89,7 @@ store.createTable();                                              //   new Memor
 Steward steward = new Steward(List.of(new ScoresAllowance()), store);
 ```
 
-This `steward` is the one the [clients](/steward/set-up/clients/) are given (Without Spring Boot). Without Spring there's
+This `steward` is the one the [external APIs](/steward/set-up/external-apis/) are given (Without Spring Boot). Without Spring there's
 no `application.yaml`, `@Spends`, 503 or Actuator endpoint: one of Steward's [limitations](/steward/reference/limitations/).
 
 <div class="tabs-end"></div>
@@ -126,6 +126,6 @@ order you give with a `LinkedHashMap`.)
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/set-up/clients/other-clients/">&larr; Other Clients</a>
+<a href="/steward/set-up/external-apis/other-clients/">&larr; Other Clients</a>
 <a href="/steward/set-up/allowances/usage-headers/">Usage Headers &rarr;</a>
 </nav>

@@ -1,6 +1,6 @@
 ---
-title: 'Clients'
-permalink: /steward/set-up/clients/
+title: 'External APIs'
+permalink: /steward/set-up/external-apis/
 nav_order: 1
 parent: 'Set Up'
 grand_parent: 'Steward'
@@ -8,15 +8,15 @@ has_children: true
 has_toc: false
 ---
 
-# Clients
+# External APIs
 
 {% raw %}
-Connect the API once, by describing its calls as a Spring HTTP service interface. Steward then knows every call your
-app can make: it checks and counts each one, knows which are due, saves the responses with your code, works out what
+An external API is one your app calls, such as the Football Scores API: not one your app serves. Define its endpoints
+once, as a Spring HTTP service interface, and Steward knows every call your app can make to it: it checks and counts each one, knows which are due, saves the responses with your code, works out what
 they cost, and makes [plans](/steward/endpoints/plans-from-endpoints/) from them, with no costs or counts to write down
 ([Endpoints](/steward/endpoints/)).
 
-Can't describe it as an interface, such as a vendor's SDK? See [Other Clients](/steward/set-up/clients/other-clients/): its calls are checked
+Can't describe it as an interface, such as a vendor's SDK? See [Other Clients](/steward/set-up/external-apis/other-clients/): its calls are checked
 and counted, but nothing more.
 
 ### Define The API's Endpoints
@@ -116,11 +116,11 @@ MatchEvent event = scoresApi.event(9001, 3);
 ```
 
 A call that would go over the allowance isn't sent ([Exception Handling](/steward/usage/exception-handling/)). To fetch only what's
-due and plan a day's calls, see [Endpoints](/steward/endpoints/). Most APIs need a key: [API Keys](/steward/set-up/clients/api-keys/).
+due and plan a day's calls, see [Endpoints](/steward/endpoints/). Most APIs need a key: [API Keys](/steward/set-up/external-apis/api-keys/).
 {% endraw %}
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/set-up/">&larr; Set Up</a>
-<a href="/steward/set-up/clients/api-keys/">API Keys &rarr;</a>
+<a href="/steward/set-up/external-apis/api-keys/">API Keys &rarr;</a>
 </nav>

@@ -1,8 +1,8 @@
 ---
 title: 'API Keys'
-permalink: /steward/set-up/clients/api-keys/
+permalink: /steward/set-up/external-apis/api-keys/
 nav_order: 1
-parent: 'Clients'
+parent: 'External APIs'
 grand_parent: 'Set Up'
 ---
 
@@ -114,6 +114,6 @@ For a key in the query (`?apiKey=`), the interceptor wraps the request with the 
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/set-up/clients/">&larr; Clients</a>
-<a href="/steward/set-up/clients/other-clients/">Other Clients &rarr;</a>
+<a href="/steward/set-up/external-apis/">&larr; External APIs</a>
+<a href="/steward/set-up/external-apis/other-clients/">Other Clients &rarr;</a>
 </nav>

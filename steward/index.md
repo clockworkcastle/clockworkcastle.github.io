@@ -142,9 +142,9 @@ flowchart LR
     Watch --> Ops
 ```
 
-- **Endpoints** – the API's calls as an [interface](/steward/set-up/clients/#define-the-apis-endpoints): which are due (Steward's note of what was fetched), what
+- **Endpoints** – the API's calls as an [interface](/steward/set-up/external-apis/#define-the-apis-endpoints): which are due (Steward's note of what was fetched), what
   they cost, and your saver for each response.
-- **Guard** – every call through a connected [client](/steward/set-up/clients/) (`RestClient`, `HttpClient`, `spend` or `@Spends`) is checked
+- **Guard** – every call to an [external API](/steward/set-up/external-apis/) (its interface, `RestClient`, `HttpClient`, `spend` or `@Spends`) is checked
   before it's sent and counted from the response.
 - **Allowances** – what each API gives, what's kept spare, which work stops [first](/steward/usage/priorities/), and in a
   [pooled allowance](/steward/usage/pooled-allowances/) each person's share.
@@ -174,7 +174,7 @@ Every example in these docs is one football app calling an external API: a made-
 | `GET /matches/{id}/events/{n}` | a goal, card or substitution's details | 1 call each |
 | `GET /usage` | calls remaining today (read by the [allowance](/steward/set-up/allowances/usage-headers/#not-in-a-header), not the interface) | free |
 
-Described once as an [interface](/steward/set-up/clients/#define-the-apis-endpoints), with where each call's values come from and where its response goes:
+Described once as an [interface](/steward/set-up/external-apis/#define-the-apis-endpoints), with where each call's values come from and where its response goes:
 
 ```java
 @HttpExchange

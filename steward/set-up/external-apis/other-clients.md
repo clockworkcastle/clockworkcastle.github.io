@@ -1,15 +1,15 @@
 ---
 title: 'Other Clients'
-permalink: /steward/set-up/clients/other-clients/
+permalink: /steward/set-up/external-apis/other-clients/
 nav_order: 2
-parent: 'Clients'
+parent: 'External APIs'
 grand_parent: 'Set Up'
 ---
 
 # Other Clients
 
 {% raw %}
-For an API you can't describe as an [interface](/steward/set-up/clients/): calls you've already written with `RestClient` or Java's
+For an API you can't describe as an [interface](/steward/set-up/external-apis/): calls you've already written with `RestClient` or Java's
 `HttpClient`, or a vendor's SDK. Each call is checked before it's sent and counted after, the same as the interface's,
 but that's all: Steward doesn't know which are due, doesn't save the responses, and can't make plans from them.
 
@@ -226,6 +226,6 @@ In the order each call takes them:
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/set-up/clients/api-keys/">&larr; API Keys</a>
+<a href="/steward/set-up/external-apis/api-keys/">&larr; API Keys</a>
 <a href="/steward/set-up/allowances/">Allowances &rarr;</a>
 </nav>
