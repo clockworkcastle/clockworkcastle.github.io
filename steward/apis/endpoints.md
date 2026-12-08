@@ -9,8 +9,9 @@ grand_parent: 'Steward'
 # Endpoints
 
 {% raw %}
-Define the endpoints of each API you use, once. Steward then checks every call before it's sent, counts it after, and
-knows what your app's calls will cost. Pick the tab for how your app calls the API.
+Define the endpoints of each API you use. Every call to it then goes through Steward before it's sent, so you can
+[estimate](/steward/planning/plans/#estimate) what work will cost, see its [breakdown](/steward/planning/plans/#breakdown), [confirm](/steward/planning/plans/#confirmation) it with the
+person first, and [run](/steward/planning/plans/#run) only what's due. Pick the tab for how your app calls the API.
 
 <div class="tabs-begin"></div>
 
