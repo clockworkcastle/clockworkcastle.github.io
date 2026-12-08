@@ -33,6 +33,8 @@ public interface ScoresApi {
     List<Fixture> fixtures(@PathVariable String league);
 
     @GetExchange("/results/{league}")
+    @Pages(param = "page", atMost = 5, until = "#response.page() >= #response.totalPages()")
+    @Importance(Priority.OPTIONAL)                      // only while plenty is left
     @StaleAfter("forever")                              // last season never changes
     Results results(@PathVariable String league, @RequestParam int page);
 
