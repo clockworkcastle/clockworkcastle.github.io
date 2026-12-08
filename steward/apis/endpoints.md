@@ -12,7 +12,7 @@ grand_parent: 'Steward'
 How your app calls the API. Best, define the endpoints you use once, as a Spring HTTP service interface: Steward then
 knows every call your app can make to the API. It checks and counts each one, knows which are due, saves the responses
 with your code, works out what they cost, and makes [plans](/steward/fetching/plans-from-endpoints/) from them, with no costs or counts
-to write down ([Fetching](/steward/fetching/)). Where you can't, such as when using the API's own SDK, its calls are checked and counted,
+to write down ([Fetching](/steward/fetching/)). Where you can't, such as with a vendor's SDK, its calls are checked and counted,
 but nothing more.
 
 <div class="tabs-begin"></div>
@@ -121,10 +121,10 @@ MatchEvent event = scoresApi.event(9001, 3);
 A call that would go over the allowance isn't sent ([Exception Handling](/steward/usage/exception-handling/)). To fetch only what's
 due and plan a day's calls, see [Fetching](/steward/fetching/). Most APIs need a key: [API Keys](/steward/apis/api-keys/).
 
-### The API's Own SDK
+### Vendor SDK
 
-When the API comes with its own Java library (such as Stripe's or AWS's), and you'd rather use that than define its
-endpoints. Checked and counted only: Steward doesn't know which calls are due, doesn't save the responses, and can't
+A vendor's SDK is the API's own Java library, from the API's makers (such as Stripe's or AWS's). Use this when you'd
+rather call that than define the API's endpoints. Checked and counted only: Steward doesn't know which calls are due, doesn't save the responses, and can't
 make plans from them.
 
 ##### Define The API's Endpoints
