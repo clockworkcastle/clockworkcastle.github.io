@@ -19,9 +19,10 @@ they cost, and makes [plans](/steward/endpoints/plans-from-endpoints/) from them
 Can't describe it as an interface, such as a vendor's SDK? See [Other Clients](/steward/set-up/clients/other-clients/): its calls are checked
 and counted, but nothing more.
 
-### Describe The External API
+### Define The API's Endpoints
 
-One method per call, with Spring's own annotations: the API's paths and parameters, nothing from your app.
+The external API's endpoints you use, one method each, with Spring's own annotations: their paths and parameters,
+nothing from your app.
 
 ```java
 @HttpExchange
