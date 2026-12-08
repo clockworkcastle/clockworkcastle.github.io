@@ -64,17 +64,17 @@ public interface ScoresApi {
 
 | Annotation | From | What it says | Default |
 |---|---|---|---|
-| `@Cost("1")`, `@Cost("#markets.size() * #regions.size()")` | Steward | what one call costs: a number, or worked out from its arguments before it's sent (`#markets` is its `markets` parameter) | learnt from the API's headers; 1 until then |
-| `@DeleteExchange`, `@PatchExchange`, `@PostExchange`, `@PutExchange` | Spring | the same as `@GetExchange`, for DELETE, PATCH, POST and PUT | – |
-| `@GetExchange("/fixtures/{league}")` | Spring | send a GET request to this path | – |
-| `@HttpExchange` | Spring | on the interface: it's an HTTP client; with a path, the start every method's path shares | – |
-| `@Importance(Priority.OPTIONAL)` | Steward | how important its calls are: the [priority](/steward/usage/priorities/) they run at | the caller's, else `NORMAL` |
-| `@Pages(param = "page", atMost = 5, until = "…")` | Steward | it comes a page at a time, until the response says it's the last | one page |
-| `@PathVariable` | Spring | this parameter fills `{league}` in the path | – |
-| `@RequestBody` | Spring | this parameter is sent as the request's body | – |
-| `@RequestHeader("X-Season")` | Spring | this parameter is sent as a header | – |
-| `@RequestParam` | Spring | this parameter is sent in the query: `?page=2` | – |
-| `@StaleAfter("6h")` | Steward | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
+| `@Cost("1")`{:.language-java .highlight}, `@Cost("#markets.size() * #regions.size()")`{:.language-java .highlight} | Steward | what one call costs: a number, or worked out from its arguments before it's sent (`#markets` is its `markets` parameter) | learnt from the API's headers; 1 until then |
+| `@DeleteExchange`{:.language-java .highlight}, `@PatchExchange`{:.language-java .highlight}, `@PostExchange`{:.language-java .highlight}, `@PutExchange`{:.language-java .highlight} | Spring | the same as `@GetExchange`{:.language-java .highlight}, for DELETE, PATCH, POST and PUT | – |
+| `@GetExchange("/fixtures/{league}")`{:.language-java .highlight} | Spring | send a GET request to this path | – |
+| `@HttpExchange`{:.language-java .highlight} | Spring | on the interface: it's an HTTP client; with a path, the start every method's path shares | – |
+| `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | Steward | how important its calls are: the [priority](/steward/usage/priorities/) they run at | the caller's, else `NORMAL` |
+| `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | Steward | it comes a page at a time, until the response says it's the last | one page |
+| `@PathVariable`{:.language-java .highlight} | Spring | this parameter fills `{league}` in the path | – |
+| `@RequestBody`{:.language-java .highlight} | Spring | this parameter is sent as the request's body | – |
+| `@RequestHeader("X-Season")`{:.language-java .highlight} | Spring | this parameter is sent as a header | – |
+| `@RequestParam`{:.language-java .highlight} | Spring | this parameter is sent in the query: `?page=2` | – |
+| `@StaleAfter("6h")`{:.language-java .highlight} | Steward | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
 
 The rest of Steward's annotations say which calls your app makes (`@ForEach`, `@With`) and where their responses go
 (`@SaveWith`), so they name your app's own beans: they're in [Fetching](/steward/fetching/), with the [full list](/steward/fetching/annotations/).
@@ -270,9 +270,9 @@ class ScoresClient {
 
 | Annotation | What it sets | Required | Default |
 |---|---|---|---|
-| `@Spends(cost = 1)` | what each call costs | no | 1 |
-| `@Spends(priority = Priority.OPTIONAL)` | the method's own [priority](/steward/usage/priorities/) | no | the caller's, else `NORMAL` |
-| `@Spends(resource = "scores-api")` | which allowance the method's calls spend | yes | – |
+| `@Spends(cost = 1)`{:.language-java .highlight} | what each call costs | no | 1 |
+| `@Spends(priority = Priority.OPTIONAL)`{:.language-java .highlight} | the method's own [priority](/steward/usage/priorities/) | no | the caller's, else `NORMAL` |
+| `@Spends(resource = "scores-api")`{:.language-java .highlight} | which allowance the method's calls spend | yes | – |
 
 ###### Without Spring Boot
 

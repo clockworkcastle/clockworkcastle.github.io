@@ -11,14 +11,14 @@ grand_parent: 'Steward'
 {% raw %}
 | Annotation | What it sets | Required | Default |
 |---|---|---|---|
-| `@Cost("…")` | what one call costs: a number, or an expression over its arguments | no | learnt; 1 until then |
-| `@ForEach(param, values, atMost, after)` | one call per value; `atMost` while not known yet; the call that makes them known | no | one call |
-| `@Importance(priority)` | the [priority](/steward/usage/priorities/) its calls run at | no | the caller's (`Steward.at`), else `NORMAL` |
-| `@Pages(param, atMost, until)` | a page loop whose length the responses say | no | one page |
-| `@SaveWith(value, has)` | where the response goes; whether it's still there | no | not saved |
-| `@StaleAfter("6h")` | how long after it's fetched its data goes stale: a duration or `forever` | no | always due |
-| `@StepByStep` | a plan may make some of its calls, in order | no | all or none |
-| `@With(param, value)` | a parameter the same for every call | no | none |
+| `@Cost("…")`{:.language-java .highlight} | what one call costs: a number, or an expression over its arguments | no | learnt; 1 until then |
+| `@ForEach(param, values, atMost, after)`{:.language-java .highlight} | one call per value; `atMost` while not known yet; the call that makes them known | no | one call |
+| `@Importance(priority)`{:.language-java .highlight} | the [priority](/steward/usage/priorities/) its calls run at | no | the caller's (`Steward.at`), else `NORMAL` |
+| `@Pages(param, atMost, until)`{:.language-java .highlight} | a page loop whose length the responses say | no | one page |
+| `@SaveWith(value, has)`{:.language-java .highlight} | where the response goes; whether it's still there | no | not saved |
+| `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale: a duration or `forever` | no | always due |
+| `@StepByStep`{:.language-java .highlight} | a plan may make some of its calls, in order | no | all or none |
+| `@With(param, value)`{:.language-java .highlight} | a parameter the same for every call | no | none |
 {% endraw %}
 
 <hr>

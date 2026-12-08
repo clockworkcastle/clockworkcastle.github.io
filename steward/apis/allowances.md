@@ -140,7 +140,7 @@ true of one endpoint, such as what it costs or when its data goes stale, is on t
 |---|---|---|---|---|
 | `ask-above` | `askAbove()` | [check with the person](/steward/usage/confirmation/) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges` | `charges()` | [which responses cost](/steward/how-calls-are-counted/which-responses-cost/), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
-| `fetch` (`path`, `stale-after`) | `staleAfter()` | overrides endpoints' [`@StaleAfter`](/steward/fetching/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter` |
+| `fetch` (`path`, `stale-after`) | `staleAfter()` | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/fetching/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
 | `headers` | `headers()` | the [usage headers](/steward/apis/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
 | `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits" | no | the name; "calls" |
 | `remaining-header`, `limit-header`, `used-header`, `cost-header` | `Headers.remaining(...)` | the API's [own header names](/steward/apis/allowances/usage-headers/#its-own-header-names) | no | none |

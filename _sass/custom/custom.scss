@@ -28,3 +28,6 @@ div.highlighter-rouge:has(+ .code-source), div.highlighter-rouge:has(+ .code-sou
   margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .code-source { margin: 0 0 1rem; padding: .35rem .75rem; border-top: 1px solid $border-color;
   border-radius: 0 0 4px 4px; background: $code-background-color; color: $body-text-color; font-size: .8rem; }
+
+// Annotations in tables (build-docs.py marks them as Java): coloured like a code block, but still inline.
+code.highlight { display: inline; padding: .1em .25em; border-radius: 4px; white-space: normal; }
