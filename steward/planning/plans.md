@@ -168,7 +168,7 @@ Match follow(@PathVariable long id, @RequestParam long count) {
 
 ### Run
 
-A plan of [endpoint](/steward/apis/endpoints/) calls, or of calls [defined by hand](/steward/fetching/without-an-interface/), can make them itself: `endpoints.calls(...)` and `fixtures.calls()` are work a plan takes, every call listed, the due ones counted.
+A plan of [endpoint](/steward/apis/endpoints/) calls can make them itself: `endpoints.calls(...)` is work a plan takes, every call listed, the due ones counted.
 
 ```java
 Plan refresh = steward.plan()

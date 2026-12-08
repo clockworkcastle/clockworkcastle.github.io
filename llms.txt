@@ -50,7 +50,7 @@ Not on Maven Central yet: build from source (`mvn install` on the `v0.8.0` tag),
 - [APIs](https://clockworkcastle.github.io/steward/apis/): the APIs your app calls: endpoints (a Spring HTTP interface, registered and called; without an interface: a vendor SDK or Java's HttpClient), API keys, allowances (in YAML, as a Spring bean or a plain Java class; every option; usage headers)
 - [Spending](https://clockworkcastle.github.io/steward/spending/): priorities, balance (spare capacity, usage level), pooled allowances, exception handling
 - [Planning](https://clockworkcastle.github.io/steward/planning/): plans (estimate, breakdown, confirmation, run), work (actions, jobs, calls), each call's values, actual cost and runs
-- [Fetching](https://clockworkcastle.github.io/steward/fetching/): fetching only what's due: each call's values (@ForEach, @With, @Pages, @Cost), @StaleAfter, @SaveWith to your own code, reads (endpoints.read), plans from endpoints (due, run)
+- [Fetching](https://clockworkcastle.github.io/steward/fetching/): fetching only what's due: each call's values (@ForEach, @With, @Pages, @Cost), @StaleAfter, @SaveWith to your own code, @StewardCalls for an SDK or HttpClient, reads (endpoints.read), plans from endpoints (due, run)
 - [Running it](https://clockworkcastle.github.io/steward/running-it/): storage, monitoring, testing
 - [How calls are counted](https://clockworkcastle.github.io/steward/reference/how-calls-are-counted/): where remaining comes from, which responses cost, drift, refusals, jumps
 - [Limitations](https://clockworkcastle.github.io/steward/reference/limitations/)

@@ -14,6 +14,6 @@ Where Steward keeps its count, how to watch it, and how to test an app that uses
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/fetching/without-an-interface/">&larr; Without An Interface</a>
+<a href="/steward/fetching/searches/">&larr; Searches</a>
 <a href="/steward/running-it/storage/">Storage &rarr;</a>
 </nav>

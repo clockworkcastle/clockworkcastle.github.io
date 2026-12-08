@@ -24,5 +24,5 @@ and with a limited API each one costs a call. Two ways to offer a search:
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/fetching/reading/">&larr; Reading</a>
-<a href="/steward/fetching/without-an-interface/">Without An Interface &rarr;</a>
+<a href="/steward/running-it/">Running It &rarr;</a>
 </nav>
