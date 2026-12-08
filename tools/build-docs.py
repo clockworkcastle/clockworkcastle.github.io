@@ -25,7 +25,7 @@ ALPHABETICAL = {
 
 # a split part's page that goes one level further down, beneath the page before it in the README
 UNDER = {
-    'Steward': {'Usage Headers': 'Allowances'},
+    'Steward': {'Usage Headers': 'Allowances', 'API Keys': 'Clients'},
 }
 
 LIBRARIES = [

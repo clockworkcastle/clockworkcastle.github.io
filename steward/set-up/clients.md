@@ -4,6 +4,7 @@ permalink: /steward/set-up/clients/
 nav_order: 2
 parent: 'Set Up'
 grand_parent: 'Steward'
+has_children: true
 ---
 
 # Clients
@@ -37,7 +38,8 @@ public interface ScoresApi {
 }
 ```
 
-**In Spring Boot**, register the interface in an HTTP service group named like its allowance:
+**In Spring Boot**, register the interface in an HTTP service group named like its allowance, and ask for the
+`ScoresApi` bean:
 
 ```java
 @Configuration(proxyBeanMethods = false)
@@ -53,12 +55,12 @@ spring:
         base-url: https://api.football-scores.example
 ```
 
-Steward counts the group's calls for the allowance, and the `ScoresApi` bean your code is given is Steward's: its
-calls are checked, counted, saved and noted. The `Endpoints` bean [reads](/steward/endpoints/reading/) and gives a
-[plan](/steward/endpoints/plans-from-endpoints/) its calls.
+```java
+scoresApi.fixtures("PL");                                                 // checked, sent, counted, saved
+```
 
-**Without Spring Boot**, build the client with Spring's `HttpServiceProxyFactory`, connect Steward to it, and use the
-client `register` gives back:
+**Without Spring Boot**, build the client with Spring's `HttpServiceProxyFactory` and use the client `register` gives
+back:
 
 ```java
 RestClient client = RestClient.builder()
@@ -70,16 +72,40 @@ ScoresApi raw = HttpServiceProxyFactory.builderFor(RestClientAdapter.create(clie
 
 Endpoints endpoints = new Endpoints(steward, Map.of(                    // the beans its expressions name
         "settings", settings, "fixtureRepository", fixtures, "squadSaver", squads));
-ScoresApi api = endpoints.register(ScoresApi.class, raw, "scores-api");
+ScoresApi scoresApi = endpoints.register(ScoresApi.class, raw, "scores-api");
+
+scoresApi.fixtures("PL");                                                 // checked, sent, counted, saved
 ```
 
-The app needs Spring's `spring-web`, `spring-expression` and `spring-tx` jars: the libraries, not a Spring app.
+Either way, the `ScoresApi` your code is given is Steward's: its calls are checked, counted, saved and noted, and
+`Endpoints` [reads](/steward/endpoints/reading/) and gives a [plan](/steward/endpoints/plans-from-endpoints/) its calls. Without Spring Boot, the app needs
+Spring's `spring-web`, `spring-expression` and `spring-tx` jars: the libraries, not a Spring app.
 
 ### RestClient
 
+For calls written by hand with Spring's `RestClient`. Each call through it costs the same.
+
+**In Spring Boot**, build it from the `RestClient.Builder` bean:
+
 ```java
-RestClient scores = restClientBuilder
-        .requestInterceptor(new AllowanceInterceptor(steward, "scores-api", 1))   // 1 call each
+@Bean
+RestClient scores(RestClient.Builder builder, Steward steward) {
+    return builder.baseUrl("https://api.football-scores.example")
+            .requestInterceptor(new AllowanceInterceptor(steward, "scores-api", 1))   // 1 call each
+            .build();
+}
+```
+
+```java
+scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtures.class);   // checked, sent, counted
+```
+
+**Without Spring Boot**, the same with `RestClient.builder()`:
+
+```java
+RestClient scores = RestClient.builder()
+        .baseUrl("https://api.football-scores.example")
+        .requestInterceptor(new AllowanceInterceptor(steward, "scores-api", 1))       // 1 call each
         .build();
 
 scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtures.class);   // checked, sent, counted
@@ -87,17 +113,54 @@ scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtures.class);   
 
 ### Java's HttpClient
 
-Wrapped once, it's still an `HttpClient`, and every request is checked and counted, `sendAsync` too:
+For Java's own `HttpClient`. Wrapped once, it's still an `HttpClient`, and every request is checked and counted,
+`sendAsync` too.
+
+**In Spring Boot**, make the wrapped client a bean:
+
+```java
+@Bean
+HttpClient scores(Steward steward) {
+    return new AllowanceHttpClient(HttpClient.newHttpClient(), steward, "scores-api", 1);   // 1 call each
+}
+```
+
+```java
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.football-scores.example/fixtures/PL")).build();
+scores.send(request, BodyHandlers.ofString());                            // checked, sent, counted
+```
+
+**Without Spring Boot**, wrap it where you create it:
 
 ```java
 HttpClient scores = new AllowanceHttpClient(HttpClient.newHttpClient(), steward, "scores-api", 1);   // 1 call each
+
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.football-scores.example/fixtures/PL")).build();
 scores.send(request, BodyHandlers.ofString());                            // checked, sent, counted
 ```
 
 ### Vendor SDK
 
-A vendor's SDK, Jersey, OkHttp: wrap each call in `spend`. A reactive `WebClient` only with `.block()` inside
+For a vendor's SDK, Jersey or OkHttp: wrap each call in `spend`. A reactive `WebClient` only with `.block()` inside
 `spend`, as it counts when the call returns.
+
+**In Spring Boot**, ask for the `Steward` bean where the SDK is called:
+
+```java
+@Service
+class FixtureService {
+    private final Steward steward;
+    private final ScoresSdk sdk;
+
+    FixtureService(Steward steward, ScoresSdk sdk) { this.steward = steward; this.sdk = sdk; }
+
+    Fixtures fixtures(String league) {
+        return steward.spend("scores-api", 1, () -> sdk.fixtures(league));   // checked, run, counted
+    }
+}
+```
+
+**Without Spring Boot**, the same call with the `Steward` you created:
 
 ```java
 Fixtures f = steward.spend("scores-api", 1, () -> sdk.fixtures("PL"));    // checked, run, counted
@@ -105,43 +168,22 @@ Fixtures f = steward.spend("scores-api", 1, () -> sdk.fixtures("PL"));    // che
 
 ### Annotations
 
-Or mark the method that makes the call. It's counted once per method call, at the cost you declare.
+Mark the method that makes the call. It's counted once per method call, at the cost you declare.
+
+**In Spring Boot**, on a method of any bean:
 
 ```java
-@Spends(resource = "scores-api", cost = 1)
-public Fixtures fixtures(String league) { ... }   // checked, run, counted
-```
-
-<div class="tabs-end"></div>
-
-### API Keys
-
-A key is never in a file, so add it to each request as it's sent, from wherever your app keeps it: a header, or a
-query parameter.
-
-```java
-@Bean
-RestClientHttpServiceGroupConfigurer scoresApiKey(SettingsService settings) {
-    return groups -> groups.filterByName("scores-api").forEachClient((group, builder) ->
-            builder.requestInterceptor((request, body, execution) -> {
-                request.getHeaders().set("X-Api-Key", settings.apiKey("scores-api"));   // read on each call
-                return execution.execute(request, body);
-            }));
+@Service
+class FixtureService {
+    @Spends(resource = "scores-api", cost = 1)
+    Fixtures fixtures(String league) { return sdk.fixtures(league); }    // checked, run, counted
 }
 ```
 
-For a key in the query (`?apiKey=`), wrap the request with the key added to its URI:
+**Without Spring Boot**, there's no `@Spends`: it needs Spring to wrap the bean. Use `spend` instead
+([Vendor SDK](/steward/set-up/clients/#vendor-sdk)).
 
-```java
-URI withKey = UriComponentsBuilder.fromUri(request.getURI())
-        .queryParam("apiKey", settings.apiKey("odds-api")).build(true).toUri();
-return execution.execute(new HttpRequestWrapper(request) {
-    @Override public URI getURI() { return withKey; }
-}, body);
-```
-
-The key isn't one of the interface's parameters, so it never reaches Steward's note of what was fetched; a parameter
-named `key`, `apiKey`, `api_key` or `token` is left out of it anyway.
+<div class="tabs-end"></div>
 
 ### Arguments
 
@@ -175,5 +217,5 @@ In the order each call takes them:
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/set-up/allowances/usage-headers/">&larr; Usage Headers</a>
-<a href="/steward/usage/">Usage &rarr;</a>
+<a href="/steward/set-up/clients/api-keys/">API Keys &rarr;</a>
 </nav>
