@@ -191,7 +191,7 @@ public interface ScoresApi {
     @GetExchange("/results/{league}")
     @ForEach(param = "league", values = "@settings.leagues()")
     @Pages(param = "page", atMost = 5, until = "#response.page() >= #response.totalPages()")
-    @At(Priority.OPTIONAL)                                               // only while plenty is left
+    @Importance(Priority.OPTIONAL)                                       // only while plenty is left
     @StaleAfter("forever")                                                 // last season never changes
     @SaveWith("@resultRepository.saveAll(#response.results())")
     Results results(@PathVariable String league, @RequestParam int page);

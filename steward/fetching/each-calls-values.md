@@ -22,7 +22,7 @@ Squad squad(@PathVariable long id);
 @GetExchange("/results/{league}")
 @ForEach(param = "league", values = "@settings.leagues()")
 @Pages(param = "page", atMost = 5, until = "#response.page() >= #response.totalPages()")
-@At(Priority.OPTIONAL)
+@Importance(Priority.OPTIONAL)
 Results results(@PathVariable String league, @RequestParam int page);
 
 @GetExchange("/odds/{event}")
