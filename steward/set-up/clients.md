@@ -101,7 +101,7 @@ The app needs Spring's `spring-web`, `spring-expression` and `spring-tx` jars: t
 
 <div class="tabs-end"></div>
 
-### Use It
+### Call It
 
 Call it like any other client. Every call is checked before it's sent and counted after:
 
