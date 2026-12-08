@@ -67,7 +67,7 @@ In the order `Action.of(...)` takes them:
 
 | In code | What it sets | Required | Default |
 |---|---|---|---|
-| `.at(priority)` | the [priority](/steward/usage/priorities/) it runs at | no | `NORMAL` |
+| `.at(priority)` | the [priority](/steward/usage/priorities/) it runs at | no | `Priority.NORMAL` |
 | `.every(frequency).over(span)` | a job: repeated at this frequency for this long | no | once |
 | `.ranged()` | the count is the most: "up to 40 calls" | no | exactly the count |
 | `.reserved()` | [holds its likely cost](/steward/usage/runs/) while it runs, so other work can't take it | no | holds nothing |

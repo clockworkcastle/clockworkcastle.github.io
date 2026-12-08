@@ -68,7 +68,7 @@ public interface ScoresApi {
 | `@DeleteExchange`{:.language-java .highlight}, `@PatchExchange`{:.language-java .highlight}, `@PostExchange`{:.language-java .highlight}, `@PutExchange`{:.language-java .highlight} | Spring | the same as `@GetExchange`{:.language-java .highlight}, for DELETE, PATCH, POST and PUT | – |
 | `@GetExchange("/fixtures/{league}")`{:.language-java .highlight} | Spring | send a GET request to this path | – |
 | `@HttpExchange`{:.language-java .highlight} | Spring | on the interface: it's an HTTP client; with a path, the start every method's path shares | – |
-| `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | Steward | how important its calls are: the [priority](/steward/usage/priorities/) they run at | `NORMAL` |
+| `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | Steward | how important its calls are: the [priority](/steward/usage/priorities/) they run at | `Priority.NORMAL` |
 | `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | Steward | it comes a page at a time, until the response says it's the last | one page |
 | `@PathVariable`{:.language-java .highlight} | Spring | this parameter fills `{league}` in the path | – |
 | `@RequestBody`{:.language-java .highlight} | Spring | this parameter is sent as the request's body | – |
@@ -170,7 +170,7 @@ steward.spend(resource, most, call, cost)          // the cost worked out from t
 |---|---|---|
 | `resource` | which allowance the call spends (such as `"scores-api"`) | yes |
 | `cost` | what the call costs (such as `1`); in the last form, a function working it out from the response (such as nothing for an empty one) | yes |
-| `priority` | how important the call is: the [priority](/steward/usage/priorities/) it runs at (such as `Priority.OPTIONAL`) | no: `NORMAL` |
+| `priority` | how important the call is: the [priority](/steward/usage/priorities/) it runs at (such as `Priority.OPTIONAL`) | no: `Priority.NORMAL` |
 | `most` | the most it may cost, checked before it runs (such as `100`) | yes, in the last form |
 | `call` | the SDK call itself, such as `() -> sdk.fixtures("PL")` | yes |
 
@@ -271,7 +271,7 @@ class ScoresClient {
 | Annotation | What it sets | Required | Default |
 |---|---|---|---|
 | `@Spends(cost = 1)`{:.language-java .highlight} | what each call costs | no | 1 |
-| `@Spends(priority = Priority.OPTIONAL)`{:.language-java .highlight} | the method's own [priority](/steward/usage/priorities/) | no | `NORMAL` |
+| `@Spends(priority = Priority.OPTIONAL)`{:.language-java .highlight} | the method's own [priority](/steward/usage/priorities/) | no | `Priority.NORMAL` |
 | `@Spends(resource = "scores-api")`{:.language-java .highlight} | which allowance the method's calls spend | yes | – |
 
 ###### Without Spring Boot
