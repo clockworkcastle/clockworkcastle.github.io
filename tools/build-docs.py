@@ -149,6 +149,9 @@ def build(folder, name, repo, order):
             return f'[{label}](https://github.com/{repo}/blob/main/{path.lstrip("./")}{"#" + anchor if anchor else ""})'
         text = re.sub(r'(?<!!)\[([^\]]+)\]\(([^)\s]+)\)', fix, text)
         text = text.replace('src="docs/logo.svg"', f'src="/assets/logos/{key}-wordmark.svg"')
+        # a code block's source line (<sub>Source: [..](..)</sub> under it): the block's own footer on the site
+        text = re.sub(r'(?m)^<sub>Source: \[([^\]]+)\]\(([^)\s]+)\)</sub>$',
+                      r'<div class="code-source">Source: <a href="\2">\1</a></div>', text)
         return text
 
     intro = re.sub(r'(?m)^<h1>.*</h1>\s*', '', intro)          # the banner: shown below instead

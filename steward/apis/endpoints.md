@@ -58,7 +58,7 @@ public interface ScoresApi {
 }
 ```
 
-<sub>Source: [Football Example](/steward/#example)</sub>
+<div class="code-source">Source: <a href="/steward/#example">Football Example</a></div>
 
 `@GetExchange`, `@PathVariable` and `@RequestParam` are Spring's: without Steward's lines it's a plain Spring client,
 and its calls are still checked and counted.
@@ -192,7 +192,7 @@ class ScoresClient {
 }
 ```
 
-<sub>Source: [Football Example](/steward/#example)</sub>
+<div class="code-source">Source: <a href="/steward/#example">Football Example</a></div>
 
 ```java
 steward.spend(resource, cost, call)
@@ -239,7 +239,7 @@ class ScoresClient {
 }
 ```
 
-<sub>Source: [Football Example](/steward/#example)</sub>
+<div class="code-source">Source: <a href="/steward/#example">Football Example</a></div>
 
 | Annotation | What it sets | Required | Default |
 |---|---|---|---|
@@ -321,7 +321,7 @@ class ScoresClient {
 }
 ```
 
-<sub>Source: [Football Example](/steward/#example)</sub>
+<div class="code-source">Source: <a href="/steward/#example">Football Example</a></div>
 
 ##### Register It
 
