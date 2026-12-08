@@ -84,6 +84,6 @@ For a key in the query (`?apiKey=`), the interceptor wraps the request with the 
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/apis/endpoints/without-an-interface/">&larr; Without An Interface</a>
+<a href="/steward/apis/endpoints/">&larr; Endpoints</a>
 <a href="/steward/apis/allowances/">Allowances &rarr;</a>
 </nav>

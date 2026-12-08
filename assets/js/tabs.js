@@ -1,8 +1,9 @@
 // Tabs for the docs: the headings between <div class="tabs-begin"> and <div class="tabs-end"> (written by
 // tools/build-docs.py from a README's <!-- tabs --> marks) become tabs, each showing what's under its heading.
-// Without JavaScript they stay plain sections. A link to one of the headings opens its tab.
+// Without JavaScript they stay plain sections. A link to a heading opens the tab it's in (and the outer tab, for tabs inside a tab).
 document.addEventListener('DOMContentLoaded', function () {
-  document.querySelectorAll('.tabs-begin').forEach(function (begin) {
+  // Innermost first: tabs inside a tab become one box before the outer tabs gather their parts.
+  Array.prototype.slice.call(document.querySelectorAll('.tabs-begin')).reverse().forEach(function (begin) {
     var nodes = [], end = begin.nextElementSibling;
     while (end && !end.classList.contains('tabs-end')) { nodes.push(end); end = end.nextElementSibling; }
     if (!end || !nodes.length || !/^H[1-6]$/.test(nodes[0].tagName)) return;
@@ -39,7 +40,8 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
     function fromLink() {
-      var i = tabs.findIndex(function (t) { return t.id && '#' + t.id === location.hash; });
+      var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      var i = target ? tabs.findIndex(function (t) { return t.panel.contains(target); }) : -1;
       if (i >= 0) { show(i); box.scrollIntoView(); }
     }
     tabs.forEach(function (t, i) { t.button.addEventListener('click', function () { show(i); }); });
