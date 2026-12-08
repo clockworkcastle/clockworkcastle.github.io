@@ -1,9 +1,9 @@
 ---
 title: 'Usage Headers'
-permalink: /steward/set-up/allowances/usage-headers/
+permalink: /steward/apis/allowances/usage-headers/
 nav_order: 1
 parent: 'Allowances'
-grand_parent: 'Set Up'
+grand_parent: 'APIs'
 ---
 
 # Usage Headers
@@ -15,7 +15,7 @@ count.
 
 ### Which Headers
 
-Check your API's documentation for which it sends, and set `headers` on its [allowance](/steward/set-up/allowances/):
+Check your API's documentation for which it sends, and set `headers` on its [allowance](/steward/apis/allowances/):
 
 | In `application.yaml` | In a class | What the API sends |
 |---|---|---|
@@ -74,7 +74,7 @@ Fixtures f = scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtur
 steward.said("scores-api", f.rateLimit().remaining(), f.rateLimit().limit(), f.rateLimit().resetsAt());
 ```
 
-An API that says nothing in its responses can still have a [usage endpoint](/steward/endpoints/options/), or
+An API that says nothing in its responses can still have a [usage endpoint](/steward/fetching/options/), or
 Steward counts the calls itself.
 
 ### Options
@@ -88,6 +88,6 @@ Steward counts the calls itself.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/set-up/allowances/">&larr; Allowances</a>
+<a href="/steward/apis/allowances/">&larr; Allowances</a>
 <a href="/steward/usage/">Usage &rarr;</a>
 </nav>

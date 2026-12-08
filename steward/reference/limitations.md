@@ -26,7 +26,7 @@ Where Steward falls short, and what to do about it:
   each endpoint must be one method (two with the same name and number of parameters stop the start).
 - **Repeated work isn't an endpoint yet** – a live match's refreshes still go through an [action](/steward/usage/actions/)
   (`every(…).over(…)`), and several endpoints can't yet be one unit of work.
-- **Spring Boot gets the most** – in other Java apps, [without Spring](/steward/set-up/allowances/#as-a-plain-java-class), allowances are declared in code, a client other than Java's
+- **Spring Boot gets the most** – in other Java apps, [without Spring](/steward/apis/allowances/#as-a-plain-java-class), allowances are declared in code, a client other than Java's
   `HttpClient` is wrapped call by call (`spend`), and there's no Actuator endpoint.
 
 Some things Steward [deliberately doesn't do](/steward/#what-it-isnt).

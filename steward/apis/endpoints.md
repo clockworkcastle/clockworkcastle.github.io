@@ -1,22 +1,22 @@
 ---
-title: 'External APIs'
-permalink: /steward/set-up/external-apis/
+title: 'Endpoints'
+permalink: /steward/apis/endpoints/
 nav_order: 1
-parent: 'Set Up'
+parent: 'APIs'
 grand_parent: 'Steward'
 has_children: true
 has_toc: false
 ---
 
-# External APIs
+# Endpoints
 
 {% raw %}
-An external API is one your app calls, such as the Football Scores API: not one your app serves. Define its endpoints
-once, as a Spring HTTP service interface, and Steward knows every call your app can make to it: it checks and counts each one, knows which are due, saves the responses with your code, works out what
-they cost, and makes [plans](/steward/endpoints/plans-from-endpoints/) from them, with no costs or counts to write down
-([Endpoints](/steward/endpoints/)).
+Define the endpoints you use once, as a Spring HTTP service interface, and Steward knows every call your app can make
+to the API: it checks and counts each one, knows which are due, saves the responses with your code, works out what
+they cost, and makes [plans](/steward/fetching/plans-from-endpoints/) from them, with no costs or counts to write down
+([Fetching](/steward/fetching/)).
 
-Can't describe it as an interface, such as a vendor's SDK? See [Other Clients](/steward/set-up/external-apis/other-clients/): its calls are checked
+Can't describe it as an interface, such as a vendor's SDK? See [Without An Interface](/steward/apis/endpoints/without-an-interface/): its calls are checked
 and counted, but nothing more.
 
 ### Define The API's Endpoints
@@ -52,7 +52,7 @@ public interface ScoresApi {
 ```
 
 That's enough for every call to be checked and counted. To also fetch only what's due, save responses with your own
-code and plan, add Steward's annotations later ([Endpoints](/steward/endpoints/)).
+code and plan, add Steward's annotations later ([Fetching](/steward/fetching/)).
 
 ### Register It
 
@@ -61,7 +61,7 @@ code and plan, add Steward's annotations later ([Endpoints](/steward/endpoints/)
 ##### In Spring Boot
 
 Two parts, both needed. First, put the interface in an HTTP service group named like its
-[allowance](/steward/set-up/allowances/) (the next step):
+[allowance](/steward/apis/allowances/) (the next step):
 
 ```java
 @Configuration(proxyBeanMethods = false)
@@ -116,11 +116,11 @@ MatchEvent event = scoresApi.event(9001, 3);
 ```
 
 A call that would go over the allowance isn't sent ([Exception Handling](/steward/usage/exception-handling/)). To fetch only what's
-due and plan a day's calls, see [Endpoints](/steward/endpoints/). Most APIs need a key: [API Keys](/steward/set-up/external-apis/api-keys/).
+due and plan a day's calls, see [Fetching](/steward/fetching/). Most APIs need a key: [API Keys](/steward/apis/api-keys/).
 {% endraw %}
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/set-up/">&larr; Set Up</a>
-<a href="/steward/set-up/external-apis/api-keys/">API Keys &rarr;</a>
+<a href="/steward/apis/">&larr; APIs</a>
+<a href="/steward/apis/endpoints/without-an-interface/">Without An Interface &rarr;</a>
 </nav>

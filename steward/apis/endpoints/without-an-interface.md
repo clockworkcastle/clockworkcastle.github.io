@@ -1,79 +1,23 @@
 ---
-title: 'Other Clients'
-permalink: /steward/set-up/external-apis/other-clients/
-nav_order: 2
-parent: 'External APIs'
-grand_parent: 'Set Up'
+title: 'Without An Interface'
+permalink: /steward/apis/endpoints/without-an-interface/
+nav_order: 1
+parent: 'Endpoints'
+grand_parent: 'APIs'
 ---
 
-# Other Clients
+# Without An Interface
 
 {% raw %}
-For an API you can't describe as an [interface](/steward/set-up/external-apis/): calls you've already written with `RestClient` or Java's
-`HttpClient`, or a vendor's SDK. Each call is checked before it's sent and counted after, the same as the interface's,
-but that's all: Steward doesn't know which are due, doesn't save the responses, and can't make plans from them.
+For an API you can't define as an [interface](/steward/apis/endpoints/):
 
-The same calls each way, as one `ScoresClient` class:
+- **A vendor's SDK** – you never see its HTTP calls, so there's nothing to define.
+- **Java's own `HttpClient`** – in an app that doesn't want Spring's jars at all.
+
+Each call is checked before it's sent and counted after, but that's all: Steward doesn't know which are due, doesn't
+save the responses, and can't make plans from them. The same calls each way, as one `ScoresClient` class:
 
 <div class="tabs-begin"></div>
-
-### RestClient
-
-For calls written by hand with Spring's `RestClient`. Every call through it is checked and counted, at the cost you
-give (1 here); the API's headers correct the count after each call.
-
-The calls, the same with or without Spring Boot:
-
-```java
-class ScoresClient {
-    private final RestClient scores;
-
-    ScoresClient(RestClient scores) { this.scores = scores; }
-
-    List<Fixture> fixtures(String league) {
-        return scores.get().uri("/fixtures/{league}", league).retrieve().body(new ParameterizedTypeReference<>() {});
-    }
-
-    Results results(String league, int page) {                            // your own loop over the pages
-        return scores.get().uri("/results/{league}?page={page}", league, page).retrieve().body(Results.class);
-    }
-
-    Squad squad(long id) {
-        return scores.get().uri("/teams/{id}/squad", id).retrieve().body(Squad.class);
-    }
-
-    EventOdds odds(String event, List<String> markets, List<String> regions) {   // checked at 1, the headers say more
-        return scores.get().uri(b -> b.path("/odds/{event}").queryParam("markets", markets)
-                .queryParam("regions", regions).build(event)).retrieve().body(EventOdds.class);
-    }
-
-    Live live(long id)              { return scores.get().uri("/matches/{id}/live", id).retrieve().body(Live.class); }
-    Stats stats(long id)            { return scores.get().uri("/matches/{id}/stats", id).retrieve().body(Stats.class); }
-    MatchEvent event(long id, int n) {
-        return scores.get().uri("/matches/{id}/events/{n}", id, n).retrieve().body(MatchEvent.class);
-    }
-}
-```
-
-**In Spring Boot**, build the `RestClient` from the `RestClient.Builder` bean:
-
-```java
-@Bean
-ScoresClient scoresClient(RestClient.Builder builder, Steward steward) {
-    return new ScoresClient(builder.baseUrl("https://api.football-scores.example")
-            .requestInterceptor(new AllowanceInterceptor(steward, "scores-api", 1))   // 1 call each
-            .build());
-}
-```
-
-**Without Spring Boot**, the same with `RestClient.builder()`:
-
-```java
-ScoresClient scoresClient = new ScoresClient(RestClient.builder()
-        .baseUrl("https://api.football-scores.example")
-        .requestInterceptor(new AllowanceInterceptor(steward, "scores-api", 1))       // 1 call each
-        .build());
-```
 
 ### Java's HttpClient
 
@@ -226,6 +170,6 @@ In the order each call takes them:
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/set-up/external-apis/api-keys/">&larr; API Keys</a>
-<a href="/steward/set-up/allowances/">Allowances &rarr;</a>
+<a href="/steward/apis/endpoints/">&larr; Endpoints</a>
+<a href="/steward/apis/api-keys/">API Keys &rarr;</a>
 </nav>

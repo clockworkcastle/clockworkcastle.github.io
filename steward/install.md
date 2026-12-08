@@ -37,5 +37,5 @@ Not yet: Steward isn't on Maven Central. Once it is, this will be all you need:
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/">&larr; Steward</a>
-<a href="/steward/set-up/">Set Up &rarr;</a>
+<a href="/steward/apis/">APIs &rarr;</a>
 </nav>

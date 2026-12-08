@@ -1,9 +1,9 @@
 ---
 title: 'API Keys'
-permalink: /steward/set-up/external-apis/api-keys/
-nav_order: 1
-parent: 'External APIs'
-grand_parent: 'Set Up'
+permalink: /steward/apis/api-keys/
+nav_order: 2
+parent: 'APIs'
+grand_parent: 'Steward'
 ---
 
 # API Keys
@@ -35,36 +35,6 @@ RestClientHttpServiceGroupConfigurer scoresApiKey(SettingsService settings) {
 
 ```java
 RestClient client = RestClient.builder()
-        .baseUrl("https://api.football-scores.example")
-        .requestInterceptor(new AllowanceInterceptor(steward, "scores-api", 1))
-        .requestInterceptor((request, body, execution) -> {
-            request.getHeaders().set("X-Api-Key", settings.apiKey("scores-api"));       // read on each call
-            return execution.execute(request, body);
-        })
-        .build();
-```
-
-### RestClient
-
-**In Spring Boot**, add it to the bean:
-
-```java
-@Bean
-RestClient scores(RestClient.Builder builder, Steward steward, SettingsService settings) {
-    return builder.baseUrl("https://api.football-scores.example")
-            .requestInterceptor(new AllowanceInterceptor(steward, "scores-api", 1))
-            .requestInterceptor((request, body, execution) -> {
-                request.getHeaders().set("X-Api-Key", settings.apiKey("scores-api"));   // read on each call
-                return execution.execute(request, body);
-            })
-            .build();
-}
-```
-
-**Without Spring Boot**, the same on `RestClient.builder()`:
-
-```java
-RestClient scores = RestClient.builder()
         .baseUrl("https://api.football-scores.example")
         .requestInterceptor(new AllowanceInterceptor(steward, "scores-api", 1))
         .requestInterceptor((request, body, execution) -> {
@@ -114,6 +84,6 @@ For a key in the query (`?apiKey=`), the interceptor wraps the request with the 
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/set-up/external-apis/">&larr; External APIs</a>
-<a href="/steward/set-up/external-apis/other-clients/">Other Clients &rarr;</a>
+<a href="/steward/apis/endpoints/without-an-interface/">&larr; Without An Interface</a>
+<a href="/steward/apis/allowances/">Allowances &rarr;</a>
 </nav>

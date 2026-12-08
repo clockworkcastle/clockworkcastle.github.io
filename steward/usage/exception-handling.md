@@ -66,7 +66,7 @@ void refresh() {
 
 ##### With Endpoints
 
-Often there's nothing to catch. A [read](/steward/endpoints/reading/) that's due but can't be afforded uses what's saved, up to
+Often there's nothing to catch. A [read](/steward/fetching/reading/) that's due but can't be afforded uses what's saved, up to
 `stale-if-low` old, and only throws when there's nothing recent enough; a plan's `run()` doesn't throw at all, it
 says why it stopped:
 

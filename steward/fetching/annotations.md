@@ -1,8 +1,8 @@
 ---
 title: 'Annotations'
-permalink: /steward/endpoints/annotations/
+permalink: /steward/fetching/annotations/
 nav_order: 6
-parent: 'Endpoints'
+parent: 'Fetching'
 grand_parent: 'Steward'
 ---
 
@@ -22,6 +22,6 @@ grand_parent: 'Steward'
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/endpoints/plans-from-endpoints/">&larr; Plans From Endpoints</a>
-<a href="/steward/endpoints/options/">Options &rarr;</a>
+<a href="/steward/fetching/plans-from-endpoints/">&larr; Plans From Endpoints</a>
+<a href="/steward/fetching/options/">Options &rarr;</a>
 </nav>

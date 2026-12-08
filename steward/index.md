@@ -13,8 +13,8 @@ has_toc: false
 {% raw %}
 *In a castle, the steward keeps the provisions and decides how they're shared out.* Steward is part of [Clockwork Castle](https://github.com/clockworkcastle).
 
-**Start:** [Install](/steward/install/) · [Set Up](/steward/set-up/)<br>
-**Guide:** [Usage](/steward/usage/) · [Endpoints](/steward/endpoints/) · [How Calls Are Counted](/steward/how-calls-are-counted/) ·
+**Start:** [Install](/steward/install/) · [APIs](/steward/apis/)<br>
+**Guide:** [Usage](/steward/usage/) · [Fetching](/steward/fetching/) · [How Calls Are Counted](/steward/how-calls-are-counted/) ·
 [Rate Limits](/steward/rate-limits/) · [Storage](/steward/storage/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/)<br>
 **Reference:** [Warnings](/steward/reference/warnings/) · [Limitations](/steward/reference/limitations/) ·
 [Example Projects](/steward/reference/example-projects/)
@@ -41,7 +41,7 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 
 ### Features
 
-- **[Endpoints](/steward/endpoints/)** – an API described once, as a Spring HTTP interface: every call known, estimates
+- **[Endpoints](/steward/apis/endpoints/)** – an API described once, as a Spring HTTP interface: every call known, estimates
   worked out, data refetched only when due.
 - **[Plans](/steward/usage/plans/)** – what work will cost before it runs, whether it fits and how many times.
 - **[Confirmation](/steward/usage/confirmation/)** – whether to check with the person before costly work, and a smaller job if the
@@ -68,7 +68,7 @@ only the app itself spends (individual).
 
 ### How It Works
 
-Before a call, when your code [reads](/steward/endpoints/reading/) through an endpoint:
+Before a call, when your code [reads](/steward/fetching/reading/) through an endpoint:
 
 1. **Due?** – was it fetched within its `fresh-for`, and is your data still there? If so, your reader runs and no
    call is made.
@@ -142,9 +142,9 @@ flowchart LR
     Watch --> Ops
 ```
 
-- **Endpoints** – the API's calls as an [interface](/steward/set-up/external-apis/#define-the-apis-endpoints): which are due (Steward's note of what was fetched), what
+- **Endpoints** – the API's calls as an [interface](/steward/apis/endpoints/#define-the-apis-endpoints): which are due (Steward's note of what was fetched), what
   they cost, and your saver for each response.
-- **Guard** – every call to an [external API](/steward/set-up/external-apis/) (its interface, `RestClient`, `HttpClient`, `spend` or `@Spends`) is checked
+- **Guard** – every call to an API ([its interface](/steward/apis/endpoints/), `HttpClient`, `spend` or `@Spends`) is checked
   before it's sent and counted from the response.
 - **Allowances** – what each API gives, what's kept spare, which work stops [first](/steward/usage/priorities/), and in a
   [pooled allowance](/steward/usage/pooled-allowances/) each person's share.
@@ -172,9 +172,9 @@ Every example in these docs is one football app calling an external API: a made-
 | `GET /matches/{id}/live` | a live match's score and minute | 1 call |
 | `GET /matches/{id}/stats` | a live match's stats | 1 call |
 | `GET /matches/{id}/events/{n}` | a goal, card or substitution's details | 1 call each |
-| `GET /usage` | calls remaining today (read by the [allowance](/steward/set-up/allowances/usage-headers/#not-in-a-header), not the interface) | free |
+| `GET /usage` | calls remaining today (read by the [allowance](/steward/apis/allowances/usage-headers/#not-in-a-header), not the interface) | free |
 
-Described once as an [interface](/steward/set-up/external-apis/#define-the-apis-endpoints), with where each call's values come from and where its response goes:
+Described once as an [interface](/steward/apis/endpoints/#define-the-apis-endpoints), with where each call's values come from and where its response goes:
 
 ```java
 @HttpExchange

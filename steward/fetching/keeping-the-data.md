@@ -1,8 +1,8 @@
 ---
 title: 'Keeping The Data'
-permalink: /steward/endpoints/keeping-the-data/
+permalink: /steward/fetching/keeping-the-data/
 nav_order: 3
-parent: 'Endpoints'
+parent: 'Fetching'
 grand_parent: 'Steward'
 ---
 
@@ -54,6 +54,6 @@ Steward's note of what was fetched and your data should last as long as each oth
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/endpoints/when-its-due/">&larr; When It's Due</a>
-<a href="/steward/endpoints/reading/">Reading &rarr;</a>
+<a href="/steward/fetching/when-its-due/">&larr; When It's Due</a>
+<a href="/steward/fetching/reading/">Reading &rarr;</a>
 </nav>

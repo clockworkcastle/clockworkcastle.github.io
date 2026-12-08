@@ -34,7 +34,7 @@ plan.estimate();
 
 Reading a plan is free: it never spends anything. If Steward's number is more than 15 minutes old, it may first ask
 the API's [usage endpoint](/steward/how-calls-are-counted/where-remaining-comes-from/). Most APIs don't count that against the allowance, but check
-yours, and set [`usage-cost`](/steward/endpoints/options/) if it does.
+yours, and set [`usage-cost`](/steward/fetching/options/) if it does.
 
 ```java
 steward.plan().add(FIXTURES.times(5)).estimate().text();           // "5 calls · 902 remaining · fits 180 times"
