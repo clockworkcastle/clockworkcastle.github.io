@@ -9,9 +9,10 @@ grand_parent: 'Steward'
 # Endpoints
 
 {% raw %}
-Define each endpoint of the API you're using. Every call your app makes to it then goes through Steward. This lets you
-[estimate](/steward/planning/plans/#estimate) how many calls a task will use, see its [breakdown](/steward/planning/plans/#breakdown), [confirm](/steward/planning/plans/#confirmation) with the
-user before spending, and [run](/steward/planning/plans/#run) the task, making only the calls that are due (stale).
+Define each endpoint of the API you're using. Every call your app makes to it goes through Steward, which stops any call
+that would go over your [allowance](/steward/apis/allowances/) and saves the last of it for [important](/steward/spending/priorities/) calls. You can
+then [estimate](/steward/planning/plans/#estimate) how many calls a task will use, see its [breakdown](/steward/planning/plans/#breakdown), [confirm](/steward/planning/plans/#confirmation)
+with the user before spending, and [run](/steward/planning/plans/#run) only the calls whose data is stale and needs fetching again.
 
 Define them in one of three ways:
 
