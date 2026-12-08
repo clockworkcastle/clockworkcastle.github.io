@@ -132,7 +132,7 @@ The calls, the same with or without Spring Boot:
 ```java
 class ScoresClient {
     private final Steward steward;
-    private final ScoresSdk sdk;
+    private final ScoresSdk sdk;                    // the API's own library, not yours or Steward's
 
     ScoresClient(Steward steward, ScoresSdk sdk) { this.steward = steward; this.sdk = sdk; }
 

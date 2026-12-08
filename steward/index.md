@@ -160,6 +160,8 @@ Every example in these docs is one football app calling an external API: a made-
 1,000 calls a day.
 
 - **Its responses** carry `X-RateLimit-*` headers saying what's remaining.
+- **Its own Java library**, `ScoresSdk`, comes from the API's makers, for apps that would rather use it than call
+  the API's endpoints ([The API's Own SDK](/steward/apis/endpoints/#the-apis-own-sdk)).
 - **Football is only there for concrete numbers.** Swap in your own API (weather, maps, prices) and everything
   works the same.
 
