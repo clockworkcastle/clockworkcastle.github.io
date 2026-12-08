@@ -50,6 +50,19 @@ A file, Redis, another service: any bean method that takes the response.
 
 Steward's note of what was fetched and your data should last as long as each other: data in tables with
 `steward.store: database`, data in memory with `steward.store: memory`, or a `has` check.
+
+### Endpoints Or Spring's Cache?
+
+Spring's `@Cacheable` also reuses a copy until it expires, and with Steward counting its misses it's enough when you
+only need "don't call this again for a while", an in-memory copy is fine, and the allowance is roomy. Endpoints add
+what a cache can't know:
+
+- **What's coming** – a cache only knows what it was asked for, and can't say how old it is. Steward knows every call
+  your app will make (`@ForEach`) and when each was fetched, so a plan can say what tomorrow costs before it runs.
+- **The allowance** – a cache refetches when an entry expires, however little is left. Steward checks first, and with
+  only the reserve left it uses what's saved (`stale-if-low`).
+- **Your own tables** – a cache holds each response as it came; with endpoints the data goes where you can query it,
+  and survives a restart.
 {% endraw %}
 
 <hr>
