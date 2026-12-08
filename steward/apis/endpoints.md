@@ -11,7 +11,7 @@ grand_parent: 'Steward'
 {% raw %}
 Define each endpoint of the API you're using. Every call to it then goes through Steward, so you can then
 [estimate](/steward/planning/plans/#estimate) how many calls a task will use, see its [breakdown](/steward/planning/plans/#breakdown), [confirm](/steward/planning/plans/#confirmation) with
-the user before spending, and [run](/steward/planning/plans/#run) it so only the calls that are due are spent.
+the user before spending, and [run](/steward/planning/plans/#run) it so only calls that are due (stale) are spent.
 
 Set it up in one of three ways:
 
