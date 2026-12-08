@@ -73,13 +73,16 @@ public interface ScoresApi {
 
 ##### In Spring Boot
 
-Put the interface in an HTTP service group named like its [allowance](/steward/set-up/allowances/) (the next step), with the API's address:
+Two parts, both needed. First, put the interface in an HTTP service group named like its
+[allowance](/steward/set-up/allowances/) (the next step):
 
 ```java
 @Configuration(proxyBeanMethods = false)
 @ImportHttpServices(group = "scores-api", types = ScoresApi.class)
 class ApiConfig { }
 ```
+
+Then give the group the API's address:
 
 ```yaml
 spring:
