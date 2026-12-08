@@ -9,9 +9,10 @@ grand_parent: 'Steward'
 # Endpoints
 
 {% raw %}
-Define the endpoints of each API you use. Every call to it then goes through Steward before it's sent, allowing you to
-[estimate](/steward/planning/plans/#estimate) what work will cost, see its [breakdown](/steward/planning/plans/#breakdown), [confirm](/steward/planning/plans/#confirmation) it with the
-person first, and [run](/steward/planning/plans/#run) only what's due. Pick the tab for how your app calls the API.
+Define the endpoints of each API you use. Every call to it then goes through Steward, so you can
+[estimate](/steward/planning/plans/#estimate) how many calls a piece of work will use, see its [breakdown](/steward/planning/plans/#breakdown), [confirm](/steward/planning/plans/#confirmation)
+with the person before they spend, and [run](/steward/planning/plans/#run) only the calls that are due. Set it up one of three ways: a Spring
+HTTP interface, Java's `HttpClient`, or a vendor's SDK.
 
 <div class="tabs-begin"></div>
 
