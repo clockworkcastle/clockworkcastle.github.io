@@ -14,6 +14,10 @@ what they'll cost and whether they fit, so estimates need no counts or costs fro
 in step, wherever you keep the data. Your code calls `scoresApi.fixtures("PL")` as usual; the `Endpoints` bean reads,
 and plans take its calls. The [Example](/steward/#example) has the whole interface with these annotations.
 
+These are Steward's annotations, added to the methods of Spring's interface, as `@Cacheable` or `@Transactional` are
+added to a method: Spring reads its own (the path, the parameters) and Steward reads its own. Without them, the
+interface is a plain Spring client whose calls are still checked and counted.
+
 ```java
 endpoints.read(ScoresApi::fixtures, "PL", () -> fixtures.findByLeague("PL"));   // fetches first only if due
 steward.plan().add(endpoints.calls(ScoresApi::fixtures)).estimate();           // "2 calls · 902 remaining · fits 451 times"

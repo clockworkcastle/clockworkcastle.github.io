@@ -31,15 +31,6 @@ steward:
       period: day                # starts again at midnight UTC
       reserve: 50                # only essential work may spend these
       headers: x-ratelimit       # where its responses say what's remaining
-      fetch:                     # when an endpoint's calls are due again (no rule: always due)
-        - path: /fixtures/**
-          fresh-for: 6h
-        - path: /results/**
-          fresh-for: forever     # last season never changes
-        - path: /teams/*/squad
-          fresh-for: 1d
-        - path: /odds/**
-          fresh-for: 10m
       stale-if-low: 24h          # only the reserve left: a due read uses what's saved, up to a day old
 ```
 
@@ -56,10 +47,6 @@ class ScoresAllowance implements Allowance {
     public Period period()   { return Period.DAY; }            // starts again at midnight UTC
     public long reserve()    { return 50; }                    // only essential work may spend these
     public Headers headers() { return Headers.X_RATELIMIT; }   // where its responses say what's remaining
-    public Map<String, Duration> freshFor() {                  // when an endpoint's calls are due again
-        return Map.of("/fixtures/**", Duration.ofHours(6), "/results/**", FreshnessPolicy.FOREVER,
-                "/teams/*/squad", Duration.ofDays(1), "/odds/**", Duration.ofMinutes(10));
-    }
     public Duration staleIfLow() { return Duration.ofHours(24); }   // only the reserve left: what's saved, up to a day old
 }
 ```
@@ -77,10 +64,6 @@ class ScoresAllowance implements Allowance {
     public Period period()   { return Period.DAY; }            // starts again at midnight UTC
     public long reserve()    { return 50; }                    // only essential work may spend these
     public Headers headers() { return Headers.X_RATELIMIT; }   // where its responses say what's remaining
-    public Map<String, Duration> freshFor() {                  // when an endpoint's calls are due again
-        return Map.of("/fixtures/**", Duration.ofHours(6), "/results/**", FreshnessPolicy.FOREVER,
-                "/teams/*/squad", Duration.ofDays(1), "/odds/**", Duration.ofMinutes(10));
-    }
     public Duration staleIfLow() { return Duration.ofHours(24); }   // only the reserve left: what's saved, up to a day old
 }
 
@@ -95,9 +78,9 @@ no `application.yaml`, `@Spends`, 503 or Actuator endpoint: one of Steward's [li
 <div class="tabs-end"></div>
 
 `headers` is where the API's responses say what's remaining, so Steward's count matches the API's. Check which your API
-sends in [Usage Headers](/steward/apis/allowances/usage-headers/). `fetch` says how long each [endpoint](/steward/apis/endpoints/)'s calls stay fresh, by path
-(first match wins; a duration or `forever`); a path with no rule is always due. (`freshFor()` in a class keeps the
-order you give with a `LinkedHashMap`.)
+sends in [Usage Headers](/steward/apis/allowances/usage-headers/). An allowance is about the whole API: what's
+true of one endpoint, such as what it costs or how long its data stays fresh, is on the endpoint
+([Fetching](/steward/fetching/)).
 
 ### Options
 
@@ -105,7 +88,7 @@ order you give with a `LinkedHashMap`.)
 |---|---|---|---|---|
 | `ask-above` | `askAbove()` | [check with the person](/steward/usage/confirmation/) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges` | `charges()` | [which responses cost](/steward/how-calls-are-counted/which-responses-cost/), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
-| `fetch` (`path`, `fresh-for`) | `freshFor()` | when an [endpoint](/steward/apis/endpoints/)'s calls are due again, by path, first match wins: a duration or `forever` | no | none: always due |
+| `fetch` (`path`, `fresh-for`) | `freshFor()` | overrides endpoints' [`@FreshFor`](/steward/fetching/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@FreshFor` |
 | `headers` | `headers()` | the [usage headers](/steward/apis/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
 | `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits" | no | the name; "calls" |
 | `remaining-header`, `limit-header`, `used-header`, `cost-header` | `Headers.remaining(...)` | the API's [own header names](/steward/apis/allowances/usage-headers/#its-own-header-names) | no | none |

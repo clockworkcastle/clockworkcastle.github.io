@@ -70,7 +70,7 @@ only the app itself spends (individual).
 
 Before a call, when your code [reads](/steward/fetching/reading/) through an endpoint:
 
-1. **Due?** – was it fetched within its `fresh-for`, and is your data still there? If so, your reader runs and no
+1. **Due?** – was it fetched within its `@FreshFor`, and is your data still there? If so, your reader runs and no
    call is made.
 
 Then, on every call:
@@ -184,6 +184,7 @@ public interface ScoresApi {
 
     @GetExchange("/fixtures/{league}")
     @ForEach(param = "league", values = "@settings.leagues()")           // one call per ticked league
+    @FreshFor("6h")                                                      // fetched within 6 hours: not due
     @SaveWith("@fixtureRepository.saveAll(#response)")                  // where the response goes
     List<Fixture> fixtures(@PathVariable String league);
 
@@ -191,6 +192,7 @@ public interface ScoresApi {
     @ForEach(param = "league", values = "@settings.leagues()")
     @Pages(param = "page", atMost = 5, until = "#response.page() >= #response.totalPages()")
     @At(Priority.OPTIONAL)                                               // only while plenty is left
+    @FreshFor("forever")                                                 // last season never changes
     @SaveWith("@resultRepository.saveAll(#response.results())")
     Results results(@PathVariable String league, @RequestParam int page);
 
@@ -198,6 +200,7 @@ public interface ScoresApi {
     @ForEach(param = "id", values = "@settings.teamIds()",               // known once fixtures are saved
              atMost = "@settings.clubCount()", after = "fixtures")        // until then: up to every club
     @StepByStep                                                           // a plan may make some, in order
+    @FreshFor("1d")
     @SaveWith("@squadSaver.save(#id, #response)")
     Squad squad(@PathVariable long id);
 
@@ -206,6 +209,7 @@ public interface ScoresApi {
     @With(param = "markets", value = "@settings.markets()")              // the same for every call
     @With(param = "regions", value = "@settings.regions()")
     @Cost("#markets.size() * #regions.size()")                           // known before the call
+    @FreshFor("10m")
     @SaveWith("@oddsRepository.save(#event, #response)")
     EventOdds odds(@PathVariable String event, @RequestParam List<String> markets, @RequestParam List<String> regions);
 

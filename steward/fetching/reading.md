@@ -17,7 +17,7 @@ List<Fixture> pl = endpoints.read(ScoresApi::fixtures, "PL", () -> fixtures.find
 Endpoints.Read<List<Fixture>> r = endpoints.readWithInfo(ScoresApi::fixtures, "PL", () -> fixtures.findByLeague("PL"));
 r.age();       // 2h: "updated 2 hours ago"
 r.fetched();   // whether it called the API just now
-r.stale();     // older than fresh-for, because the allowance was low
+r.stale();     // older than its @FreshFor, because the allowance was low
 ```
 
 | To | Write |
