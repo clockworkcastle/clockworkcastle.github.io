@@ -41,6 +41,30 @@ EventOdds odds(@PathVariable String event, @RequestParam List<String> markets, @
 - **Costs** – `@Cost` when you know it before the call; otherwise learnt from the API's headers (1 until then). The
   headers are read after every call either way, and Steward warns when they disagree with `@Cost`.
 
+`@Cost` takes any rule your API has, in one of three forms:
+
+| Form | When | Example |
+|---|---|---|
+| a number | every call costs the same | `@Cost("2")`{:.language-java .highlight} |
+| an expression over the call's arguments | the cost follows what's sent, such as 1 per item in a list | `@Cost("#markets.size() * #regions.size()")`{:.language-java .highlight} |
+| a method of your own bean | any other rule, such as one item priced higher than the rest | `@Cost("@oddsPricing.cost(#markets, #regions)")`{:.language-java .highlight} |
+
+`#name` is one of the call's parameters, and `@name` one of your beans. An expression counts what's in the arguments,
+so where a setting adds several items (a checkbox that sends three markets), put them all in the list it gives; where
+one item costs more than one, use your own bean:
+
+```java
+@Component
+class OddsPricing {
+    private static final Map<String, Long> PRICE = Map.of("player_props", 5L);   // the rest: 1
+
+    long cost(List<String> markets, List<String> regions) {
+        long perRegion = markets.stream().mapToLong(m -> PRICE.getOrDefault(m, 1L)).sum();
+        return perRegion * regions.size();
+    }
+}
+```
+
 In Spring Boot, `@name` is any bean. Without Spring Boot, give `Endpoints` the objects the expressions name:
 
 ```java

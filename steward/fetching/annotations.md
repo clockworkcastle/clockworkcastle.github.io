@@ -11,7 +11,7 @@ grand_parent: 'Steward'
 {% raw %}
 | Annotation | What it sets | Required | Default |
 |---|---|---|---|
-| `@Cost("…")`{:.language-java .highlight} | what one call costs: a number, or an expression over its arguments | no | learnt; 1 until then |
+| `@Cost("…")`{:.language-java .highlight} | what one call costs: a number, an expression over its arguments, or your own bean's method | no | learnt; 1 until then |
 | `@ForEach(param, values, atMost, after)`{:.language-java .highlight} | one call per value; `atMost` while not known yet; the call that makes them known | no | one call |
 | `@Importance(priority)`{:.language-java .highlight} | the [priority](/steward/usage/priorities/) its calls run at | no | `Priority.NORMAL` |
 | `@Pages(param, atMost, until)`{:.language-java .highlight} | a page loop whose length the responses say | no | one page |
