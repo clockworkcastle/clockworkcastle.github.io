@@ -31,10 +31,37 @@ public interface ScoresApi {
     @SaveWith("@fixtureRepository.saveAll(#response)")                  // where the response goes
     List<Fixture> fixtures(@PathVariable String league);
 
+    @GetExchange("/results/{league}")
+    @ForEach(param = "league", values = "@settings.leagues()")
+    @Pages(param = "page", atMost = 5, until = "#response.page() >= #response.totalPages()")
+    @At(Priority.OPTIONAL)                                               // only while plenty is left
+    @SaveWith("@resultRepository.saveAll(#response.results())")
+    Results results(@PathVariable String league, @RequestParam int page);
+
     @GetExchange("/teams/{id}/squad")
-    @ForEach(param = "id", values = "@settings.teamIds()")
+    @ForEach(param = "id", values = "@settings.teamIds()",               // known once fixtures are saved
+             atMost = "@settings.clubCount()", after = "fixtures")        // until then: up to every club
+    @StepByStep                                                           // a plan may make some, in order
     @SaveWith("@squadSaver.save(#id, #response)")
     Squad squad(@PathVariable long id);
+
+    @GetExchange("/odds/{event}")
+    @ForEach(param = "event", values = "@fixtureRepository.upcomingIds()", after = "fixtures")
+    @With(param = "markets", value = "@settings.markets()")              // the same for every call
+    @With(param = "regions", value = "@settings.regions()")
+    @Cost("#markets.size() * #regions.size()")                           // known before the call
+    @SaveWith("@oddsRepository.save(#event, #response)")
+    EventOdds odds(@PathVariable String event, @RequestParam List<String> markets, @RequestParam List<String> regions);
+
+    // A live match: called directly while it's followed, as an action (Usage → Actions)
+    @GetExchange("/matches/{id}/live")
+    Live live(@PathVariable long id);
+
+    @GetExchange("/matches/{id}/stats")
+    Stats stats(@PathVariable long id);
+
+    @GetExchange("/matches/{id}/events/{n}")
+    MatchEvent event(@PathVariable long id, @PathVariable int n);
 }
 ```
 
@@ -71,7 +98,8 @@ ScoresApi raw = HttpServiceProxyFactory.builderFor(RestClientAdapter.create(clie
         .createClient(ScoresApi.class);
 
 Endpoints endpoints = new Endpoints(steward, Map.of(                    // the beans its expressions name
-        "settings", settings, "fixtureRepository", fixtures, "squadSaver", squads));
+        "settings", settings, "fixtureRepository", fixtures, "resultRepository", results,
+        "squadSaver", squads, "oddsRepository", odds));
 ScoresApi scoresApi = endpoints.register(ScoresApi.class, raw, "scores-api");
 
 scoresApi.fixtures("PL");                                                 // checked, sent, counted, saved

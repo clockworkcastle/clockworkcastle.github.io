@@ -27,6 +27,7 @@ Results results(@PathVariable String league, @RequestParam int page);
 
 @GetExchange("/odds/{event}")
 @With(param = "markets", value = "@settings.markets()")              // the same for every call
+@With(param = "regions", value = "@settings.regions()")
 @Cost("#markets.size() * #regions.size()")                           // known before the call
 EventOdds odds(@PathVariable String event, @RequestParam List<String> markets, @RequestParam List<String> regions);
 ```

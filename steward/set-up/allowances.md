@@ -31,11 +31,15 @@ steward:
       period: day                # starts again at midnight UTC
       reserve: 50                # only essential work may spend these
       headers: x-ratelimit       # where its responses say what's remaining
-      fetch:                     # when an endpoint's calls are due again
+      fetch:                     # when an endpoint's calls are due again (no rule: always due)
         - path: /fixtures/**
           fresh-for: 6h
+        - path: /results/**
+          fresh-for: forever     # last season never changes
         - path: /teams/*/squad
           fresh-for: 1d
+        - path: /odds/**
+          fresh-for: 10m
       stale-if-low: 24h          # only the reserve left: a due read uses what's saved, up to a day old
 ```
 
@@ -53,7 +57,8 @@ class ScoresAllowance implements Allowance {
     public long reserve()    { return 50; }                    // only essential work may spend these
     public Headers headers() { return Headers.X_RATELIMIT; }   // where its responses say what's remaining
     public Map<String, Duration> freshFor() {                  // when an endpoint's calls are due again
-        return Map.of("/fixtures/**", Duration.ofHours(6), "/teams/*/squad", Duration.ofDays(1));
+        return Map.of("/fixtures/**", Duration.ofHours(6), "/results/**", FreshnessPolicy.FOREVER,
+                "/teams/*/squad", Duration.ofDays(1), "/odds/**", Duration.ofMinutes(10));
     }
     public Duration staleIfLow() { return Duration.ofHours(24); }   // only the reserve left: what's saved, up to a day old
 }
@@ -73,7 +78,8 @@ class ScoresAllowance implements Allowance {
     public long reserve()    { return 50; }                    // only essential work may spend these
     public Headers headers() { return Headers.X_RATELIMIT; }   // where its responses say what's remaining
     public Map<String, Duration> freshFor() {                  // when an endpoint's calls are due again
-        return Map.of("/fixtures/**", Duration.ofHours(6), "/teams/*/squad", Duration.ofDays(1));
+        return Map.of("/fixtures/**", Duration.ofHours(6), "/results/**", FreshnessPolicy.FOREVER,
+                "/teams/*/squad", Duration.ofDays(1), "/odds/**", Duration.ofMinutes(10));
     }
     public Duration staleIfLow() { return Duration.ofHours(24); }   // only the reserve left: what's saved, up to a day old
 }
