@@ -1,8 +1,9 @@
 ---
 title: 'Testing'
-permalink: /steward/testing/
-nav_order: 9
-parent: 'Steward'
+permalink: /steward/running-it/testing/
+nav_order: 3
+parent: 'Running It'
+grand_parent: 'Steward'
 ---
 
 # Testing
@@ -60,6 +61,6 @@ To test code that reads without any calls, run it inside `Endpoints.savedOnly(()
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/monitoring/">&larr; Monitoring</a>
+<a href="/steward/running-it/monitoring/">&larr; Monitoring</a>
 <a href="/steward/reference/">Reference &rarr;</a>
 </nav>

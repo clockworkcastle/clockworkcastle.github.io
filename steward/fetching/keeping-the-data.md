@@ -1,7 +1,7 @@
 ---
 title: 'Keeping The Data'
 permalink: /steward/fetching/keeping-the-data/
-nav_order: 3
+nav_order: 2
 parent: 'Fetching'
 grand_parent: 'Steward'
 ---

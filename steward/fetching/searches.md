@@ -1,7 +1,7 @@
 ---
 title: 'Searches'
 permalink: /steward/fetching/searches/
-nav_order: 6
+nav_order: 4
 parent: 'Fetching'
 grand_parent: 'Steward'
 ---
@@ -23,6 +23,6 @@ and with a limited API each one costs a call. Two ways to offer a search:
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/fetching/plans-from-endpoints/">&larr; Plans From Endpoints</a>
+<a href="/steward/fetching/reading/">&larr; Reading</a>
 <a href="/steward/fetching/without-an-interface/">Without An Interface &rarr;</a>
 </nav>

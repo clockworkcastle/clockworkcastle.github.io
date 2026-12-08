@@ -11,7 +11,7 @@ grand_parent: 'Steward'
 {% raw %}
 How your app calls the API. Best, define the endpoints you use once, as a Spring HTTP service interface: Steward then
 knows every call your app can make to the API. It checks and counts each one, knows which are due, saves the responses
-with your code, works out what they cost, and makes [plans](/steward/fetching/plans-from-endpoints/) from them, with no costs or counts
+with your code, works out what they cost, and makes [plans](/steward/planning/plans/#run) from them, with no costs or counts
 to write down ([Fetching](/steward/fetching/)). Where you can't, such as with a vendor's SDK, its calls are checked and counted,
 but nothing more.
 
@@ -19,7 +19,7 @@ but nothing more.
 
 ### HTTP Interface
 
-##### Define The API's Endpoints
+#### Define The API's Endpoints
 
 The external API's endpoints you use, one method each: Spring's annotations for the HTTP call, and Steward's for
 what's true of each endpoint (when its data goes stale, what it costs). Nothing from your app.
@@ -60,15 +60,15 @@ public interface ScoresApi {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-###### Annotations
+##### Annotations
 
 | Annotation | From | What it says | Default |
 |---|---|---|---|
-| `@Cost("1")`{:.language-java .highlight}, `@Cost("#markets.size() * #regions.size()")`{:.language-java .highlight} | Steward | what one call costs, worked out before it's sent: a number, an expression over its arguments (`#markets` is its `markets` parameter), or your own bean's method ([any rule](/steward/fetching/each-calls-values/)) | learnt from the API's headers; 1 until then |
+| `@Cost("1")`{:.language-java .highlight}, `@Cost("#markets.size() * #regions.size()")`{:.language-java .highlight} | Steward | what one call costs, worked out before it's sent: a number, an expression over its arguments (`#markets` is its `markets` parameter), or your own bean's method ([any rule](/steward/planning/each-calls-values/)) | learnt from the API's headers; 1 until then |
 | `@DeleteExchange`{:.language-java .highlight}, `@PatchExchange`{:.language-java .highlight}, `@PostExchange`{:.language-java .highlight}, `@PutExchange`{:.language-java .highlight} | Spring | the same as `@GetExchange`{:.language-java .highlight}, for DELETE, PATCH, POST and PUT | – |
 | `@GetExchange("/fixtures/{league}")`{:.language-java .highlight} | Spring | send a GET request to this path | – |
 | `@HttpExchange`{:.language-java .highlight} | Spring | on the interface: it's an HTTP client; with a path, the start every method's path shares | – |
-| `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | Steward | how important its calls are: the [priority](/steward/usage/priorities/) they run at | `Priority.NORMAL` |
+| `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | Steward | how important its calls are: the [priority](/steward/spending/priorities/) they run at | `Priority.NORMAL` |
 | `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | Steward | it comes a page at a time, until the response says it's the last | one page |
 | `@PathVariable`{:.language-java .highlight} | Spring | this parameter fills `{league}` in the path | – |
 | `@RequestBody`{:.language-java .highlight} | Spring | this parameter is sent as the request's body | – |
@@ -77,13 +77,13 @@ public interface ScoresApi {
 | `@StaleAfter("6h")`{:.language-java .highlight} | Steward | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
 
 The rest of Steward's annotations say which calls your app makes (`@ForEach`, `@With`) and where their responses go
-(`@SaveWith`), so they name your app's own beans: they're in [Fetching](/steward/fetching/), with the [full list](/steward/fetching/annotations/).
+(`@SaveWith`), so they name your app's own beans: they're in [Fetching](/steward/fetching/), with the [full list](/steward/reference/annotations/).
 
-##### Register It
+#### Register It
 
 <div class="tabs-begin"></div>
 
-###### In Spring Boot
+##### In Spring Boot
 
 Two parts, both needed. First, put the interface in an HTTP service group named like its
 [allowance](/steward/apis/allowances/) (the next step):
@@ -106,7 +106,7 @@ spring:
 
 Ask for the `ScoresApi` bean wherever you need it.
 
-###### Without Spring Boot
+##### Without Spring Boot
 
 Build the client with Spring's `HttpServiceProxyFactory`, and give it to `register`:
 
@@ -129,7 +129,7 @@ what each costs until the API's headers say (`1`; an endpoint's own `@Cost` or l
 
 <div class="tabs-end"></div>
 
-##### Call It
+#### Call It
 
 Call it like any other client. Every call is checked before it's sent and counted after:
 
@@ -143,7 +143,7 @@ Stats stats = scoresApi.stats(9001);
 MatchEvent event = scoresApi.event(9001, 3);
 ```
 
-A call that would go over the allowance isn't sent ([Exception Handling](/steward/usage/exception-handling/)). To fetch only what's
+A call that would go over the allowance isn't sent ([Exception Handling](/steward/spending/exception-handling/)). To fetch only what's
 due and plan a day's calls, see [Fetching](/steward/fetching/). Most APIs need a key: [API Keys](/steward/apis/api-keys/).
 
 ### Java's HttpClient
@@ -151,7 +151,7 @@ due and plan a day's calls, see [Fetching](/steward/fetching/). Most APIs need a
 For Java's own `HttpClient`, in an app that doesn't want Spring's jars at all. Wrapped by Steward, every request is
 checked and counted from the API's own numbers, `sendAsync` too.
 
-##### Define The API's Endpoints
+#### Define The API's Endpoints
 
 Each endpoint you use, defined once with `steward.call`, with what's true of it:
 
@@ -210,14 +210,14 @@ record OddsRequest(String event, List<String> markets, List<String> regions) { }
 | `steward.call(resource, name)` | which allowance its calls spend, and its name (Steward's record of when it was fetched, and `call:` [rules](/steward/fetching/when-its-due/)) | – |
 | `.cost(2)`, `.cost(arg -> …)` | what one call costs: a number, or worked out from its argument | learnt from the API's numbers; 1 until then |
 | `.fetch(arg -> …)`, `.fetchPage((arg, page) -> …)` | the call itself, from its argument (a record when it needs several values) | – |
-| `.importance(Priority.OPTIONAL)` | how important its calls are: the [priority](/steward/usage/priorities/) they run at | `Priority.NORMAL` |
+| `.importance(Priority.OPTIONAL)` | how important its calls are: the [priority](/steward/spending/priorities/) they run at | `Priority.NORMAL` |
 | `.pages(5, response -> …)` | with `fetchPage`: at most this many pages, until a response says it's the last | one page |
 | `.staleAfter(Duration.ofHours(6))` | how long after it's fetched its data goes stale and it's due again (`StalenessPolicy.FOREVER`: never) | always due |
 
 The rest of what an endpoint has (`.forEach`, `.saveWith`, `.has`, `.after`, `.stepByStep`) names your app's own code:
 see [Without An Interface](/steward/fetching/without-an-interface/) in Fetching.
 
-##### Register It
+#### Register It
 
 Give it Java's `HttpClient` wrapped by Steward, so each request is counted from the API's own numbers (and not counted
 again by the call). The wrapper takes the `HttpClient`, the `Steward`, the allowance and what a request costs until
@@ -225,7 +225,7 @@ the API says (`1`; a call's own `.cost` comes first).
 
 <div class="tabs-begin"></div>
 
-###### In Spring Boot
+##### In Spring Boot
 
 ```java
 @Bean
@@ -234,7 +234,7 @@ ScoresCalls scoresCalls(Steward steward, JsonMapper json) {
 }
 ```
 
-###### Without Spring Boot
+##### Without Spring Boot
 
 ```java
 HttpClient http = new AllowanceHttpClient(HttpClient.newHttpClient(), steward, "scores-api", 1);
@@ -243,7 +243,7 @@ ScoresCalls scores = new ScoresCalls(steward, http, JsonMapper.builder().build()
 
 <div class="tabs-end"></div>
 
-##### Call It
+#### Call It
 
 ```java
 List<Fixture> fixtures = scores.fixtures.call("PL");                     // checked, sent, counted
@@ -260,7 +260,7 @@ A vendor's SDK is the API's own Java library, from the API's makers (such as Str
 rather call that than define the API's endpoints. Everything works as with the interface, but one thing: an SDK
 usually hides the API's own numbers, so costs are learnt only when it shows them (`.countFrom`).
 
-##### Define The API's Endpoints
+#### Define The API's Endpoints
 
 Each endpoint you use, defined once with `steward.call`, its `fetch` calling the SDK:
 
@@ -304,18 +304,18 @@ record OddsRequest(String event, List<String> markets, List<String> regions) { }
 | `.cost(2)`, `.cost(arg -> …)` | what one call costs: a number, or worked out from its argument | learnt from the API's numbers (with `.countFrom`); 1 until then |
 | `.countFrom(response -> …)` | where the SDK's response says the API's remaining count, if it does: costs are learnt from it | not learnt |
 | `.fetch(arg -> …)`, `.fetchPage((arg, page) -> …)` | the SDK call, from its argument (a record when it needs several values) | – |
-| `.importance(Priority.OPTIONAL)` | how important its calls are: the [priority](/steward/usage/priorities/) they run at | `Priority.NORMAL` |
+| `.importance(Priority.OPTIONAL)` | how important its calls are: the [priority](/steward/spending/priorities/) they run at | `Priority.NORMAL` |
 | `.pages(5, response -> …)` | with `fetchPage`: at most this many pages, until a response says it's the last | one page |
 | `.staleAfter(Duration.ofHours(6))` | how long after it's fetched its data goes stale and it's due again (`StalenessPolicy.FOREVER`: never) | always due |
 
 The rest of what an endpoint has (`.forEach`, `.saveWith`, `.has`, `.after`, `.stepByStep`) names your app's own code:
 see [Without An Interface](/steward/fetching/without-an-interface/) in Fetching.
 
-##### Register It
+#### Register It
 
 <div class="tabs-begin"></div>
 
-###### In Spring Boot
+##### In Spring Boot
 
 ```java
 @Bean
@@ -324,7 +324,7 @@ ScoresCalls scoresCalls(Steward steward, ScoresSdk sdk) {
 }
 ```
 
-###### Without Spring Boot
+##### Without Spring Boot
 
 ```java
 ScoresCalls scores = new ScoresCalls(steward, new ScoresSdk());
@@ -332,7 +332,7 @@ ScoresCalls scores = new ScoresCalls(steward, new ScoresSdk());
 
 <div class="tabs-end"></div>
 
-##### Call It
+#### Call It
 
 ```java
 List<Fixture> fixtures = scores.fixtures.call("PL");                     // checked, run, counted

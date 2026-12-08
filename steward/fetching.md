@@ -1,7 +1,7 @@
 ---
 title: 'Fetching'
 permalink: /steward/fetching/
-nav_order: 4
+nav_order: 5
 parent: 'Steward'
 has_children: true
 ---
@@ -9,11 +9,11 @@ has_children: true
 # Fetching
 
 {% raw %}
-With the API's calls [described as an interface](#define-the-apis-endpoints), Steward knows every call your app can make: which are due,
+With the API's calls [described as an interface](/steward/apis/endpoints/#define-the-apis-endpoints), Steward knows every call your app can make: which are due,
 what they'll cost and whether they fit, so estimates need no counts or costs from you, and "fetched" and "saved" stay
 in step, wherever you keep the data. Your code calls `scoresApi.fixtures("PL")` as usual; the `Endpoints` bean reads,
 and plans take its calls. Here's the [example](/steward/#example)'s whole interface, with Steward's annotations: what's true of
-each endpoint ([APIs](#define-the-apis-endpoints)), and which calls your app makes and where their responses go (this
+each endpoint ([APIs](/steward/apis/endpoints/#define-the-apis-endpoints)), and which calls your app makes and where their responses go (this
 section):
 
 ```java
@@ -77,6 +77,6 @@ steward.plan().add(endpoints.calls(ScoresApi::fixtures)).estimate();           /
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/usage-level/">&larr; Usage Level</a>
-<a href="/steward/fetching/each-calls-values/">Each Call's Values &rarr;</a>
+<a href="/steward/planning/actual-cost/">&larr; Actual Cost</a>
+<a href="/steward/fetching/when-its-due/">When It's Due &rarr;</a>
 </nav>

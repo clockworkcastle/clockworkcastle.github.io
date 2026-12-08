@@ -1,8 +1,8 @@
 ---
 title: 'Exception Handling'
-permalink: /steward/usage/exception-handling/
-nav_order: 6
-parent: 'Usage'
+permalink: /steward/spending/exception-handling/
+nav_order: 4
+parent: 'Spending'
 grand_parent: 'Steward'
 ---
 
@@ -21,7 +21,7 @@ the reset, the API's `Retry-After`, or the next free slot.
 1 call needed, 0 remaining (50 kept spare) until it resets
 ```
 
-##### In A Web Request
+#### In A Web Request
 
 Nothing to write: Steward answers `503 Service Unavailable`, with the reason as a Problem Detail (RFC 9457) and a
 `Retry-After`, so the page can show it.
@@ -49,7 +49,7 @@ class ApiLimits {
 }
 ```
 
-##### In A Scheduled Job
+#### In A Scheduled Job
 
 Catch it, and try again once it could go:
 
@@ -64,7 +64,7 @@ void refresh() {
 }
 ```
 
-##### With Endpoints
+#### With Endpoints
 
 Often there's nothing to catch. A [read](/steward/fetching/reading/) that's due but can't be afforded uses what's saved, up to
 `stale-if-low` old, and only throws when there's nothing recent enough; a plan's `run()` doesn't throw at all, it
@@ -98,6 +98,6 @@ Asking about an allowance that isn't declared, such as `steward.balance("scores-
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/usage/confirmation/">&larr; Confirmation</a>
-<a href="/steward/usage/plans/">Plans &rarr;</a>
+<a href="/steward/spending/pooled-allowances/">&larr; Pooled Allowances</a>
+<a href="/steward/planning/">Planning &rarr;</a>
 </nav>

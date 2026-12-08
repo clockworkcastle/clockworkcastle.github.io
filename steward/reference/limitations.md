@@ -1,7 +1,7 @@
 ---
 title: 'Limitations'
 permalink: /steward/reference/limitations/
-nav_order: 2
+nav_order: 5
 parent: 'Reference'
 grand_parent: 'Steward'
 ---
@@ -26,7 +26,7 @@ Where Steward falls short, and what to do about it:
   across them. Give each app its own key where the API allows.
 - **Endpoints need Spring's `RestClient`** – an HTTP service group whose client is `WebClient` isn't counted, and
   each endpoint must be one method (two with the same name and number of parameters stop the start).
-- **Repeated work isn't an endpoint yet** – a live match's refreshes still go through an [action](/steward/usage/actions/)
+- **Repeated work isn't an endpoint yet** – a live match's refreshes still go through an [action](/steward/planning/work/#actions)
   (`every(…).over(…)`), and several endpoints can't yet be one unit of work.
 - **Spring Boot gets the most** – in other Java apps, [without Spring](/steward/apis/allowances/#as-a-plain-java-class), allowances are declared in code, a client other than Java's
   `HttpClient` is defined call by call (`steward.call`), and there's no Actuator endpoint.

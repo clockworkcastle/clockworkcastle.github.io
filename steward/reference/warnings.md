@@ -1,7 +1,7 @@
 ---
 title: 'Warnings'
 permalink: /steward/reference/warnings/
-nav_order: 1
+nav_order: 4
 parent: 'Reference'
 grand_parent: 'Steward'
 ---
@@ -31,7 +31,7 @@ API said.
 | "Possibly these headers are a rate limit's, not the allowance: …" | they're per-minute headers | name the day's or month's headers |
 | "Not checked since the restart: …" | kept in memory, waiting for the API's count | nothing: it clears on the next response |
 | "The API's count fell 100 more than our 1 call since its last response: …" | another app used some of the allowance | give each program its own key |
-| "The API refused a call as its allowance is used up: nothing is sent until …" | the [API said no](/steward/how-calls-are-counted/when-the-api-refuses-a-call/) | nothing: it clears at that time |
+| "The API refused a call as its allowance is used up: nothing is sent until …" | the [API said no](/steward/reference/how-calls-are-counted/#when-the-api-refuses-a-call) | nothing: it clears at that time |
 | "Couldn't read the API's count: its usage check failed, …" | the usage endpoint is down or `usage()` is wrong | check `usage()`; Steward counts on meanwhile |
 | "At this rate it runs out around 24 Dec, 7 days before it resets." | spending faster than the allowance lasts (once a tenth of the period has gone) | spend less, or a bigger plan |
 | "Possibly \"ScoresApi.odds\" costs about 8 credits, not 4 as its @Cost says." | an [endpoint](/steward/apis/endpoints/)'s `@Cost`{:.language-java .highlight} is wrong | fix the expression |
@@ -42,6 +42,6 @@ API said.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/reference/">&larr; Reference</a>
+<a href="/steward/reference/fetching-options/">&larr; Fetching Options</a>
 <a href="/steward/reference/limitations/">Limitations &rarr;</a>
 </nav>

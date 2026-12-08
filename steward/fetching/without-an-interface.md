@@ -1,7 +1,7 @@
 ---
 title: 'Without An Interface'
 permalink: /steward/fetching/without-an-interface/
-nav_order: 7
+nav_order: 5
 parent: 'Fetching'
 grand_parent: 'Steward'
 ---
@@ -65,5 +65,5 @@ steward:
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/fetching/searches/">&larr; Searches</a>
-<a href="/steward/fetching/annotations/">Annotations &rarr;</a>
+<a href="/steward/running-it/">Running It &rarr;</a>
 </nav>

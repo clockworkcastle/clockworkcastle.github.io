@@ -1,7 +1,7 @@
 ---
 title: 'When It''s Due'
 permalink: /steward/fetching/when-its-due/
-nav_order: 2
+nav_order: 1
 parent: 'Fetching'
 grand_parent: 'Steward'
 ---
@@ -41,6 +41,6 @@ Staleness that needs logic, such as "a past season never changes", is a `Stalene
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/fetching/each-calls-values/">&larr; Each Call's Values</a>
+<a href="/steward/fetching/">&larr; Fetching</a>
 <a href="/steward/fetching/keeping-the-data/">Keeping The Data &rarr;</a>
 </nav>

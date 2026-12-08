@@ -10,7 +10,7 @@ grand_parent: 'APIs'
 
 {% raw %}
 Many APIs say in every response how much is remaining, in its HTTP headers. Steward reads them, so its count matches the
-API's. Without them, Steward counts each call itself, which can [drift](/steward/how-calls-are-counted/where-remaining-comes-from/) from the API's
+API's. Without them, Steward counts each call itself, which can [drift](/steward/reference/how-calls-are-counted/#where-remaining-comes-from) from the API's
 count.
 
 ### Which Headers
@@ -24,7 +24,7 @@ Check your API's documentation for which it sends, and set `headers` on its [all
 | `ietf` | `Headers.IETF` | `RateLimit-Remaining`, `-Limit`, `-Reset`: the draft's earlier form |
 | `none` (default) | `Headers.NONE` | nothing: Steward counts each call itself |
 
-Name the headers for the **day's or month's** allowance, not a per-minute [rate limit](/steward/rate-limits/)'s.
+Name the headers for the **day's or month's** allowance, not a per-minute [rate limit](/steward/apis/allowances/rate-limits/)'s.
 
 ### Its Own Header Names
 
@@ -32,7 +32,7 @@ An API with its own names: name each one it sends. Every part is optional.
 
 <div class="tabs-begin"></div>
 
-##### In application.yaml
+#### In application.yaml
 
 ```yaml
 steward:
@@ -46,7 +46,7 @@ steward:
       reset-format: epoch-seconds  # ... as epoch-seconds, seconds-from-now or iso-8601
 ```
 
-##### In A Class
+#### In A Class
 
 ```java
 public Headers headers() {
@@ -74,7 +74,7 @@ Fixtures f = scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtur
 steward.said("scores-api", f.rateLimit().remaining(), f.rateLimit().limit(), f.rateLimit().resetsAt());
 ```
 
-An API that says nothing in its responses can still have a [usage endpoint](/steward/fetching/options/), or
+An API that says nothing in its responses can still have a [usage endpoint](/steward/apis/allowances/#options), or
 Steward counts the calls itself.
 
 ### Options
@@ -89,5 +89,5 @@ Steward counts the calls itself.
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/apis/allowances/">&larr; Allowances</a>
-<a href="/steward/usage/">Usage &rarr;</a>
+<a href="/steward/apis/allowances/rate-limits/">Rate Limits &rarr;</a>
 </nav>

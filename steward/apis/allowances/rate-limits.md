@@ -1,8 +1,9 @@
 ---
 title: 'Rate Limits'
-permalink: /steward/rate-limits/
-nav_order: 6
-parent: 'Steward'
+permalink: /steward/apis/allowances/rate-limits/
+nav_order: 2
+parent: 'Allowances'
+grand_parent: 'APIs'
 ---
 
 # Rate Limits
@@ -36,6 +37,6 @@ beside Steward.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/how-calls-are-counted/a-jump-in-the-count/">&larr; A Jump In The Count</a>
-<a href="/steward/storage/">Storage &rarr;</a>
+<a href="/steward/apis/allowances/usage-headers/">&larr; Usage Headers</a>
+<a href="/steward/spending/">Spending &rarr;</a>
 </nav>

@@ -4,7 +4,6 @@ permalink: /steward/apis/
 nav_order: 2
 parent: 'Steward'
 has_children: true
-has_toc: false
 ---
 
 # APIs

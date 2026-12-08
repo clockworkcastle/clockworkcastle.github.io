@@ -48,9 +48,11 @@ Not on Maven Central yet: build from source (`mvn install` on the `v0.8.0` tag),
 - [Steward overview](https://clockworkcastle.github.io/steward/): what it is and isn't, features, its two modes (individual, pooled), how it works, the example
 - [Install](https://clockworkcastle.github.io/steward/install/): from Maven Central (not yet) or from source
 - [APIs](https://clockworkcastle.github.io/steward/apis/): the APIs your app calls: endpoints (a Spring HTTP interface, registered and called; without an interface: a vendor SDK or Java's HttpClient), API keys, allowances (in YAML, as a Spring bean or a plain Java class; every option; usage headers)
-- [Usage](https://clockworkcastle.github.io/steward/usage/): priorities, balance, actions, plans, confirmation, calls, usage level, runs, actual cost, spare capacity, pooled allowances
+- [Spending](https://clockworkcastle.github.io/steward/spending/): priorities, balance (spare capacity, usage level), pooled allowances, exception handling
+- [Planning](https://clockworkcastle.github.io/steward/planning/): plans (estimate, breakdown, confirmation, run), work (actions, jobs, calls), each call's values, actual cost and runs
 - [Fetching](https://clockworkcastle.github.io/steward/fetching/): fetching only what's due: each call's values (@ForEach, @With, @Pages, @Cost), @StaleAfter, @SaveWith to your own code, reads (endpoints.read), plans from endpoints (due, run)
-- [How calls are counted](https://clockworkcastle.github.io/steward/how-calls-are-counted/): where the count comes from, drift, refusals
+- [Running it](https://clockworkcastle.github.io/steward/running-it/): storage, monitoring, testing
+- [How calls are counted](https://clockworkcastle.github.io/steward/reference/how-calls-are-counted/): where remaining comes from, which responses cost, drift, refusals, jumps
 - [Limitations](https://clockworkcastle.github.io/steward/reference/limitations/)
 - [Source](https://github.com/clockworkcastle/steward)
 

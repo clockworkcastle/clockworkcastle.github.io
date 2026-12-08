@@ -15,17 +15,17 @@ PROJECTS = os.path.dirname(HERE)
 
 # "## " parts too long for one page: each of their "### " parts becomes a page of its own beneath them in the sidebar
 SPLIT = {
-    'Steward': ['APIs', 'Usage', 'Fetching', 'How Calls Are Counted', 'Storage', 'Reference'],
+    'Steward': ['APIs', 'Spending', 'Planning', 'Fetching', 'Running It', 'Reference'],
 }
 
 # split parts whose pages are listed A to Z in the sidebar (and read in that order), not in the README's order
 ALPHABETICAL = {
-    'Steward': ['Usage'],
+    'Steward': [],
 }
 
 # a split part's page that goes one level further down, beneath the page before it in the README
 UNDER = {
-    'Steward': {'Usage Headers': 'Allowances'},
+    'Steward': {'Usage Headers': 'Allowances', 'Rate Limits': 'Allowances'},
 }
 
 LIBRARIES = [
@@ -113,7 +113,7 @@ def build(folder, name, repo, order):
             children[s] = []
             for b in bits[1:]:
                 t, _, text = b.partition('\n')
-                children[s].append((t.strip(), slug(t.strip()), re.sub(r'(?m)^#### ', '### ', text)))
+                children[s].append((t.strip(), slug(t.strip()), re.sub(r'(?m)^#(#{3,5}) ', r'\1 ', text)))
             if title in ALPHABETICAL.get(name, []):
                 children[s].sort(key=lambda kid: kid[0].lower())
             pages[i] = (title, s, bits[0])
@@ -125,12 +125,12 @@ def build(folder, name, repo, order):
     for parent, kids in children.items():              # a split part's parts: their own pages
         for t, k, text in kids:
             anchors[k] = f'/{key}/{place(parent, k)}/'
-            for h in re.findall(r'(?m)^#{3,4} (.+)$', text):
+            for h in re.findall(r'(?m)^#{3,6} (.+)$', text):
                 anchors.setdefault(slug(h), f'/{key}/{place(parent, k)}/#{slug(h)}')
     for _, s, body in pages:                           # a part of a page: that page, at its heading
-        for h in re.findall(r'(?m)^#{3,4} (.+)$', body):
+        for h in re.findall(r'(?m)^#{3,6} (.+)$', body):
             anchors.setdefault(slug(h), f'/{key}/{s}/#{slug(h)}')
-    for h in re.findall(r'(?m)^#{3,4} (.+)$', intro):  # the intro's own parts: the section's first page
+    for h in re.findall(r'(?m)^#{3,6} (.+)$', intro):  # the intro's own parts: the section's first page
         anchors.setdefault(slug(h), f'/{key}/#{slug(h)}')
     files = {f'docs/{s}.md': f'/{key}/{s}/' for _, s, _ in guides}
     files.update({f'{s}.md': f'/{key}/{s}/' for _, s, _ in guides})

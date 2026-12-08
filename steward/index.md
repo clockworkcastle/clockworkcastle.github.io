@@ -14,10 +14,9 @@ has_toc: false
 *In a castle, the steward keeps the provisions and decides how they're shared out.* Steward is part of [Clockwork Castle](https://github.com/clockworkcastle).
 
 **Start:** [Install](/steward/install/) · [APIs](/steward/apis/)<br>
-**Guide:** [Usage](/steward/usage/) · [Fetching](/steward/fetching/) · [How Calls Are Counted](/steward/how-calls-are-counted/) ·
-[Rate Limits](/steward/rate-limits/) · [Storage](/steward/storage/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/)<br>
-**Reference:** [Warnings](/steward/reference/warnings/) · [Limitations](/steward/reference/limitations/) ·
-[Example Projects](/steward/reference/example-projects/)
+**Guide:** [Spending](/steward/spending/) · [Planning](/steward/planning/) · [Fetching](/steward/fetching/) · [Running It](/steward/running-it/)<br>
+**Reference:** [How Calls Are Counted](/steward/reference/how-calls-are-counted/) · [Annotations](/steward/reference/annotations/) · [Warnings](/steward/reference/warnings/) ·
+[Limitations](/steward/reference/limitations/) · [Example Projects](/steward/reference/example-projects/)
 
 ### Overview
 
@@ -43,17 +42,17 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 
 - **[Endpoints](/steward/apis/endpoints/)** – an API described once, as a Spring HTTP interface: every call known, estimates
   worked out, data refetched only when due.
-- **[Plans](/steward/usage/plans/)** – what work will cost before it runs, whether it fits and how many times.
-- **[Confirmation](/steward/usage/confirmation/)** – whether to check with the person before costly work, and a smaller job if the
+- **[Plans](/steward/planning/plans/)** – what work will cost before it runs, whether it fits and how many times.
+- **[Confirmation](/steward/planning/plans/#confirmation)** – whether to check with the person before costly work, and a smaller job if the
   whole won't fit.
-- **[Priorities](/steward/usage/priorities/)** – less important work stops first when a limit runs low.
-- **[Balance](/steward/usage/balance/)** – what's spent and remaining, in sync with the provider's own count.
-- **[Calls](/steward/usage/calls/)** – the calls behind a cost, which are due now, and in what order.
-- **[Usage Level](/steward/usage/usage-level/)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
-- **[Pooled Allowances](/steward/usage/pooled-allowances/)** – one key for everyone: who used what, a ceiling per person, and
+- **[Priorities](/steward/spending/priorities/)** – less important work stops first when a limit runs low.
+- **[Balance](/steward/spending/balance/)** – what's spent and remaining, in sync with the provider's own count.
+- **[Calls](/steward/planning/work/#calls)** – the calls behind a cost, which are due now, and in what order.
+- **[Usage Level](/steward/spending/balance/#usage-level)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
+- **[Pooled Allowances](/steward/spending/pooled-allowances/)** – one key for everyone: who used what, a ceiling per person, and
   started work keeping what it needs.
-- **[Actual Cost](/steward/usage/actual-cost/)** – what calls and runs really cost, learnt from the API's own count.
-- **[Spare Capacity](/steward/usage/spare-capacity/)** – background work uses what would otherwise go unused.
+- **[Actual Cost](/steward/planning/actual-cost/)** – what calls and runs really cost, learnt from the API's own count.
+- **[Spare Capacity](/steward/spending/balance/#spare-capacity)** – background work uses what would otherwise go unused.
 
 ### Modes
 
@@ -61,7 +60,7 @@ An allowance is one of two modes, set with its `mode` option; everything else wo
 
 - **Individual** (the default) – one account, with nobody's share counted: a person's own key, or a service's key
   that nobody else uses.
-- **[Pooled](/steward/usage/pooled-allowances/)** – one key shared by many people, each person's share counted and capped.
+- **[Pooled](/steward/spending/pooled-allowances/)** – one key shared by many people, each person's share counted and capped.
 
 An app can mix them, one per allowance: a paid API's key shared by everyone (pooled), beside a free API's key that
 only the app itself spends (individual).

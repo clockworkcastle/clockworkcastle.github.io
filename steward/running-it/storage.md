@@ -1,0 +1,132 @@
+---
+title: 'Storage'
+permalink: /steward/running-it/storage/
+nav_order: 1
+parent: 'Running It'
+grand_parent: 'Steward'
+---
+
+# Storage
+
+{% raw %}
+Where Steward keeps its count of what's been spent:
+
+- **[In Your Database](/steward/running-it/storage/#in-your-database)** – survives a restart. The default when the app has one.
+- **[In Memory](/steward/running-it/storage/#in-memory)** – nothing to set up, but a restart forgets.
+- **[Somewhere Else](/steward/running-it/storage/#somewhere-else)** – Redis, a file, another service.
+
+Pick one with `steward.store` in `application.yaml`, or, [without Spring](/steward/apis/allowances/#as-a-plain-java-class), pass it to
+`new Steward(...)`.
+
+#### Options
+
+| In `application.yaml` | Without Spring | What it sets | Required | Default |
+|---|---|---|---|---|
+| `steward.create-tables` | `store.createTable()` | Steward makes its own tables; `false` if your migrations do | no | `true` |
+| `steward.store` | `new JdbcAllowanceStore(dataSource)`, `new MemoryAllowanceStore()` | where the count is kept: `database` or `memory` | no | the database, if there is one |
+
+### In Your Database
+
+<div class="tabs-begin"></div>
+
+#### In application.yaml
+
+```yaml
+steward:
+  store: database
+```
+
+#### Without Spring
+
+```java
+JdbcAllowanceStore store = new JdbcAllowanceStore(dataSource);   // any DataSource
+store.createTable();                                              // its tables, if they aren't there
+Steward steward = new Steward(allowances, store);
+```
+
+<div class="tabs-end"></div>
+
+Steward makes its tables itself at start-up, if they aren't there:
+
+- **`steward_allowance`** – one row per allowance.
+- **`steward_run`** – what each run of an action cost, for the actual cost.
+- **`steward_share`** – each person's spend on a pooled allowance this period (an id the app passes, not personal data).
+- **`steward_period`** – each period as it ended (spent, refused, when it ran out), for the "keeps running out" warning.
+- **`steward_fetch`** – when each [endpoint](/steward/apis/endpoints/) call was last fetched and saved, so it's due again only after
+  it goes stale (the call as "ScoresApi.fixtures(PL)", never with an API key).
+
+They're in `steward/schema.sql`, in the jar. The SQL is plain (no database-specific upserts) and tested on SQLite. The
+schema uses `TEXT` and `INTEGER`, which SQLite and PostgreSQL accept. On a database that wants other types (MySQL,
+Oracle), make the tables with [your own migrations](/steward/running-it/storage/#your-own-migrations-flyway-liquibase).
+
+### In Memory
+
+<div class="tabs-begin"></div>
+
+#### In application.yaml
+
+```yaml
+steward:
+  store: memory
+```
+
+#### Without Spring
+
+```java
+Steward steward = new Steward(allowances, new MemoryAllowanceStore());
+```
+
+<div class="tabs-end"></div>
+
+A restart forgets what was spent, so:
+
+- **Steward catches up** from the API's next response, or at start-up if the API has a usage check.
+- **Until then, optional work waits.** Normal and essential work go on.
+
+An API that says nothing about what's remaining is safest in the database.
+
+### Somewhere Else
+
+Implement `AllowanceStore` (read and write a row per allowance, record and read runs) and make it a bean.
+`MemoryAllowanceStore` is a short example to start from.
+Without Spring, pass it to `new Steward(...)` instead.
+
+### Your Own Migrations (Flyway, Liquibase)
+
+Steward makes its tables itself; it doesn't use Flyway or Liquibase. This is only for an app whose own migrations
+must be the only thing that changes its database:
+
+1. **Copy** – `steward/schema.sql` from the jar into a migration: `src/main/resources/db/migration/V7__steward.sql`.
+2. **Turn Steward's off** – so it doesn't make them:
+
+   ```yaml
+   steward:
+     create-tables: false
+   ```
+
+3. **Test it** – a test that fails if a new Steward adds to its tables, so an upgrade can't slip by:
+
+   ```java
+   @Test
+   void ourMigrationMakesStewardsTables() throws IOException {
+       assertThat(sql("/db/migration/V7__steward.sql")).isEqualTo(sql("/steward/schema.sql"));
+   }
+
+   String sql(String file) throws IOException {   // without comments and spacing
+       try (InputStream in = getClass().getResourceAsStream(file)) {
+           return new String(in.readAllBytes(), UTF_8).replaceAll("--[^\\n]*", "").replaceAll("\\s+", " ").trim();
+       }
+   }
+   ```
+
+When the test fails, add a migration with what's new (`V8__steward_more.sql`) and compare both. Steward only ever adds
+tables or columns; it never changes or removes them. 0.12 added `steward_fetch`, its note of when each
+[endpoint](/steward/apis/endpoints/) call was fetched: if your app ever wipes its data, empty `steward_fetch` too, or those calls
+look fresh while their data is gone.
+{% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/running-it/">&larr; Running It</a>
+<a href="/steward/running-it/monitoring/">Monitoring &rarr;</a>
+</nav>

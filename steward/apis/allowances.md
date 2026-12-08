@@ -13,7 +13,7 @@ has_toc: false
 {% raw %}
 An allowance is how much you may use of one API, such as 1,000
 calls a day, and Steward checks every call against it. Declare one for each: in `application.yaml`, as a Spring bean
-or as a plain Java class. All three have the same [options](/steward/fetching/options/). Only a usage check that needs something
+or as a plain Java class. All three have the same [options](/steward/apis/allowances/#options). Only a usage check that needs something
 from outside your configuration, such as a key kept in your app's database, needs a class.
 
 <div class="tabs-begin"></div>
@@ -138,16 +138,16 @@ true of one endpoint, such as what it costs or when its data goes stale, is on t
 
 | In `application.yaml` | In a class (bean or plain) | What it sets | Required | Default |
 |---|---|---|---|---|
-| `ask-above` | `askAbove()` | [check with the person](/steward/usage/confirmation/) before work costing more than this share of what's remaining | no | 0.1 (10%) |
-| `charges` | `charges()` | [which responses cost](/steward/how-calls-are-counted/which-responses-cost/), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
+| `ask-above` | `askAbove()` | [check with the person](/steward/planning/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
+| `charges` | `charges()` | [which responses cost](/steward/reference/how-calls-are-counted/#which-responses-cost), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
 | `fetch` (`path`, `stale-after`) | `staleAfter()` | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/fetching/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
 | `headers` | `headers()` | the [usage headers](/steward/apis/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
 | `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits" | no | the name; "calls" |
 | `remaining-header`, `limit-header`, `used-header`, `cost-header` | `Headers.remaining(...)` | the API's [own header names](/steward/apis/allowances/usage-headers/#its-own-header-names) | no | none |
 | `limit`, `period` | `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | yes | – |
-| `mode` | `mode()` | [`individual`](/steward/#modes) (one person's or app's key) or [`pooled`](/steward/usage/pooled-allowances/) (one key for everyone) | no | `individual` |
+| `mode` | `mode()` | [`individual`](/steward/#modes) (one person's or app's key) or [`pooled`](/steward/spending/pooled-allowances/) (one key for everyone) | no | `individual` |
 | `optional-floor` | `optionalFloor()` | optional work stops below this share of the limit | no | 0.3 (30%) |
-| `pace` | `pace()` | a [speed limit](/steward/rate-limits/) too, e.g. `10/minute` | no | none |
+| `pace` | `pace()` | a [speed limit](/steward/apis/allowances/rate-limits/) too, e.g. `10/minute` | no | none |
 | `pace-wait` | `pace().waitingAtMost(...)` | the longest a call waits for a free slot | no | a minute |
 | `per-user-limit`, `per-user-period` | `perUser()` | pooled: each person's ceiling and how often it starts again, e.g. 50 a day | no | none |
 | `recheck-after` | `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
@@ -155,8 +155,8 @@ true of one endpoint, such as what it costs or when its data goes stale, is on t
 | `stale-if-low` | `staleIfLow()` | when only the reserve is left, how old saved data a due [read](/steward/fetching/reading/) may use rather than refusing | no | never |
 | `steward.allowances.<name>` | `resource()` | its name, used everywhere else | yes | – |
 | `usage-cost` | `usageCost()` | what one usage check costs, counted each time | no | 0 |
-| `usage-url` | `usage()` | the API's usage endpoint, asked for [its own count](/steward/how-calls-are-counted/where-remaining-comes-from/); a class when it needs a key from outside configuration | no | none |
-| `used-up-status`, `used-up-retry-after` | `usedUp(status, retryAfter)` | which responses mean the API [refused a call](/steward/how-calls-are-counted/when-the-api-refuses-a-call/) as used up | no | 429, over 60s |
+| `usage-url` | `usage()` | the API's usage endpoint, asked for [its own count](/steward/reference/how-calls-are-counted/#where-remaining-comes-from); a class when it needs a key from outside configuration | no | none |
+| `used-up-status`, `used-up-retry-after` | `usedUp(status, retryAfter)` | which responses mean the API [refused a call](/steward/reference/how-calls-are-counted/#when-the-api-refuses-a-call) as used up | no | 429, over 60s |
 {% endraw %}
 
 <hr>
