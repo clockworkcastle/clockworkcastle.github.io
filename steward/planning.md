@@ -14,6 +14,6 @@ Knowing what work costs before doing it: a plan of the work, what goes into it, 
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/spending/exception-handling/">&larr; Exception Handling</a>
+<a href="/steward/spending/when-a-call-is-refused/">&larr; When A Call Is Refused</a>
 <a href="/steward/planning/plans/">Plans &rarr;</a>
 </nav>

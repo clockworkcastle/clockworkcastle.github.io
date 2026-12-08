@@ -41,5 +41,5 @@ s.available();   // 6: the pool can only give 6 now, so that's what they can do
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/spending/balance/">&larr; Balance</a>
-<a href="/steward/spending/exception-handling/">Exception Handling &rarr;</a>
+<a href="/steward/spending/when-a-call-is-refused/">When A Call Is Refused &rarr;</a>
 </nav>

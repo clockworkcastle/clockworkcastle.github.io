@@ -15,7 +15,7 @@ has_toc: false
 
 **Start:** [Install](/steward/install/) · [APIs](/steward/apis/)<br>
 **Guide:** [Spending](/steward/spending/) · [Planning](/steward/planning/) · [Fetching](/steward/fetching/) · [Running It](/steward/running-it/)<br>
-**Reference:** [How Calls Are Counted](/steward/reference/how-calls-are-counted/) · [Annotations](/steward/reference/annotations/) · [Warnings](/steward/reference/warnings/) ·
+**Reference:** [How Calls Are Counted](/steward/reference/how-calls-are-counted/) · [Annotations](/steward/reference/annotations/) · [Warnings](/steward/reference/warnings/) · [Errors](/steward/reference/errors/) ·
 [Limitations](/steward/reference/limitations/)<br>
 **More:** [Example Projects](/steward/example-projects/)
 

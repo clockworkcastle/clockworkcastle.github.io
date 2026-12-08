@@ -43,5 +43,5 @@ API said.
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/reference/fetching-options/">&larr; Fetching Options</a>
-<a href="/steward/reference/limitations/">Limitations &rarr;</a>
+<a href="/steward/reference/errors/">Errors &rarr;</a>
 </nav>
