@@ -9,7 +9,7 @@ grand_parent: 'Steward'
 # Without An Interface
 
 {% raw %}
-Calls defined with `steward.call` (a [vendor SDK](/steward/apis/endpoints/#vendor-sdk)'s, or [Java's HttpClient](/steward/apis/endpoints/#javas-httpclient)) do
+Calls defined with `steward.call` (a [vendor SDK](/steward/apis/endpoints/#vendor-sdk)'s, or [Java HttpClient](/steward/apis/endpoints/#java-httpclient)) do
 everything here too. What the annotations say is said with the builder, from your own code:
 
 ```java

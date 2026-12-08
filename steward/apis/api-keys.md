@@ -44,7 +44,7 @@ RestClient client = RestClient.builder()
         .build();
 ```
 
-### Java's HttpClient
+### Java HttpClient
 
 `HttpClient` has no interceptors, so add it to each request. **In Spring Boot** and **without**, the same:
 

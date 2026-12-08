@@ -17,7 +17,7 @@ with the user before spending, and [run](/steward/planning/plans/#run) only the 
 Define them in one of three ways:
 
 - **Spring HTTP interface** (recommended) – needs the least code.
-- **Java's `HttpClient`** – for apps without Spring.
+- **Java HttpClient** – for apps without Spring.
 - **Vendor SDK** – the API's own Java library.
 
 <div class="tabs-begin"></div>
@@ -151,11 +151,11 @@ MatchEvent event = scoresApi.event(9001, 3);
 A call that would go over the allowance isn't sent ([When A Call Is Refused](/steward/spending/when-a-call-is-refused/)). To fetch only what's
 due and plan a day's calls, see [Fetching](/steward/fetching/). Most APIs need a key: [API Keys](/steward/apis/api-keys/).
 
-### Java's HttpClient
+### Java HttpClient
 
 #### Define Each Endpoint
 
-Each endpoint you use, defined once with `steward.call`: the request it sends through Java's `HttpClient`, and what's
+Each endpoint you use, defined once with `steward.call`: the request it sends through Java HttpClient, and what's
 true of it (what a call costs, how important it is, when its data goes stale). Steward wraps the client, so every
 request, `sendAsync` too, is checked and counted from the API's own numbers.
 
@@ -225,7 +225,7 @@ see [Without An Interface](/steward/fetching/without-an-interface/) in Fetching.
 
 #### Register It
 
-Give it Java's `HttpClient` wrapped by Steward, so each request is counted from the API's own numbers (and not counted
+Give it Java HttpClient wrapped by Steward, so each request is counted from the API's own numbers (and not counted
 again by the call). The wrapper takes the `HttpClient`, the `Steward`, the allowance and what a request costs until
 the API says (`1`; a call's own `.cost` comes first).
 
