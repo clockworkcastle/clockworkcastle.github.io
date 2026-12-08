@@ -24,7 +24,7 @@ public Charges charges() { return Charges.NOT_FOR_EMPTY; }
 When only your app can tell, count from the response:
 
 ```java
-steward.spend("scores-api", 1, () -> client.results(team), r -> r.isEmpty() ? 0 : 1);
+steward.call("scores-api").costAtMost(1).run(() -> client.results(team), r -> r.isEmpty() ? 0 : 1);
 ```
 
 A `429 Too Many Requests` never counts: the call was refused, not used.

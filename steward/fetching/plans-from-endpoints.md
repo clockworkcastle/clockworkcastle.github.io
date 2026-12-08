@@ -36,5 +36,5 @@ it's saved".
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/fetching/reading/">&larr; Reading</a>
-<a href="/steward/fetching/annotations/">Annotations &rarr;</a>
+<a href="/steward/fetching/without-an-interface/">Without An Interface &rarr;</a>
 </nav>

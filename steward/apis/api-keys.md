@@ -63,7 +63,7 @@ Give the SDK the key the way it asks for one, read when you build it or on each 
 ```java
 ScoresSdk sdk = ScoresSdk.builder().apiKey(                     // the API's own library
         settings.apiKey("scores-api")).build();
-Fixtures f = steward.spend("scores-api", 1, () -> sdk.fixtures("PL"));
+Fixtures f = steward.call("scores-api").run(() -> sdk.fixtures("PL"));
 ```
 
 <div class="tabs-end"></div>
