@@ -56,7 +56,9 @@ RestClient client = RestClient.builder()
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-For a key in the query (`?apiKey=`), the interceptor adds it to the request's address instead:
+Use a header whenever the API takes one. A key in the address (`?apiKey=`) ends up in logs along the way, such as
+your own app's, a proxy's and the API's, so send it there only when the API accepts nothing else, and never log
+request addresses. Then the interceptor adds it to the address instead:
 
 ```java
 (request, body, execution) -> {
@@ -91,7 +93,7 @@ private String send(String path) {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-For a key in the query, add it to the address instead: `URI.create(BASE + path + "?apiKey=" + settings.apiKey("scores-api"))`.
+Only if the API takes the key nowhere but the address (see the HTTP Interface tab): `URI.create(BASE + path + "?apiKey=" + settings.apiKey("scores-api"))`.
 
 ### Vendor SDK
 
