@@ -155,7 +155,7 @@ due and plan a day's calls, see [Fetching](/steward/fetching/). Most APIs need a
 #### Define Each Endpoint
 
 First, define the interface. It's the same as the HTTP interface, but without Spring's request annotations. Mark it
-with `@StewardApi` and the name of the [allowance](/steward/apis/allowances/) its calls count against (`"scores-api"`):
+with `@StewardApi`:
 
 ```java
 @StewardApi("scores-api")
@@ -292,7 +292,7 @@ If a call won't fit in the allowance, it isn't sent ([When A Call Is Refused](/s
 #### Define Each Endpoint
 
 First, define the interface. It's the same as the HTTP interface, but without Spring's request annotations. Mark it
-with `@StewardApi` and the name of the [allowance](/steward/apis/allowances/) its calls count against (`"scores-api"`):
+with `@StewardApi`:
 
 ```java
 @StewardApi("scores-api")
