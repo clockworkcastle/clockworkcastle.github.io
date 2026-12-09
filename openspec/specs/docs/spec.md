@@ -63,6 +63,10 @@ Checked by: no test yet
 - **WHEN** a reader opens the Vendor SDK tab of Endpoints
 - **THEN** its headings are Define Each Endpoint, Annotations, Register It and Call It
 
+#### Scenario: Sizes on the site
+- **WHEN** Register It (level 4) has In Spring Boot (level 5) beneath it
+- **THEN** Register It is shown larger, in the same case: a heading is never smaller than one beneath it
+
 ### Requirement: Tabs only for one thing done several ways
 Tabs SHALL be used only for the same thing done in different ways, one heading each inside `<!-- tabs -->` and
 `<!-- /tabs -->`. Each tab SHALL be complete on its own (never "as in the other tab"), with nothing introducing the
