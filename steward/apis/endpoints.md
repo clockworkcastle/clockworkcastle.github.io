@@ -155,11 +155,11 @@ due and plan a day's calls, see [Fetching](/steward/fetching/). Most APIs need a
 #### Define Each Endpoint
 
 The same interface as the HTTP interface, without Spring's request annotations, marked with its allowance
-(`@StewardCalls`). Then create your own class that sends each request through a Java HttpClient. Steward wraps the
+(`@StewardEndpoints`). Then create your own class that sends each request through a Java HttpClient. Steward wraps the
 client, so every request, `sendAsync` too, is counted from the API's own numbers.
 
 ```java
-@StewardCalls("scores-api")
+@StewardEndpoints("scores-api")
 public interface ScoresCalls {
 
     @StaleAfter("6h")
@@ -252,7 +252,7 @@ class HttpScoresCalls implements ScoresCalls {
 | `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | how important its calls are: the [priority](/steward/spending/priorities/) they run at | `Priority.NORMAL` |
 | `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | it comes a page at a time, until the response says it's the last | one page |
 | `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
-| `@StewardCalls("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/apis/allowances/) its calls spend | – (required) |
+| `@StewardEndpoints("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/apis/allowances/) its calls spend | – (required) |
 
 The rest of Steward's annotations are for planning which calls to make and saving their responses: see [Fetching](/steward/fetching/), and the [full list](/steward/reference/annotations/).
 
@@ -304,14 +304,14 @@ If a call won't fit in the allowance, it isn't sent ([When A Call Is Refused](/s
 #### Define Each Endpoint
 
 The same interface as the HTTP interface, without Spring's request annotations, marked with its allowance
-(`@StewardCalls`). Then create your own class that calls the SDK.
+(`@StewardEndpoints`). Then create your own class that calls the SDK.
 
 An SDK sends each request itself and gives you back only the result, so Steward never sees the API's usage headers.
 It counts each call at the endpoint's `@Cost` instead (1 if there's none). If the SDK's results do include the API's
 count, such as a `usage()` with what's remaining, point `@CountFrom` at it, and Steward's count follows the API's.
 
 ```java
-@StewardCalls("scores-api")
+@StewardEndpoints("scores-api")
 public interface ScoresCalls {
 
     @StaleAfter("6h")
@@ -362,7 +362,7 @@ class SdkScoresCalls implements ScoresCalls {
 | `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | how important its calls are: the [priority](/steward/spending/priorities/) they run at | `Priority.NORMAL` |
 | `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | it comes a page at a time, until the response says it's the last | one page |
 | `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
-| `@StewardCalls("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/apis/allowances/) its calls spend | – (required) |
+| `@StewardEndpoints("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/apis/allowances/) its calls spend | – (required) |
 
 The rest of Steward's annotations are for planning which calls to make and saving their responses: see [Fetching](/steward/fetching/), and the [full list](/steward/reference/annotations/).
 

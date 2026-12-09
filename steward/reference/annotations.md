@@ -19,7 +19,7 @@ grand_parent: 'Steward'
 | `@SaveWith(value, has)`{:.language-java .highlight} | where the response goes; whether it's still there | no | not saved |
 | `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale: a duration or `forever` | no | always due |
 | `@StepByStep`{:.language-java .highlight} | a plan may make some of its calls, in order | no | all or none |
-| `@StewardCalls("scores-api")`{:.language-java .highlight} | on an interface your own class implements: the allowance its calls spend | yes, for one | – |
+| `@StewardEndpoints("scores-api")`{:.language-java .highlight} | on an interface your own class implements: the allowance its calls spend | yes, for one | – |
 | `@With(param, value)`{:.language-java .highlight} | a parameter the same for every call | no | none |
 {% endraw %}
 
