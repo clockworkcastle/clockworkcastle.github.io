@@ -1,0 +1,11 @@
+schema: spec-driven
+
+context: |
+  The Clockwork Castle site (clockworkcastle.github.io): built with python3 tools/build-docs.py from each project's
+  README (Steward, Sommelier, Quartermaster). openspec/specs/docs is how every project's docs are laid out and written;
+  each project's CLAUDE.md points to it.
+rules:
+  specs:
+    - One page per capability. Requirements are short SHALL statements a reader can check by looking at the docs.
+    - Every scenario uses the running example's real values, never "some" or "valid".
+    - After each requirement, a line "Checked by:" naming the test, or "no test yet".

@@ -1,0 +1,206 @@
+# docs Specification
+
+## Purpose
+How every Clockwork Castle project's docs (its README, and the site pages built from it) are laid out and written, so
+they all read the same.
+
+## Requirements
+
+### Requirement: A library's outline
+A library's docs SHALL have these top-level sections, in order: Overview, Install, the setup a reader does (such as
+APIs), one section per area of use (such as Spending, Planning, Fetching), Running It, Reference, Example Projects.
+Each section's pages SHALL be in the order a reader needs them, not A to Z.
+
+Checked by: no test yet (a look at the site's sidebar)
+
+#### Scenario: Steward
+- **WHEN** Steward's docs are built
+- **THEN** the sidebar reads Overview, Install, APIs, Spending, Planning, Fetching, Running It, Reference, Example Projects
+
+#### Scenario: A part of a page
+- **WHEN** Usage Headers and Rate Limits are parts of Allowances
+- **THEN** they're pages beneath Allowances, which links to each where a reader first meets it
+
+### Requirement: The Overview
+The Overview SHALL say what the project is and isn't, its features (each linked to its section), how it works on one
+call in four short steps at most, and last the running example every later page uses.
+
+Checked by: no test yet
+
+#### Scenario: How it works
+- **WHEN** a reader opens Steward's Overview
+- **THEN** How It Works has four steps and no diagram of the whole picture
+
+### Requirement: Reference and Example Projects
+Reference SHALL hold what a reader looks up: how things are counted or worked out, every annotation, every warning
+and error (with what it usually means and what to do), and the limitations. Example Projects SHALL be its own
+top-level section, listing only real projects that use it.
+
+Checked by: no test yet
+
+#### Scenario: Example Projects
+- **WHEN** Steward's docs are built
+- **THEN** Example Projects is a top-level page listing the Sports Betting Assistant, and the README links to it
+
+### Requirement: A page's layout
+Each page SHALL start with a lead sentence saying what it's for, its intro three sentences at most, then the
+shortest code that does it, then the details in short paragraphs or lists. A choice between ways SHALL be a bulleted
+list, "**Name** – what it's for", with the recommended one marked.
+
+Checked by: no test yet
+
+#### Scenario: Endpoints
+- **WHEN** a reader opens Endpoints
+- **THEN** it opens with what defining endpoints gives you, then lists "Spring HTTP interface (recommended)", "Java HttpClient" and "Vendor SDK"
+
+### Requirement: Headings
+Headings SHALL have a capital for every word, one to three words where they can be, except code and file names. A
+step a reader does SHALL be named for the step: Define Each Endpoint, Register It, Call It.
+
+Checked by: no test yet
+
+#### Scenario: A tab's steps
+- **WHEN** a reader opens the Vendor SDK tab of Endpoints
+- **THEN** its headings are Define Each Endpoint, Annotations, Register It and Call It
+
+### Requirement: Tabs only for one thing done several ways
+Tabs SHALL be used only for the same thing done in different ways, one heading each inside `<!-- tabs -->` and
+`<!-- /tabs -->`. Each tab SHALL be complete on its own (never "as in the other tab"), with nothing introducing the
+tabs. Tabs MAY nest.
+
+Checked by: no test yet
+
+#### Scenario: Not a tab
+- **WHEN** a feature is a different thing, not another way to do the same one (a one-off call, `@Spends`)
+- **THEN** it's in the text or its own section, not a tab beside the ways
+
+#### Scenario: Nested
+- **WHEN** the Java HttpClient tab's Register It differs with and without Spring Boot
+- **THEN** it holds two inner tabs, In Spring Boot and Without Spring Boot
+
+### Requirement: The order of tabs
+Tabs of the same kind SHALL be in the same order everywhere: HTTP Interface, Java HttpClient, Vendor SDK; In Spring
+Boot, Without Spring Boot; In application.yaml, As A Spring Bean, As A Plain Java Class.
+
+Checked by: no test yet
+
+#### Scenario: Every page
+- **WHEN** any page has tabs for the ways to call an API
+- **THEN** they read HTTP Interface, Java HttpClient, Vendor SDK, in that order
+
+### Requirement: The running example
+Every code sample SHALL use one running example with real values (never "foo" or "a value"), said once to be made up.
+Prose SHALL say what a feature does in general terms; the example's own words (fixtures, odds) SHALL stay in code,
+comments and numbers. A real app's names SHALL appear only in Example Projects.
+
+Checked by: no test yet
+
+#### Scenario: Steward's example
+- **WHEN** the Example section is read
+- **THEN** it says "Every example in these docs is one app calling a fictional football scores API, with a limit of 1,000 calls a day", then lists its endpoints
+
+#### Scenario: A stand-in
+- **WHEN** a sample needs a class the reader brings (a vendor's SDK)
+- **THEN** it's named for the example (`ScoresSdk`), with a comment saying it stands in for the real one
+
+### Requirement: Code samples
+A code sample SHALL show the whole code, the same names in every tab (`ScoresApi` in each), and what a call returns in
+a comment beside it. A sample of example code SHALL end with `<sub>Example: [Football Scores API](#example)</sub>`,
+shown right-aligned in the code's box on the site.
+
+Checked by: no test yet
+
+#### Scenario: A result
+- **WHEN** a sample reads an estimate
+- **THEN** the line ends `// "5 calls · 902 remaining · fits 180 times"`
+
+#### Scenario: The footer
+- **WHEN** the Endpoints page shows the interface
+- **THEN** "Example: Football Scores API" sits at the bottom right of its code box, linking to the example
+
+### Requirement: One block per thing
+Each thing a reader writes SHALL be its own code block, introduced by a line saying what to do with it ("First,
+define the interface…", "Then implement it with your own class…"). A method whose body is one short line SHALL be
+written on one line.
+
+Checked by: no test yet
+
+#### Scenario: The Vendor SDK tab
+- **WHEN** a reader opens the Vendor SDK tab
+- **THEN** the interface and `SdkScoresApi` are two blocks, each with its line, and each method of `SdkScoresApi` is one line
+
+### Requirement: Annotations in the code
+Annotations SHALL be shown on the code they apply to, with a short comment saying what an unusual one does there,
+rather than in a separate sample.
+
+Checked by: no test yet
+
+#### Scenario: @CountFrom
+- **WHEN** the Vendor SDK tab shows `@CountFrom`
+- **THEN** it's on `odds` in the interface, with the comment "the SDK's result says what's remaining: follow it"
+
+### Requirement: Reference tables
+Settings, arguments and annotations SHALL be in a table under the example that uses them, headed Options, Arguments
+or Annotations. Options and Annotations SHALL go A to Z by their first column; Arguments in the order they're passed.
+A column with nothing in it SHALL be left out.
+
+Checked by: no test yet
+
+#### Scenario: Options
+- **WHEN** a page has settings
+- **THEN** its Options table's columns are In `application.yaml`, In a class, What it sets, Required, Default
+
+#### Scenario: Annotations from two libraries
+- **WHEN** a sample mixes Spring's annotations with Steward's
+- **THEN** its Annotations table has a From column saying Spring or Steward
+
+### Requirement: Defaults and values in tables
+A default SHALL be written as the code a reader would write (`Priority.NORMAL`, not "normal"). Code in a table cell
+SHALL be highlighted as code. An example value SHALL go in the What It Sets column ("such as `10/minute`").
+
+Checked by: no test yet
+
+#### Scenario: A priority
+- **WHEN** the Annotations table lists `@Importance`
+- **THEN** its default reads `Priority.NORMAL`
+
+### Requirement: Wording
+The docs SHALL use short sentences and plain British English: a "response", not an "answer"; "remaining", not
+"left"; a product in plain words where it's a name, not code ("Java HttpClient"). No two things SHALL share a name,
+and an estimate SHALL say it is one ("about 132 calls").
+
+Checked by: no test yet
+
+#### Scenario: A cost line
+- **WHEN** a line shows a cost
+- **THEN** the number comes first: "12 calls · 538 remaining"
+
+### Requirement: Links and facts
+Each fact SHALL be in one place, linked from anywhere else, with the link on the words that name it ("the
+[priority](#priorities) it runs at"), never in brackets after them. Other projects' setup SHALL be left to their own
+docs, and linked.
+
+Checked by: no test yet
+
+#### Scenario: A link
+- **WHEN** a page mentions what a call costs in an allowance
+- **THEN** the word "allowance" is the link, not "(see Allowances)"
+
+### Requirement: How it is now
+The docs SHALL say how the project works now: no version history ("0.1 called this…", "until 1.0"), and no "next,
+see…" lines at the end of a page. What changed and when SHALL be in the changelog.
+
+Checked by: no test yet
+
+#### Scenario: A renamed annotation
+- **WHEN** `@StewardCalls` is renamed `@StewardApi`
+- **THEN** the docs show only `@StewardApi`, and the changelog says what changed
+
+### Requirement: Diagrams
+A diagram SHALL be Mermaid, only where a flow is easier seen than read, and readable on the site's dark pages.
+
+Checked by: no test yet
+
+#### Scenario: Priorities
+- **WHEN** Priorities explains each priority's line
+- **THEN** a left-to-right flowchart shows 1,000 → 300 → 50 → 0 remaining

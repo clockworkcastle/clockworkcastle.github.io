@@ -75,4 +75,3 @@ progress.
 
 ## Optional
 
-- [Writing docs](https://clockworkcastle.github.io/writing-docs/): the family's documentation guide

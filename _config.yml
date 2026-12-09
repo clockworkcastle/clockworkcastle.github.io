@@ -30,3 +30,4 @@ footer_content: "Clockwork Castle · MIT licence · Built from each library's ow
 exclude:
   - README.md
   - tools/
+  - openspec/
