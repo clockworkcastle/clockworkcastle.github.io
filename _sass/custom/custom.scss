@@ -16,6 +16,8 @@
   color: $body-heading-color; font-weight: 500; }
 .tabs-panel { padding-top: .75rem; }
 .tabs-heading { display: none; }
+// The first thing in a tab sits just under the tab buttons: no heading space above it.
+.main-content .tabs-panel > .tabs-heading + * { margin-top: 0 !important; }
 
 // The temporary review tick (assets/js/review.js): only shown after ?review.
 .review-box { display: inline-flex; align-items: center; gap: .35rem; margin: -.5rem 0 1rem; padding: .2rem .6rem;
