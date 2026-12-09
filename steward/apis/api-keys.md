@@ -37,6 +37,8 @@ RestClientHttpServiceGroupConfigurer scoresApiKey(SettingsService settings) {
 }
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 #### Without Spring Boot
 
 Add it to the `RestClient` the interface is built on, beside Steward's:
@@ -52,9 +54,9 @@ RestClient client = RestClient.builder()
         .build();
 ```
 
-<div class="tabs-end"></div>
-
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
+<div class="tabs-end"></div>
 
 Use a header whenever the API takes one. A key in the address (`?apiKey=`) ends up in logs along the way, such as
 your own app's, a proxy's and the API's, so send it there only when the API accepts nothing else, and never log
@@ -72,6 +74,8 @@ request addresses. Then the interceptor adds it to the address instead:
     }, body);
 }
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 ### Java HttpClient
 
@@ -110,15 +114,17 @@ ScoresSdk scoresSdk(SettingsService settings) {
 }
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 #### Without Spring Boot
 
 ```java
 ScoresSdk sdk = ScoresSdk.builder().apiKey(settings.apiKey("scores-api")).build();   // stands in for the API's own SDK
 ```
 
-<div class="tabs-end"></div>
-
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
+<div class="tabs-end"></div>
 
 A key given when the SDK is built is read once: when it changes, build the SDK again. If the SDK can take the key on
 each call, pass it there instead, and a changed key is used straight away.
