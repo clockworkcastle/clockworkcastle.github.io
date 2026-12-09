@@ -29,6 +29,8 @@ Define them in one of three ways:
 Define an `@HttpExchange` interface, with one method for each endpoint you use. Spring's annotations describe the request, and Steward's describe the endpoint:
 what a call costs, how important it is, and when its data goes stale.
 
+<div class="code-tabs-begin"></div>
+
 ```java
 @HttpExchange
 public interface ScoresApi {
@@ -80,6 +82,8 @@ public interface ScoresApi {
 | `@RequestHeader("X-Season")`{:.language-java .highlight} | Spring | this parameter is sent as a header | – |
 | `@RequestParam`{:.language-java .highlight} | Spring | this parameter is sent in the query: `?page=2` | – |
 | `@StaleAfter("6h")`{:.language-java .highlight} | Steward | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
+
+<div class="code-tabs-end"></div>
 
 #### Register It
 
@@ -151,6 +155,8 @@ MatchEvent event = scoresApi.event(9001, 3);
 First, define the interface. It's the same as the HTTP interface, but without Spring's request annotations. Mark it
 with `@StewardApi`:
 
+<div class="code-tabs-begin"></div>
+
 ```java
 @StewardApi("scores-api")
 public interface ScoresApi {
@@ -180,7 +186,21 @@ public interface ScoresApi {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-Then implement it with your own class, sending each request through a Java HttpClient. Steward wraps the client, so
+#### Annotations
+
+| Annotation | What it says | Default |
+|---|---|---|
+| `@Cost("1")`{:.language-java .highlight}, `@Cost("#markets.size() * #regions.size()")`{:.language-java .highlight} | what one call costs, worked out before it's sent: a number, an expression over its arguments (`#markets` is its `markets` parameter), or your own bean's method ([any rule](/steward/planning/each-calls-values/)) | learnt from the API's headers; 1 until then |
+| `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | how important its calls are: the [priority](/steward/spending/priorities/) they run at | `Priority.NORMAL` |
+| `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | it comes a page at a time, until the response says it's the last | one page |
+| `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
+| `@StewardApi("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/apis/allowances/) its calls spend | – (required) |
+
+<div class="code-tabs-end"></div>
+
+#### Implement It
+
+Implement it with your own class, sending each request through a Java HttpClient. Steward wraps the client, so
 every request, `sendAsync` too, is counted from the API's own numbers:
 
 ```java
@@ -226,16 +246,6 @@ class HttpScoresApi implements ScoresApi {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Annotations
-
-| Annotation | What it says | Default |
-|---|---|---|
-| `@Cost("1")`{:.language-java .highlight}, `@Cost("#markets.size() * #regions.size()")`{:.language-java .highlight} | what one call costs, worked out before it's sent: a number, an expression over its arguments (`#markets` is its `markets` parameter), or your own bean's method ([any rule](/steward/planning/each-calls-values/)) | learnt from the API's headers; 1 until then |
-| `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | how important its calls are: the [priority](/steward/spending/priorities/) they run at | `Priority.NORMAL` |
-| `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | it comes a page at a time, until the response says it's the last | one page |
-| `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
-| `@StewardApi("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/apis/allowances/) its calls spend | – (required) |
-
 #### Register It
 
 Two things are wrapped by Steward: the Java HttpClient your class sends requests through, so each request is counted
@@ -248,6 +258,8 @@ from the API's response, and your class, so Steward knows which endpoint each ca
 Make your class a bean, giving it a wrapped HttpClient. Steward wraps the bean too, so the `ScoresApi` your code is
 given is Steward's:
 
+<div class="code-tabs-begin"></div>
+
 ```java
 @Bean
 ScoresApi scoresApi(Steward steward, JsonMapper json) {
@@ -255,21 +267,6 @@ ScoresApi scoresApi(Steward steward, JsonMapper json) {
     return new HttpScoresApi(http, json);
 }
 ```
-
-##### Without Spring Boot
-
-Create Steward's `Endpoints` once, wrap the HttpClient, then register your class and use what it returns:
-
-```java
-Endpoints endpoints = new Endpoints(steward, Map.of());                                          // once, for every API
-HttpClient http = new AllowanceHttpClient(HttpClient.newHttpClient(), steward, "scores-api", 1);   // counts each request
-ScoresApi scoresApi = endpoints.register(ScoresApi.class, new HttpScoresApi(http, json));      // use this, not your class
-```
-
-Your app needs Spring's `spring-expression` and `spring-tx` libraries (for the annotations' expressions and saving),
-but not Spring Boot or Spring's web library.
-
-<div class="tabs-end"></div>
 
 ##### Arguments
 
@@ -281,6 +278,38 @@ In the order `new AllowanceHttpClient(...)` takes them:
 | 2 | `steward` | the `Steward` that keeps the count ([Allowances](/steward/apis/allowances/)) | yes |
 | 3 | `resource` | the allowance its requests spend (`"scores-api"`) | yes |
 | 4 | `cost` | what a request costs until the API's response says; an endpoint's own `@Cost`{:.language-java .highlight} comes first | yes |
+
+<div class="code-tabs-end"></div>
+
+##### Without Spring Boot
+
+Create Steward's `Endpoints` once, wrap the HttpClient, then register your class and use what it returns:
+
+<div class="code-tabs-begin"></div>
+
+```java
+Endpoints endpoints = new Endpoints(steward, Map.of());                                          // once, for every API
+HttpClient http = new AllowanceHttpClient(HttpClient.newHttpClient(), steward, "scores-api", 1);   // counts each request
+ScoresApi scoresApi = endpoints.register(ScoresApi.class, new HttpScoresApi(http, json));      // use this, not your class
+```
+
+##### Arguments
+
+In the order `new AllowanceHttpClient(...)` takes them:
+
+| # | Argument | What it is | Required |
+|---|---|---|---|
+| 1 | `client` | the Java HttpClient to wrap | yes |
+| 2 | `steward` | the `Steward` that keeps the count ([Allowances](/steward/apis/allowances/)) | yes |
+| 3 | `resource` | the allowance its requests spend (`"scores-api"`) | yes |
+| 4 | `cost` | what a request costs until the API's response says; an endpoint's own `@Cost`{:.language-java .highlight} comes first | yes |
+
+<div class="code-tabs-end"></div>
+
+Your app needs Spring's `spring-expression` and `spring-tx` libraries (for the annotations' expressions and saving),
+but not Spring Boot or Spring's web library.
+
+<div class="tabs-end"></div>
 
 #### Call It
 
@@ -296,6 +325,8 @@ MatchEvent event = scoresApi.event(9001, 3);
 
 First, define the interface. It's the same as the HTTP interface, but without Spring's request annotations. Mark it
 with `@StewardApi`:
+
+<div class="code-tabs-begin"></div>
 
 ```java
 @StewardApi("scores-api")
@@ -327,12 +358,27 @@ public interface ScoresApi {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
+#### Annotations
+
+| Annotation | What it says | Default |
+|---|---|---|
+| `@Cost("1")`{:.language-java .highlight}, `@Cost("#markets.size() * #regions.size()")`{:.language-java .highlight} | what one call costs, worked out before it's sent: a number, an expression over its arguments (`#markets` is its `markets` parameter), or your own bean's method ([any rule](/steward/planning/each-calls-values/)) | learnt from the API's headers; 1 until then |
+| `@CountFrom("#response.usage().remaining()")`{:.language-java .highlight} | where a response says the API's remaining count, so Steward's count follows it (only if the SDK shows it) | Steward counts each call at its `@Cost`{:.language-java .highlight} |
+| `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | how important its calls are: the [priority](/steward/spending/priorities/) they run at | `Priority.NORMAL` |
+| `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | it comes a page at a time, until the response says it's the last | one page |
+| `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
+| `@StewardApi("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/apis/allowances/) its calls spend | – (required) |
+
+<div class="code-tabs-end"></div>
+
 An SDK sends each request itself and gives you back only the result, so Steward never sees the API's usage headers.
 It counts each call at the endpoint's `@Cost` instead (1 if there's none). If the SDK's results do include the API's
 count, such as a `usage()` with what's remaining, point `@CountFrom` at it (as on `odds` above), and Steward's count
 follows the API's.
 
-Then implement it with your own class, calling the SDK:
+#### Implement It
+
+Implement it with your own class, calling the SDK:
 
 ```java
 class SdkScoresApi implements ScoresApi {
@@ -351,17 +397,6 @@ class SdkScoresApi implements ScoresApi {
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
-
-#### Annotations
-
-| Annotation | What it says | Default |
-|---|---|---|
-| `@Cost("1")`{:.language-java .highlight}, `@Cost("#markets.size() * #regions.size()")`{:.language-java .highlight} | what one call costs, worked out before it's sent: a number, an expression over its arguments (`#markets` is its `markets` parameter), or your own bean's method ([any rule](/steward/planning/each-calls-values/)) | learnt from the API's headers; 1 until then |
-| `@CountFrom("#response.usage().remaining()")`{:.language-java .highlight} | where a response says the API's remaining count, so Steward's count follows it (only if the SDK shows it) | Steward counts each call at its `@Cost`{:.language-java .highlight} |
-| `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | how important its calls are: the [priority](/steward/spending/priorities/) they run at | `Priority.NORMAL` |
-| `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | it comes a page at a time, until the response says it's the last | one page |
-| `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
-| `@StewardApi("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/apis/allowances/) its calls spend | – (required) |
 
 #### Register It
 

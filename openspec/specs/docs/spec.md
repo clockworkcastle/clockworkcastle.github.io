@@ -158,6 +158,22 @@ Checked by: no test yet
 - **WHEN** a sample mixes Spring's annotations with Steward's
 - **THEN** its Annotations table has a From column saying Spring or Steward
 
+### Requirement: A table with its code
+A table that explains exactly one code block (its Annotations, or a call's Arguments) SHALL be marked with that block,
+between `<!-- code-tabs -->` and `<!-- /code-tabs -->`, so the site shows the block with a switch: Code, then each
+table by its heading. On GitHub the block and its tables SHALL read one after another. Options SHALL NOT be switched:
+they're settings, on the page about the thing they set.
+
+Checked by: no test yet
+
+#### Scenario: The interface's annotations
+- **WHEN** a reader opens the Java HttpClient tab of Endpoints
+- **THEN** the interface's box reads Code and Annotations along its top, and Annotations shows the table in its place
+
+#### Scenario: A call's arguments
+- **WHEN** Register It shows `new AllowanceHttpClient(...)`, in Spring Boot and without
+- **THEN** each of the two boxes has Code and Arguments
+
 ### Requirement: Defaults and values in tables
 A default SHALL be written as the code a reader would write (`Priority.NORMAL`, not "normal"). Code in a table cell
 SHALL be highlighted as code. An example value SHALL go in the What It Sets column ("such as `10/minute`").

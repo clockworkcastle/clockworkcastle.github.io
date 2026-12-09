@@ -65,7 +65,11 @@ def tabs(markdown):
     (assets/js/tabs.js). On GitHub they stay sections, one after another. Tabs are only for the same thing done
     different ways (application.yaml or a class, Spring Boot or not), never for different things."""
     markdown = re.sub(r'<!-- tabs\b[^>]*-->', '<div class="tabs-begin"></div>', markdown)
-    return markdown.replace('<!-- /tabs -->', '<div class="tabs-end"></div>')
+    markdown = markdown.replace('<!-- /tabs -->', '<div class="tabs-end"></div>')
+    # <!-- code-tabs --> ... <!-- /code-tabs -->: one code block and the tables that explain it (Annotations,
+    # Arguments). On the site the block gets a switch (Code, then each table's heading); on GitHub, code then tables.
+    markdown = markdown.replace('<!-- code-tabs -->', '<div class="code-tabs-begin"></div>')
+    return markdown.replace('<!-- /code-tabs -->', '<div class="code-tabs-end"></div>')
 
 
 def turn(before, after):

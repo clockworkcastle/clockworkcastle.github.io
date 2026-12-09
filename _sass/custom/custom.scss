@@ -38,3 +38,16 @@ code.highlight { display: inline; padding: .1em .25em; border-radius: 4px; white
 // Inside a tab, the tab's own heading is hidden (it's the button), so the steps beneath it (Define Endpoints,
 // Register It) are shown as large as a page's sections (Options), one level up.
 .main-content .tabs-panel h4 { font-size: 1.125rem !important; }
+
+// A code block with its tables (assets/js/tabs.js, code-tabs): a slim switch along the top of the code box.
+.code-tabs { margin: 1rem 0; border: 1px solid $border-color; border-radius: 6px; overflow: hidden; }
+.code-tabs-bar { display: flex; gap: .1rem; padding: .25rem .4rem 0; background: $code-background-color;
+  border-bottom: 1px solid $border-color; }
+.code-tabs-bar button { padding: .3rem .7rem; border: none; border-bottom: 2px solid transparent; background: none;
+  color: $body-text-color; font: inherit; font-size: .8rem; cursor: pointer; opacity: .75; }
+.code-tabs-bar button:hover { opacity: 1; }
+.code-tabs-bar button[aria-selected="true"] { color: $body-heading-color; border-bottom-color: $link-color; opacity: 1; }
+.code-tabs div.highlighter-rouge, .code-tabs pre.highlight { margin: 0 !important; border-radius: 0 !important; }
+.code-tabs [role="tabpanel"] > p { margin: .6rem .75rem; }
+.code-tabs .table-wrapper { margin: .5rem; }
+.code-tabs .code-source { margin: 0; border-radius: 0; }
