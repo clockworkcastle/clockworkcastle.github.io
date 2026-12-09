@@ -20,6 +20,10 @@ Define them in one of three ways:
 - **Java HttpClient** – for apps without Spring.
 - **Vendor SDK** – the API's own Java library.
 
+Add the API's key as you would without Steward: in an interceptor, your class or the SDK. Don't make it an argument of
+the interface's methods; Steward never stores a key, and skips a parameter named `key`, `apiKey`, `api_key`, `token`
+or `access_token` if you do.
+
 <div class="tabs-begin"></div>
 
 ### HTTP Interface
@@ -447,5 +451,5 @@ In Spring Boot, `@Spends(resource = "scores-api", cost = 2)` on a bean's method 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/apis/">&larr; APIs</a>
-<a href="/steward/apis/api-keys/">API Keys &rarr;</a>
+<a href="/steward/apis/allowances/">Allowances &rarr;</a>
 </nav>

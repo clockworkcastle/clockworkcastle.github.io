@@ -1,7 +1,7 @@
 ---
 title: 'Allowances'
 permalink: /steward/apis/allowances/
-nav_order: 3
+nav_order: 2
 parent: 'APIs'
 grand_parent: 'Steward'
 has_children: true
@@ -109,6 +109,6 @@ true of one endpoint, such as what it costs or when its data goes stale, is on t
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/apis/api-keys/">&larr; API Keys</a>
+<a href="/steward/apis/endpoints/">&larr; Endpoints</a>
 <a href="/steward/apis/allowances/usage-headers/">Usage Headers &rarr;</a>
 </nav>
