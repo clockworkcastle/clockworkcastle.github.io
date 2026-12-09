@@ -21,6 +21,21 @@ Checked by: no test yet (a look at the site's sidebar)
 - **WHEN** Usage Headers and Rate Limits are parts of Allowances
 - **THEN** they're pages beneath Allowances, which links to each where a reader first meets it
 
+### Requirement: Pages in the repo
+A project's docs SHALL be separate pages in its own repo, not one long README: the README holds the Overview and
+Install, then links to every page; each other page SHALL be its own file under `docs/`, one folder per top-level
+section, named as on the site. The site SHALL be built from those files, page for page.
+
+Checked by: no test yet
+
+#### Scenario: Endpoints
+- **WHEN** a reader browses Steward's repo on GitHub
+- **THEN** Endpoints is `docs/apis/endpoints.md`, linked from the README, and the site's `/steward/apis/endpoints/` is built from it
+
+#### Scenario: A link between pages
+- **WHEN** Endpoints links to When A Call Is Refused
+- **THEN** the link works on GitHub (`../spending/when-a-call-is-refused.md`) and on the site
+
 ### Requirement: The Overview
 The Overview SHALL say what the project is and isn't, its features (each linked to its section), how it works on one
 call in four short steps at most, and last the running example every later page uses.
@@ -81,6 +96,10 @@ Checked by: no test yet
 #### Scenario: Nested
 - **WHEN** the Java HttpClient tab's Register It differs with and without Spring Boot
 - **THEN** it holds two inner tabs, In Spring Boot and Without Spring Boot
+
+#### Scenario: The top of a tab
+- **WHEN** a tab opens with a heading (Define Endpoints)
+- **THEN** it sits just under the tab buttons, with no heading space above it
 
 ### Requirement: The order of tabs
 Tabs of the same kind SHALL be in the same order everywhere: HTTP Interface, Java HttpClient, Vendor SDK; In Spring
@@ -173,6 +192,10 @@ Checked by: no test yet
 #### Scenario: A call's arguments
 - **WHEN** Register It shows `new AllowanceHttpClient(...)`, in Spring Boot and without
 - **THEN** each of the two boxes has Code and Arguments
+
+#### Scenario: How it looks
+- **WHEN** a reader opens the box
+- **THEN** Code and the tables' names are file tabs along its top, the chosen one joined to what's beneath it, with no gap between the code or table and its `Example:` footer
 
 ### Requirement: Defaults and values in tables
 A default SHALL be written as the code a reader would write (`Priority.NORMAL`, not "normal"). Code in a table cell
