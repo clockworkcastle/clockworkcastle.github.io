@@ -154,9 +154,8 @@ due and plan a day's calls, see [Fetching](/steward/fetching/). Most APIs need a
 
 #### Define Each Endpoint
 
-The same interface as the HTTP interface, without Spring's request annotations, marked with its allowance
-(`@StewardApi`). Then create your own class that sends each request through a Java HttpClient. Steward wraps the
-client, so every request, `sendAsync` too, is counted from the API's own numbers.
+First, define the interface: the same as the HTTP interface, without Spring's request annotations, and marked with
+its allowance (`@StewardApi`):
 
 ```java
 @StewardApi("scores-api")
@@ -183,7 +182,14 @@ public interface ScoresApi {
 
     MatchEvent event(long id, int n);
 }
+```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
+Then implement it with your own class, sending each request through a Java HttpClient. Steward wraps the client, so
+every request, `sendAsync` too, is counted from the API's own numbers:
+
+```java
 class HttpScoresApi implements ScoresApi {
     private static final String BASE = "https://api.football-scores.example";
     private final HttpClient http;
@@ -285,12 +291,8 @@ If a call won't fit in the allowance, it isn't sent ([When A Call Is Refused](/s
 
 #### Define Each Endpoint
 
-The same interface as the HTTP interface, without Spring's request annotations, marked with its allowance
-(`@StewardApi`). Then create your own class that calls the SDK.
-
-An SDK sends each request itself and gives you back only the result, so Steward never sees the API's usage headers.
-It counts each call at the endpoint's `@Cost` instead (1 if there's none). If the SDK's results do include the API's
-count, such as a `usage()` with what's remaining, point `@CountFrom` at it, and Steward's count follows the API's.
+First, define the interface: the same as the HTTP interface, without Spring's request annotations, and marked with
+its allowance (`@StewardApi`):
 
 ```java
 @StewardApi("scores-api")
@@ -318,7 +320,18 @@ public interface ScoresApi {
 
     MatchEvent event(long id, int n);
 }
+```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
+An SDK sends each request itself and gives you back only the result, so Steward never sees the API's usage headers.
+It counts each call at the endpoint's `@Cost` instead (1 if there's none). If the SDK's results do include the API's
+count, such as a `usage()` with what's remaining, point `@CountFrom` at it (as on `odds` above), and Steward's count
+follows the API's.
+
+Then implement it with your own class, calling the SDK:
+
+```java
 class SdkScoresApi implements ScoresApi {
     private final ScoresSdk sdk;                           // stands in for the API's own SDK
 
