@@ -81,8 +81,6 @@ public interface ScoresApi {
 | `@RequestParam`{:.language-java .highlight} | Spring | this parameter is sent in the query: `?page=2` | – |
 | `@StaleAfter("6h")`{:.language-java .highlight} | Steward | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
 
-The rest of Steward's annotations are for planning which calls to make and saving their responses: see [Fetching](/steward/fetching/), and the [full list](/steward/reference/annotations/).
-
 #### Register It
 
 <div class="tabs-begin"></div>
@@ -241,8 +239,6 @@ class HttpScoresApi implements ScoresApi {
 | `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
 | `@StewardApi("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/apis/allowances/) its calls spend | – (required) |
 
-The rest of Steward's annotations are for planning which calls to make and saving their responses: see [Fetching](/steward/fetching/), and the [full list](/steward/reference/annotations/).
-
 #### Register It
 
 Give your class a Java HttpClient wrapped by Steward, which counts each request once, from the API's response. The
@@ -358,8 +354,6 @@ class SdkScoresApi implements ScoresApi {
 | `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | it comes a page at a time, until the response says it's the last | one page |
 | `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
 | `@StewardApi("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/apis/allowances/) its calls spend | – (required) |
-
-The rest of Steward's annotations are for planning which calls to make and saving their responses: see [Fetching](/steward/fetching/), and the [full list](/steward/reference/annotations/).
 
 #### Register It
 
