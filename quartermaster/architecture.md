@@ -53,12 +53,12 @@ it is. Each layer only calls the one below it.
 
 | Package | What goes there | Spring stereotype |
 |---|---|---|
-| `controller` | Pages (`@Controller`) and `/api` endpoints (`@RestController`). Thin: read the request, call a service, return a view or a record. | `@Controller`, `@RestController` |
-| `service` | The work: rules, combining data, calling vendors and repositories. | `@Service` |
-| `repository` | SQL and nothing else. One class per area, using `JdbcClient`. | `@Repository` |
+| `controller` | Pages (`@Controller`{:.language-java .highlight}) and `/api` endpoints (`@RestController`{:.language-java .highlight}). Thin: read the request, call a service, return a view or a record. | `@Controller`{:.language-java .highlight}, `@RestController`{:.language-java .highlight} |
+| `service` | The work: rules, combining data, calling vendors and repositories. | `@Service`{:.language-java .highlight} |
+| `repository` | SQL and nothing else. One class per area, using `JdbcClient`. | `@Repository`{:.language-java .highlight} |
 | `model` | Plain data: records and enums, and the beans an app declares (`NavItem`, `ApiKey`...). | none |
-| `config` | `@ConfigurationProperties` records and `@Configuration` classes. | `@Configuration` |
-| `web` | What every page shares: the page model, the setup gate, error handling, slots. | `@ControllerAdvice` etc. |
+| `config` | `@ConfigurationProperties`{:.language-java .highlight} records and `@Configuration`{:.language-java .highlight} classes. | `@Configuration`{:.language-java .highlight} |
+| `web` | What every page shares: the page model, the setup gate, error handling, slots. | `@ControllerAdvice`{:.language-java .highlight} etc. |
 | `debug` | Developer tools, left out altogether when `local-app.debug.tools` is false. | |
 | `vendor/<name>` (apps) | One folder per outside data source: its client and its translation into the app's own model. | |
 
