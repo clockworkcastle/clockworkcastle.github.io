@@ -59,3 +59,6 @@ code.highlight { display: inline; padding: .1em .25em; border-radius: 4px; white
 .main-content .code-tabs [role="tabpanel"] > p { margin: .75rem; }
 .main-content .code-tabs .table-wrapper { margin: 0 !important; border-radius: 0; box-shadow: none; }
 .main-content .code-tabs .code-source { margin: 0 !important; border-radius: 0; border-top: 1px solid $border-color; }
+// No padding under the code (below its scrollbar) where a footer follows: the footer sits right under it.
+.main-content .code-tabs div.highlight,
+.main-content div.highlighter-rouge:has(+ .code-source) div.highlight { padding-bottom: 0 !important; }
