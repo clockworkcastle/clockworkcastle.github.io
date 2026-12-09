@@ -62,3 +62,5 @@ code.highlight { display: inline; padding: .1em .25em; border-radius: 4px; white
 // No padding under the code (below its scrollbar) where a footer follows: the footer sits right under it.
 .main-content .code-tabs div.highlight,
 .main-content div.highlighter-rouge:has(+ .code-source) div.highlight { padding-bottom: 0 !important; }
+// A box with one tab: its name is a label, not a switch.
+.main-content .code-tabs-bar button:only-child { cursor: default; }

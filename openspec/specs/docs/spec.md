@@ -193,6 +193,10 @@ Checked by: no test yet
 - **WHEN** Register It shows `new AllowanceHttpClient(...)`, in Spring Boot and without
 - **THEN** each of the two boxes has Code and Arguments
 
+#### Scenario: A block on its own
+- **WHEN** a code block has no table with it
+- **THEN** it has the same bar with one tab, named for what it holds: Code (Java), Config (yaml), Output (plain text), or its language (SQL, XML, Shell); a Mermaid diagram has none
+
 #### Scenario: How it looks
 - **WHEN** a reader opens the box
 - **THEN** Code and the tables' names are file tabs along its top, the chosen one joined to what's beneath it, with no gap between the code or table and its `Example:` footer

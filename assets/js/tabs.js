@@ -41,6 +41,27 @@ document.addEventListener('DOMContentLoaded', function () {
     end.parentNode.removeChild(end);
   });
 
+  // Every other code block gets the same bar, with one tab named for what it holds, so all code looks alike.
+  var NAMES = { java: 'Code', clojure: 'Code', js: 'Code', yaml: 'Config', properties: 'Config', xml: 'XML',
+    json: 'JSON', sql: 'SQL', bash: 'Shell', html: 'HTML', plaintext: 'Output' };
+  Array.prototype.slice.call(document.querySelectorAll('.main-content div.highlighter-rouge')).forEach(function (code) {
+    if (code.closest('.code-tabs')) return;
+    var lang = (code.className.match(/language-(\w+)/) || [])[1];
+    if (!lang || lang === 'mermaid') return;
+    var box = document.createElement('div'), bar = document.createElement('div'), button = document.createElement('button');
+    box.className = 'code-tabs';
+    bar.className = 'code-tabs-bar';
+    button.type = 'button';
+    button.textContent = NAMES[lang] || lang.toUpperCase();
+    button.setAttribute('aria-selected', 'true');
+    bar.appendChild(button);
+    box.appendChild(bar);
+    var footer = code.nextElementSibling;
+    code.parentNode.insertBefore(box, code);
+    box.appendChild(code);
+    if (footer && footer.classList.contains('code-source')) box.appendChild(footer);
+  });
+
   // Innermost first: tabs inside a tab become one box before the outer tabs gather their parts.
   Array.prototype.slice.call(document.querySelectorAll('.tabs-begin')).reverse().forEach(function (begin) {
     var nodes = [], end = begin.nextElementSibling;
