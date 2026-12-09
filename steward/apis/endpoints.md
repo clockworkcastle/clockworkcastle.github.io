@@ -224,10 +224,7 @@ class HttpScoresApi implements ScoresApi {
     public Live live(long id) { return get("/matches/" + id + "/live", Live.class); }
     public Stats stats(long id) { return get("/matches/" + id + "/stats", Stats.class); }
     public MatchEvent event(long id, int n) { return get("/matches/" + id + "/events/" + n, MatchEvent.class); }
-
-    private <T> T get(String path, Class<T> type) {
-        return json.readValue(send(path), type);
-    }
+    private <T> T get(String path, Class<T> type) { return json.readValue(send(path), type); }
 
     private <T> List<T> getList(String path, Class<T> type) {
         return json.readValue(send(path), json.getTypeFactory().constructCollectionType(List.class, type));

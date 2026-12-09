@@ -144,9 +144,13 @@ Checked by: no test yet
 ### Requirement: One block per thing
 Each thing a reader writes SHALL be its own code block, introduced by a line saying what to do with it ("First,
 define the interface…", "Then implement it with your own class…"). A method whose body is one short line SHALL be
-written on one line.
+written on one line, its comment at the end of the line, not above it.
 
 Checked by: no test yet
+
+#### Scenario: An allowance class
+- **WHEN** Allowances shows `ScoresAllowance`
+- **THEN** each method is one line, such as `public long reserve() { return 50; }   // only essential work may spend these`
 
 #### Scenario: The Vendor SDK tab
 - **WHEN** a reader opens the Vendor SDK tab
