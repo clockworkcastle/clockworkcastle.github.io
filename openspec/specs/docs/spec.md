@@ -55,13 +55,13 @@ Checked by: no test yet
 
 ### Requirement: Headings
 Headings SHALL have a capital for every word, one to three words where they can be, except code and file names. A
-step a reader does SHALL be named for the step: Define Each Endpoint, Register It, Call It.
+step a reader does SHALL be named for the step: Define Endpoints, Register It, Call It.
 
 Checked by: no test yet
 
 #### Scenario: A tab's steps
 - **WHEN** a reader opens the Vendor SDK tab of Endpoints
-- **THEN** its headings are Define Each Endpoint, Annotations, Register It and Call It
+- **THEN** its headings are Define Endpoints, Annotations, Register It and Call It, all the same size as a page's Options
 
 #### Scenario: Sizes on the site
 - **WHEN** Register It (level 4) has In Spring Boot (level 5) beneath it

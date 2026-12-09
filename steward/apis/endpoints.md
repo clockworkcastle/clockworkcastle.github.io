@@ -24,7 +24,7 @@ Define them in one of three ways:
 
 ### HTTP Interface
 
-#### Define Each Endpoint
+#### Define Endpoints
 
 Define an `@HttpExchange` interface, with one method for each endpoint you use. Spring's annotations describe the request, and Steward's describe the endpoint:
 what a call costs, how important it is, and when its data goes stale.
@@ -65,7 +65,7 @@ public interface ScoresApi {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-##### Annotations
+#### Annotations
 
 | Annotation | From | What it says | Default |
 |---|---|---|---|
@@ -146,7 +146,7 @@ MatchEvent event = scoresApi.event(9001, 3);
 
 ### Java HttpClient
 
-#### Define Each Endpoint
+#### Define Endpoints
 
 First, define the interface. It's the same as the HTTP interface, but without Spring's request annotations. Mark it
 with `@StewardApi`:
@@ -226,7 +226,7 @@ class HttpScoresApi implements ScoresApi {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-##### Annotations
+#### Annotations
 
 | Annotation | What it says | Default |
 |---|---|---|
@@ -292,7 +292,7 @@ MatchEvent event = scoresApi.event(9001, 3);
 
 ### Vendor SDK
 
-#### Define Each Endpoint
+#### Define Endpoints
 
 First, define the interface. It's the same as the HTTP interface, but without Spring's request annotations. Mark it
 with `@StewardApi`:
@@ -352,7 +352,7 @@ class SdkScoresApi implements ScoresApi {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-##### Annotations
+#### Annotations
 
 | Annotation | What it says | Default |
 |---|---|---|

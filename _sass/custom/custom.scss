@@ -35,3 +35,6 @@ code.highlight { display: inline; padding: .1em .25em; border-radius: 4px; white
 // Headings get smaller level by level: the theme's level 4 is small capitals (12px), smaller than its level 5 (14px),
 // so a step (Register It) looked smaller than the parts beneath it (In Spring Boot).
 .main-content h4 { font-size: 1rem !important; font-weight: 500; text-transform: none; letter-spacing: normal; }
+// Inside a tab, the tab's own heading is hidden (it's the button), so the steps beneath it (Define Endpoints,
+// Register It) are shown as large as a page's sections (Options), one level up.
+.main-content .tabs-panel h4 { font-size: 1.125rem !important; }
