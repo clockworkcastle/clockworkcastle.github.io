@@ -111,6 +111,21 @@ Checked by: no test yet
 - **WHEN** any page has tabs for the ways to call an API
 - **THEN** they read HTTP Interface, Java HttpClient, Vendor SDK, in that order
 
+### Requirement: Tested as documented
+Everything the docs tell a reader to write SHALL be checked by a test that does it the same way, with the same
+classes, annotations and calls; a way shown in tabs (with or without Spring Boot, each way to call an API) SHALL have a
+test for each tab. When a test and the docs differ, both SHALL be changed together.
+
+Checked by: no test yet (each project's own tests; its spec names them)
+
+#### Scenario: Steward's three ways
+- **WHEN** Endpoints shows an HTTP interface, a Java HttpClient and a vendor's SDK, each in Spring Boot and without
+- **THEN** each of the six has a test doing it as shown, and Steward's spec names them
+
+#### Scenario: What it needs
+- **WHEN** the docs say an app without Spring Boot needs only spring-expression and spring-tx
+- **THEN** a test runs it with only those on its class path
+
 ### Requirement: The running example
 Every code sample SHALL use one running example with real values (never "foo" or "a value"), said once to be made up.
 Prose SHALL say what a feature does in general terms; the example's own words (fixtures, odds) SHALL stay in code,
