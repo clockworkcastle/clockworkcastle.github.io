@@ -1,12 +1,12 @@
 ---
-title: 'Fetching'
-permalink: /steward/fetching/
+title: 'Fetch'
+permalink: /steward/fetch/
 nav_order: 5
 parent: 'Steward'
 has_children: true
 ---
 
-# Fetching
+# Fetch
 
 {% raw %}
 With the API's calls [described as an interface](/steward/apis/endpoints/#define-endpoints), Steward knows every call your app can make: which are due,
@@ -15,6 +15,8 @@ in step, wherever you keep the data. Your code calls `scoresApi.fixtures("PL")` 
 and plans take its calls. Here's the [example](/steward/#example)'s whole interface, with Steward's annotations: what's true of
 each endpoint ([APIs](/steward/apis/endpoints/#define-endpoints)), and which calls your app makes and where their responses go (this
 section):
+
+<div class="code-tabs-begin"></div>
 
 ```java
 @HttpExchange
@@ -65,6 +67,19 @@ public interface ScoresApi {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
+##### Annotations
+
+| Annotation | What it sets | Required | Default |
+|---|---|---|---|
+| `@ForEach(param, values, atMost, after)`{:.language-java .highlight} | one call per value; `atMost` while not known yet; the call that makes them known | no | one call |
+| `@SaveWith(value, has)`{:.language-java .highlight} | where the response goes; whether it's still there | no | not saved |
+| `@StepByStep`{:.language-java .highlight} | a plan may make some of its calls, in order | no | all or none |
+| `@With(param, value)`{:.language-java .highlight} | a parameter the same for every call | no | none |
+
+The rest are explained with [Endpoints](/steward/apis/endpoints/).
+
+<div class="code-tabs-end"></div>
+
 These are Steward's annotations, added to the methods of Spring's interface, as `@Cacheable` or `@Transactional` are
 added to a method: Spring reads its own (the path, the parameters) and Steward reads its own. Without them, the
 interface is a plain Spring client whose calls are still checked and counted.
@@ -77,6 +92,6 @@ steward.plan().add(endpoints.calls(ScoresApi::fixtures)).estimate();           /
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/planning/actual-cost/">&larr; Actual Cost</a>
-<a href="/steward/fetching/when-its-due/">When It's Due &rarr;</a>
+<a href="/steward/plan/actual-cost/">&larr; Actual Cost</a>
+<a href="/steward/fetch/when-its-due/">When It's Due &rarr;</a>
 </nav>

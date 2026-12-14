@@ -1,8 +1,8 @@
 ---
 title: 'Reading'
-permalink: /steward/fetching/reading/
+permalink: /steward/fetch/reading/
 nav_order: 3
-parent: 'Fetching'
+parent: 'Fetch'
 grand_parent: 'Steward'
 ---
 
@@ -32,6 +32,6 @@ When only the reserve is left, a due read uses what's saved, up to `stale-if-low
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/fetching/keeping-the-data/">&larr; Keeping The Data</a>
-<a href="/steward/fetching/searches/">Searches &rarr;</a>
+<a href="/steward/fetch/keeping-the-data/">&larr; Keeping The Data</a>
+<a href="/steward/fetch/searches/">Searches &rarr;</a>
 </nav>

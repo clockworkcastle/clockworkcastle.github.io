@@ -1,8 +1,8 @@
 ---
 title: 'Monitoring'
-permalink: /steward/running-it/monitoring/
+permalink: /steward/run/monitoring/
 nav_order: 2
-parent: 'Running It'
+parent: 'Run'
 grand_parent: 'Steward'
 ---
 
@@ -24,7 +24,7 @@ sets them up; without it, bind them yourself: `new StewardMetrics(steward).bindT
 ### Actuator Endpoint
 
 In an app with Spring Boot Actuator, `/actuator/steward` shows every allowance now, `/actuator/steward/{resource}`
-one, and `/actuator/steward/{resource}/{action}` the calls of an action your app declared a [`Calls`](/steward/planning/work/#calls) bean for
+one, and `/actuator/steward/{resource}/{action}` the calls of an action your app declared a [`Calls`](/steward/plan/work/#calls) bean for
 (404 when there's none). It's read-only, and like any Actuator endpoint it's only served once you expose it:
 
 ```yaml
@@ -38,6 +38,6 @@ management:
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/running-it/storage/">&larr; Storage</a>
-<a href="/steward/running-it/testing/">Testing &rarr;</a>
+<a href="/steward/run/storage/">&larr; Storage</a>
+<a href="/steward/run/testing/">Testing &rarr;</a>
 </nav>

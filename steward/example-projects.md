@@ -1,7 +1,7 @@
 ---
 title: 'Example Projects'
 permalink: /steward/example-projects/
-nav_order: 8
+nav_order: 10
 parent: 'Steward'
 ---
 
@@ -22,6 +22,6 @@ Rules: `CLAUDE.md`. What it must do: `openspec/specs/`. MIT licence.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/reference/limitations/">&larr; Limitations</a>
+<a href="/steward/limitations/">&larr; Limitations</a>
 <span></span>
 </nav>

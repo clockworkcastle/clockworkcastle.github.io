@@ -1,8 +1,8 @@
 ---
 title: 'Searches'
-permalink: /steward/fetching/searches/
+permalink: /steward/fetch/searches/
 nav_order: 4
-parent: 'Fetching'
+parent: 'Fetch'
 grand_parent: 'Steward'
 ---
 
@@ -23,6 +23,6 @@ and with a limited API each one costs a call. Two ways to offer a search:
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/fetching/reading/">&larr; Reading</a>
-<a href="/steward/running-it/">Running It &rarr;</a>
+<a href="/steward/fetch/reading/">&larr; Reading</a>
+<a href="/steward/run/">Run &rarr;</a>
 </nav>

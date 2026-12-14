@@ -1,8 +1,8 @@
 ---
 title: 'Actual Cost'
-permalink: /steward/planning/actual-cost/
+permalink: /steward/plan/actual-cost/
 nav_order: 4
-parent: 'Planning'
+parent: 'Plan'
 grand_parent: 'Steward'
 ---
 
@@ -61,6 +61,6 @@ steward.run(match, () -> followMatch(id));   // holds about 132 calls; what's un
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/planning/each-calls-values/">&larr; Each Call's Values</a>
-<a href="/steward/fetching/">Fetching &rarr;</a>
+<a href="/steward/plan/each-calls-values/">&larr; Each Call's Values</a>
+<a href="/steward/fetch/">Fetch &rarr;</a>
 </nav>

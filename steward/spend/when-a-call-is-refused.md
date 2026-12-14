@@ -1,8 +1,8 @@
 ---
 title: 'When A Call Is Refused'
-permalink: /steward/spending/when-a-call-is-refused/
+permalink: /steward/spend/when-a-call-is-refused/
 nav_order: 4
-parent: 'Spending'
+parent: 'Spend'
 grand_parent: 'Steward'
 ---
 
@@ -62,7 +62,7 @@ void refresh() {
 
 ### With Endpoints
 
-Often there's nothing to catch. A [read](/steward/fetching/reading/) that's due but can't be afforded uses what's saved, up to
+Often there's nothing to catch. A [read](/steward/fetch/reading/) that's due but can't be afforded uses what's saved, up to
 `stale-if-low` old, and only throws when there's nothing recent enough; a plan's `run()` doesn't throw at all, it
 says why it stopped:
 
@@ -77,6 +77,6 @@ ran.stopped();      // "Stopped: 1 call needed, 0 remaining until it resets", or
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/spending/pooled-allowances/">&larr; Pooled Allowances</a>
-<a href="/steward/planning/">Planning &rarr;</a>
+<a href="/steward/spend/pooled-allowances/">&larr; Pooled Allowances</a>
+<a href="/steward/plan/">Plan &rarr;</a>
 </nav>

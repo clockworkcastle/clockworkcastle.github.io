@@ -1,8 +1,8 @@
 ---
 title: 'Storage'
-permalink: /steward/running-it/storage/
+permalink: /steward/run/storage/
 nav_order: 1
-parent: 'Running It'
+parent: 'Run'
 grand_parent: 'Steward'
 ---
 
@@ -11,9 +11,9 @@ grand_parent: 'Steward'
 {% raw %}
 Where Steward keeps its count of what's been spent:
 
-- **[In Your Database](/steward/running-it/storage/#in-your-database)** – survives a restart. The default when the app has one.
-- **[In Memory](/steward/running-it/storage/#in-memory)** – nothing to set up, but a restart forgets.
-- **[Somewhere Else](/steward/running-it/storage/#somewhere-else)** – Redis, a file, another service.
+- **[In Your Database](/steward/run/storage/#in-your-database)** – survives a restart. The default when the app has one.
+- **[In Memory](/steward/run/storage/#in-memory)** – nothing to set up, but a restart forgets.
+- **[Somewhere Else](/steward/run/storage/#somewhere-else)** – Redis, a file, another service.
 
 Pick one with `steward.store` in `application.yaml`, or, [without Spring](/steward/apis/allowances/#as-a-plain-java-class), pass it to
 `new Steward(...)`.
@@ -73,7 +73,7 @@ Steward makes its tables itself at start-up, if they aren't there:
 
 They're in `steward/schema.sql`, in the jar. The SQL is plain (no database-specific upserts) and tested on SQLite. The
 schema uses `TEXT` and `INTEGER`, which SQLite and PostgreSQL accept. On a database that wants other types (MySQL,
-Oracle), make the tables with [your own migrations](/steward/running-it/storage/#your-own-migrations-flyway-liquibase).
+Oracle), make the tables with [your own migrations](/steward/run/storage/#your-own-migrations-flyway-liquibase).
 
 ### In Memory
 
@@ -163,6 +163,6 @@ look fresh while their data is gone.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/running-it/">&larr; Running It</a>
-<a href="/steward/running-it/monitoring/">Monitoring &rarr;</a>
+<a href="/steward/run/">&larr; Run</a>
+<a href="/steward/run/monitoring/">Monitoring &rarr;</a>
 </nav>

@@ -1,8 +1,8 @@
 ---
 title: 'Plans'
-permalink: /steward/planning/plans/
+permalink: /steward/plan/plans/
 nav_order: 1
-parent: 'Planning'
+parent: 'Plan'
 grand_parent: 'Steward'
 ---
 
@@ -27,17 +27,17 @@ plan.estimate();
 
 | Method | Takes | What it does |
 |---|---|---|
-| `add` | a [job](/steward/planning/work/#jobs), an action on its own (once), or [calls](/steward/planning/work/#calls) | adds work to do now |
-| `afterTheReset` | a [job](/steward/planning/work/#jobs), an action on its own (once), or [calls](/steward/planning/work/#calls) | adds work to do after the allowance starts again |
+| `add` | a [job](/steward/plan/work/#jobs), an action on its own (once), or [calls](/steward/plan/work/#calls) | adds work to do now |
+| `afterTheReset` | a [job](/steward/plan/work/#jobs), an action on its own (once), or [calls](/steward/plan/work/#calls) | adds work to do after the allowance starts again |
 | `all` | – | counts every listed call, not only the due ones |
-| `breakdown` | – | reads it piece by piece, and every call, due or not ([Breakdown](/steward/planning/plans/#breakdown)) |
-| `confirmation` | – | the choices to put to the person ([Confirmation](/steward/planning/plans/#confirmation)) |
-| `estimate` | – | what it costs, whether it fits, and how many times ([Estimate](/steward/planning/plans/#estimate)) |
+| `breakdown` | – | reads it piece by piece, and every call, due or not ([Breakdown](/steward/plan/plans/#breakdown)) |
+| `confirmation` | – | the choices to put to the person ([Confirmation](/steward/plan/plans/#confirmation)) |
+| `estimate` | – | what it costs, whether it fits, and how many times ([Estimate](/steward/plan/plans/#estimate)) |
 
 <div class="code-tabs-end"></div>
 
 Reading a plan is free: it never spends anything. If Steward's number is more than 15 minutes old, it may first ask
-the API's [usage endpoint](/steward/reference/how-calls-are-counted/#where-remaining-comes-from). Most APIs don't count that against the allowance, but check
+the API's [usage endpoint](/steward/apis/allowances/usage-check/). Most APIs don't count that against the allowance, but check
 yours, and set [`usage-cost`](/steward/apis/allowances/) if it does.
 
 Read it four ways:
@@ -69,7 +69,7 @@ steward.plan().add(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHou
 
 <div class="code-tabs-end"></div>
 
-- **"About"** – the [actual cost](/steward/planning/actual-cost/) of recent runs. **"Up to"** – a ranged action, at its most.
+- **"About"** – the [actual cost](/steward/plan/actual-cost/) of recent runs. **"Up to"** – a ranged action, at its most.
 - **Fits N times** – how many more times it fits in what's remaining at its priority, also `estimate().howMany()`.
 - **Doesn't fit** – it reads "1000 calls needed, 902 remaining until it resets", `fits()` is `false` and `howMany()` 0.
 
@@ -95,7 +95,7 @@ steward.plan()
         .estimate().afterTheReset();            // 40: checked against tomorrow's 950
 ```
 
-Every job in a plan must be on the same allowance; read the same plan with [`confirmation()`](/steward/planning/plans/#confirmation) to ask
+Every job in a plan must be on the same allowance; read the same plan with [`confirmation()`](/steward/plan/plans/#confirmation) to ask
 the person first.
 
 ### Breakdown
@@ -112,17 +112,17 @@ steward.plan()
 // live match   about 132 calls (60)   no calls listed: none are known in advance
 ```
 
-- **[Calls](/steward/planning/work/#calls)** – every call, the due ones numbered and the others with why not; after `all()`, all of them.
+- **[Calls](/steward/plan/work/#calls)** – every call, the due ones numbered and the others with why not; after `all()`, all of them.
 - **A job or an action** – its count and cost, with no calls.
 - **After the reset** – its cost line says so: "40 calls after the reset".
 
-Each piece is the same answer [calls](/steward/planning/work/#calls) give on their own (`Calls.Answer`), so whatever shows one can show a
+Each piece is the same answer [calls](/steward/plan/work/#calls) give on their own (`Calls.Answer`), so whatever shows one can show a
 plan's. Like every read of a plan, it makes no calls and holds nothing.
 
 ### Confirmation
 
 Before costly work, whether it should be confirmed first, why, and the choices, including something smaller if the
-whole job won't fit. Build the [plan](/steward/planning/plans/) as for an estimate, then read it with `confirmation()`:
+whole job won't fit. Build the [plan](/steward/plan/plans/) as for an estimate, then read it with `confirmation()`:
 
 ```java
 Offer offer = steward.plan()
@@ -199,6 +199,6 @@ For a single cost with no action, `steward.estimate(resource, cost)` takes an al
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/planning/">&larr; Planning</a>
-<a href="/steward/planning/work/">Work &rarr;</a>
+<a href="/steward/plan/">&larr; Plan</a>
+<a href="/steward/plan/work/">Work &rarr;</a>
 </nav>

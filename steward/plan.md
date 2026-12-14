@@ -1,12 +1,12 @@
 ---
-title: 'Planning'
-permalink: /steward/planning/
+title: 'Plan'
+permalink: /steward/plan/
 nav_order: 4
 parent: 'Steward'
 has_children: true
 ---
 
-# Planning
+# Plan
 
 {% raw %}
 Knowing what work costs before doing it: a plan of the work, what goes into it, and what it really cost.
@@ -14,6 +14,6 @@ Knowing what work costs before doing it: a plan of the work, what goes into it, 
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/spending/when-a-call-is-refused/">&larr; When A Call Is Refused</a>
-<a href="/steward/planning/plans/">Plans &rarr;</a>
+<a href="/steward/spend/when-a-call-is-refused/">&larr; When A Call Is Refused</a>
+<a href="/steward/plan/plans/">Plans &rarr;</a>
 </nav>

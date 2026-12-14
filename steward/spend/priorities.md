@@ -1,8 +1,8 @@
 ---
 title: 'Priorities'
-permalink: /steward/spending/priorities/
+permalink: /steward/spend/priorities/
 nav_order: 1
-parent: 'Spending'
+parent: 'Spend'
 grand_parent: 'Steward'
 ---
 
@@ -40,6 +40,6 @@ are set on the [allowance](/steward/apis/allowances/) (`reserve`, `optional-floo
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/spending/">&larr; Spending</a>
-<a href="/steward/spending/balance/">Balance &rarr;</a>
+<a href="/steward/spend/">&larr; Spend</a>
+<a href="/steward/spend/balance/">Balance &rarr;</a>
 </nav>

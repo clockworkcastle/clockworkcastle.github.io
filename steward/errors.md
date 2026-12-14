@@ -1,9 +1,8 @@
 ---
 title: 'Errors'
-permalink: /steward/reference/errors/
-nav_order: 5
-parent: 'Reference'
-grand_parent: 'Steward'
+permalink: /steward/errors/
+nav_order: 8
+parent: 'Steward'
 ---
 
 # Errors
@@ -27,6 +26,6 @@ Asking about an allowance that isn't declared, such as `steward.balance("scores-
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/reference/warnings/">&larr; Warnings</a>
-<a href="/steward/reference/limitations/">Limitations &rarr;</a>
+<a href="/steward/warnings/">&larr; Warnings</a>
+<a href="/steward/limitations/">Limitations &rarr;</a>
 </nav>

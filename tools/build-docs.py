@@ -15,7 +15,7 @@ PROJECTS = os.path.dirname(HERE)
 
 # "## " parts too long for one page: each of their "### " parts becomes a page of its own beneath them in the sidebar
 SPLIT = {
-    'Steward': ['APIs', 'Spending', 'Planning', 'Fetching', 'Running It', 'Reference'],
+    'Steward': ['APIs', 'Spend', 'Plan', 'Fetch', 'Run'],
 }
 
 # split parts whose pages are listed A to Z in the sidebar (and read in that order), not in the README's order
@@ -25,7 +25,8 @@ ALPHABETICAL = {
 
 # a split part's page that goes one level further down, beneath the page before it in the README
 UNDER = {
-    'Steward': {'Usage Headers': 'Allowances', 'Rate Limits': 'Allowances'},
+    'Steward': {'Usage Headers': 'Allowances', 'Usage Check': 'Allowances', 'Rate Limits': 'Allowances',
+                'Which Responses Cost': 'Allowances', 'When The API Refuses A Call': 'Allowances'},
 }
 
 LIBRARIES = [

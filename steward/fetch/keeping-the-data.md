@@ -1,8 +1,8 @@
 ---
 title: 'Keeping The Data'
-permalink: /steward/fetching/keeping-the-data/
+permalink: /steward/fetch/keeping-the-data/
 nav_order: 2
-parent: 'Fetching'
+parent: 'Fetch'
 grand_parent: 'Steward'
 ---
 
@@ -67,6 +67,6 @@ what a cache can't know:
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/fetching/when-its-due/">&larr; When It's Due</a>
-<a href="/steward/fetching/reading/">Reading &rarr;</a>
+<a href="/steward/fetch/when-its-due/">&larr; When It's Due</a>
+<a href="/steward/fetch/reading/">Reading &rarr;</a>
 </nav>

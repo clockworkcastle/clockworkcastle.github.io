@@ -1,7 +1,7 @@
 ---
 title: 'Rate Limits'
 permalink: /steward/apis/allowances/rate-limits/
-nav_order: 2
+nav_order: 3
 parent: 'Allowances'
 grand_parent: 'APIs'
 ---
@@ -67,6 +67,6 @@ beside Steward.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/apis/allowances/usage-headers/">&larr; Usage Headers</a>
-<a href="/steward/spending/">Spending &rarr;</a>
+<a href="/steward/apis/allowances/usage-check/">&larr; Usage Check</a>
+<a href="/steward/apis/allowances/which-responses-cost/">Which Responses Cost &rarr;</a>
 </nav>

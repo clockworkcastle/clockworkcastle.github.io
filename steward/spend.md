@@ -1,12 +1,12 @@
 ---
-title: 'Spending'
-permalink: /steward/spending/
+title: 'Spend'
+permalink: /steward/spend/
 nav_order: 3
 parent: 'Steward'
 has_children: true
 ---
 
-# Spending
+# Spend
 
 {% raw %}
 What happens to each call: the priority it runs at, what's left, sharing one key, and what to do when a call is
@@ -16,6 +16,6 @@ spare.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/apis/allowances/rate-limits/">&larr; Rate Limits</a>
-<a href="/steward/spending/priorities/">Priorities &rarr;</a>
+<a href="/steward/apis/allowances/when-the-api-refuses-a-call/">&larr; When The API Refuses A Call</a>
+<a href="/steward/spend/priorities/">Priorities &rarr;</a>
 </nav>

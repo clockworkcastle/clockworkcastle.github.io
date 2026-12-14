@@ -14,10 +14,8 @@ has_toc: false
 *In a castle, the steward keeps the provisions and decides how they're shared out.* Steward is part of [Clockwork Castle](https://github.com/clockworkcastle).
 
 **Start:** [Install](/steward/install/) · [APIs](/steward/apis/)<br>
-**Guide:** [Spending](/steward/spending/) · [Planning](/steward/planning/) · [Fetching](/steward/fetching/) · [Running It](/steward/running-it/)<br>
-**Reference:** [How Calls Are Counted](/steward/reference/how-calls-are-counted/) · [Annotations](/steward/reference/annotations/) · [Warnings](/steward/reference/warnings/) · [Errors](/steward/reference/errors/) ·
-[Limitations](/steward/reference/limitations/)<br>
-**More:** [Example Projects](/steward/example-projects/)
+**Guide:** [Spend](/steward/spend/) · [Plan](/steward/plan/) · [Fetch](/steward/fetch/) · [Run](/steward/run/)<br>
+**More:** [Warnings](/steward/warnings/) · [Errors](/steward/errors/) · [Limitations](/steward/limitations/) · [Example Projects](/steward/example-projects/)
 
 ### Overview
 
@@ -43,17 +41,17 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 
 - **[Endpoints](/steward/apis/endpoints/)** – an API described once, as a Spring HTTP interface: every call known, estimates
   worked out, data refetched only when due.
-- **[Plans](/steward/planning/plans/)** – what work will cost before it runs, whether it fits and how many times.
-- **[Confirmation](/steward/planning/plans/#confirmation)** – whether to check with the person before costly work, and a smaller job if the
+- **[Plans](/steward/plan/plans/)** – what work will cost before it runs, whether it fits and how many times.
+- **[Confirmation](/steward/plan/plans/#confirmation)** – whether to check with the person before costly work, and a smaller job if the
   whole won't fit.
-- **[Priorities](/steward/spending/priorities/)** – less important work stops first when a limit runs low.
-- **[Balance](/steward/spending/balance/)** – what's spent and remaining, in sync with the provider's own count.
-- **[Calls](/steward/planning/work/#calls)** – the calls behind a cost, which are due now, and in what order.
-- **[Usage Level](/steward/spending/balance/#usage-level)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
-- **[Pooled Allowances](/steward/spending/pooled-allowances/)** – one key for everyone: who used what, a ceiling per person, and
+- **[Priorities](/steward/spend/priorities/)** – less important work stops first when a limit runs low.
+- **[Balance](/steward/spend/balance/)** – what's spent and remaining, in sync with the provider's own count.
+- **[Calls](/steward/plan/work/#calls)** – the calls behind a cost, which are due now, and in what order.
+- **[Usage Level](/steward/spend/balance/#usage-level)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
+- **[Pooled Allowances](/steward/spend/pooled-allowances/)** – one key for everyone: who used what, a ceiling per person, and
   started work keeping what it needs.
-- **[Actual Cost](/steward/planning/actual-cost/)** – what calls and runs really cost, learnt from the API's own count.
-- **[Spare Capacity](/steward/spending/balance/#spare-capacity)** – background work uses what would otherwise go unused.
+- **[Actual Cost](/steward/plan/actual-cost/)** – what calls and runs really cost, learnt from the API's own count.
+- **[Spare Capacity](/steward/spend/balance/#spare-capacity)** – background work uses what would otherwise go unused.
 
 ### Modes
 
@@ -61,7 +59,7 @@ An allowance is one of two modes, set with its `mode` option; everything else wo
 
 - **Individual** (the default) – one account, with nobody's share counted: a person's own key, or a service's key
   that nobody else uses.
-- **[Pooled](/steward/spending/pooled-allowances/)** – one key shared by many people, each person's share counted and capped.
+- **[Pooled](/steward/spend/pooled-allowances/)** – one key shared by many people, each person's share counted and capped.
 
 An app can mix them, one per allowance: a paid API's key shared by everyone (pooled), beside a free API's key that
 only the app itself spends (individual).
@@ -70,7 +68,7 @@ only the app itself spends (individual).
 
 On every call:
 
-1. **Check** – is there enough remaining at the call's priority? It asks the usage check first if the resource's count is
+1. **Check** – is there enough remaining at the call's priority? It asks the [usage check](/steward/apis/allowances/usage-check/) first if the resource's count is
    old, and refuses the call, saying why, if not.
 2. **Wait** – for a free slot, if the resource also has a speed limit.
 3. **Send** – the request, untouched.
@@ -98,6 +96,60 @@ sequenceDiagram
         S-->>App: Steward.Refused: "1 call needed, 0 remaining until it resets"
     end
 ```
+
+#### How Calls Are Counted
+
+Steward keeps its count right on its own. Read this when the numbers look wrong, or before you rely
+on an API that doesn't send usage headers.
+
+##### Where "Remaining" Comes From
+
+Steward takes what's remaining from the best source it has:
+
+- **[Usage Headers](/steward/apis/allowances/usage-headers/)** (the example sends them) – every response says what's remaining, and Steward keeps that number, whatever
+  the API charged for the call. After each call, Steward's count is the API's.
+- **No headers** – Steward counts each call itself, from your estimated cost and [`charges()`](/steward/apis/allowances/which-responses-cost/). That's a guess at
+  how the API counts, and it can [drift](/steward/#when-the-count-can-drift).
+- **The [usage check](/steward/apis/allowances/usage-check/)** (the example's `GET /usage`) – puts it right.
+
+##### When The Count Can Drift
+
+Steward's count is only as good as what it can see. Where the number comes from after each response:
+
+```mermaid
+flowchart TD
+    A[A response comes back] --> B{Usage headers?}
+    B -->|yes| C["Keep the API's number<br/>(in sync)"]
+    B -->|no| D["Count it ourselves:<br/>estimated cost and charges()"]
+    D --> E["A guess at how the API counts<br/>(can drift)"]
+    E --> F["Put right by the usage check:<br/>asked again when the number is 15 minutes old"]
+    F --> C
+```
+
+What can put it out of step, and what puts it right:
+
+| What happens | API sends usage headers | API sends none |
+|---|---|---|
+| The API doesn't charge for some responses (empty, errors, a free endpoint) | in sync: its header says so | drifts, unless `charges()` matches the API's rules |
+| A call made without Steward (no interceptor on that client) | put right by the next counted response | put right by the next usage check |
+| Another app uses the same key | put right by the next response, with a warning | put right by the next usage check |
+| The day or month starts again | in sync | Steward starts again at the declared period |
+| A restart, count kept in memory | the next response, or the usage check at start-up | the usage check at start-up |
+
+An API with neither usage headers nor a usage check can only be counted by Steward. Give it the right `charges()`,
+and keep its key to this app.
+
+##### A Jump In The Count
+
+When the API's count falls well beyond what Steward counted since its last response (more than 10, or 5% of the
+limit), Steward warns and logs it:
+
+```
+The API's count fell 100 more than our 1 call since its last response: is another app using this key?
+```
+
+The usual cause is the same key in another program: a laptop and a server, a test script, a colleague. Give each its
+own key if the API allows.
 
 ### Example
 

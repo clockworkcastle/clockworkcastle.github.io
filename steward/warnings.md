@@ -1,9 +1,8 @@
 ---
 title: 'Warnings'
-permalink: /steward/reference/warnings/
-nav_order: 4
-parent: 'Reference'
-grand_parent: 'Steward'
+permalink: /steward/warnings/
+nav_order: 7
+parent: 'Steward'
 ---
 
 # Warnings
@@ -31,17 +30,17 @@ API said.
 | "Possibly these headers are a rate limit's, not the allowance: …" | they're per-minute headers | name the day's or month's headers |
 | "Not checked since the restart: …" | kept in memory, waiting for the API's count | nothing: it clears on the next response |
 | "The API's count fell 100 more than our 1 call since its last response: …" | another app used some of the allowance | give each program its own key |
-| "The API refused a call as its allowance is used up: nothing is sent until …" | the [API said no](/steward/reference/how-calls-are-counted/#when-the-api-refuses-a-call) | nothing: it clears at that time |
+| "The API refused a call as its allowance is used up: nothing is sent until …" | the [API said no](/steward/apis/allowances/when-the-api-refuses-a-call/) | nothing: it clears at that time |
 | "Couldn't read the API's count: its usage check failed, …" | the usage endpoint is down or `usage()` is wrong | check `usage()`; Steward counts on meanwhile |
 | "At this rate it runs out around 24 Dec, 7 days before it resets." | spending faster than the allowance lasts (once a tenth of the period has gone) | spend less, or a bigger plan |
 | "Possibly \"ScoresApi.odds\" costs about 8 credits, not 4 as its @Cost says." | an [endpoint](/steward/apis/endpoints/)'s `@Cost`{:.language-java .highlight} is wrong | fix the expression |
 | "3 calls through scores-api's client today weren't any ScoresApi method" | code calls the API around the interface | call it through the interface |
-| "ScoresApi.fixtures(PL) called 12 times today while fresh: read it from where it's saved" | code calls the API where it should [read](/steward/fetching/reading/) | `endpoints.read(...)`, or your own store |
+| "ScoresApi.fixtures(PL) called 12 times today while fresh: read it from where it's saved" | code calls the API where it should [read](/steward/fetch/reading/) | `endpoints.read(...)`, or your own store |
 | "Ran out on 4 of the last 7 days (around 18:10): about 1,400 calls a day would cover what was asked for." | the allowance keeps running out (3 or more of the last 7 periods) | a plan of about that size, or less work; it counts what was refused, so it may be a little low |
 {% endraw %}
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/reference/fetching-options/">&larr; Fetching Options</a>
-<a href="/steward/reference/errors/">Errors &rarr;</a>
+<a href="/steward/run/testing/">&larr; Testing</a>
+<a href="/steward/errors/">Errors &rarr;</a>
 </nav>

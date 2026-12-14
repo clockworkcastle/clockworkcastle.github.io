@@ -10,7 +10,7 @@ grand_parent: 'APIs'
 
 {% raw %}
 Many APIs say in every response how much is remaining, in its HTTP headers. Steward reads them, so its count matches the
-API's. Without them, Steward counts each call itself, which can [drift](/steward/reference/how-calls-are-counted/#where-remaining-comes-from) from the API's
+API's. Without them, Steward counts each call itself, which can [drift](/steward/#when-the-count-can-drift) from the API's
 count.
 
 ### Which Headers
@@ -105,5 +105,5 @@ Steward counts the calls itself.
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/apis/allowances/">&larr; Allowances</a>
-<a href="/steward/apis/allowances/rate-limits/">Rate Limits &rarr;</a>
+<a href="/steward/apis/allowances/usage-check/">Usage Check &rarr;</a>
 </nav>

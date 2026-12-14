@@ -8,18 +8,22 @@ they all read the same.
 
 ### Requirement: A library's outline
 A library's docs SHALL have these top-level sections, in order: Overview, Install, the setup a reader does (such as
-APIs), one section per area of use (such as Spending, Planning, Fetching), Running It, Reference, Example Projects.
-Each section's pages SHALL be in the order a reader needs them, not A to Z.
+APIs), one section per thing a reader does with it, named as a verb (Spend, Plan, Fetch, Run), then Warnings, Errors,
+Limitations and Example Projects. There SHALL be no Reference section: what a reader looks up sits where it's used.
 
 Checked by: no test yet (a look at the site's sidebar)
 
 #### Scenario: Steward
 - **WHEN** Steward's docs are built
-- **THEN** the sidebar reads Overview, Install, APIs, Spending, Planning, Fetching, Running It, Reference, Example Projects
+- **THEN** the sidebar reads Overview, Install, APIs, Spend, Plan, Fetch, Run, Warnings, Errors, Limitations, Example Projects
 
 #### Scenario: A part of a page
-- **WHEN** Usage Headers and Rate Limits are parts of Allowances
+- **WHEN** Usage Headers, Usage Check and Rate Limits are parts of Allowances
 - **THEN** they're pages beneath Allowances, which links to each where a reader first meets it
+
+#### Scenario: Settings beside their setup
+- **WHEN** a setting changes how calls are counted (which responses cost, when the API refuses a call)
+- **THEN** it's a page beneath Allowances, and how counting works in general is explained in the Overview's How It Works
 
 ### Requirement: Pages in the repo
 A project's docs SHALL be separate pages in its own repo, not one long README: the README holds the Overview and
@@ -46,10 +50,10 @@ Checked by: no test yet
 - **WHEN** a reader opens Steward's Overview
 - **THEN** How It Works has four steps and no diagram of the whole picture
 
-### Requirement: Reference and Example Projects
-Reference SHALL hold what a reader looks up: how things are counted or worked out, every annotation, every warning
-and error (with what it usually means and what to do), and the limitations. Example Projects SHALL be its own
-top-level section, listing only real projects that use it.
+### Requirement: Warnings, Errors, Limitations and Example Projects
+Warnings and Errors SHALL list every one with what it usually means and what to do; Limitations SHALL say where it
+falls short and what to do instead; Example Projects SHALL list only real projects that use it. Each SHALL be its own
+top-level page.
 
 Checked by: no test yet
 
