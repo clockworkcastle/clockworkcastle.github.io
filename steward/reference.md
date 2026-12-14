@@ -10,7 +10,7 @@ has_children: true
 
 {% raw %}
 What to look up: every warning, what Steward doesn't do, and projects that use it. Every allowance option is in
-[Allowances](/steward/apis/allowances/#options).
+[Allowances](/steward/apis/allowances/).
 {% endraw %}
 
 <hr>

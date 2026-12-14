@@ -25,6 +25,8 @@ steward.plan()                 an empty plan
 
 A plan starts empty and `add` is the one way in, so it can be built step by step:
 
+<div class="code-tabs-begin"></div>
+
 ```java
 Plan plan = steward.plan();
 if (settings.fixtures()) plan.add(fixtures);
@@ -32,9 +34,19 @@ if (settings.live())     plan.add(LIVE_MATCH.every(Duration.ofSeconds(seconds)).
 plan.estimate();
 ```
 
+#### Arguments
+
+| Method | Takes | What it adds |
+|---|---|---|
+| `add` | a [job](/steward/planning/work/#jobs), an action on its own (once), or [calls](/steward/planning/work/#calls) | work to do now |
+| `afterTheReset` | a [job](/steward/planning/work/#jobs), an action on its own (once), or [calls](/steward/planning/work/#calls) | work to do after the allowance starts again |
+| `all` | – | count every listed call, not only the due ones |
+
+<div class="code-tabs-end"></div>
+
 Reading a plan is free: it never spends anything. If Steward's number is more than 15 minutes old, it may first ask
 the API's [usage endpoint](/steward/reference/how-calls-are-counted/#where-remaining-comes-from). Most APIs don't count that against the allowance, but check
-yours, and set [`usage-cost`](/steward/apis/allowances/#options) if it does.
+yours, and set [`usage-cost`](/steward/apis/allowances/) if it does.
 
 Read it four ways:
 
@@ -42,12 +54,28 @@ Read it four ways:
 
 ### Estimate
 
+<div class="code-tabs-begin"></div>
+
 ```java
 steward.plan().add(FIXTURES.times(5)).estimate().text();           // "5 calls · 902 remaining · fits 180 times"
 steward.plan().add(LAST_SEASON.times(40)).estimate().text();       // "up to 40 calls · 652 remaining · fits 16 times"
 steward.plan().add(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))
         .estimate().text();                                        // "about 132 calls · 902 remaining · fits 6 times"
 ```
+
+#### Fields
+
+| Field | What it is |
+|---|---|
+| `afterTheReset()` | what it costs after the reset |
+| `cost()` | what it costs now |
+| `fits()` | whether all of it fits, the next period's part and the optional part too |
+| `howMany()` | how many times it fits in what's remaining (0: it doesn't) |
+| `optional()` | how much of it is optional work |
+| `remaining()` | what's remaining to it now, at its priority |
+| `text()` | its line: one job's, such as "about 132 calls · 902 remaining · fits 6 times", or several jobs' together, such as "309 calls · fits · 593 to spare" |
+
+<div class="code-tabs-end"></div>
 
 - **"About"** – the [actual cost](/steward/planning/actual-cost/) of recent runs. **"Up to"** – a ranged action, at its most.
 - **Fits N times** – how many more times it fits in what's remaining at its priority, also `estimate().howMany()`.
@@ -77,20 +105,6 @@ steward.plan()
 
 Every job in a plan must be on the same allowance; read the same plan with [`confirmation()`](/steward/planning/plans/#confirmation) to ask
 the person first.
-
-#### Fields
-
-What `estimate()` returns:
-
-| Field | What it is |
-|---|---|
-| `afterTheReset()` | what it costs after the reset |
-| `cost()` | what it costs now |
-| `fits()` | whether all of it fits, the next period's part and the optional part too |
-| `howMany()` | how many times it fits in what's remaining (0: it doesn't) |
-| `optional()` | how much of it is optional work |
-| `remaining()` | what's remaining to it now, at its priority |
-| `text()` | its line: one job's, such as "about 132 calls · 902 remaining · fits 6 times", or several jobs' together, such as "309 calls · fits · 593 to spare" |
 
 ### Breakdown
 
@@ -132,7 +146,7 @@ It asks when:
 
 - **It doesn't fit** – at the work's priority.
 - **It crosses a line** – it would spend the reserve, or take what's remaining below where optional work stops.
-- **It costs a lot** – more than 10% of what's remaining (`askAbove()`; 0 asks every time).
+- **It costs a lot** – more than 10% of what's remaining (the allowance's [`ask-above`](/steward/apis/allowances/); 0 asks every time).
 
 Otherwise `ask()` is false, and the one choice is all of it. The choices:
 
@@ -160,12 +174,6 @@ Match follow(@PathVariable long id, @RequestParam long count) {
 }
 ```
 
-#### Options
-
-| In `application.yaml` | In a class | What it sets | Required | Default |
-|---|---|---|---|---|
-| `ask-above` | `askAbove()` | ask the person before work costing more than this share of what's remaining; 0: every time | no | 0.1 (10%) |
-
 ### Run
 
 A plan of [endpoint](/steward/apis/endpoints/) calls can make them itself: `endpoints.calls(...)` is work a plan takes, every call listed, the due ones counted.
@@ -192,17 +200,6 @@ made again and again while it's fresh: "ScoresApi.fixtures(PL) called 12 times t
 it's saved".
 
 <div class="tabs-end"></div>
-
-### Arguments
-
-| Method | Takes | What it adds |
-|---|---|---|
-| `add` | a [job](/steward/planning/work/#jobs), an action on its own (once), or [calls](/steward/planning/work/#calls) | work to do now |
-| `afterTheReset` | a [job](/steward/planning/work/#jobs), an action on its own (once), or [calls](/steward/planning/work/#calls) | work to do after the allowance starts again |
-| `all` | – | count every listed call, not only the due ones |
-
-Then read it with `estimate()` (below), `breakdown()` (a list of `Calls.Answer`, one per piece) or
-[`confirmation()`](/steward/planning/plans/#confirmation).
 
 For a single cost with no action, `steward.estimate(resource, cost)` takes an allowance's name and a plain cost instead:
 `steward.estimate("scores-api", 12).text()` gives "12 calls · 902 remaining".

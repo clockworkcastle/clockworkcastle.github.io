@@ -190,23 +190,31 @@ Checked by: no test yet
 
 #### Scenario: Options
 - **WHEN** a page has settings
-- **THEN** its Options table's columns are In `application.yaml`, In a class, What it sets, Required, Default
+- **THEN** each box's Options table's columns are its way's names (In `application.yaml`, or In a class), What it sets, Required, Default
 
 #### Scenario: Annotations from two libraries
 - **WHEN** a sample mixes Spring's annotations with Steward's
 - **THEN** its Annotations table has a From column saying Spring or Steward
 
 ### Requirement: A table with its code
-A table that explains exactly one code block (its Annotations, or a call's Arguments) SHALL be marked with that block,
-between `<!-- code-tabs -->` and `<!-- /code-tabs -->`, so the site shows the block with a switch: Code, then each
-table by its heading. On GitHub the block and its tables SHALL read one after another. Options SHALL NOT be switched:
-they're settings, on the page about the thing they set.
+A table that explains a code block (its Annotations, a call's Arguments, a result's Fields, or the Options it sets)
+SHALL be in that block's box, between `<!-- code-tabs -->` and `<!-- /code-tabs -->`: a switch of Code (or Config)
+and each table's heading. Each box SHALL list only its own way's names, and a setting listed on another page SHALL be
+linked, not listed again.
 
 Checked by: no test yet
 
 #### Scenario: The interface's annotations
 - **WHEN** a reader opens the Java HttpClient tab of Endpoints
 - **THEN** the interface's box reads Code and Annotations along its top, and Annotations shows the table in its place
+
+#### Scenario: An allowance's options
+- **WHEN** a reader opens Allowances' In application.yaml tab
+- **THEN** its box reads Config and Options, and Options lists `limit`, `reserve` and the rest by their yaml names; the Spring bean's and plain class's boxes list `limit()`, `reserve()`
+
+#### Scenario: Set elsewhere
+- **WHEN** Priorities mentions the reserve and the 30% line
+- **THEN** it links to the allowance's options rather than listing `reserve` and `optional-floor` again
 
 #### Scenario: A call's arguments
 - **WHEN** Register It shows `new AllowanceHttpClient(...)`, in Spring Boot and without

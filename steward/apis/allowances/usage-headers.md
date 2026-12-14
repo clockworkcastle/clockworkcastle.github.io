@@ -34,6 +34,8 @@ An API with its own names: name each one it sends. Every part is optional.
 
 #### In application.yaml
 
+<div class="code-tabs-begin"></div>
+
 ```yaml
 steward:
   allowances:
@@ -46,7 +48,19 @@ steward:
       reset-format: epoch-seconds  # ... as epoch-seconds, seconds-from-now or iso-8601
 ```
 
+##### Options
+
+| In `application.yaml` | What it sets | Required | Default |
+|---|---|---|---|
+| `headers` | which standard headers it sends: `x-ratelimit`, `ietf`, `ietf-structured`, `none` | no | `none`: Steward counts |
+| `remaining-header`, `limit-header`, `used-header`, `cost-header` | its own header names | no | none |
+| `reset-header`, `reset-format` | the header saying when it starts again, and its format: `epoch-seconds`, `seconds-from-now`, `iso-8601` | no | none; `epoch-seconds` |
+
+<div class="code-tabs-end"></div>
+
 #### In A Class
+
+<div class="code-tabs-begin"></div>
 
 ```java
 public Headers headers() {
@@ -57,6 +71,16 @@ public Headers headers() {
             .withCost("x-call-cost");                                     // what this one call cost
 }
 ```
+
+##### Options
+
+| In a class | What it sets | Required | Default |
+|---|---|---|---|
+| `.withReset(name, Headers.Reset...)` | the header saying when it starts again, and its format: `epoch-seconds`, `seconds-from-now`, `iso-8601` | no | none; `epoch-seconds` |
+| `headers()` | which standard headers it sends: `x-ratelimit`, `ietf`, `ietf-structured`, `none` | no | `none`: Steward counts |
+| `Headers.remaining(...)`, `.withLimit`, `.withUsed`, `.withCost` | its own header names | no | none |
+
+<div class="code-tabs-end"></div>
 
 `Headers.Reset` is `EPOCH_SECONDS`, `SECONDS_FROM_NOW` or `ISO_8601`.
 
@@ -74,16 +98,8 @@ Fixtures f = scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtur
 steward.said("scores-api", f.rateLimit().remaining(), f.rateLimit().limit(), f.rateLimit().resetsAt());
 ```
 
-An API that says nothing in its responses can still have a [usage endpoint](/steward/apis/allowances/#options), or
+An API that says nothing in its responses can still have a [usage endpoint](/steward/apis/allowances/), or
 Steward counts the calls itself.
-
-### Options
-
-| In `application.yaml` | In a class | What it sets | Required | Default |
-|---|---|---|---|---|
-| `headers` | `headers()` | which standard headers it sends: `x-ratelimit`, `ietf`, `ietf-structured`, `none` | no | `none`: Steward counts |
-| `remaining-header`, `limit-header`, `used-header`, `cost-header` | `Headers.remaining(...)`, `.withLimit`, `.withUsed`, `.withCost` | its own header names | no | none |
-| `reset-header`, `reset-format` | `.withReset(name, Headers.Reset...)` | the header saying when it starts again, and its format: `epoch-seconds`, `seconds-from-now`, `iso-8601` | no | none; `epoch-seconds` |
 {% endraw %}
 
 <hr>

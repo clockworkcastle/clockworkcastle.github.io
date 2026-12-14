@@ -13,7 +13,7 @@ has_toc: false
 {% raw %}
 An allowance is how much you may use of one API, such as 1,000
 calls a day, and Steward checks every call against it. Declare one for each: in `application.yaml`, as a Spring bean
-or as a plain Java class. All three have the same [options](/steward/apis/allowances/#options). Only a usage check that needs something
+or as a plain Java class. All three have the same options, listed beside each. Only a usage check that needs something
 from outside your configuration, such as a key kept in your app's database, needs a class.
 
 <div class="tabs-begin"></div>
@@ -21,6 +21,8 @@ from outside your configuration, such as a key kept in your app's database, need
 ### In application.yaml
 
 The simplest way, with no code (Spring Boot only). Under `steward.allowances`, by its name:
+
+<div class="code-tabs-begin"></div>
 
 ```yaml
 steward:
@@ -34,9 +36,37 @@ steward:
       stale-if-low: 24h          # only the reserve left: a due read uses what's saved, up to a day old
 ```
 
+#### Options
+
+| In `application.yaml` | What it sets | Required | Default |
+|---|---|---|---|
+| `ask-above` | [check with the person](/steward/planning/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
+| `charges` | [which responses cost](/steward/reference/how-calls-are-counted/#which-responses-cost), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
+| `fetch` (`path`, `stale-after`) | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/fetching/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
+| `headers` | the [usage headers](/steward/apis/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
+| `label`, `unit` | how it's shown: "Football Scores API"; "calls", "credits" | no | the name; "calls" |
+| `limit`, `period` | how many, and how often it starts again (`day`, `month`) | yes | – |
+| `mode` | [`individual`](/steward/#modes) (one person's or app's key) or [`pooled`](/steward/spending/pooled-allowances/) (one key for everyone) | no | `individual` |
+| `optional-floor` | optional work stops below this share of the limit | no | 0.3 (30%) |
+| `pace` | a [speed limit](/steward/apis/allowances/rate-limits/) too, e.g. `10/minute` | no | none |
+| `pace-wait` | the longest a call waits for a free slot | no | a minute |
+| `per-user-limit`, `per-user-period` | pooled: each person's ceiling and how often it starts again, e.g. 50 a day | no | none |
+| `recheck-after` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
+| `remaining-header`, `limit-header`, `used-header`, `cost-header` | the API's [own header names](/steward/apis/allowances/usage-headers/#its-own-header-names) | no | none |
+| `reserve` | kept spare: only essential work may spend it | no | 0 |
+| `stale-if-low` | when only the reserve is left, how old saved data a due [read](/steward/fetching/reading/) may use rather than refusing | no | never |
+| `steward.allowances.<name>` | its name, used everywhere else | yes | – |
+| `usage-cost` | what one usage check costs, counted each time | no | 0 |
+| `usage-url` | the API's usage endpoint, asked for [its own count](/steward/reference/how-calls-are-counted/#where-remaining-comes-from); a class when it needs a key from outside configuration | no | none |
+| `used-up-status`, `used-up-retry-after` | which responses mean the API [refused a call](/steward/reference/how-calls-are-counted/#when-the-api-refuses-a-call) as used up | no | 429, over 60s |
+
+<div class="code-tabs-end"></div>
+
 ### As A Spring Bean
 
 A class that implements `Allowance`, overriding what it needs, made a bean with `@Component`:
+
+<div class="code-tabs-begin"></div>
 
 ```java
 @Component
@@ -51,10 +81,38 @@ class ScoresAllowance implements Allowance {
 }
 ```
 
+#### Options
+
+| In a class | What it sets | Required | Default |
+|---|---|---|---|
+| `askAbove()` | [check with the person](/steward/planning/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
+| `charges()` | [which responses cost](/steward/reference/how-calls-are-counted/#which-responses-cost), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
+| `headers()` | the [usage headers](/steward/apis/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
+| `Headers.remaining(...)` | the API's [own header names](/steward/apis/allowances/usage-headers/#its-own-header-names) | no | none |
+| `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits" | no | the name; "calls" |
+| `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | yes | – |
+| `mode()` | [`individual`](/steward/#modes) (one person's or app's key) or [`pooled`](/steward/spending/pooled-allowances/) (one key for everyone) | no | `individual` |
+| `optionalFloor()` | optional work stops below this share of the limit | no | 0.3 (30%) |
+| `pace()` | a [speed limit](/steward/apis/allowances/rate-limits/) too, e.g. `10/minute` | no | none |
+| `pace().waitingAtMost(...)` | the longest a call waits for a free slot | no | a minute |
+| `perUser()` | pooled: each person's ceiling and how often it starts again, e.g. 50 a day | no | none |
+| `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
+| `reserve()` | kept spare: only essential work may spend it | no | 0 |
+| `resource()` | its name, used everywhere else | yes | – |
+| `staleAfter()` | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/fetching/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
+| `staleIfLow()` | when only the reserve is left, how old saved data a due [read](/steward/fetching/reading/) may use rather than refusing | no | never |
+| `usage()` | the API's usage endpoint, asked for [its own count](/steward/reference/how-calls-are-counted/#where-remaining-comes-from); a class when it needs a key from outside configuration | no | none |
+| `usageCost()` | what one usage check costs, counted each time | no | 0 |
+| `usedUp(status, retryAfter)` | which responses mean the API [refused a call](/steward/reference/how-calls-are-counted/#when-the-api-refuses-a-call) as used up | no | 429, over 60s |
+
+<div class="code-tabs-end"></div>
+
 ### As A Plain Java Class
 
 In plain Java, Dropwizard, Quarkus or any other app without Spring: the same class without `@Component`. Create
 Steward with it once, and keep it for the app's life:
+
+<div class="code-tabs-begin"></div>
 
 ```java
 class ScoresAllowance implements Allowance {
@@ -72,6 +130,32 @@ store.createTable();                                              //   new Memor
 Steward steward = new Steward(List.of(new ScoresAllowance()), store);
 ```
 
+#### Options
+
+| In a class | What it sets | Required | Default |
+|---|---|---|---|
+| `askAbove()` | [check with the person](/steward/planning/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
+| `charges()` | [which responses cost](/steward/reference/how-calls-are-counted/#which-responses-cost), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
+| `headers()` | the [usage headers](/steward/apis/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
+| `Headers.remaining(...)` | the API's [own header names](/steward/apis/allowances/usage-headers/#its-own-header-names) | no | none |
+| `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits" | no | the name; "calls" |
+| `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | yes | – |
+| `mode()` | [`individual`](/steward/#modes) (one person's or app's key) or [`pooled`](/steward/spending/pooled-allowances/) (one key for everyone) | no | `individual` |
+| `optionalFloor()` | optional work stops below this share of the limit | no | 0.3 (30%) |
+| `pace()` | a [speed limit](/steward/apis/allowances/rate-limits/) too, e.g. `10/minute` | no | none |
+| `pace().waitingAtMost(...)` | the longest a call waits for a free slot | no | a minute |
+| `perUser()` | pooled: each person's ceiling and how often it starts again, e.g. 50 a day | no | none |
+| `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
+| `reserve()` | kept spare: only essential work may spend it | no | 0 |
+| `resource()` | its name, used everywhere else | yes | – |
+| `staleAfter()` | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/fetching/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
+| `staleIfLow()` | when only the reserve is left, how old saved data a due [read](/steward/fetching/reading/) may use rather than refusing | no | never |
+| `usage()` | the API's usage endpoint, asked for [its own count](/steward/reference/how-calls-are-counted/#where-remaining-comes-from); a class when it needs a key from outside configuration | no | none |
+| `usageCost()` | what one usage check costs, counted each time | no | 0 |
+| `usedUp(status, retryAfter)` | which responses mean the API [refused a call](/steward/reference/how-calls-are-counted/#when-the-api-refuses-a-call) as used up | no | 429, over 60s |
+
+<div class="code-tabs-end"></div>
+
 This `steward` is the one the [endpoints](/steward/apis/endpoints/) are given (Without Spring Boot). Without Spring there's
 no `application.yaml`, `@Spends`, 503 or Actuator endpoint: one of Steward's [limitations](/steward/reference/limitations/).
 
@@ -81,30 +165,6 @@ no `application.yaml`, `@Spends`, 503 or Actuator endpoint: one of Steward's [li
 sends in [Usage Headers](/steward/apis/allowances/usage-headers/). An allowance is about the whole API: what's
 true of one endpoint, such as what it costs or when its data goes stale, is on the endpoint
 ([Fetching](/steward/fetching/)).
-
-### Options
-
-| In `application.yaml` | In a class (bean or plain) | What it sets | Required | Default |
-|---|---|---|---|---|
-| `ask-above` | `askAbove()` | [check with the person](/steward/planning/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
-| `charges` | `charges()` | [which responses cost](/steward/reference/how-calls-are-counted/#which-responses-cost), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
-| `fetch` (`path`, `stale-after`) | `staleAfter()` | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/fetching/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
-| `headers` | `headers()` | the [usage headers](/steward/apis/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
-| `label`, `unit` | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits" | no | the name; "calls" |
-| `remaining-header`, `limit-header`, `used-header`, `cost-header` | `Headers.remaining(...)` | the API's [own header names](/steward/apis/allowances/usage-headers/#its-own-header-names) | no | none |
-| `limit`, `period` | `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | yes | – |
-| `mode` | `mode()` | [`individual`](/steward/#modes) (one person's or app's key) or [`pooled`](/steward/spending/pooled-allowances/) (one key for everyone) | no | `individual` |
-| `optional-floor` | `optionalFloor()` | optional work stops below this share of the limit | no | 0.3 (30%) |
-| `pace` | `pace()` | a [speed limit](/steward/apis/allowances/rate-limits/) too, e.g. `10/minute` | no | none |
-| `pace-wait` | `pace().waitingAtMost(...)` | the longest a call waits for a free slot | no | a minute |
-| `per-user-limit`, `per-user-period` | `perUser()` | pooled: each person's ceiling and how often it starts again, e.g. 50 a day | no | none |
-| `recheck-after` | `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
-| `reserve` | `reserve()` | kept spare: only essential work may spend it | no | 0 |
-| `stale-if-low` | `staleIfLow()` | when only the reserve is left, how old saved data a due [read](/steward/fetching/reading/) may use rather than refusing | no | never |
-| `steward.allowances.<name>` | `resource()` | its name, used everywhere else | yes | – |
-| `usage-cost` | `usageCost()` | what one usage check costs, counted each time | no | 0 |
-| `usage-url` | `usage()` | the API's usage endpoint, asked for [its own count](/steward/reference/how-calls-are-counted/#where-remaining-comes-from); a class when it needs a key from outside configuration | no | none |
-| `used-up-status`, `used-up-retry-after` | `usedUp(status, retryAfter)` | which responses mean the API [refused a call](/steward/reference/how-calls-are-counted/#when-the-api-refuses-a-call) as used up | no | 429, over 60s |
 {% endraw %}
 
 <hr>

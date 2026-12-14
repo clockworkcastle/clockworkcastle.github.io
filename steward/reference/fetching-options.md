@@ -9,7 +9,7 @@ grand_parent: 'Steward'
 # Fetching Options
 
 {% raw %}
-`fetch` (when calls are due again) and `stale-if-low` are an allowance's [options](/steward/apis/allowances/#options), set with the rest of it.
+`fetch` (when calls are due again) and `stale-if-low` are an allowance's [options](/steward/apis/allowances/), set with the rest of it.
 {% endraw %}
 
 <hr>

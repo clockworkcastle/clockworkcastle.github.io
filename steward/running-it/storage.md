@@ -18,31 +18,46 @@ Where Steward keeps its count of what's been spent:
 Pick one with `steward.store` in `application.yaml`, or, [without Spring](/steward/apis/allowances/#as-a-plain-java-class), pass it to
 `new Steward(...)`.
 
-#### Options
-
-| In `application.yaml` | Without Spring | What it sets | Required | Default |
-|---|---|---|---|---|
-| `steward.create-tables` | `store.createTable()` | Steward makes its own tables; `false` if your migrations do | no | `true` |
-| `steward.store` | `new JdbcAllowanceStore(dataSource)`, `new MemoryAllowanceStore()` | where the count is kept: `database` or `memory` | no | the database, if there is one |
-
 ### In Your Database
 
 <div class="tabs-begin"></div>
 
 #### In application.yaml
 
+<div class="code-tabs-begin"></div>
+
 ```yaml
 steward:
   store: database
 ```
 
+##### Options
+
+| In `application.yaml` | What it sets | Required | Default |
+|---|---|---|---|
+| `steward.create-tables` | Steward makes its own tables; `false` if your migrations do | no | `true` |
+| `steward.store` | where the count is kept: `database` or `memory` | no | the database, if there is one |
+
+<div class="code-tabs-end"></div>
+
 #### Without Spring
+
+<div class="code-tabs-begin"></div>
 
 ```java
 JdbcAllowanceStore store = new JdbcAllowanceStore(dataSource);   // any DataSource
 store.createTable();                                              // its tables, if they aren't there
 Steward steward = new Steward(allowances, store);
 ```
+
+##### Options
+
+| In code | What it sets | Required | Default |
+|---|---|---|---|
+| `new JdbcAllowanceStore(dataSource)`, `new MemoryAllowanceStore()` | where the count is kept: `database` or `memory` | no | the database, if there is one |
+| `store.createTable()` | Steward makes its own tables; `false` if your migrations do | no | `true` |
+
+<div class="code-tabs-end"></div>
 
 <div class="tabs-end"></div>
 
@@ -66,16 +81,36 @@ Oracle), make the tables with [your own migrations](/steward/running-it/storage/
 
 #### In application.yaml
 
+<div class="code-tabs-begin"></div>
+
 ```yaml
 steward:
   store: memory
 ```
 
+##### Options
+
+| In `application.yaml` | What it sets | Required | Default |
+|---|---|---|---|
+| `steward.store` | where the count is kept: `database` or `memory` | no | the database, if there is one |
+
+<div class="code-tabs-end"></div>
+
 #### Without Spring
+
+<div class="code-tabs-begin"></div>
 
 ```java
 Steward steward = new Steward(allowances, new MemoryAllowanceStore());
 ```
+
+##### Options
+
+| In code | What it sets | Required | Default |
+|---|---|---|---|
+| `new JdbcAllowanceStore(dataSource)`, `new MemoryAllowanceStore()` | where the count is kept: `database` or `memory` | no | the database, if there is one |
+
+<div class="code-tabs-end"></div>
 
 <div class="tabs-end"></div>
 

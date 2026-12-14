@@ -16,6 +16,8 @@ What goes into a [plan](/steward/planning/plans/): an action you declare, run as
 Name each kind of work once, with your estimate of what one costs, and Steward can price it, check it and learn what it
 really costs. Most work is more than one call: a batch across several items, or a job that keeps calling for an hour or two.
 
+<div class="code-tabs-begin"></div>
+
 ```java
 static final Action FIXTURES    = Action.of("scores-api", "fixtures", Cost.each(1));    // 1 per competition
 static final Action LAST_SEASON = Action.of("scores-api", "last season", Cost.each(1))  // 1 per page of results
@@ -23,6 +25,29 @@ static final Action LAST_SEASON = Action.of("scores-api", "last season", Cost.ea
 static final Action LIVE_MATCH  = Action.of("scores-api", "live match", Cost.each(2))   // 2 per refresh: /live, /stats
         .stepByStep();
 ```
+
+#### Arguments
+
+In the order `Action.of(...)` takes them:
+
+| # | Argument | What it sets | Required |
+|---|---|---|---|
+| 1 | `resource` | which allowance it spends (such as `"scores-api"`) | yes |
+| 2 | `name` | its name, shown in estimates, confirmations and breakdowns (such as `"live match"`) | yes |
+| 3 | `estimatedCost` | your estimated cost: `Cost.fixed(2)` (2 calls), `Cost.each(1)` (1 each), `Cost.each(1).plus(2)` (2 plus 1 each); runs then learn the [actual cost](/steward/planning/actual-cost/) | yes |
+
+#### Options
+
+| In code | What it sets | Required | Default |
+|---|---|---|---|
+| `.at(priority)` | the [priority](/steward/spending/priorities/) it runs at | no | `Priority.NORMAL` |
+| `.every(frequency).over(span)` | a job: repeated at this frequency for this long | no | once |
+| `.ranged()` | the count is the most: "up to 40 calls" | no | exactly the count |
+| `.reserved()` | [holds its likely cost](/steward/planning/actual-cost/#runs) while it runs, so other work can't take it | no | holds nothing |
+| `.stepByStep()` | each call checked; it stops when the next won't fit | no | all-or-nothing |
+| `.times(count)` | a job: this many | no | once |
+
+<div class="code-tabs-end"></div>
 
 You choose what one is: an item, a page, a refresh. Without `.stepByStep()`, an action is all-or-nothing: refused
 before it starts unless its most fits.
@@ -56,27 +81,6 @@ LIVE_MATCH.every(Duration.ofSeconds(seconds)).over(Duration.ofHours(2));   // fo
 - **A setting that changes how many** – work out the count in your app and pass it to `times(count)`.
 - **A setting that changes what one costs** – declare another action, such as one with full detail and one without, and
   pick the one the setting asks for.
-
-#### Arguments
-
-In the order `Action.of(...)` takes them:
-
-| # | Argument | What it sets | Required |
-|---|---|---|---|
-| 1 | `resource` | which allowance it spends (such as `"scores-api"`) | yes |
-| 2 | `name` | its name, shown in estimates, confirmations and breakdowns (such as `"live match"`) | yes |
-| 3 | `estimatedCost` | your estimated cost: `Cost.fixed(2)` (2 calls), `Cost.each(1)` (1 each), `Cost.each(1).plus(2)` (2 plus 1 each); runs then learn the [actual cost](/steward/planning/actual-cost/) | yes |
-
-#### Options
-
-| In code | What it sets | Required | Default |
-|---|---|---|---|
-| `.at(priority)` | the [priority](/steward/spending/priorities/) it runs at | no | `Priority.NORMAL` |
-| `.every(frequency).over(span)` | a job: repeated at this frequency for this long | no | once |
-| `.ranged()` | the count is the most: "up to 40 calls" | no | exactly the count |
-| `.reserved()` | [holds its likely cost](/steward/planning/actual-cost/#runs) while it runs, so other work can't take it | no | holds nothing |
-| `.stepByStep()` | each call checked; it stops when the next won't fit | no | all-or-nothing |
-| `.times(count)` | a job: this many | no | once |
 
 ### Calls
 

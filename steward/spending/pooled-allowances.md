@@ -9,8 +9,57 @@ grand_parent: 'Steward'
 # Pooled Allowances
 
 {% raw %}
-One paid key serves everyone (a hosted app). Mark its allowance pooled (`mode: pooled`), give each person a ceiling if
-you want one (`per-user-limit: 50` a day), and run each person's work as theirs. Work outside `as` (scheduled fetches, data everyone reads) is the pool's:
+One paid key serves everyone (a hosted app). Mark its allowance pooled, and give each person a ceiling if you want
+one:
+
+<div class="tabs-begin"></div>
+
+### In application.yaml
+
+<div class="code-tabs-begin"></div>
+
+```yaml
+steward:
+  allowances:
+    scores-api:
+      mode: pooled               # one key for everyone
+      per-user-limit: 50         # each person's ceiling ...
+      per-user-period: day       # ... a day
+  pooled:
+    user-from-principal: true    # a web request is its signed-in user's
+```
+
+#### Options
+
+| In `application.yaml` | What it sets | Required | Default |
+|---|---|---|---|
+| `mode` | `individual` or `pooled` | no | `individual` |
+| `per-user-limit`, `per-user-period` | each person's ceiling and how often it starts again | no | none; the allowance's period |
+| `steward.pooled.user-from-principal` | run each web request as its signed-in user | no | `false` |
+
+<div class="code-tabs-end"></div>
+
+### In A Class
+
+<div class="code-tabs-begin"></div>
+
+```java
+public Mode mode() { return Mode.POOLED; }                         // one key for everyone
+public PerUser perUser() { return new PerUser(50, Period.DAY); }   // each person's ceiling: 50 a day
+```
+
+#### Options
+
+| In a class | What it sets | Required | Default |
+|---|---|---|---|
+| `mode()` | `individual` or `pooled` | no | `individual` |
+| `perUser()` | each person's ceiling and how often it starts again | no | none; the allowance's period |
+
+<div class="code-tabs-end"></div>
+
+<div class="tabs-end"></div>
+
+Then run each person's work as theirs. Work outside `as` (scheduled fetches, data everyone reads) is the pool's:
 
 ```java
 Steward.as("user-42", () -> scores.refresh(league));   // counts towards the pool and user-42
@@ -28,14 +77,6 @@ s.available();   // 6: the pool can only give 6 now, so that's what they can do
   signed-in user (the principal's name). Pass an id, never personal data: it's kept in `steward_share`.
 - **Only need "N a day each"?** That's a table and a check; you may not need Steward for it. Pooled allowances earn
   their place for keeping the pool in step with the API, priorities across people, and every answer being per person.
-
-### Options
-
-| In `application.yaml` | In a class | What it sets | Required | Default |
-|---|---|---|---|---|
-| `mode` | `mode()` | `individual` or `pooled` | no | `individual` |
-| `per-user-limit`, `per-user-period` | `perUser()` | each person's ceiling and how often it starts again | no | none; the allowance's period |
-| `steward.pooled.user-from-principal` | – | run each web request as its signed-in user | no | `false` |
 {% endraw %}
 
 <hr>

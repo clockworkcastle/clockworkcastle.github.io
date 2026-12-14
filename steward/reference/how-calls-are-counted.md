@@ -29,6 +29,8 @@ Steward takes what's remaining from the best source it has:
 Its address; Steward sends a GET there (not counted as a call) and reads the response with the allowance's own
 headers:
 
+<div class="code-tabs-begin"></div>
+
 ```yaml
 steward:
   allowances:
@@ -37,10 +39,23 @@ steward:
       usage-url: https://api.football-scores.example/usage
 ```
 
+##### Options
+
+| In `application.yaml` | What it sets | Required | Default |
+|---|---|---|---|
+| `recheck-after` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
+| `steward.catch-up-on-start` | ask each API's usage check at start-up; `false` in tests | no | `true` |
+| `usage-cost` | what one usage check costs, counted each time | no | 0 |
+| `usage-url` | the API's usage endpoint, asked for its own count | no | none |
+
+<div class="code-tabs-end"></div>
+
 #### In A Class
 
 For a check that needs more, such as a key kept in your app's database, with a client that isn't connected to
 Steward (the check isn't a call):
+
+<div class="code-tabs-begin"></div>
 
 ```java
 public Count usage() {
@@ -48,6 +63,16 @@ public Count usage() {
     return new Count(u.remaining(), u.limit(), u.resetsAt());
 }
 ```
+
+##### Options
+
+| In a class | What it sets | Required | Default |
+|---|---|---|---|
+| `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
+| `usage()` | the API's usage endpoint, asked for its own count | no | none |
+| `usageCost()` | what one usage check costs, counted each time | no | 0 |
+
+<div class="code-tabs-end"></div>
 
 <div class="tabs-end"></div>
 
@@ -66,23 +91,49 @@ is free.
 The limit you declare works the same way: it's the fallback until the API says its own, in its headers or its usage
 check. Buy a bigger plan, and Steward follows the API.
 
-#### Options
-
-| In `application.yaml` | In a class | What it sets | Required | Default |
-|---|---|---|---|---|
-| `recheck-after` | `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
-| `steward.catch-up-on-start` | – | ask each API's usage check at start-up; `false` in tests | no | `true` |
-| `usage-cost` | `usageCost()` | what one usage check costs, counted each time | no | 0 |
-| `usage-url` | `usage()` | the API's usage endpoint, asked for its own count | no | none |
-
 ### Which Responses Cost
 
 If the API says what a call cost (in its headers), Steward uses that. If not, every response counts as your estimated
 cost, unless you say which responses are free:
 
+<div class="tabs-begin"></div>
+
+#### In application.yaml
+
+<div class="code-tabs-begin"></div>
+
+```yaml
+steward:
+  allowances:
+    scores-api:
+      charges: not-for-empty     # empty responses (204, or no body) are free
+```
+
+##### Options
+
+| In `application.yaml` | What it sets | Required | Default |
+|---|---|---|---|
+| `charges` | which responses cost: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
+
+<div class="code-tabs-end"></div>
+
+#### In A Class
+
+<div class="code-tabs-begin"></div>
+
 ```java
 public Charges charges() { return Charges.NOT_FOR_EMPTY; }
 ```
+
+##### Options
+
+| In a class | What it sets | Required | Default |
+|---|---|---|---|
+| `charges()` | which responses cost: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
+
+<div class="code-tabs-end"></div>
+
+<div class="tabs-end"></div>
 
 - **`ALWAYS`** (default) – every response costs.
 - **`NOT_FOR_ERRORS`** – errors (4xx, 5xx) are free.
@@ -96,12 +147,6 @@ steward.call("scores-api").costAtMost(1).run(() -> client.results(team), r -> r.
 ```
 
 A `429 Too Many Requests` never counts: the call was refused, not used.
-
-#### Options
-
-| In `application.yaml` | In a class | What it sets | Required | Default |
-|---|---|---|---|---|
-| `charges` | `charges()` | which responses cost: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
 
 ### When The Count Can Drift
 
@@ -142,15 +187,45 @@ doesn't count the refused call, and puts its count right straight away:
 Which responses mean "used up" is the allowance's to say. By default it's a `429` whose `Retry-After` is more than a
 minute away (a shorter one is a [rate limit](/steward/apis/allowances/rate-limits/)'s). An API that says it differently names it:
 
+<div class="tabs-begin"></div>
+
+#### In application.yaml
+
+<div class="code-tabs-begin"></div>
+
+```yaml
+steward:
+  allowances:
+    scores-api:
+      used-up-status: 401        # an API that answers 401
+      used-up-retry-after: 0s    # whatever its Retry-After
+```
+
+##### Options
+
+| In `application.yaml` | What it sets | Required | Default |
+|---|---|---|---|
+| `used-up-status`, `used-up-retry-after` | which responses mean the API refused a call as used up (such as `401`, `0s`: any `Retry-After`) | no | 429, over 60s |
+
+<div class="code-tabs-end"></div>
+
+#### In A Class
+
+<div class="code-tabs-begin"></div>
+
 ```java
 public boolean usedUp(int status, Long retryAfterSeconds) { return status == 401; }   // an API that answers 401
 ```
 
-#### Options
+##### Options
 
-| In `application.yaml` | In a class | What it sets | Required | Default |
-|---|---|---|---|---|
-| `used-up-status`, `used-up-retry-after` | `usedUp(status, retryAfter)` | which responses mean the API refused a call as used up (such as `401`, `0s`: any `Retry-After`) | no | 429, over 60s |
+| In a class | What it sets | Required | Default |
+|---|---|---|---|
+| `usedUp(status, retryAfter)` | which responses mean the API refused a call as used up (such as `401`, `0s`: any `Retry-After`) | no | 429, over 60s |
+
+<div class="code-tabs-end"></div>
+
+<div class="tabs-end"></div>
 
 ### A Jump In The Count
 
