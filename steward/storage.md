@@ -1,7 +1,7 @@
 ---
 title: 'Storage'
 permalink: /steward/storage/
-nav_order: 6
+nav_order: 3
 parent: 'Steward'
 ---
 
@@ -162,6 +162,6 @@ look fresh while their data is gone.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/fetch/searches/">&larr; Searches</a>
-<a href="/steward/monitoring/">Monitoring &rarr;</a>
+<a href="/steward/apis/allowances/when-the-api-refuses-a-call/">&larr; When The API Refuses A Call</a>
+<a href="/steward/spend/">Spend &rarr;</a>
 </nav>

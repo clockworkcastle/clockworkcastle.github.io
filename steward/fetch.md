@@ -1,7 +1,7 @@
 ---
 title: 'Fetch'
 permalink: /steward/fetch/
-nav_order: 5
+nav_order: 6
 parent: 'Steward'
 has_children: true
 ---

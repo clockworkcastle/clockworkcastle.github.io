@@ -1,7 +1,7 @@
 ---
 title: 'Spend'
 permalink: /steward/spend/
-nav_order: 3
+nav_order: 4
 parent: 'Steward'
 has_children: true
 ---
@@ -16,6 +16,6 @@ spare.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/apis/allowances/when-the-api-refuses-a-call/">&larr; When The API Refuses A Call</a>
+<a href="/steward/storage/">&larr; Storage</a>
 <a href="/steward/spend/priorities/">Priorities &rarr;</a>
 </nav>

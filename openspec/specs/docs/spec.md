@@ -8,14 +8,14 @@ they all read the same.
 
 ### Requirement: A library's outline
 A library's docs SHALL have these top-level sections, in order: Overview, Install, the setup a reader does (such as
-APIs), one section per thing a reader does with it, named as a verb (Spend, Plan, Fetch), then
-what it takes to run it (Storage, Monitoring, Testing), Troubleshooting, Limitations and Example Projects. There SHALL be no Reference section: what a reader looks up sits where it's used.
+APIs and Storage), one section per thing a reader does with it, named as a verb (Spend, Plan, Fetch), then what it
+takes to run it (Monitoring, Testing), Troubleshooting, Limitations and Example Projects. There SHALL be no Reference section: what a reader looks up sits where it's used.
 
 Checked by: no test yet (a look at the site's sidebar)
 
 #### Scenario: Steward
 - **WHEN** Steward's docs are built
-- **THEN** the sidebar reads Overview, Install, APIs, Spend, Plan, Fetch, Storage, Monitoring, Testing, Troubleshooting, Limitations, Example Projects
+- **THEN** the sidebar reads Overview, Install, APIs, Storage, Spend, Plan, Fetch, Monitoring, Testing, Troubleshooting, Limitations, Example Projects
 
 #### Scenario: A part of a page
 - **WHEN** Usage Headers, Usage Check and Rate Limits are parts of Allowances

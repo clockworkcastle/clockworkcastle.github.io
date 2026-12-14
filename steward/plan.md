@@ -1,7 +1,7 @@
 ---
 title: 'Plan'
 permalink: /steward/plan/
-nav_order: 4
+nav_order: 5
 parent: 'Steward'
 has_children: true
 ---

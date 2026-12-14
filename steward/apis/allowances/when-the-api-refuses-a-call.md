@@ -63,5 +63,5 @@ public boolean usedUp(int status, Long retryAfterSeconds) { return status == 401
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/apis/allowances/which-responses-cost/">&larr; Which Responses Cost</a>
-<a href="/steward/spend/">Spend &rarr;</a>
+<a href="/steward/storage/">Storage &rarr;</a>
 </nav>
