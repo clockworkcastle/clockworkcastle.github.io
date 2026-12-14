@@ -1,7 +1,7 @@
 ---
 title: 'Monitoring'
 permalink: /steward/monitoring/
-nav_order: 7
+nav_order: 8
 parent: 'Steward'
 ---
 
@@ -37,6 +37,6 @@ management:
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/fetch/searches/">&larr; Searches</a>
+<a href="/steward/troubleshooting/">&larr; Troubleshooting</a>
 <a href="/steward/testing/">Testing &rarr;</a>
 </nav>

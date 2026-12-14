@@ -1,7 +1,7 @@
 ---
 title: 'Troubleshooting'
 permalink: /steward/troubleshooting/
-nav_order: 9
+nav_order: 7
 parent: 'Steward'
 ---
 
@@ -69,6 +69,6 @@ Asking about an allowance that isn't declared, such as `steward.balance("scores-
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/testing/">&larr; Testing</a>
-<a href="/steward/limitations/">Limitations &rarr;</a>
+<a href="/steward/fetch/searches/">&larr; Searches</a>
+<a href="/steward/monitoring/">Monitoring &rarr;</a>
 </nav>
