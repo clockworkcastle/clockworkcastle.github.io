@@ -72,9 +72,9 @@ public Headers headers() {
 }
 ```
 
-##### Options
+##### Methods
 
-| In a class | What it sets | Required | Default |
+| Method | What it sets | Required | Default |
 |---|---|---|---|
 | `.withReset(name, Headers.Reset...)` | the header saying when it starts again, and its format: `epoch-seconds`, `seconds-from-now`, `iso-8601` | no | none; `epoch-seconds` |
 | `headers()` | which standard headers it sends: `x-ratelimit`, `ietf`, `ietf-structured`, `none` | no | `none`: Steward counts |

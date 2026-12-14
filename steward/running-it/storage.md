@@ -50,9 +50,9 @@ store.createTable();                                              // its tables,
 Steward steward = new Steward(allowances, store);
 ```
 
-##### Options
+##### Methods
 
-| In code | What it sets | Required | Default |
+| Method | What it sets | Required | Default |
 |---|---|---|---|
 | `new JdbcAllowanceStore(dataSource)`, `new MemoryAllowanceStore()` | where the count is kept: `database` or `memory` | no | the database, if there is one |
 | `store.createTable()` | Steward makes its own tables; `false` if your migrations do | no | `true` |
@@ -104,9 +104,9 @@ steward:
 Steward steward = new Steward(allowances, new MemoryAllowanceStore());
 ```
 
-##### Options
+##### Methods
 
-| In code | What it sets | Required | Default |
+| Method | What it sets | Required | Default |
 |---|---|---|---|
 | `new JdbcAllowanceStore(dataSource)`, `new MemoryAllowanceStore()` | where the count is kept: `database` or `memory` | no | the database, if there is one |
 

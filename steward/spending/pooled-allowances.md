@@ -48,9 +48,9 @@ public Mode mode() { return Mode.POOLED; }                         // one key fo
 public PerUser perUser() { return new PerUser(50, Period.DAY); }   // each person's ceiling: 50 a day
 ```
 
-#### Options
+#### Methods
 
-| In a class | What it sets | Required | Default |
+| Method | What it sets | Required | Default |
 |---|---|---|---|
 | `mode()` | `individual` or `pooled` | no | `individual` |
 | `perUser()` | each person's ceiling and how often it starts again | no | none; the allowance's period |

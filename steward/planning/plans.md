@@ -12,17 +12,6 @@ grand_parent: 'Steward'
 The work you're about to do, piece by piece, read before it runs: what it will cost and whether it fits, what it's made
 of, or what to ask the person. To check work before starting it, or to show its cost in your app.
 
-```
-steward.plan()                 an empty plan
-   .add(...)  .add(...)        what you're about to do: calls, times(count), every(…).over(…), or an action (once)
-   .afterTheReset(...)         work for after the allowance starts again
-   .all()                      count every listed call, not only the due ones
-   then read it as
-   .estimate()                 what it costs, whether it fits, how many times
-   .breakdown()                each piece, and for calls every call, due or not
-   .confirmation()             the choices to put to the person
-```
-
 A plan starts empty and `add` is the one way in, so it can be built step by step:
 
 <div class="code-tabs-begin"></div>
@@ -34,13 +23,16 @@ if (settings.live())     plan.add(LIVE_MATCH.every(Duration.ofSeconds(seconds)).
 plan.estimate();
 ```
 
-#### Arguments
+#### Methods
 
-| Method | Takes | What it adds |
+| Method | Takes | What it does |
 |---|---|---|
-| `add` | a [job](/steward/planning/work/#jobs), an action on its own (once), or [calls](/steward/planning/work/#calls) | work to do now |
-| `afterTheReset` | a [job](/steward/planning/work/#jobs), an action on its own (once), or [calls](/steward/planning/work/#calls) | work to do after the allowance starts again |
-| `all` | – | count every listed call, not only the due ones |
+| `add` | a [job](/steward/planning/work/#jobs), an action on its own (once), or [calls](/steward/planning/work/#calls) | adds work to do now |
+| `afterTheReset` | a [job](/steward/planning/work/#jobs), an action on its own (once), or [calls](/steward/planning/work/#calls) | adds work to do after the allowance starts again |
+| `all` | – | counts every listed call, not only the due ones |
+| `breakdown` | – | reads it piece by piece, and every call, due or not ([Breakdown](/steward/planning/plans/#breakdown)) |
+| `confirmation` | – | the choices to put to the person ([Confirmation](/steward/planning/plans/#confirmation)) |
+| `estimate` | – | what it costs, whether it fits, and how many times ([Estimate](/steward/planning/plans/#estimate)) |
 
 <div class="code-tabs-end"></div>
 
@@ -63,9 +55,9 @@ steward.plan().add(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHou
         .estimate().text();                                        // "about 132 calls · 902 remaining · fits 6 times"
 ```
 
-#### Fields
+#### Methods
 
-| Field | What it is |
+| Method | What it gives |
 |---|---|
 | `afterTheReset()` | what it costs after the reset |
 | `cost()` | what it costs now |

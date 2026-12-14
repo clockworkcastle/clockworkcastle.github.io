@@ -36,9 +36,9 @@ In the order `Action.of(...)` takes them:
 | 2 | `name` | its name, shown in estimates, confirmations and breakdowns (such as `"live match"`) | yes |
 | 3 | `estimatedCost` | your estimated cost: `Cost.fixed(2)` (2 calls), `Cost.each(1)` (1 each), `Cost.each(1).plus(2)` (2 plus 1 each); runs then learn the [actual cost](/steward/planning/actual-cost/) | yes |
 
-#### Options
+#### Methods
 
-| In code | What it sets | Required | Default |
+| Method | What it sets | Required | Default |
 |---|---|---|---|
 | `.at(priority)` | the [priority](/steward/spending/priorities/) it runs at | no | `Priority.NORMAL` |
 | `.every(frequency).over(span)` | a job: repeated at this frequency for this long | no | once |

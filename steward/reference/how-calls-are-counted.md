@@ -64,9 +64,9 @@ public Count usage() {
 }
 ```
 
-##### Options
+##### Methods
 
-| In a class | What it sets | Required | Default |
+| Method | What it sets | Required | Default |
 |---|---|---|---|
 | `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
 | `usage()` | the API's usage endpoint, asked for its own count | no | none |
@@ -125,9 +125,9 @@ steward:
 public Charges charges() { return Charges.NOT_FOR_EMPTY; }
 ```
 
-##### Options
+##### Methods
 
-| In a class | What it sets | Required | Default |
+| Method | What it sets | Required | Default |
 |---|---|---|---|
 | `charges()` | which responses cost: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
 
@@ -217,9 +217,9 @@ steward:
 public boolean usedUp(int status, Long retryAfterSeconds) { return status == 401; }   // an API that answers 401
 ```
 
-##### Options
+##### Methods
 
-| In a class | What it sets | Required | Default |
+| Method | What it sets | Required | Default |
 |---|---|---|---|
 | `usedUp(status, retryAfter)` | which responses mean the API refused a call as used up (such as `401`, `0s`: any `Retry-After`) | no | 429, over 60s |
 

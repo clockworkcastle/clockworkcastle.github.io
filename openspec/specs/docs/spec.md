@@ -190,14 +190,28 @@ Checked by: no test yet
 
 #### Scenario: Options
 - **WHEN** a page has settings
-- **THEN** each box's Options table's columns are its way's names (In `application.yaml`, or In a class), What it sets, Required, Default
+- **THEN** a yaml box's Options columns are In `application.yaml`, What it sets, Required, Default; a class's Methods columns are Method, What it sets, Required, Default
 
 #### Scenario: Annotations from two libraries
 - **WHEN** a sample mixes Spring's annotations with Steward's
 - **THEN** its Annotations table has a From column saying Spring or Steward
 
+### Requirement: Options, Methods, Arguments
+A table SHALL be named for what the reader writes: Options for configuration (`application.yaml`), Methods for methods
+(a class's `limit()`, a builder's `.at(…)`, a result's `cost()`), Arguments for what is passed to one call, in order.
+
+Checked by: no test yet
+
+#### Scenario: An allowance
+- **WHEN** Allowances shows the same settings in yaml and as a class
+- **THEN** the yaml box's table is Options (`limit`, `reserve`) and the class's is Methods (`limit()`, `reserve()`)
+
+#### Scenario: An action
+- **WHEN** the `Action.of(...)` box explains what it takes and what can follow it
+- **THEN** its tables are Arguments (resource, name, estimated cost, in order) and Methods (`.at(…)`, `.ranged()`, `.stepByStep()`)
+
 ### Requirement: A table with its code
-A table that explains a code block (its Annotations, a call's Arguments, a result's Fields, or the Options it sets)
+A table that explains a code block (its Annotations, Arguments, Methods or Options)
 SHALL be in that block's box, between `<!-- code-tabs -->` and `<!-- /code-tabs -->`: a switch of Code (or Config)
 and each table's heading. Each box SHALL list only its own way's names, and a setting listed on another page SHALL be
 linked, not listed again.
@@ -210,7 +224,7 @@ Checked by: no test yet
 
 #### Scenario: An allowance's options
 - **WHEN** a reader opens Allowances' In application.yaml tab
-- **THEN** its box reads Config and Options, and Options lists `limit`, `reserve` and the rest by their yaml names; the Spring bean's and plain class's boxes list `limit()`, `reserve()`
+- **THEN** its box reads Config and Options, listing `limit`, `reserve` and the rest by their yaml names; the Spring bean's and plain class's boxes read Code and Methods, listing `limit()`, `reserve()`
 
 #### Scenario: Set elsewhere
 - **WHEN** Priorities mentions the reserve and the 30% line

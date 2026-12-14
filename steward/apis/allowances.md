@@ -81,9 +81,9 @@ class ScoresAllowance implements Allowance {
 }
 ```
 
-#### Options
+#### Methods
 
-| In a class | What it sets | Required | Default |
+| Method | What it sets | Required | Default |
 |---|---|---|---|
 | `askAbove()` | [check with the person](/steward/planning/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges()` | [which responses cost](/steward/reference/how-calls-are-counted/#which-responses-cost), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
@@ -130,9 +130,9 @@ store.createTable();                                              //   new Memor
 Steward steward = new Steward(List.of(new ScoresAllowance()), store);
 ```
 
-#### Options
+#### Methods
 
-| In a class | What it sets | Required | Default |
+| Method | What it sets | Required | Default |
 |---|---|---|---|
 | `askAbove()` | [check with the person](/steward/planning/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges()` | [which responses cost](/steward/reference/how-calls-are-counted/#which-responses-cost), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |

@@ -41,9 +41,9 @@ steward:
 public Pace pace() { return Pace.perMinute(10); }   // default: none
 ```
 
-#### Options
+#### Methods
 
-| In a class | What it sets | Required | Default |
+| Method | What it sets | Required | Default |
 |---|---|---|---|
 | `.waitingAtMost(Duration)` | the longest a call waits for a free slot (such as `5s`) | no | a minute |
 | `pace()` | a speed limit as well as the total (such as `10/minute`, `2/second`; `Pace.perMinute(10)`) | no | none |
