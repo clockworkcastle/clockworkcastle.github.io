@@ -113,7 +113,7 @@ a.calls();      // Brentford · squad (not due: saved after their last game), 1.
 - **Nothing spent** – counting and answering make no calls and hold nothing. Build the list from what's saved, never
   by calling the API.
 
-Declared as a Spring bean, its calls are also on the [Actuator Endpoint](/steward/run/monitoring/#actuator-endpoint) at
+Declared as a Spring bean, its calls are also on the [Actuator Endpoint](/steward/monitoring/#actuator-endpoint) at
 `/actuator/steward/{resource}/{action}`.
 {% endraw %}
 

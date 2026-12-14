@@ -1,9 +1,8 @@
 ---
 title: 'Monitoring'
-permalink: /steward/run/monitoring/
-nav_order: 2
-parent: 'Run'
-grand_parent: 'Steward'
+permalink: /steward/monitoring/
+nav_order: 7
+parent: 'Steward'
 ---
 
 # Monitoring
@@ -38,6 +37,6 @@ management:
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/run/storage/">&larr; Storage</a>
-<a href="/steward/run/testing/">Testing &rarr;</a>
+<a href="/steward/storage/">&larr; Storage</a>
+<a href="/steward/testing/">Testing &rarr;</a>
 </nav>

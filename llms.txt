@@ -51,7 +51,7 @@ Not on Maven Central yet: build from source (`mvn install` on the `v0.8.0` tag),
 - [Spend](https://clockworkcastle.github.io/steward/spend/): priorities, balance (spare capacity, usage level), pooled allowances, when a call is refused
 - [Plan](https://clockworkcastle.github.io/steward/plan/): plans (estimate, breakdown, confirmation, run), work (actions, jobs, calls), each call's values, actual cost and runs
 - [Fetch](https://clockworkcastle.github.io/steward/fetch/): fetching only what's due: @ForEach, @With, @SaveWith, @StaleAfter, reads (endpoints.read), searches
-- [Run](https://clockworkcastle.github.io/steward/run/): storage, monitoring, testing
+- [Storage](https://clockworkcastle.github.io/steward/storage/), [Monitoring](https://clockworkcastle.github.io/steward/monitoring/), [Testing](https://clockworkcastle.github.io/steward/testing/)
 - [Troubleshooting](https://clockworkcastle.github.io/steward/troubleshooting/): warnings, errors and refused calls, and how to read them, [Limitations](https://clockworkcastle.github.io/steward/limitations/)
 - [Source](https://github.com/clockworkcastle/steward)
 

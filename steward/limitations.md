@@ -1,7 +1,7 @@
 ---
 title: 'Limitations'
 permalink: /steward/limitations/
-nav_order: 8
+nav_order: 10
 parent: 'Steward'
 ---
 

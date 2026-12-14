@@ -1,7 +1,7 @@
 ---
 title: 'Troubleshooting'
 permalink: /steward/troubleshooting/
-nav_order: 7
+nav_order: 9
 parent: 'Steward'
 ---
 
@@ -24,8 +24,8 @@ List<Steward.Warning> warnings = steward.balance("scores-api").warnings();   // 
 warnings.forEach(w -> log.warn("scores-api: {}", w.text()));
 ```
 
-They're also on the [Actuator Endpoint](/steward/run/monitoring/#actuator-endpoint) (`/actuator/steward`), and counted by the `steward.warnings`
-[meter](/steward/run/monitoring/#metrics), for an alert.
+They're also on the [Actuator Endpoint](/steward/monitoring/#actuator-endpoint) (`/actuator/steward`), and counted by the `steward.warnings`
+[meter](/steward/monitoring/#metrics), for an alert.
 
 ### Warnings
 
@@ -69,6 +69,6 @@ Asking about an allowance that isn't declared, such as `steward.balance("scores-
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/run/testing/">&larr; Testing</a>
+<a href="/steward/testing/">&larr; Testing</a>
 <a href="/steward/limitations/">Limitations &rarr;</a>
 </nav>

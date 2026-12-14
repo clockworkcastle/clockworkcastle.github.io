@@ -1,7 +1,7 @@
 ---
 title: 'Example Projects'
 permalink: /steward/example-projects/
-nav_order: 9
+nav_order: 11
 parent: 'Steward'
 ---
 
