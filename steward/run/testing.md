@@ -62,5 +62,5 @@ To test code that reads without any calls, run it inside `Endpoints.savedOnly(()
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/run/monitoring/">&larr; Monitoring</a>
-<a href="/steward/warnings/">Warnings &rarr;</a>
+<a href="/steward/warnings-and-errors/">Warnings And Errors &rarr;</a>
 </nav>

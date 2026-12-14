@@ -1,7 +1,7 @@
 ---
 title: 'Limitations'
 permalink: /steward/limitations/
-nav_order: 9
+nav_order: 8
 parent: 'Steward'
 ---
 
@@ -35,6 +35,6 @@ Some things Steward [deliberately doesn't do](/steward/#what-it-isnt).
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/errors/">&larr; Errors</a>
+<a href="/steward/warnings-and-errors/">&larr; Warnings And Errors</a>
 <a href="/steward/example-projects/">Example Projects &rarr;</a>
 </nav>

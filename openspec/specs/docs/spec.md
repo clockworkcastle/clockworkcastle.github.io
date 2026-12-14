@@ -8,14 +8,14 @@ they all read the same.
 
 ### Requirement: A library's outline
 A library's docs SHALL have these top-level sections, in order: Overview, Install, the setup a reader does (such as
-APIs), one section per thing a reader does with it, named as a verb (Spend, Plan, Fetch, Run), then Warnings, Errors,
-Limitations and Example Projects. There SHALL be no Reference section: what a reader looks up sits where it's used.
+APIs), one section per thing a reader does with it, named as a verb (Spend, Plan, Fetch, Run), then Warnings And
+Errors, Limitations and Example Projects. There SHALL be no Reference section: what a reader looks up sits where it's used.
 
 Checked by: no test yet (a look at the site's sidebar)
 
 #### Scenario: Steward
 - **WHEN** Steward's docs are built
-- **THEN** the sidebar reads Overview, Install, APIs, Spend, Plan, Fetch, Run, Warnings, Errors, Limitations, Example Projects
+- **THEN** the sidebar reads Overview, Install, APIs, Spend, Plan, Fetch, Run, Warnings And Errors, Limitations, Example Projects
 
 #### Scenario: A part of a page
 - **WHEN** Usage Headers, Usage Check and Rate Limits are parts of Allowances
@@ -50,12 +50,16 @@ Checked by: no test yet
 - **WHEN** a reader opens Steward's Overview
 - **THEN** How It Works has four steps and no diagram of the whole picture
 
-### Requirement: Warnings, Errors, Limitations and Example Projects
-Warnings and Errors SHALL list every one with what it usually means and what to do; Limitations SHALL say where it
-falls short and what to do instead; Example Projects SHALL list only real projects that use it. Each SHALL be its own
-top-level page.
+### Requirement: Warnings And Errors, Limitations and Example Projects
+Warnings And Errors SHALL list every warning and every error on one page, with what it usually means and what to do;
+Limitations SHALL say where it falls short and what to do instead; Example Projects SHALL list only real projects that
+use it. Each SHALL be its own top-level page.
 
 Checked by: no test yet
+
+#### Scenario: A message in a table
+- **WHEN** a table lists a warning or an error
+- **THEN** its message is shown as it is, without quotes around it, and every cell starts with a capital letter
 
 #### Scenario: Example Projects
 - **WHEN** Steward's docs are built

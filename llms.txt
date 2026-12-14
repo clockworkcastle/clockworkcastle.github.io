@@ -52,7 +52,7 @@ Not on Maven Central yet: build from source (`mvn install` on the `v0.8.0` tag),
 - [Plan](https://clockworkcastle.github.io/steward/plan/): plans (estimate, breakdown, confirmation, run), work (actions, jobs, calls), each call's values, actual cost and runs
 - [Fetch](https://clockworkcastle.github.io/steward/fetch/): fetching only what's due: @ForEach, @With, @SaveWith, @StaleAfter, reads (endpoints.read), searches
 - [Run](https://clockworkcastle.github.io/steward/run/): storage, monitoring, testing
-- [Warnings](https://clockworkcastle.github.io/steward/warnings/), [Errors](https://clockworkcastle.github.io/steward/errors/), [Limitations](https://clockworkcastle.github.io/steward/limitations/)
+- [Warnings And Errors](https://clockworkcastle.github.io/steward/warnings-and-errors/), [Limitations](https://clockworkcastle.github.io/steward/limitations/)
 - [Source](https://github.com/clockworkcastle/steward)
 
 ## Quartermaster
