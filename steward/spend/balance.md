@@ -11,7 +11,7 @@ grand_parent: 'Steward'
 {% raw %}
 What's been spent and what's remaining. These are Steward's own numbers, kept up to date from every response, so
 reading them never calls the API. [Where the count comes from](/steward/#how-calls-are-counted) and
-[what each warning means](/steward/warnings-and-errors/#warnings) are explained elsewhere.
+[what each warning means](/steward/troubleshooting/#warnings) are explained elsewhere.
 
 ```java
 Steward.Balance b = steward.balance("scores-api");
@@ -61,7 +61,7 @@ steward.level(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHours(2)
 
 To know whether an allowance will last the period, `steward.forecast("scores-api")` gives when it would run out at the
 rate spent so far (`runsOutAt`, null when it lasts or it's too early to tell) and what the period would spend in all.
-The same shows as a [warning](/steward/warnings-and-errors/#warnings) once it's heading for empty.
+The same shows as a [warning](/steward/troubleshooting/#warnings) once it's heading for empty.
 {% endraw %}
 
 <hr>

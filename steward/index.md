@@ -15,7 +15,7 @@ has_toc: false
 
 **Start:** [Install](/steward/install/) · [APIs](/steward/apis/)<br>
 **Guide:** [Spend](/steward/spend/) · [Plan](/steward/plan/) · [Fetch](/steward/fetch/) · [Run](/steward/run/)<br>
-**More:** [Warnings And Errors](/steward/warnings-and-errors/) · [Limitations](/steward/limitations/) · [Example Projects](/steward/example-projects/)
+**More:** [Troubleshooting](/steward/troubleshooting/) · [Limitations](/steward/limitations/) · [Example Projects](/steward/example-projects/)
 
 ### Overview
 

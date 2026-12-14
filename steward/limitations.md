@@ -35,6 +35,6 @@ Some things Steward [deliberately doesn't do](/steward/#what-it-isnt).
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/warnings-and-errors/">&larr; Warnings And Errors</a>
+<a href="/steward/troubleshooting/">&larr; Troubleshooting</a>
 <a href="/steward/example-projects/">Example Projects &rarr;</a>
 </nav>
