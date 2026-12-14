@@ -14,7 +14,7 @@ has_toc: false
 *In a castle, the steward keeps the provisions and decides how they're shared out.* Steward is part of [Clockwork Castle](https://github.com/clockworkcastle).
 
 **Start:** [Install](/steward/install/) · [APIs](/steward/apis/) · [Storage](/steward/storage/)<br>
-**Guide:** [Spend](/steward/spend/) · [Plan](/steward/plan/) · [Fetch](/steward/fetch/) · [Troubleshooting](/steward/troubleshooting/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/)<br>
+**Guide:** [Usage](/steward/usage/) ([Spend](/steward/usage/spend/) · [Plan](/steward/usage/plan/) · [Fetch](/steward/usage/fetch/)) · [Troubleshooting](/steward/troubleshooting/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/)<br>
 **More:** [Limitations](/steward/limitations/) · [Example Projects](/steward/example-projects/)
 
 ### Overview
@@ -41,17 +41,17 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 
 - **[Endpoints](/steward/apis/endpoints/)** – an API described once, as a Spring HTTP interface: every call known, estimates
   worked out, data refetched only when due.
-- **[Plans](/steward/plan/plans/)** – what work will cost before it runs, whether it fits and how many times.
-- **[Confirmation](/steward/plan/plans/#confirmation)** – whether to check with the person before costly work, and a smaller job if the
+- **[Plans](/steward/usage/plan/plans/)** – what work will cost before it runs, whether it fits and how many times.
+- **[Confirmation](/steward/usage/plan/plans/#confirmation)** – whether to check with the person before costly work, and a smaller job if the
   whole won't fit.
-- **[Priorities](/steward/spend/priorities/)** – less important work stops first when a limit runs low.
-- **[Balance](/steward/spend/balance/)** – what's spent and remaining, in sync with the provider's own count.
-- **[Calls](/steward/plan/work/#calls)** – the calls behind a cost, which are due now, and in what order.
-- **[Usage Level](/steward/spend/balance/#usage-level)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
-- **[Pooled Allowances](/steward/spend/pooled-allowances/)** – one key for everyone: who used what, a ceiling per person, and
+- **[Priorities](/steward/usage/spend/priorities/)** – less important work stops first when a limit runs low.
+- **[Balance](/steward/usage/spend/balance/)** – what's spent and remaining, in sync with the provider's own count.
+- **[Calls](/steward/usage/plan/work/#calls)** – the calls behind a cost, which are due now, and in what order.
+- **[Usage Level](/steward/usage/spend/balance/#usage-level)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
+- **[Pooled Allowances](/steward/usage/spend/pooled-allowances/)** – one key for everyone: who used what, a ceiling per person, and
   started work keeping what it needs.
-- **[Actual Cost](/steward/plan/actual-cost/)** – what calls and runs really cost, learnt from the API's own count.
-- **[Spare Capacity](/steward/spend/balance/#spare-capacity)** – background work uses what would otherwise go unused.
+- **[Actual Cost](/steward/usage/plan/actual-cost/)** – what calls and runs really cost, learnt from the API's own count.
+- **[Spare Capacity](/steward/usage/spend/balance/#spare-capacity)** – background work uses what would otherwise go unused.
 
 ### Modes
 
@@ -59,7 +59,7 @@ An allowance is one of two modes, set with its `mode` option; everything else wo
 
 - **Individual** (the default) – one account, with nobody's share counted: a person's own key, or a service's key
   that nobody else uses.
-- **[Pooled](/steward/spend/pooled-allowances/)** – one key shared by many people, each person's share counted and capped.
+- **[Pooled](/steward/usage/spend/pooled-allowances/)** – one key shared by many people, each person's share counted and capped.
 
 An app can mix them, one per allowance: a paid API's key shared by everyone (pooled), beside a free API's key that
 only the app itself spends (individual).

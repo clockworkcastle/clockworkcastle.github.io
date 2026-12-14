@@ -1,8 +1,9 @@
 ---
 title: 'Spend'
-permalink: /steward/spend/
-nav_order: 4
-parent: 'Steward'
+permalink: /steward/usage/spend/
+nav_order: 1
+parent: 'Usage'
+grand_parent: 'Steward'
 has_children: true
 ---
 
@@ -16,6 +17,6 @@ spare.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/storage/">&larr; Storage</a>
-<a href="/steward/spend/priorities/">Priorities &rarr;</a>
+<a href="/steward/usage/">&larr; Usage</a>
+<a href="/steward/usage/spend/priorities/">Priorities &rarr;</a>
 </nav>

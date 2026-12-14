@@ -1,9 +1,9 @@
 ---
 title: 'Pooled Allowances'
-permalink: /steward/spend/pooled-allowances/
+permalink: /steward/usage/spend/pooled-allowances/
 nav_order: 3
 parent: 'Spend'
-grand_parent: 'Steward'
+grand_parent: 'Usage'
 ---
 
 # Pooled Allowances
@@ -81,6 +81,6 @@ s.available();   // 6: the pool can only give 6 now, so that's what they can do
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/spend/balance/">&larr; Balance</a>
-<a href="/steward/spend/when-a-call-is-refused/">When A Call Is Refused &rarr;</a>
+<a href="/steward/usage/spend/balance/">&larr; Balance</a>
+<a href="/steward/usage/spend/when-a-call-is-refused/">When A Call Is Refused &rarr;</a>
 </nav>

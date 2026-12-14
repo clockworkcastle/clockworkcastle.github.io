@@ -1,8 +1,9 @@
 ---
 title: 'Plan'
-permalink: /steward/plan/
-nav_order: 5
-parent: 'Steward'
+permalink: /steward/usage/plan/
+nav_order: 2
+parent: 'Usage'
+grand_parent: 'Steward'
 has_children: true
 ---
 
@@ -14,6 +15,6 @@ Knowing what work costs before doing it: a plan of the work, what goes into it, 
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/spend/when-a-call-is-refused/">&larr; When A Call Is Refused</a>
-<a href="/steward/plan/plans/">Plans &rarr;</a>
+<a href="/steward/usage/spend/when-a-call-is-refused/">&larr; When A Call Is Refused</a>
+<a href="/steward/usage/plan/plans/">Plans &rarr;</a>
 </nav>

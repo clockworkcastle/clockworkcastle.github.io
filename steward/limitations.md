@@ -1,7 +1,7 @@
 ---
 title: 'Limitations'
 permalink: /steward/limitations/
-nav_order: 10
+nav_order: 8
 parent: 'Steward'
 ---
 
@@ -13,7 +13,7 @@ Where Steward falls short, and what to do about it:
 - **Reactive and streaming calls** – `steward.call` counts when a call returns, so a reactive `WebClient` (whose
   `Mono` returns before anything is sent) needs `.block()` inside it. There's no reactive interceptor yet.
 - **Searches** – each different search adds a row to `steward_fetch` (the call and when, never the results), and those
-  rows aren't cleared yet. Prefer searching your own copy where you can: see [Searches](/steward/fetch/searches/).
+  rows aren't cleared yet. Prefer searching your own copy where you can: see [Searches](/steward/usage/fetch/searches/).
 - **Used up, then upgraded** – if the free allowance runs out and you then buy a bigger plan, Steward has 0 remaining and
   sends nothing, so no response comes back with the new numbers. It catches up when the period resets, or sooner if the
   API has a usage check (asked again once its number is 15 minutes old).
@@ -25,7 +25,7 @@ Where Steward falls short, and what to do about it:
   across them. Give each app its own key where the API allows.
 - **Endpoints need Spring's `RestClient`** – an HTTP service group whose client is `WebClient` isn't counted, and
   each endpoint must be one method (two with the same name and number of parameters stop the start).
-- **Repeated work isn't an endpoint yet** – a live match's refreshes still go through an [action](/steward/plan/work/#actions)
+- **Repeated work isn't an endpoint yet** – a live match's refreshes still go through an [action](/steward/usage/plan/work/#actions)
   (`every(…).over(…)`), and several endpoints can't yet be one unit of work.
 - **Spring Boot gets the most** – in other Java apps, [without Spring](/steward/apis/allowances/#as-a-plain-java-class), allowances are declared in code, a client other than Java's
   `HttpClient` is defined call by call (`steward.call`), and there's no Actuator endpoint.

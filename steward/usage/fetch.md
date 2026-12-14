@@ -1,8 +1,9 @@
 ---
 title: 'Fetch'
-permalink: /steward/fetch/
-nav_order: 6
-parent: 'Steward'
+permalink: /steward/usage/fetch/
+nav_order: 3
+parent: 'Usage'
+grand_parent: 'Steward'
 has_children: true
 ---
 
@@ -67,7 +68,7 @@ public interface ScoresApi {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-##### Annotations
+#### Annotations
 
 | Annotation | What it sets | Required | Default |
 |---|---|---|---|
@@ -92,6 +93,6 @@ steward.plan().add(endpoints.calls(ScoresApi::fixtures)).estimate();           /
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/plan/actual-cost/">&larr; Actual Cost</a>
-<a href="/steward/fetch/when-its-due/">When It's Due &rarr;</a>
+<a href="/steward/usage/plan/actual-cost/">&larr; Actual Cost</a>
+<a href="/steward/usage/fetch/when-its-due/">When It's Due &rarr;</a>
 </nav>

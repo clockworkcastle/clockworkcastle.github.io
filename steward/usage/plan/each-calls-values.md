@@ -1,9 +1,9 @@
 ---
 title: 'Each Call''s Values'
-permalink: /steward/plan/each-calls-values/
+permalink: /steward/usage/plan/each-calls-values/
 nav_order: 3
 parent: 'Plan'
-grand_parent: 'Steward'
+grand_parent: 'Usage'
 ---
 
 # Each Call's Values
@@ -74,6 +74,6 @@ Endpoints endpoints = new Endpoints(steward, Map.of("settings", settings, "fixtu
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/plan/work/">&larr; Work</a>
-<a href="/steward/plan/actual-cost/">Actual Cost &rarr;</a>
+<a href="/steward/usage/plan/work/">&larr; Work</a>
+<a href="/steward/usage/plan/actual-cost/">Actual Cost &rarr;</a>
 </nav>

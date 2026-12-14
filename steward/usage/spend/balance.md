@@ -1,9 +1,9 @@
 ---
 title: 'Balance'
-permalink: /steward/spend/balance/
+permalink: /steward/usage/spend/balance/
 nav_order: 2
 parent: 'Spend'
-grand_parent: 'Steward'
+grand_parent: 'Usage'
 ---
 
 # Balance
@@ -66,6 +66,6 @@ The same shows as a [warning](/steward/troubleshooting/#warnings) once it's head
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/spend/priorities/">&larr; Priorities</a>
-<a href="/steward/spend/pooled-allowances/">Pooled Allowances &rarr;</a>
+<a href="/steward/usage/spend/priorities/">&larr; Priorities</a>
+<a href="/steward/usage/spend/pooled-allowances/">Pooled Allowances &rarr;</a>
 </nav>

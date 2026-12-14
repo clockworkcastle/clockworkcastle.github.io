@@ -40,13 +40,13 @@ steward:
 
 | In `application.yaml` | What it sets | Required | Default |
 |---|---|---|---|
-| `ask-above` | [check with the person](/steward/plan/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
+| `ask-above` | [check with the person](/steward/usage/plan/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges` | [which responses cost](/steward/apis/allowances/which-responses-cost/), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
-| `fetch` (`path`, `stale-after`) | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/fetch/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
+| `fetch` (`path`, `stale-after`) | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/usage/fetch/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
 | `headers` | the [usage headers](/steward/apis/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
 | `label`, `unit` | how it's shown: "Football Scores API"; "calls", "credits" | no | the name; "calls" |
 | `limit`, `period` | how many, and how often it starts again (`day`, `month`) | yes | – |
-| `mode` | [`individual`](/steward/#modes) (one person's or app's key) or [`pooled`](/steward/spend/pooled-allowances/) (one key for everyone) | no | `individual` |
+| `mode` | [`individual`](/steward/#modes) (one person's or app's key) or [`pooled`](/steward/usage/spend/pooled-allowances/) (one key for everyone) | no | `individual` |
 | `optional-floor` | optional work stops below this share of the limit | no | 0.3 (30%) |
 | `pace` | a [speed limit](/steward/apis/allowances/rate-limits/) too, e.g. `10/minute` | no | none |
 | `pace-wait` | the longest a call waits for a free slot | no | a minute |
@@ -54,7 +54,7 @@ steward:
 | `recheck-after` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
 | `remaining-header`, `limit-header`, `used-header`, `cost-header` | the API's [own header names](/steward/apis/allowances/usage-headers/#its-own-header-names) | no | none |
 | `reserve` | kept spare: only essential work may spend it | no | 0 |
-| `stale-if-low` | when only the reserve is left, how old saved data a due [read](/steward/fetch/reading/) may use rather than refusing | no | never |
+| `stale-if-low` | when only the reserve is left, how old saved data a due [read](/steward/usage/fetch/reading/) may use rather than refusing | no | never |
 | `steward.allowances.<name>` | its name, used everywhere else | yes | – |
 | `usage-cost` | what one usage check costs, counted each time | no | 0 |
 | `usage-url` | the API's usage endpoint, asked for [its own count](/steward/apis/allowances/usage-check/); a class when it needs a key from outside configuration | no | none |
@@ -85,13 +85,13 @@ class ScoresAllowance implements Allowance {
 
 | Method | What it sets | Required | Default |
 |---|---|---|---|
-| `askAbove()` | [check with the person](/steward/plan/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
+| `askAbove()` | [check with the person](/steward/usage/plan/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges()` | [which responses cost](/steward/apis/allowances/which-responses-cost/), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
 | `headers()` | the [usage headers](/steward/apis/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
 | `Headers.remaining(...)` | the API's [own header names](/steward/apis/allowances/usage-headers/#its-own-header-names) | no | none |
 | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits" | no | the name; "calls" |
 | `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | yes | – |
-| `mode()` | [`individual`](/steward/#modes) (one person's or app's key) or [`pooled`](/steward/spend/pooled-allowances/) (one key for everyone) | no | `individual` |
+| `mode()` | [`individual`](/steward/#modes) (one person's or app's key) or [`pooled`](/steward/usage/spend/pooled-allowances/) (one key for everyone) | no | `individual` |
 | `optionalFloor()` | optional work stops below this share of the limit | no | 0.3 (30%) |
 | `pace()` | a [speed limit](/steward/apis/allowances/rate-limits/) too, e.g. `10/minute` | no | none |
 | `pace().waitingAtMost(...)` | the longest a call waits for a free slot | no | a minute |
@@ -99,8 +99,8 @@ class ScoresAllowance implements Allowance {
 | `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
 | `reserve()` | kept spare: only essential work may spend it | no | 0 |
 | `resource()` | its name, used everywhere else | yes | – |
-| `staleAfter()` | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/fetch/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
-| `staleIfLow()` | when only the reserve is left, how old saved data a due [read](/steward/fetch/reading/) may use rather than refusing | no | never |
+| `staleAfter()` | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/usage/fetch/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
+| `staleIfLow()` | when only the reserve is left, how old saved data a due [read](/steward/usage/fetch/reading/) may use rather than refusing | no | never |
 | `usage()` | the API's usage endpoint, asked for [its own count](/steward/apis/allowances/usage-check/); a class when it needs a key from outside configuration | no | none |
 | `usageCost()` | what one usage check costs, counted each time | no | 0 |
 | `usedUp(status, retryAfter)` | which responses mean the API [refused a call](/steward/apis/allowances/when-the-api-refuses-a-call/) as used up | no | 429, over 60s |
@@ -134,13 +134,13 @@ Steward steward = new Steward(List.of(new ScoresAllowance()), store);
 
 | Method | What it sets | Required | Default |
 |---|---|---|---|
-| `askAbove()` | [check with the person](/steward/plan/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
+| `askAbove()` | [check with the person](/steward/usage/plan/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges()` | [which responses cost](/steward/apis/allowances/which-responses-cost/), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
 | `headers()` | the [usage headers](/steward/apis/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
 | `Headers.remaining(...)` | the API's [own header names](/steward/apis/allowances/usage-headers/#its-own-header-names) | no | none |
 | `label()`, `unit()` | how it's shown: "Football Scores API"; "calls", "credits" | no | the name; "calls" |
 | `limit()`, `period()` | how many, and how often it starts again (`day`, `month`) | yes | – |
-| `mode()` | [`individual`](/steward/#modes) (one person's or app's key) or [`pooled`](/steward/spend/pooled-allowances/) (one key for everyone) | no | `individual` |
+| `mode()` | [`individual`](/steward/#modes) (one person's or app's key) or [`pooled`](/steward/usage/spend/pooled-allowances/) (one key for everyone) | no | `individual` |
 | `optionalFloor()` | optional work stops below this share of the limit | no | 0.3 (30%) |
 | `pace()` | a [speed limit](/steward/apis/allowances/rate-limits/) too, e.g. `10/minute` | no | none |
 | `pace().waitingAtMost(...)` | the longest a call waits for a free slot | no | a minute |
@@ -148,8 +148,8 @@ Steward steward = new Steward(List.of(new ScoresAllowance()), store);
 | `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
 | `reserve()` | kept spare: only essential work may spend it | no | 0 |
 | `resource()` | its name, used everywhere else | yes | – |
-| `staleAfter()` | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/fetch/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
-| `staleIfLow()` | when only the reserve is left, how old saved data a due [read](/steward/fetch/reading/) may use rather than refusing | no | never |
+| `staleAfter()` | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/usage/fetch/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
+| `staleIfLow()` | when only the reserve is left, how old saved data a due [read](/steward/usage/fetch/reading/) may use rather than refusing | no | never |
 | `usage()` | the API's usage endpoint, asked for [its own count](/steward/apis/allowances/usage-check/); a class when it needs a key from outside configuration | no | none |
 | `usageCost()` | what one usage check costs, counted each time | no | 0 |
 | `usedUp(status, retryAfter)` | which responses mean the API [refused a call](/steward/apis/allowances/when-the-api-refuses-a-call/) as used up | no | 429, over 60s |
@@ -164,7 +164,7 @@ no `application.yaml`, `@Spends`, 503 or Actuator endpoint: one of Steward's [li
 `headers` is where the API's responses say what's remaining, so Steward's count matches the API's. Check which your API
 sends in [Usage Headers](/steward/apis/allowances/usage-headers/). An allowance is about the whole API: what's
 true of one endpoint, such as what it costs or when its data goes stale, is on the endpoint
-([Fetch](/steward/fetch/)).
+([Fetch](/steward/usage/fetch/)).
 {% endraw %}
 
 <hr>

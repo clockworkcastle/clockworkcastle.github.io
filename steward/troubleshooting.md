@@ -1,7 +1,7 @@
 ---
 title: 'Troubleshooting'
 permalink: /steward/troubleshooting/
-nav_order: 7
+nav_order: 5
 parent: 'Steward'
 ---
 
@@ -15,7 +15,7 @@ When something looks wrong, Steward tells you in one of three ways:
 - **An error** – a mistake in how it's set up. The app doesn't start, and the start-up failure names what's wrong:
   there's nothing to catch, only the setup to fix.
 - **A refused call** – the allowance can't take it. Your code gets a `Steward.Refused` where it made the call, which
-  you can [handle](/steward/spend/when-a-call-is-refused/) in a web request or a scheduled job.
+  you can [handle](/steward/usage/spend/when-a-call-is-refused/) in a web request or a scheduled job.
 
 ### Reading Warnings
 
@@ -46,7 +46,7 @@ API said.
 | At this rate it runs out around 24 Dec, 7 days before it resets. | Spending faster than the allowance lasts (once a tenth of the period has gone) | Spend less, or a bigger plan |
 | Possibly "ScoresApi.odds" costs about 8 credits, not 4 as its @Cost says. | An [endpoint](/steward/apis/endpoints/)'s `@Cost`{:.language-java .highlight} is wrong | Fix the expression |
 | 3 calls through scores-api's client today weren't any ScoresApi method | Code calls the API around the interface | Call it through the interface |
-| ScoresApi.fixtures(PL) called 12 times today while fresh: read it from where it's saved | Code calls the API where it should [read](/steward/fetch/reading/) | `endpoints.read(...)`, or your own store |
+| ScoresApi.fixtures(PL) called 12 times today while fresh: read it from where it's saved | Code calls the API where it should [read](/steward/usage/fetch/reading/) | `endpoints.read(...)`, or your own store |
 | Ran out on 4 of the last 7 days (around 18:10): about 1,400 calls a day would cover what was asked for. | The allowance keeps running out (3 or more of the last 7 periods) | A plan of about that size, or less work; it counts what was refused, so it may be a little low |
 
 ### Errors
@@ -69,6 +69,6 @@ Asking about an allowance that isn't declared, such as `steward.balance("scores-
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/fetch/searches/">&larr; Searches</a>
+<a href="/steward/usage/fetch/searches/">&larr; Searches</a>
 <a href="/steward/monitoring/">Monitoring &rarr;</a>
 </nav>

@@ -1,15 +1,15 @@
 ---
 title: 'Work'
-permalink: /steward/plan/work/
+permalink: /steward/usage/plan/work/
 nav_order: 2
 parent: 'Plan'
-grand_parent: 'Steward'
+grand_parent: 'Usage'
 ---
 
 # Work
 
 {% raw %}
-What goes into a [plan](/steward/plan/plans/): an action you declare, run as a job, or the calls your app lists for one.
+What goes into a [plan](/steward/usage/plan/plans/): an action you declare, run as a job, or the calls your app lists for one.
 
 ### Actions
 
@@ -34,16 +34,16 @@ In the order `Action.of(...)` takes them:
 |---|---|---|---|
 | 1 | `resource` | which allowance it spends (such as `"scores-api"`) | yes |
 | 2 | `name` | its name, shown in estimates, confirmations and breakdowns (such as `"live match"`) | yes |
-| 3 | `estimatedCost` | your estimated cost: `Cost.fixed(2)` (2 calls), `Cost.each(1)` (1 each), `Cost.each(1).plus(2)` (2 plus 1 each); runs then learn the [actual cost](/steward/plan/actual-cost/) | yes |
+| 3 | `estimatedCost` | your estimated cost: `Cost.fixed(2)` (2 calls), `Cost.each(1)` (1 each), `Cost.each(1).plus(2)` (2 plus 1 each); runs then learn the [actual cost](/steward/usage/plan/actual-cost/) | yes |
 
 #### Methods
 
 | Method | What it sets | Required | Default |
 |---|---|---|---|
-| `.at(priority)` | the [priority](/steward/spend/priorities/) it runs at | no | `Priority.NORMAL` |
+| `.at(priority)` | the [priority](/steward/usage/spend/priorities/) it runs at | no | `Priority.NORMAL` |
 | `.every(frequency).over(span)` | a job: repeated at this frequency for this long | no | once |
 | `.ranged()` | the count is the most: "up to 40 calls" | no | exactly the count |
-| `.reserved()` | [holds its likely cost](/steward/plan/actual-cost/#runs) while it runs, so other work can't take it | no | holds nothing |
+| `.reserved()` | [holds its likely cost](/steward/usage/plan/actual-cost/#runs) while it runs, so other work can't take it | no | holds nothing |
 | `.stepByStep()` | each call checked; it stops when the next won't fit | no | all-or-nothing |
 | `.times(count)` | a job: this many | no | once |
 
@@ -52,9 +52,9 @@ In the order `Action.of(...)` takes them:
 You choose what one is: an item, a page, a refresh. Without `.stepByStep()`, an action is all-or-nothing: refused
 before it starts unless its most fits.
 
-An action is a constant: declare it once, then say how many times as a [job](/steward/plan/work/#jobs) wherever that work comes up:
-[Plans](/steward/plan/plans/), [Confirmation](/steward/plan/plans/#confirmation), [Runs](/steward/plan/actual-cost/#runs) (which learn the [actual cost](/steward/plan/actual-cost/)),
-[Usage Level](/steward/spend/balance/#usage-level) and [Calls](/steward/plan/work/#calls). The calls inside are counted either way.
+An action is a constant: declare it once, then say how many times as a [job](/steward/usage/plan/work/#jobs) wherever that work comes up:
+[Plans](/steward/usage/plan/plans/), [Confirmation](/steward/usage/plan/plans/#confirmation), [Runs](/steward/usage/plan/actual-cost/#runs) (which learn the [actual cost](/steward/usage/plan/actual-cost/)),
+[Usage Level](/steward/usage/spend/balance/#usage-level) and [Calls](/steward/usage/plan/work/#calls). The calls inside are counted either way.
 
 #### Jobs
 
@@ -62,7 +62,7 @@ The action is what one costs; the job is how many. Say it the way you know it:
 
 | You know | Write | Such as |
 |---|---|---|
-| the exact calls | [`Calls`](/steward/plan/work/#calls) | the competitions due for a refresh: Steward counts them |
+| the exact calls | [`Calls`](/steward/usage/plan/work/#calls) | the competitions due for a refresh: Steward counts them |
 | just how many | `.times(count)` | 5 pages of last season |
 | how often, for how long | `.every(frequency).over(span)` | a live match: nobody knows its calls in advance |
 
@@ -77,7 +77,7 @@ LIVE_MATCH.every(Duration.ofSeconds(seconds)).over(Duration.ofHours(2));   // fo
 
 - **Once** – an action on its own counts as one: `.add(DAILY_SYNC)`.
 - **Repeated work** – `every(...).over(...)` works out the count (rounded down, at least 1), and its
-  [actual cost](/steward/plan/actual-cost/) is learnt separately for each frequency.
+  [actual cost](/steward/usage/plan/actual-cost/) is learnt separately for each frequency.
 - **A setting that changes how many** – work out the count in your app and pass it to `times(count)`.
 - **A setting that changes what one costs** – declare another action, such as one with full detail and one without, and
   pick the one the setting asks for.
@@ -85,7 +85,7 @@ LIVE_MATCH.every(Duration.ofSeconds(seconds)).over(Duration.ofHours(2));   // fo
 ### Calls
 
 An action's calls this time: your app lists the calls its work will make, in order, each due or not, built from its own
-data and settings each time it's asked. Steward counts them, so a [plan](/steward/plan/plans/) needs no `times(...)`, and answers what
+data and settings each time it's asked. Steward counts them, so a [plan](/steward/usage/plan/plans/) needs no `times(...)`, and answers what
 a person sees: the action's priority, the unit, how many are due, their order and what the due ones cost.
 
 ```java
@@ -119,6 +119,6 @@ Declared as a Spring bean, its calls are also on the [Actuator Endpoint](/stewar
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/plan/plans/">&larr; Plans</a>
-<a href="/steward/plan/each-calls-values/">Each Call's Values &rarr;</a>
+<a href="/steward/usage/plan/plans/">&larr; Plans</a>
+<a href="/steward/usage/plan/each-calls-values/">Each Call's Values &rarr;</a>
 </nav>
