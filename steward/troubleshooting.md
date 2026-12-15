@@ -24,6 +24,8 @@ List<Steward.Warning> warnings = steward.balance("scores-api").warnings();   // 
 warnings.forEach(w -> log.warn("scores-api: {}", w.text()));
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 They're also on the [Actuator Endpoint](/steward/monitoring/#actuator-endpoint) (`/actuator/steward`), and counted by the `steward.warnings`
 [meter](/steward/monitoring/#metrics), for an alert.
 

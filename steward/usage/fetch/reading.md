@@ -20,6 +20,8 @@ r.fetched();   // whether it called the API just now
 r.stale();     // older than its @StaleAfter, because the allowance was low
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 | To | Write |
 |---|---|
 | fetch whatever its age (a Refresh button) | `Endpoints.refetch(() -> …)` |

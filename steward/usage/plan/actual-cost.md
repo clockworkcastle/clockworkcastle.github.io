@@ -18,6 +18,8 @@ steward.plan().add(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHou
         .estimate().cost();   // 132: the average of recent runs
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 Steward learns from the runs it has seen at the same frequency; you only read the result:
 
 | | Actual cost | Estimate for the next run |
@@ -45,6 +47,8 @@ ran.spent();     // 129
 ran.stopped();   // null, or "Stopped: 1 call needed, 0 remaining (50 kept spare) until it resets"
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 - **All-or-nothing** – refused before it starts unless its most fits.
 - **Step-by-step** – stops part way when the next call won't fit, and `stopped()` says why.
 
@@ -57,6 +61,8 @@ static final Action LIVE_MATCH = Action.of("scores-api", "live match", Cost.each
 
 steward.run(match, () -> followMatch(id));   // holds about 132 calls; what's unspent is released at the end
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 {% endraw %}
 
 <hr>

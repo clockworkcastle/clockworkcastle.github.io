@@ -36,6 +36,8 @@ steward:
       stale-if-low: 24h          # only the reserve left: a due read uses what's saved, up to a day old
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 #### Options
 
 | In `application.yaml` | What it sets | Required | Default |
@@ -80,6 +82,8 @@ class ScoresAllowance implements Allowance {
     public Duration staleIfLow() { return Duration.ofHours(24); }   // only the reserve left: what's saved, up to a day old
 }
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 #### Methods
 
@@ -129,6 +133,8 @@ JdbcAllowanceStore store = new JdbcAllowanceStore(dataSource);   // where the co
 store.createTable();                                              //   new MemoryAllowanceStore()
 Steward steward = new Steward(List.of(new ScoresAllowance()), store);
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 #### Methods
 

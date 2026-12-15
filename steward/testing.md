@@ -30,6 +30,8 @@ Steward steward = new Steward(List.of(new ScoresAllowance()), new MemoryAllowanc
 steward.said("scores-api", 52L, 1000L, null);   // as if the API said 52 remaining
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 <div class="tabs-end"></div>
 
 ### Testing Endpoints
@@ -54,6 +56,8 @@ void refreshSavesWhatsDue() {
     assertThat(fixtures.findByLeague("PL")).hasSize(1);
 }
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 To test code that reads without any calls, run it inside `Endpoints.savedOnly(() -> …)`.
 {% endraw %}

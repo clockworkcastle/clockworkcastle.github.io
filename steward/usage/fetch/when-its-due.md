@@ -36,6 +36,8 @@ steward:
           stale-after: 30m
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 Staleness that needs logic, such as "a past season never changes", is a `StalenessPolicy` bean, asked before both.
 {% endraw %}
 

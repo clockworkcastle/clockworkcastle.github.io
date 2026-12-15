@@ -60,6 +60,8 @@ void refresh() {
 }
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 ### With Endpoints
 
 Often there's nothing to catch. A [read](/steward/usage/fetch/reading/) that's due but can't be afforded uses what's saved, up to
@@ -73,6 +75,8 @@ r.stale();          // true: the allowance was low, so this is the saved copy
 Steward.Ran<Integer> ran = steward.plan().add(endpoints.calls(ScoresApi::squad)).run();
 ran.stopped();      // "Stopped: 1 call needed, 0 remaining until it resets", or null
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 {% endraw %}
 
 <hr>

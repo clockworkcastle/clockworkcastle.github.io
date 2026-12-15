@@ -23,6 +23,8 @@ if (settings.live())     plan.add(LIVE_MATCH.every(Duration.ofSeconds(seconds)).
 plan.estimate();
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 #### Methods
 
 | Method | Takes | What it does |
@@ -55,6 +57,8 @@ steward.plan().add(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHou
         .estimate().text();                                        // "about 132 calls · 902 remaining · fits 6 times"
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 #### Methods
 
 | Method | What it gives |
@@ -86,6 +90,8 @@ steward.plan()
         .estimate().text();   // "309 calls · fits · 593 to spare"
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 Work that will run after the allowance starts again counts against the next period, not this one:
 
 ```java
@@ -94,6 +100,8 @@ steward.plan()
         .afterTheReset(LAST_SEASON.times(40))   // tonight's backfill, after midnight UTC
         .estimate().afterTheReset();            // 40: checked against tomorrow's 950
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 Every job in a plan must be on the same allowance; read the same plan with [`confirmation()`](/steward/usage/plan/plans/#confirmation) to ask
 the person first.
@@ -111,6 +119,8 @@ steward.plan()
 //                                     FA Cup · fixtures (not due: saved today)
 // live match   about 132 calls (60)   no calls listed: none are known in advance
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 - **[Calls](/steward/usage/plan/work/#calls)** – every call, the due ones numbered and the others with why not; after `all()`, all of them.
 - **A job or an action** – its count and cost, with no calls.
@@ -133,6 +143,8 @@ offer.why();       // "about 132 calls is 15% of the 902 remaining"
 offer.choices();   // "about 132 calls · 902 remaining"
                    // "Not now: starts again at 00:00 UTC"
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 It asks when:
 
@@ -166,6 +178,8 @@ Match follow(@PathVariable long id, @RequestParam long count) {
 }
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 ### Run
 
 A plan of [endpoint](/steward/configuration/endpoints/) calls can make them itself: `endpoints.calls(...)` is work a plan takes, every call listed, the due ones counted.
@@ -183,6 +197,8 @@ refresh.run();                     // makes each due call, saved and noted; the 
 
 endpoints.calls(OddsApi::betWindow).forEach("event", followed).times(3);   // a call per game, 3 windows each
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 `run()` makes all of them or none, unless every endpoint is `@StepByStep`, which stops where the allowance can't take
 the next call and says why.

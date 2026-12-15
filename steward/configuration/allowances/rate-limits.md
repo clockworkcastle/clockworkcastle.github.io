@@ -24,6 +24,8 @@ steward:
       pace: 10/minute            # default: none
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 #### Options
 
 | In `application.yaml` | What it sets | Required | Default |
@@ -40,6 +42,8 @@ steward:
 ```java
 public Pace pace() { return Pace.perMinute(10); }   // default: none
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 #### Methods
 

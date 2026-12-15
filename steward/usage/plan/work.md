@@ -26,6 +26,8 @@ static final Action LIVE_MATCH  = Action.of("scores-api", "live match", Cost.eac
         .stepByStep();
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 #### Arguments
 
 In the order `Action.of(...)` takes them:
@@ -75,6 +77,8 @@ int seconds = 120;                                              // refresh every
 LIVE_MATCH.every(Duration.ofSeconds(seconds)).over(Duration.ofHours(2));   // for 2 hours: 60 refreshes
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 - **Once** – an action on its own counts as one: `.add(DAILY_SYNC)`.
 - **Repeated work** – `every(...).over(...)` works out the count (rounded down, at least 1), and its
   [actual cost](/steward/usage/plan/actual-cost/) is learnt separately for each frequency.
@@ -103,6 +107,8 @@ a.due();        // 2 (of a.total(): 3)
 a.cost();       // "up to 2 calls"
 a.calls();      // Brentford · squad (not due: saved after their last game), 1. Peterborough · squad, 2. Oxford · squad
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 - **Due or all** – a plan counts the due calls (what running it now costs); `all()` counts every one listed (what it
   costs from fresh, for a settings page). Jobs from `times` and `every`/`over` count the same either way.

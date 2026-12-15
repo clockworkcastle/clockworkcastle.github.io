@@ -29,6 +29,8 @@ steward:
     user-from-principal: true    # a web request is its signed-in user's
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 #### Options
 
 | In `application.yaml` | What it sets | Required | Default |
@@ -47,6 +49,8 @@ steward:
 public Mode mode() { return Mode.POOLED; }                         // one key for everyone
 public PerUser perUser() { return new PerUser(50, Period.DAY); }   // each person's ceiling: 50 a day
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 #### Methods
 
@@ -68,6 +72,8 @@ Steward.Share s = steward.share("scores-api", "user-42");
 s.remaining();        // 10 (of their 50 today)
 s.available();   // 6: the pool can only give 6 now, so that's what they can do
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 - **A ceiling, not a ration** – a person can never use more than the pool can give: what's available inside `as` (and
   so every check, confirmation, What Fits and breakdown) is the smaller of what's remaining of their limit and what the pool can

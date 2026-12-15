@@ -25,6 +25,8 @@ steward:
       charges: not-for-empty     # empty responses (204, or no body) are free
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 #### Options
 
 | In `application.yaml` | What it sets | Required | Default |
@@ -40,6 +42,8 @@ steward:
 ```java
 public Charges charges() { return Charges.NOT_FOR_EMPTY; }
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 #### Methods
 
@@ -61,6 +65,8 @@ When only your app can tell, count from the response:
 ```java
 steward.call("scores-api").costAtMost(1).run(() -> client.results(team), r -> r.isEmpty() ? 0 : 1);
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 A `429 Too Many Requests` never counts: the call was refused, not used.
 {% endraw %}

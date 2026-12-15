@@ -89,6 +89,8 @@ interface is a plain Spring client whose calls are still checked and counted.
 endpoints.read(ScoresApi::fixtures, "PL", () -> fixtures.findByLeague("PL"));   // fetches first only if due
 steward.plan().add(endpoints.calls(ScoresApi::fixtures)).estimate();           // "2 calls · 902 remaining · fits 451 times"
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 {% endraw %}
 
 <hr>

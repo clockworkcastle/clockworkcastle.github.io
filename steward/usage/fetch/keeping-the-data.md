@@ -30,6 +30,8 @@ public interface FixtureRepository extends ListCrudRepository<Fixture, Long> {
 @SaveWith("@fixtureRepository.saveAll(#response)")
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 ### In-Memory Cache
 
 Spring's cache (Caffeine, say), with `has` so a restart that empties it makes the calls due again:
@@ -38,6 +40,8 @@ Spring's cache (Caffeine, say), with `has` so a restart that empties it makes th
 @SaveWith(value = "@fixtureCache.put(#league, #response)", has = "@fixtureCache.has(#league)")
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 ### Anything Else
 
 A file, Redis, another service: any bean method that takes the response.
@@ -45,6 +49,8 @@ A file, Redis, another service: any bean method that takes the response.
 ```java
 @SaveWith("@fixtureFiles.write(#league, #response)")
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 <div class="tabs-end"></div>
 

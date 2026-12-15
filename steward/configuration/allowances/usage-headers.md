@@ -48,6 +48,8 @@ steward:
       reset-format: epoch-seconds  # ... as epoch-seconds, seconds-from-now or iso-8601
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 ##### Options
 
 | In `application.yaml` | What it sets | Required | Default |
@@ -71,6 +73,8 @@ public Headers headers() {
             .withCost("x-call-cost");                                     // what this one call cost
 }
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 ##### Methods
 
@@ -97,6 +101,8 @@ yourself; Steward treats them exactly like headers:
 Fixtures f = scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtures.class);
 steward.said("scores-api", f.rateLimit().remaining(), f.rateLimit().limit(), f.rateLimit().resetsAt());
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 An API that says nothing in its responses can still have a [usage endpoint](/steward/configuration/allowances/), or
 Steward counts the calls itself.

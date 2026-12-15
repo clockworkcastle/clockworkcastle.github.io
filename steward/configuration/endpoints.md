@@ -103,6 +103,8 @@ Put the interface in an HTTP service group with the same name as its [allowance]
 class ApiConfig { }
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 Give the group the API's address in `application.yaml`:
 
 ```yaml
@@ -112,6 +114,8 @@ spring:
       scores-api:
         base-url: https://api.football-scores.example
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 Then use the `ScoresApi` bean wherever you need it.
 
@@ -130,6 +134,8 @@ ScoresApi raw = HttpServiceProxyFactory.builderFor(RestClientAdapter.create(clie
 Endpoints endpoints = new Endpoints(steward, Map.of());                  // steward: see Allowances
 ScoresApi scoresApi = endpoints.register(ScoresApi.class, raw, "scores-api");   // use this one, not raw
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 Your app needs Spring's `spring-web`, `spring-expression` and `spring-tx` libraries, but not Spring Boot.
 
@@ -151,6 +157,8 @@ Live live = scoresApi.live(9001);
 Stats stats = scoresApi.stats(9001);
 MatchEvent event = scoresApi.event(9001, 3);
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 ### Java HttpClient
 
@@ -269,6 +277,8 @@ ScoresApi scoresApi(Steward steward, JsonMapper json) {
 }
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 ##### Arguments
 
 In the order `new AllowanceHttpClient(...)` takes them:
@@ -293,6 +303,8 @@ Endpoints endpoints = new Endpoints(steward, Map.of());                         
 HttpClient http = new AllowanceHttpClient(HttpClient.newHttpClient(), steward, "scores-api", 1);   // counts each request
 ScoresApi scoresApi = endpoints.register(ScoresApi.class, new HttpScoresApi(http, json));      // use this, not your class
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 ##### Arguments
 
@@ -319,6 +331,8 @@ List<Fixture> fixtures = scoresApi.fixtures("PL");
 EventOdds odds = scoresApi.odds("ev-123", List.of("h2h"), List.of("uk"));
 MatchEvent event = scoresApi.event(9001, 3);
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 ### Vendor SDK
 
@@ -414,6 +428,8 @@ ScoresApi scoresApi(ScoresSdk sdk) {
 }
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 ##### Without Spring Boot
 
 Create Steward's `Endpoints` once, then register your class and use what it returns:
@@ -422,6 +438,8 @@ Create Steward's `Endpoints` once, then register your class and use what it retu
 Endpoints endpoints = new Endpoints(steward, Map.of());                                          // once, for every API
 ScoresApi scoresApi = endpoints.register(ScoresApi.class, new SdkScoresApi(new ScoresSdk()));  // use this, not your class
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 Your app needs Spring's `spring-expression` and `spring-tx` libraries, but not Spring Boot.
 
@@ -435,6 +453,8 @@ EventOdds odds = scoresApi.odds("ev-123", List.of("h2h"), List.of("uk"));
 MatchEvent event = scoresApi.event(9001, 3);
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 For a one-off call you don't want to define, `steward.call` checks and counts it:
 
 ```java
@@ -442,6 +462,8 @@ EventOdds odds = steward.call("scores-api").cost(2).importance(Priority.OPTIONAL
 List<Fixture> found = steward.call("scores-api").costAtMost(1)
         .run(() -> sdk.search("Arsenal"), r -> r.isEmpty() ? 0 : 1);     // the cost from the response: nothing when empty
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 In Spring Boot, `@Spends(resource = "scores-api", cost = 2)` on a bean's method does the same.
 

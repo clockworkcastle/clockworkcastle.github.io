@@ -65,11 +65,15 @@ class OddsPricing {
 }
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 In Spring Boot, `@name` is any bean. Without Spring Boot, give `Endpoints` the objects the expressions name:
 
 ```java
 Endpoints endpoints = new Endpoints(steward, Map.of("settings", settings, "fixtureRepository", fixtureRepository));
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 {% endraw %}
 
 <hr>

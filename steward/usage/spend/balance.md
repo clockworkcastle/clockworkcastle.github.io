@@ -25,6 +25,8 @@ b.warnings();    // anything that doesn't add up (Warnings)
 steward.all();   // every allowance's balance, in the order declared
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 To ask the API itself now, call `steward.catchUp("scores-api")`. It asks the allowance's
 [usage endpoint](/steward/configuration/allowances/usage-check/), if it has one, and the next balance shows the API's own count.
 
@@ -38,6 +40,8 @@ Steward.Affordable a = steward.affordable("scores-api", 40, Priority.OPTIONAL);
 if (a.yes()) loadLastSeason("PL");                // plenty remaining: go ahead
 if (a.useItOrLoseIt()) refreshSquads();           // lots unused, and the reset is near
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 - **`yes()`** – there's plenty remaining at that priority.
 - **`useItOrLoseIt()`** – lots is unused and the reset is near: it would go to waste anyway.
@@ -55,6 +59,8 @@ l.text();    // "about 7 a day at 132 calls each"
 
 steward.level(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHours(2)), Level.Bands.of(10, 5));   // at a run's likely cost
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 - **A run that costs nothing** is LOW.
 - **Inside `Steward.as`** on a pooled allowance with a per-user limit, it's the person's limit that's covered.

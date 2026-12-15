@@ -33,6 +33,8 @@ steward:
       used-up-retry-after: 0s    # whatever its Retry-After
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 #### Options
 
 | In `application.yaml` | What it sets | Required | Default |
@@ -48,6 +50,8 @@ steward:
 ```java
 public boolean usedUp(int status, Long retryAfterSeconds) { return status == 401; }   // an API that answers 401
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 #### Methods
 

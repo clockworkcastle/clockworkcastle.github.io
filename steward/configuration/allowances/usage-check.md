@@ -29,6 +29,8 @@ steward:
       usage-url: https://api.football-scores.example/usage
 ```
 
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
 #### Options
 
 | In `application.yaml` | What it sets | Required | Default |
@@ -53,6 +55,8 @@ public Count usage() {
     return new Count(u.remaining(), u.limit(), u.resetsAt());
 }
 ```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 #### Methods
 
