@@ -1,15 +1,14 @@
 ---
-title: 'REST API And Errors'
-permalink: /quartermaster/api/
-nav_order: 4
-parent: 'Quartermaster'
+title: 'REST API'
+permalink: /quartermaster/usage/rest-api/
+nav_order: 3
+parent: 'Usage'
+grand_parent: 'Quartermaster'
 ---
 
-# REST API And Errors
+# REST API
 
 {% raw %}
-[← Contents](/quartermaster/)
-
 The pages talk to the server through JSON endpoints under `/api`. Pages (HTML) aren't part of the API.
 
 ## The Template's Endpoints
@@ -125,6 +124,8 @@ public class NotesApiController {
 }
 ```
 
+<div class="code-source">Example: <a href="/quartermaster/#example">Notes</a></div>
+
 ## Errors: ProblemDetail
 
 Errors use the standard format (RFC 9457, `application/problem+json`):
@@ -133,6 +134,8 @@ Errors use the standard format (RFC 9457, `application/problem+json`):
 {"type": "about:blank", "title": "Bad Request", "status": 400,
  "detail": "Invalid id: ../x", "instance": "/api/notes/../x"}
 ```
+
+<div class="code-source">Example: <a href="/quartermaster/#example">Notes</a></div>
 
 `ApiErrors` maps exceptions to responses, so controllers only throw:
 
@@ -157,6 +160,6 @@ Error messages say what went wrong in plain words. They never contain keys, SQL 
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/quartermaster/api-allowance/">&larr; API Allowances (Steward)</a>
-<a href="/quartermaster/architecture/">Architecture &rarr;</a>
+<a href="/quartermaster/usage/pages-and-the-kit/">&larr; Pages And The Kit</a>
+<a href="/quartermaster/usage/api-allowances/">API Allowances &rarr;</a>
 </nav>

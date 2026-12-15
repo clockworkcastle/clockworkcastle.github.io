@@ -1,15 +1,13 @@
 ---
-title: 'Debugging And Tracing'
-permalink: /quartermaster/debugging/
-nav_order: 7
+title: 'Troubleshooting'
+permalink: /quartermaster/troubleshooting/
+nav_order: 4
 parent: 'Quartermaster'
 ---
 
-# Debugging And Tracing
+# Troubleshooting
 
 {% raw %}
-[← Contents](/quartermaster/)
-
 ## The Switches
 
 ```yaml
@@ -61,7 +59,7 @@ Trace: [Notes sync] · 1200 ms · NoteRepository.save ×12 (3.1 ms) · external:
 
 **Requests** and **`@Scheduled` methods** are traced by Spring itself, so nothing is needed for those.
 
-**Repository calls** are traced automatically for every `@Repository` (see [Storage](/quartermaster/storage/)).
+**Repository calls** are traced automatically for every `@Repository` (see [Storage](/quartermaster/configuration/storage/)).
 
 **External API calls** made with a `RestClient` built from Spring's `RestClient.Builder` are observed by Spring
 itself (`http.client.requests`), so they're traced with nothing to add, under their host. To give the service a
@@ -104,6 +102,8 @@ ApiCalls.record("Weather API", request.uri(), status, (System.nanoTime() - t0) /
 ApiCalls.job("Notes sync", () -> sync.run());
 ```
 
+<div class="code-source">Example: <a href="/quartermaster/#example">Notes</a></div>
+
 Work handed to another thread stays in the same trace:
 
 ```java
@@ -115,7 +115,7 @@ With the tools off, all of these simply run the work and record nothing.
 ## API Docs: Swagger UI
 
 Swagger UI is at **`/swagger-ui.html`** and the OpenAPI document at `/v3/api-docs`. Only the `/api/...` URLs are
-listed. See [REST API and errors](/quartermaster/api/) for how to document an app's endpoints.
+listed. See [REST API](/quartermaster/usage/rest-api/) for how to document an app's endpoints.
 
 ## The Log
 
@@ -137,6 +137,6 @@ can be sent to Grafana Cloud (or any OpenTelemetry backend) by adding an exporte
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/quartermaster/configuration/">&larr; Configuration</a>
-<a href="/quartermaster/decisions/">Decisions &rarr;</a>
+<a href="/quartermaster/usage/api-allowances/">&larr; API Allowances</a>
+<a href="/quartermaster/testing/">Testing &rarr;</a>
 </nav>

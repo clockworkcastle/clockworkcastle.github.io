@@ -1,15 +1,13 @@
 ---
-title: 'Desktop Mode And Packaging'
-permalink: /quartermaster/desktop/
-nav_order: 9
+title: 'Desktop And Packaging'
+permalink: /quartermaster/packaging/
+nav_order: 6
 parent: 'Quartermaster'
 ---
 
-# Desktop Mode And Packaging
+# Desktop And Packaging
 
 {% raw %}
-[← Contents](/quartermaster/)
-
 ## Desktop Mode
 
 Started from its jar (double-clicked) or from the `.exe` made from it, an app runs as a desktop program
@@ -62,6 +60,6 @@ install folder. On the first start after an upgrade, pending migrations run, wit
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/quartermaster/decisions/">&larr; Decisions</a>
-<a href="/quartermaster/extending/">Extending: The App's Own Pieces &rarr;</a>
+<a href="/quartermaster/testing/">&larr; Testing</a>
+<a href="/quartermaster/limitations/">Limitations &rarr;</a>
 </nav>

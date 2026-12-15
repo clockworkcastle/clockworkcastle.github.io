@@ -1,15 +1,13 @@
 ---
 title: 'Testing'
 permalink: /quartermaster/testing/
-nav_order: 15
+nav_order: 5
 parent: 'Quartermaster'
 ---
 
 # Testing
 
 {% raw %}
-[← Contents](/quartermaster/)
-
 Every change comes with a test that would have caught the problem.
 
 ## Running Them
@@ -51,6 +49,8 @@ class NoteRepositoryTest {
 }
 ```
 
+<div class="code-source">Example: <a href="/quartermaster/#example">Notes</a></div>
+
 An app usually has a helper like this of its own (the betting app's `support/TempStore`). To point a test at
 migrations somewhere else, use `new Store(file, schema, "classpath:db/test-app")`.
 
@@ -76,6 +76,8 @@ class NotesApiTest {
     }
 }
 ```
+
+<div class="code-source">Example: <a href="/quartermaster/#example">Notes</a></div>
 
 ### External APIs
 
@@ -108,12 +110,14 @@ test('the notes page lists the newest first', () => {
 });
 ```
 
+<div class="code-source">Example: <a href="/quartermaster/#example">Notes</a></div>
+
 An app's tests use the template's loader the same way. Keep a `regressions.test.js` for things that were fixed and
 must stay fixed. Each test names what it protects.
 {% endraw %}
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/quartermaster/storage/">&larr; Storage: Database, Migrations, Repositories</a>
-<a href="/quartermaster/ui/">UI: Pages, Slots And The Kit &rarr;</a>
+<a href="/quartermaster/troubleshooting/">&larr; Troubleshooting</a>
+<a href="/quartermaster/packaging/">Desktop And Packaging &rarr;</a>
 </nav>

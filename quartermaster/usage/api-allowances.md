@@ -1,15 +1,14 @@
 ---
-title: 'API Allowances (Steward)'
-permalink: /quartermaster/api-allowance/
-nav_order: 3
-parent: 'Quartermaster'
+title: 'API Allowances'
+permalink: /quartermaster/usage/api-allowances/
+nav_order: 4
+parent: 'Usage'
+grand_parent: 'Quartermaster'
 ---
 
-# API Allowances (Steward)
+# API Allowances
 
 {% raw %}
-[← Contents](/quartermaster/)
-
 Apps keep within their outside APIs' allowances with **Steward**, a library of its own
 ([clockworkcastle/steward](https://github.com/clockworkcastle/steward), `io.github.clockworkcastle:steward`), which
 every app gets with Quartermaster (D22): API keys and their usage are one feature. An app declares an `Allowance`
@@ -111,6 +110,6 @@ Passing `used`, `limit`, `text`, `notes` and `level: [label, kind, tip]` yoursel
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/quartermaster/layout/">&larr; Layout</a>
-<a href="/quartermaster/api/">REST API And Errors &rarr;</a>
+<a href="/quartermaster/usage/rest-api/">&larr; REST API</a>
+<a href="/quartermaster/troubleshooting/">Troubleshooting &rarr;</a>
 </nav>

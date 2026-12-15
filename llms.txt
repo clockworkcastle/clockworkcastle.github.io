@@ -60,16 +60,23 @@ Not on Maven Central yet: build from source (`mvn install` on the `v0.8.0` tag),
 The base for Java apps that run locally (Spring Boot, Thymeleaf, SQLite): settings, storage, a UI kit and API keys
 kept in the local database, never in files or logs. Apps extend it through beans. It includes Steward.
 
-- [Quartermaster docs](https://clockworkcastle.github.io/quartermaster/)
+- [Quartermaster overview](https://clockworkcastle.github.io/quartermaster/): what it is and isn't, features, how it works, the example (a Notes app)
+- [Install](https://clockworkcastle.github.io/quartermaster/install/): try the template, then build an app on it
+- [Configuration](https://clockworkcastle.github.io/quartermaster/configuration/): application settings, storage (SQLite, Flyway, repositories)
+- [Usage](https://clockworkcastle.github.io/quartermaster/usage/): the app's own pieces (beans), pages and the kit, the REST API, API allowances (Steward)
+- [Troubleshooting](https://clockworkcastle.github.io/quartermaster/troubleshooting/), [Testing](https://clockworkcastle.github.io/quartermaster/testing/), [Desktop and packaging](https://clockworkcastle.github.io/quartermaster/packaging/), [Limitations](https://clockworkcastle.github.io/quartermaster/limitations/)
 - [Source](https://github.com/clockworkcastle/quartermaster)
 
 ## Sommelier
 
 Finds which items go together in your own database ("people who buy X also buy Y") and writes the rules to a
-table your app reads with plain SQL; your data never leaves your database. Written in Clojure; v2 is a rewrite in
-progress.
+table your app reads with plain SQL; your data never leaves your database. Written in Clojure.
 
-- [Sommelier docs](https://clockworkcastle.github.io/sommelier/)
+- [Sommelier overview](https://clockworkcastle.github.io/sommelier/): what it is and isn't, features, how it works, the example (a made-up shop)
+- [Install](https://clockworkcastle.github.io/sommelier/install/): build from source, try the demo
+- [Configuration](https://clockworkcastle.github.io/sommelier/configuration/): source (map your columns or your own query), rules, output table
+- [Usage](https://clockworkcastle.github.io/sommelier/usage/): run it and schedule it, read the rules (what the numbers mean), as a library (Clojure, Java)
+- [Troubleshooting](https://clockworkcastle.github.io/sommelier/troubleshooting/), [Limitations](https://clockworkcastle.github.io/sommelier/limitations/)
 - [Source](https://github.com/clockworkcastle/sommelier)
 
 ## Optional

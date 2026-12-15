@@ -1,15 +1,14 @@
 ---
-title: 'Extending: The App''s Own Pieces'
-permalink: /quartermaster/extending/
-nav_order: 10
-parent: 'Quartermaster'
+title: 'Your App''s Pieces'
+permalink: /quartermaster/usage/app-pieces/
+nav_order: 1
+parent: 'Usage'
+grand_parent: 'Quartermaster'
 ---
 
-# Extending: The App's Own Pieces
+# Your App's Pieces
 
 {% raw %}
-[← Contents](/quartermaster/)
-
 An app adds to the template by declaring **beans**. The template finds them by type, so the app never edits the
 template's code. Put them in a `@Configuration` class in the app's `config` package (the betting app keeps its UI
 beans in `BettingUi` and its API keys in `BettingApis`).
@@ -22,8 +21,8 @@ beans in `BettingUi` and its API keys in `BettingApis`).
 | Other settings, with defaults | [`SettingsDefaults`](#other-settings-settingsdefaults-and-settingsvalues) |
 | Extra values in `GET /api/settings` | [`SettingsValues`](#other-settings-settingsdefaults-and-settingsvalues) |
 | Something needed before it's set up | [`ReadyCheck`](#something-needed-before-its-set-up-readycheck) |
-| Its own pieces on the template's pages | [`UiSlot`](/quartermaster/ui/#slots-the-apps-pieces-on-the-templates-pages) |
-| Its tables | Flyway files: see [Storage](/quartermaster/storage/) |
+| Its own pieces on the template's pages | [`UiSlot`](/quartermaster/usage/pages-and-the-kit/#slots-the-apps-pieces-on-the-templates-pages) |
+| Its tables | Flyway files: see [Storage](/quartermaster/configuration/storage/) |
 
 ## A Page In The Top Bar: `NavItem`
 
@@ -33,6 +32,8 @@ NavItem notesNav() {
     return new NavItem("Notes", "/notes", 10);   // label, link, order (smaller is further left)
 }
 ```
+
+<div class="code-source">Example: <a href="/quartermaster/#example">Notes</a></div>
 
 ## A Setting In One Line: `AppSetting`
 
@@ -149,6 +150,8 @@ SettingsDefaults notesDefaults() {
 }
 ```
 
+<div class="code-source">Example: <a href="/quartermaster/#example">Notes</a></div>
+
 ```java
 settings.get("page-size");             // "25" until changed
 settings.save("sort", "oldest");
@@ -165,6 +168,8 @@ SettingsValues notesValues(Settings settings) {
 }
 ```
 
+<div class="code-source">Example: <a href="/quartermaster/#example">Notes</a></div>
+
 ## Something Needed Before It's Set Up: `ReadyCheck`
 
 Until every check passes, the app's pages go to Setup:
@@ -176,11 +181,11 @@ ReadyCheck profileChosen(Settings settings) {
 }
 ```
 
-Pair it with a Setup step (a `UiSlot` in `setupSteps`) where the user does what's missing. See [UI](/quartermaster/ui/).
+Pair it with a Setup step (a `UiSlot` in `setupSteps`) where the user does what's missing. See [Pages And The Kit](/quartermaster/usage/pages-and-the-kit/).
 {% endraw %}
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/quartermaster/desktop/">&larr; Desktop Mode And Packaging</a>
-<a href="/quartermaster/getting-started/">Getting Started &rarr;</a>
+<a href="/quartermaster/usage/">&larr; Usage</a>
+<a href="/quartermaster/usage/pages-and-the-kit/">Pages And The Kit &rarr;</a>
 </nav>

@@ -16,6 +16,7 @@ PROJECTS = os.path.dirname(HERE)
 # "## " parts too long for one page: each of their "### " parts becomes a page of its own beneath them in the sidebar
 SPLIT = {
     'Steward': ['Configuration', 'Usage'],
+    'Sommelier': ['Configuration', 'Usage'],
 }
 
 # split parts whose pages are listed A to Z in the sidebar (and read in that order), not in the README's order
@@ -30,6 +31,14 @@ UNDER = {
                 'Priorities': 'Spend', 'Balance': 'Spend', 'Pooled Allowances': 'Spend', 'When A Call Is Refused': 'Spend',
                 'Plans': 'Plan', 'Work': 'Plan', "Each Call's Values": 'Plan', 'Actual Cost': 'Plan',
                 "When It's Due": 'Fetch', 'Keeping The Data': 'Fetch', 'Reading': 'Fetch', 'Searches': 'Fetch'},
+}
+
+# a project whose docs are pages of their own in its repo (docs/<section>.md, docs/<section>/<page>.md): the order
+# they're read in on the site; anything else in docs/ (decisions, ideas...) stays on GitHub only
+DOC_PAGES = {
+    'Quartermaster': ['configuration', 'configuration/settings', 'configuration/storage',
+                      'usage', 'usage/app-pieces', 'usage/pages-and-the-kit', 'usage/rest-api', 'usage/api-allowances',
+                      'troubleshooting', 'testing', 'packaging', 'limitations', 'example-projects'],
 }
 
 LIBRARIES = [
@@ -106,12 +115,11 @@ def build(folder, name, repo, order):
     # Quartermaster's guides
     docs = os.path.join(src, 'docs')
     guides = []
-    for f in sorted(os.listdir(docs)) if os.path.isdir(docs) else []:
-        if f.endswith('.md') and folder == 'java-local-app-template':
-            text = open(os.path.join(docs, f), encoding='utf-8').read()
-            m = re.match(r'#\s+(.+)\n', text)
-            title = m.group(1).strip() if m else f[:-3].replace('-', ' ').title()
-            guides.append((title, f[:-3], text[m.end():] if m else text))
+    for page in DOC_PAGES.get(name, []):
+        text = open(os.path.join(docs, page + '.md'), encoding='utf-8').read()
+        m = re.match(r'#\s+(.+)\n', text)
+        title = m.group(1).strip() if m else page.split('/')[-1].replace('-', ' ').title()
+        guides.append((title, page, text[m.end():] if m else text))
 
     # a split part: its intro (before its first "### ") stays its page; each "### " becomes a page beneath it
     children = {}                                      # slug of a split part -> [(title, slug, text)]
@@ -141,17 +149,19 @@ def build(folder, name, repo, order):
     for h in re.findall(r'(?m)^#{3,6} (.+)$', intro):  # the intro's own parts: the section's first page
         anchors.setdefault(slug(h), f'/{key}/#{slug(h)}')
     files = {f'docs/{s}.md': f'/{key}/{s}/' for _, s, _ in guides}
-    files.update({f'{s}.md': f'/{key}/{s}/' for _, s, _ in guides})
-    files.update({'README.md': f'/{key}/', '../README.md': f'/{key}/'})
+    files.update({'README.md': f'/{key}/'})
 
-    def links(text):
+    def links(text, here='README.md'):
         def fix(m):
             label, target = m.group(1), m.group(2)
             if re.match(r'[a-z]+:', target) or target.startswith('/'):
                 return m.group(0)
             path, _, anchor = target.partition('#')
-            if not path:                                       # a part of this README
-                return f'[{label}]({anchors.get(anchor, "#" + anchor)})'
+            if not path:                                       # a part of this page
+                return f'[{label}]({anchors.get(anchor, "#" + anchor) if here == "README.md" else "#" + anchor})'
+            path = os.path.normpath(os.path.join(os.path.dirname(here), path)).replace(os.sep, '/')
+            if path == 'README.md' and anchor in anchors:      # a part of the README: its page on the site
+                return f'[{label}]({anchors[anchor]})'
             if path in files:
                 return f'[{label}]({files[path]}{"#" + anchor if anchor else ""})'
             return f'[{label}](https://github.com/{repo}/blob/main/{path.lstrip("./")}{"#" + anchor if anchor else ""})'
@@ -195,10 +205,21 @@ def build(folder, name, repo, order):
                            own_links=bool(below) and all(f'(#{x[1]})' in text for x in below))
             reading.append((place(s, k) + '.md', t, f'/{key}/{place(s, k)}/', fm + f'# {t}\n\n' + raw(links(text))))
         n += 1
+    titles_of = {s: title for title, s, _ in guides}
     for title, s, body in guides:
-        reading.append((f'{s}.md', title, f'/{key}/{s}/',
-                        front(title, f'/{key}/{s}/', n, parent=name) + f'# {title}\n\n' + raw(links(body))))
-        n += 1
+        here = f'docs/{s}.md'
+        if '/' in s:                                   # docs/<section>/<page>.md: beneath its section
+            section = s.split('/')[0]
+            kids = [g for g in guides if g[1].startswith(section + '/')]
+            fm = front(title, f'/{key}/{s}/', kids.index((title, s, body)) + 1, parent=titles_of[section], grand_parent=name)
+            os.makedirs(os.path.join(out, section), exist_ok=True)
+        else:
+            has_kids = any(g[1].startswith(s + '/') for g in guides)
+            fm = front(title, f'/{key}/{s}/', n, parent=name, has_children=has_kids,
+                       own_links=has_kids and all(f'({g[1]}.md)' in body or f'({g[1].split("/")[1]}.md)' in body
+                                                  for g in guides if g[1].startswith(s + '/')))
+            n += 1
+        reading.append((f'{s}.md', title, f'/{key}/{s}/', fm + f'# {title}\n\n' + raw(links(body, here))))
     for i, (path, _, _, text) in enumerate(reading):
         before = reading[i - 1] if i > 0 else None
         after = reading[i + 1] if i + 1 < len(reading) else None

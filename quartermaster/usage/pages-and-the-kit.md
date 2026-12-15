@@ -1,15 +1,14 @@
 ---
-title: 'UI: Pages, Slots And The Kit'
-permalink: /quartermaster/ui/
-nav_order: 16
-parent: 'Quartermaster'
+title: 'Pages And The Kit'
+permalink: /quartermaster/usage/pages-and-the-kit/
+nav_order: 2
+parent: 'Usage'
+grand_parent: 'Quartermaster'
 ---
 
-# UI: Pages, Slots And The Kit
+# Pages And The Kit
 
 {% raw %}
-[← Contents](/quartermaster/)
-
 Pages are drawn on the server with Thymeleaf and styled with Bootstrap. A small JavaScript kit, served with every
 page, builds the interactive parts. There's no build step and no npm.
 
@@ -33,6 +32,8 @@ tools: with `local-app.debug.tools: false` they aren't there.
 </html>
 ```
 
+<div class="code-source">Example: <a href="/quartermaster/#example">Notes</a></div>
+
 ```js
 // static/js/pages/notes.js
 App.getJson('/api/notes?limit=20').then(list => {
@@ -43,6 +44,8 @@ App.getJson('/api/notes?limit=20').then(list => {
   document.getElementById('notes').append(UI.card({ title: 'Recent Notes', body: [table] }));
 }).catch(e => notify(e.message, 'danger'));
 ```
+
+<div class="code-source">Example: <a href="/quartermaster/#example">Notes</a></div>
 
 Where things go in an app:
 
@@ -63,6 +66,8 @@ A `UiSlot` bean puts a Thymeleaf fragment of the app's into a named place on one
 @Bean UiSlot profileStep() { return new UiSlot("setupSteps", "notes/setup", "profile", 10, "Profile"); }
 ```
 
+<div class="code-source">Example: <a href="/quartermaster/#example">Notes</a></div>
+
 The arguments are: slot, template, fragment, order, and an optional title (Setup steps only).
 
 ```html
@@ -72,6 +77,8 @@ The arguments are: slot, template, fragment, order, and an optional title (Setup
   <td><div id="setting-sync"></div></td>
 </tr>
 ```
+
+<div class="code-source">Example: <a href="/quartermaster/#example">Notes</a></div>
 
 | Slot | Where |
 |---|---|
@@ -90,6 +97,8 @@ The app's script on Setup and Settings (in `pageEnd`) uses `window.Settings`:
 ```js
 Settings.onLoad(s => Settings.onOff('sync', s.sync, on => App.sendJson('/api/notes/sync?on=' + on)));
 ```
+
+<div class="code-source">Example: <a href="/quartermaster/#example">Notes</a></div>
 
 ## The JavaScript Kit
 
@@ -147,6 +156,6 @@ Click a name to open its example on the Templates or Components page. Every kit 
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/quartermaster/testing/">&larr; Testing</a>
-<span></span>
+<a href="/quartermaster/usage/app-pieces/">&larr; Your App's Pieces</a>
+<a href="/quartermaster/usage/rest-api/">REST API &rarr;</a>
 </nav>

@@ -31,13 +31,13 @@ section, named as on the site. The site SHALL be built from those files, page fo
 
 Checked by: no test yet
 
-#### Scenario: Endpoints
-- **WHEN** a reader browses Steward's repo on GitHub
-- **THEN** Endpoints is `docs/apis/endpoints.md`, linked from the README, and the site's `/steward/apis/endpoints/` is built from it
+#### Scenario: Quartermaster
+- **WHEN** a reader browses Quartermaster's repo on GitHub
+- **THEN** Storage is `docs/configuration/storage.md`, linked from the README, and the site's `/quartermaster/configuration/storage/` is built from it
 
 #### Scenario: A link between pages
-- **WHEN** Endpoints links to When A Call Is Refused
-- **THEN** the link works on GitHub (`../spending/when-a-call-is-refused.md`) and on the site
+- **WHEN** Storage links to Troubleshooting
+- **THEN** the link works on GitHub (`../troubleshooting.md`) and on the site (`/quartermaster/troubleshooting/`)
 
 ### Requirement: The Overview
 The Overview SHALL say what the project is and isn't, its features (each linked to its section), how it works on one
