@@ -37,8 +37,8 @@ plan.estimate();
 <div class="code-tabs-end"></div>
 
 Reading a plan is free: it never spends anything. If Steward's number is more than 15 minutes old, it may first ask
-the API's [usage endpoint](/steward/apis/allowances/usage-check/). Most APIs don't count that against the allowance, but check
-yours, and set [`usage-cost`](/steward/apis/allowances/) if it does.
+the API's [usage endpoint](/steward/configuration/allowances/usage-check/). Most APIs don't count that against the allowance, but check
+yours, and set [`usage-cost`](/steward/configuration/allowances/) if it does.
 
 Read it four ways:
 
@@ -138,7 +138,7 @@ It asks when:
 
 - **It doesn't fit** – at the work's priority.
 - **It crosses a line** – it would spend the reserve, or take what's remaining below where optional work stops.
-- **It costs a lot** – more than 10% of what's remaining (the allowance's [`ask-above`](/steward/apis/allowances/); 0 asks every time).
+- **It costs a lot** – more than 10% of what's remaining (the allowance's [`ask-above`](/steward/configuration/allowances/); 0 asks every time).
 
 Otherwise `ask()` is false, and the one choice is all of it. The choices:
 
@@ -168,7 +168,7 @@ Match follow(@PathVariable long id, @RequestParam long count) {
 
 ### Run
 
-A plan of [endpoint](/steward/apis/endpoints/) calls can make them itself: `endpoints.calls(...)` is work a plan takes, every call listed, the due ones counted.
+A plan of [endpoint](/steward/configuration/endpoints/) calls can make them itself: `endpoints.calls(...)` is work a plan takes, every call listed, the due ones counted.
 
 ```java
 Plan refresh = steward.plan()

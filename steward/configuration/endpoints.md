@@ -1,8 +1,8 @@
 ---
 title: 'Endpoints'
-permalink: /steward/apis/endpoints/
+permalink: /steward/configuration/endpoints/
 nav_order: 1
-parent: 'APIs'
+parent: 'Configuration'
 grand_parent: 'Steward'
 ---
 
@@ -10,7 +10,7 @@ grand_parent: 'Steward'
 
 {% raw %}
 Define each endpoint of the API you're using. Every call your app makes to it goes through Steward, which [stops](/steward/usage/spend/when-a-call-is-refused/) any call
-that would go over your [allowance](/steward/apis/allowances/) and saves the last of it for [important](/steward/usage/spend/priorities/) calls. You can
+that would go over your [allowance](/steward/configuration/allowances/) and saves the last of it for [important](/steward/usage/spend/priorities/) calls. You can
 then [estimate](/steward/usage/plan/plans/#estimate) how many calls a task will use, see its [breakdown](/steward/usage/plan/plans/#breakdown), [confirm](/steward/usage/plan/plans/#confirmation)
 with the user before spending, and [run](/steward/usage/plan/plans/) only the calls whose data is stale and needs fetching again.
 
@@ -95,7 +95,7 @@ public interface ScoresApi {
 
 ##### In Spring Boot
 
-Put the interface in an HTTP service group with the same name as its [allowance](/steward/apis/allowances/):
+Put the interface in an HTTP service group with the same name as its [allowance](/steward/configuration/allowances/):
 
 ```java
 @Configuration(proxyBeanMethods = false)
@@ -198,7 +198,7 @@ public interface ScoresApi {
 | `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | how important its calls are: the [priority](/steward/usage/spend/priorities/) they run at | `Priority.NORMAL` |
 | `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | it comes a page at a time, until the response says it's the last | one page |
 | `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
-| `@StewardApi("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/apis/allowances/) its calls spend | – (required) |
+| `@StewardApi("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/configuration/allowances/) its calls spend | – (required) |
 
 <div class="code-tabs-end"></div>
 
@@ -276,7 +276,7 @@ In the order `new AllowanceHttpClient(...)` takes them:
 | # | Argument | What it is | Required |
 |---|---|---|---|
 | 1 | `client` | the Java HttpClient to wrap | yes |
-| 2 | `steward` | the `Steward` that keeps the count ([Allowances](/steward/apis/allowances/)) | yes |
+| 2 | `steward` | the `Steward` that keeps the count ([Allowances](/steward/configuration/allowances/)) | yes |
 | 3 | `resource` | the allowance its requests spend (`"scores-api"`) | yes |
 | 4 | `cost` | what a request costs until the API's response says; an endpoint's own `@Cost`{:.language-java .highlight} comes first | yes |
 
@@ -301,7 +301,7 @@ In the order `new AllowanceHttpClient(...)` takes them:
 | # | Argument | What it is | Required |
 |---|---|---|---|
 | 1 | `client` | the Java HttpClient to wrap | yes |
-| 2 | `steward` | the `Steward` that keeps the count ([Allowances](/steward/apis/allowances/)) | yes |
+| 2 | `steward` | the `Steward` that keeps the count ([Allowances](/steward/configuration/allowances/)) | yes |
 | 3 | `resource` | the allowance its requests spend (`"scores-api"`) | yes |
 | 4 | `cost` | what a request costs until the API's response says; an endpoint's own `@Cost`{:.language-java .highlight} comes first | yes |
 
@@ -368,7 +368,7 @@ public interface ScoresApi {
 | `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | how important its calls are: the [priority](/steward/usage/spend/priorities/) they run at | `Priority.NORMAL` |
 | `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | it comes a page at a time, until the response says it's the last | one page |
 | `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
-| `@StewardApi("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/apis/allowances/) its calls spend | – (required) |
+| `@StewardApi("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/configuration/allowances/) its calls spend | – (required) |
 
 <div class="code-tabs-end"></div>
 
@@ -450,6 +450,6 @@ In Spring Boot, `@Spends(resource = "scores-api", cost = 2)` on a bean's method 
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/apis/">&larr; APIs</a>
-<a href="/steward/apis/allowances/">Allowances &rarr;</a>
+<a href="/steward/configuration/">&larr; Configuration</a>
+<a href="/steward/configuration/allowances/">Allowances &rarr;</a>
 </nav>

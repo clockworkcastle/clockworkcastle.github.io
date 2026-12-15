@@ -15,7 +15,7 @@ PROJECTS = os.path.dirname(HERE)
 
 # "## " parts too long for one page: each of their "### " parts becomes a page of its own beneath them in the sidebar
 SPLIT = {
-    'Steward': ['APIs', 'Usage'],
+    'Steward': ['Configuration', 'Usage'],
 }
 
 # split parts whose pages are listed A to Z in the sidebar (and read in that order), not in the README's order

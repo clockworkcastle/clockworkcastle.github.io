@@ -1,7 +1,7 @@
 ---
 title: 'Usage'
 permalink: /steward/usage/
-nav_order: 4
+nav_order: 3
 parent: 'Steward'
 has_children: true
 ---
@@ -15,6 +15,6 @@ and [fetching](/steward/usage/fetch/) only what's due.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/storage/">&larr; Storage</a>
+<a href="/steward/configuration/storage/">&larr; Storage</a>
 <a href="/steward/usage/spend/">Spend &rarr;</a>
 </nav>

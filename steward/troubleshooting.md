@@ -1,7 +1,7 @@
 ---
 title: 'Troubleshooting'
 permalink: /steward/troubleshooting/
-nav_order: 5
+nav_order: 4
 parent: 'Steward'
 ---
 
@@ -41,10 +41,10 @@ API said.
 | Possibly these headers are a rate limit's, not the allowance: … | They're per-minute headers | Name the day's or month's headers |
 | Not checked since the restart: … | Kept in memory, waiting for the API's count | Nothing: it clears on the next response |
 | The API's count fell 100 more than our 1 call since its last response: … | Another app used some of the allowance | Give each program its own key |
-| The API refused a call as its allowance is used up: nothing is sent until … | The [API said no](/steward/apis/allowances/when-the-api-refuses-a-call/) | Nothing: it clears at that time |
+| The API refused a call as its allowance is used up: nothing is sent until … | The [API said no](/steward/configuration/allowances/when-the-api-refuses-a-call/) | Nothing: it clears at that time |
 | Couldn't read the API's count: its usage check failed, … | The usage endpoint is down or `usage()` is wrong | Check `usage()`; Steward counts on meanwhile |
 | At this rate it runs out around 24 Dec, 7 days before it resets. | Spending faster than the allowance lasts (once a tenth of the period has gone) | Spend less, or a bigger plan |
-| Possibly "ScoresApi.odds" costs about 8 credits, not 4 as its @Cost says. | An [endpoint](/steward/apis/endpoints/)'s `@Cost`{:.language-java .highlight} is wrong | Fix the expression |
+| Possibly "ScoresApi.odds" costs about 8 credits, not 4 as its @Cost says. | An [endpoint](/steward/configuration/endpoints/)'s `@Cost`{:.language-java .highlight} is wrong | Fix the expression |
 | 3 calls through scores-api's client today weren't any ScoresApi method | Code calls the API around the interface | Call it through the interface |
 | ScoresApi.fixtures(PL) called 12 times today while fresh: read it from where it's saved | Code calls the API where it should [read](/steward/usage/fetch/reading/) | `endpoints.read(...)`, or your own store |
 | Ran out on 4 of the last 7 days (around 18:10): about 1,400 calls a day would cover what was asked for. | The allowance keeps running out (3 or more of the last 7 periods) | A plan of about that size, or less work; it counts what was refused, so it may be a little low |

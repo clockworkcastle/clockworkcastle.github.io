@@ -1,9 +1,9 @@
 ---
 title: 'Usage Check'
-permalink: /steward/apis/allowances/usage-check/
+permalink: /steward/configuration/allowances/usage-check/
 nav_order: 2
 parent: 'Allowances'
-grand_parent: 'APIs'
+grand_parent: 'Configuration'
 ---
 
 # Usage Check
@@ -84,6 +84,6 @@ check. Buy a bigger plan, and Steward follows the API.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/apis/allowances/usage-headers/">&larr; Usage Headers</a>
-<a href="/steward/apis/allowances/rate-limits/">Rate Limits &rarr;</a>
+<a href="/steward/configuration/allowances/usage-headers/">&larr; Usage Headers</a>
+<a href="/steward/configuration/allowances/rate-limits/">Rate Limits &rarr;</a>
 </nav>

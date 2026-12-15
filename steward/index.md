@@ -13,7 +13,7 @@ has_toc: false
 {% raw %}
 *In a castle, the steward keeps the provisions and decides how they're shared out.* Steward is part of [Clockwork Castle](https://github.com/clockworkcastle).
 
-**Start:** [Install](/steward/install/) · [APIs](/steward/apis/) · [Storage](/steward/storage/)<br>
+**Start:** [Install](/steward/install/) · [Configuration](/steward/configuration/)<br>
 **Guide:** [Usage](/steward/usage/) ([Spend](/steward/usage/spend/) · [Plan](/steward/usage/plan/) · [Fetch](/steward/usage/fetch/)) · [Troubleshooting](/steward/troubleshooting/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/)<br>
 **More:** [Limitations](/steward/limitations/) · [Example Projects](/steward/example-projects/)
 
@@ -39,7 +39,7 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 
 ### Features
 
-- **[Endpoints](/steward/apis/endpoints/)** – an API described once, as a Spring HTTP interface: every call known, estimates
+- **[Endpoints](/steward/configuration/endpoints/)** – an API described once, as a Spring HTTP interface: every call known, estimates
   worked out, data refetched only when due.
 - **[Plans](/steward/usage/plan/plans/)** – what work will cost before it runs, whether it fits and how many times.
 - **[Confirmation](/steward/usage/plan/plans/#confirmation)** – whether to check with the person before costly work, and a smaller job if the
@@ -68,7 +68,7 @@ only the app itself spends (individual).
 
 On every call:
 
-1. **Check** – is there enough remaining at the call's priority? It asks the [usage check](/steward/apis/allowances/usage-check/) first if the resource's count is
+1. **Check** – is there enough remaining at the call's priority? It asks the [usage check](/steward/configuration/allowances/usage-check/) first if the resource's count is
    old, and refuses the call, saying why, if not.
 2. **Wait** – for a free slot, if the resource also has a speed limit.
 3. **Send** – the request, untouched.
@@ -106,11 +106,11 @@ on an API that doesn't send usage headers.
 
 Steward takes what's remaining from the best source it has:
 
-- **[Usage Headers](/steward/apis/allowances/usage-headers/)** (the example sends them) – every response says what's remaining, and Steward keeps that number, whatever
+- **[Usage Headers](/steward/configuration/allowances/usage-headers/)** (the example sends them) – every response says what's remaining, and Steward keeps that number, whatever
   the API charged for the call. After each call, Steward's count is the API's.
-- **No headers** – Steward counts each call itself, from your estimated cost and [`charges()`](/steward/apis/allowances/which-responses-cost/). That's a guess at
+- **No headers** – Steward counts each call itself, from your estimated cost and [`charges()`](/steward/configuration/allowances/which-responses-cost/). That's a guess at
   how the API counts, and it can [drift](/steward/#when-the-count-can-drift).
-- **The [usage check](/steward/apis/allowances/usage-check/)** (the example's `GET /usage`) – puts it right.
+- **The [usage check](/steward/configuration/allowances/usage-check/)** (the example's `GET /usage`) – puts it right.
 
 ##### When The Count Can Drift
 
@@ -164,7 +164,7 @@ Every example in these docs is one app calling a made-up football scores API, wi
 | `GET /matches/{id}/live` | a live match's score and minute | 1 call |
 | `GET /matches/{id}/stats` | a live match's stats | 1 call |
 | `GET /matches/{id}/events/{n}` | a goal, card or substitution's details | 1 call each |
-| `GET /usage` | calls remaining today (read by the [allowance](/steward/apis/allowances/usage-headers/#not-in-a-header), not the interface) | free |
+| `GET /usage` | calls remaining today (read by the [allowance](/steward/configuration/allowances/usage-headers/#not-in-a-header), not the interface) | free |
 {% endraw %}
 
 <hr>

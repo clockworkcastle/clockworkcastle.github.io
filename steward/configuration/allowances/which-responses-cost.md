@@ -1,9 +1,9 @@
 ---
 title: 'Which Responses Cost'
-permalink: /steward/apis/allowances/which-responses-cost/
+permalink: /steward/configuration/allowances/which-responses-cost/
 nav_order: 4
 parent: 'Allowances'
-grand_parent: 'APIs'
+grand_parent: 'Configuration'
 ---
 
 # Which Responses Cost
@@ -67,6 +67,6 @@ A `429 Too Many Requests` never counts: the call was refused, not used.
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/apis/allowances/rate-limits/">&larr; Rate Limits</a>
-<a href="/steward/apis/allowances/when-the-api-refuses-a-call/">When The API Refuses A Call &rarr;</a>
+<a href="/steward/configuration/allowances/rate-limits/">&larr; Rate Limits</a>
+<a href="/steward/configuration/allowances/when-the-api-refuses-a-call/">When The API Refuses A Call &rarr;</a>
 </nav>

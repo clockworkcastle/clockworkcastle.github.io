@@ -1,8 +1,9 @@
 ---
 title: 'Storage'
-permalink: /steward/storage/
+permalink: /steward/configuration/storage/
 nav_order: 3
-parent: 'Steward'
+parent: 'Configuration'
+grand_parent: 'Steward'
 ---
 
 # Storage
@@ -10,11 +11,11 @@ parent: 'Steward'
 {% raw %}
 Where Steward keeps its count of what's been spent:
 
-- **[In Your Database](/steward/storage/#in-your-database)** – survives a restart. The default when the app has one.
-- **[In Memory](/steward/storage/#in-memory)** – nothing to set up, but a restart forgets.
-- **[Somewhere Else](/steward/storage/#somewhere-else)** – Redis, a file, another service.
+- **[In Your Database](/steward/configuration/storage/#in-your-database)** – survives a restart. The default when the app has one.
+- **[In Memory](/steward/configuration/storage/#in-memory)** – nothing to set up, but a restart forgets.
+- **[Somewhere Else](/steward/configuration/storage/#somewhere-else)** – Redis, a file, another service.
 
-Pick one with `steward.store` in `application.yaml`, or, [without Spring](/steward/apis/allowances/#as-a-plain-java-class), pass it to
+Pick one with `steward.store` in `application.yaml`, or, [without Spring](/steward/configuration/allowances/#as-a-plain-java-class), pass it to
 `new Steward(...)`.
 
 ### In Your Database
@@ -66,13 +67,13 @@ Steward makes its tables itself at start-up, if they aren't there:
 - **`steward_run`** – what each run of an action cost, for the actual cost.
 - **`steward_share`** – each person's spend on a pooled allowance this period (an id the app passes, not personal data).
 - **`steward_period`** – each period as it ended (spent, refused, when it ran out), for the "keeps running out" warning.
-- **`steward_fetch`** – when each [endpoint](/steward/apis/endpoints/) call was last fetched and saved, so it's due again only after
+- **`steward_fetch`** – when each [endpoint](/steward/configuration/endpoints/) call was last fetched and saved, so it's due again only after
   it goes stale. The call is kept by name and arguments, such as "ScoresApi.fixtures(PL)", never with an API key: a
   parameter named like a key is left out.
 
 They're in `steward/schema.sql`, in the jar. The SQL is plain (no database-specific upserts) and tested on SQLite. The
 schema uses `TEXT` and `INTEGER`, which SQLite and PostgreSQL accept. On a database that wants other types (MySQL,
-Oracle), make the tables with [your own migrations](/steward/storage/#your-own-migrations-flyway-liquibase).
+Oracle), make the tables with [your own migrations](/steward/configuration/storage/#your-own-migrations-flyway-liquibase).
 
 ### In Memory
 
@@ -156,12 +157,12 @@ must be the only thing that changes its database:
 
 When the test fails, add a migration with what's new (`V8__steward_more.sql`) and compare both. Steward only ever adds
 tables or columns; it never changes or removes them. 0.12 added `steward_fetch`, its note of when each
-[endpoint](/steward/apis/endpoints/) call was fetched: if your app ever wipes its data, empty `steward_fetch` too, or those calls
+[endpoint](/steward/configuration/endpoints/) call was fetched: if your app ever wipes its data, empty `steward_fetch` too, or those calls
 look fresh while their data is gone.
 {% endraw %}
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/apis/allowances/when-the-api-refuses-a-call/">&larr; When The API Refuses A Call</a>
+<a href="/steward/configuration/allowances/when-the-api-refuses-a-call/">&larr; When The API Refuses A Call</a>
 <a href="/steward/usage/">Usage &rarr;</a>
 </nav>

@@ -10,11 +10,11 @@ has_children: true
 # Fetch
 
 {% raw %}
-With the API's calls [described as an interface](/steward/apis/endpoints/#define-endpoints), Steward knows every call your app can make: which are due,
+With the API's calls [described as an interface](/steward/configuration/endpoints/#define-endpoints), Steward knows every call your app can make: which are due,
 what they'll cost and whether they fit, so estimates need no counts or costs from you, and "fetched" and "saved" stay
 in step, wherever you keep the data. Your code calls `scoresApi.fixtures("PL")` as usual; the `Endpoints` bean reads,
 and plans take its calls. Here's the [example](/steward/#example)'s whole interface, with Steward's annotations: what's true of
-each endpoint ([APIs](/steward/apis/endpoints/#define-endpoints)), and which calls your app makes and where their responses go (this
+each endpoint ([APIs](/steward/configuration/endpoints/#define-endpoints)), and which calls your app makes and where their responses go (this
 section):
 
 <div class="code-tabs-begin"></div>
@@ -77,7 +77,7 @@ public interface ScoresApi {
 | `@StepByStep`{:.language-java .highlight} | a plan may make some of its calls, in order | no | all or none |
 | `@With(param, value)`{:.language-java .highlight} | a parameter the same for every call | no | none |
 
-The rest are explained with [Endpoints](/steward/apis/endpoints/).
+The rest are explained with [Endpoints](/steward/configuration/endpoints/).
 
 <div class="code-tabs-end"></div>
 

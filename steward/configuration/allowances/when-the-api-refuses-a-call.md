@@ -1,9 +1,9 @@
 ---
 title: 'When The API Refuses A Call'
-permalink: /steward/apis/allowances/when-the-api-refuses-a-call/
+permalink: /steward/configuration/allowances/when-the-api-refuses-a-call/
 nav_order: 5
 parent: 'Allowances'
-grand_parent: 'APIs'
+grand_parent: 'Configuration'
 ---
 
 # When The API Refuses A Call
@@ -17,7 +17,7 @@ doesn't count the refused call, and puts its count right straight away:
 3. **Else by sending nothing** – until the refusal's `Retry-After`, or the reset.
 
 Which responses mean "used up" is the allowance's to say. By default it's a `429` whose `Retry-After` is more than a
-minute away (a shorter one is a [rate limit](/steward/apis/allowances/rate-limits/)'s). An API that says it differently names it:
+minute away (a shorter one is a [rate limit](/steward/configuration/allowances/rate-limits/)'s). An API that says it differently names it:
 
 <div class="tabs-begin"></div>
 
@@ -62,6 +62,6 @@ public boolean usedUp(int status, Long retryAfterSeconds) { return status == 401
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/apis/allowances/which-responses-cost/">&larr; Which Responses Cost</a>
-<a href="/steward/storage/">Storage &rarr;</a>
+<a href="/steward/configuration/allowances/which-responses-cost/">&larr; Which Responses Cost</a>
+<a href="/steward/configuration/storage/">Storage &rarr;</a>
 </nav>

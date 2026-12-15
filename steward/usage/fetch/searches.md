@@ -18,7 +18,7 @@ and with a limited API each one costs a call. Two ways to offer a search:
 - **Call the API's search** when a copy doesn't work: the data is too large to copy (every product in a shop, every
   address in a country), it changes too fast to be worth keeping (live prices), the API's terms don't let you store
   it, or searches are rare enough that a copy would cost more calls than it saves. Each search is then checked and
-  counted, like a [single call](/steward/apis/endpoints/#vendor-sdk); give it a `staleAfter` only if the same searches come up again.
+  counted, like a [single call](/steward/configuration/endpoints/#vendor-sdk); give it a `staleAfter` only if the same searches come up again.
 {% endraw %}
 
 <hr>

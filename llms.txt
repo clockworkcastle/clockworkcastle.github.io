@@ -47,11 +47,11 @@ Not on Maven Central yet: build from source (`mvn install` on the `v0.8.0` tag),
 
 - [Steward overview](https://clockworkcastle.github.io/steward/): what it is and isn't, features, its two modes (individual, pooled), how it works, the example
 - [Install](https://clockworkcastle.github.io/steward/install/): from Maven Central (not yet) or from source
-- [APIs](https://clockworkcastle.github.io/steward/apis/): the APIs your app calls: endpoints (a Spring HTTP interface, a Java HttpClient or a vendor SDK, each with @StewardApi or an HTTP service group), allowances (in YAML, as a Spring bean or a plain Java class), usage headers, the usage check, rate limits, which responses cost, when the API refuses a call
+- [Configuration](https://clockworkcastle.github.io/steward/configuration/): the APIs your app calls and where Steward keeps its count: endpoints (a Spring HTTP interface, a Java HttpClient or a vendor SDK, each with @StewardApi or an HTTP service group), allowances (in YAML, as a Spring bean or a plain Java class), usage headers, the usage check, rate limits, which responses cost, when the API refuses a call
 - [Spend](https://clockworkcastle.github.io/steward/usage/spend/): priorities, balance (spare capacity, usage level), pooled allowances, when a call is refused
 - [Plan](https://clockworkcastle.github.io/steward/usage/plan/): plans (estimate, breakdown, confirmation, run), work (actions, jobs, calls), each call's values, actual cost and runs
 - [Fetch](https://clockworkcastle.github.io/steward/usage/fetch/): fetching only what's due: @ForEach, @With, @SaveWith, @StaleAfter, reads (endpoints.read), searches
-- [Storage](https://clockworkcastle.github.io/steward/storage/), [Monitoring](https://clockworkcastle.github.io/steward/monitoring/), [Testing](https://clockworkcastle.github.io/steward/testing/)
+- [Storage](https://clockworkcastle.github.io/steward/configuration/storage/), [Monitoring](https://clockworkcastle.github.io/steward/monitoring/), [Testing](https://clockworkcastle.github.io/steward/testing/)
 - [Troubleshooting](https://clockworkcastle.github.io/steward/troubleshooting/): warnings, errors and refused calls, and how to read them, [Limitations](https://clockworkcastle.github.io/steward/limitations/)
 - [Source](https://github.com/clockworkcastle/steward)
 

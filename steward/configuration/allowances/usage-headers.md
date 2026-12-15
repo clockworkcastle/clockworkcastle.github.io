@@ -1,9 +1,9 @@
 ---
 title: 'Usage Headers'
-permalink: /steward/apis/allowances/usage-headers/
+permalink: /steward/configuration/allowances/usage-headers/
 nav_order: 1
 parent: 'Allowances'
-grand_parent: 'APIs'
+grand_parent: 'Configuration'
 ---
 
 # Usage Headers
@@ -15,7 +15,7 @@ count.
 
 ### Which Headers
 
-Check your API's documentation for which it sends, and set `headers` on its [allowance](/steward/apis/allowances/):
+Check your API's documentation for which it sends, and set `headers` on its [allowance](/steward/configuration/allowances/):
 
 | In `application.yaml` | In a class | What the API sends |
 |---|---|---|
@@ -24,7 +24,7 @@ Check your API's documentation for which it sends, and set `headers` on its [all
 | `ietf` | `Headers.IETF` | `RateLimit-Remaining`, `-Limit`, `-Reset`: the draft's earlier form |
 | `none` (default) | `Headers.NONE` | nothing: Steward counts each call itself |
 
-Name the headers for the **day's or month's** allowance, not a per-minute [rate limit](/steward/apis/allowances/rate-limits/)'s.
+Name the headers for the **day's or month's** allowance, not a per-minute [rate limit](/steward/configuration/allowances/rate-limits/)'s.
 
 ### Its Own Header Names
 
@@ -98,12 +98,12 @@ Fixtures f = scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtur
 steward.said("scores-api", f.rateLimit().remaining(), f.rateLimit().limit(), f.rateLimit().resetsAt());
 ```
 
-An API that says nothing in its responses can still have a [usage endpoint](/steward/apis/allowances/), or
+An API that says nothing in its responses can still have a [usage endpoint](/steward/configuration/allowances/), or
 Steward counts the calls itself.
 {% endraw %}
 
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
-<a href="/steward/apis/allowances/">&larr; Allowances</a>
-<a href="/steward/apis/allowances/usage-check/">Usage Check &rarr;</a>
+<a href="/steward/configuration/allowances/">&larr; Allowances</a>
+<a href="/steward/configuration/allowances/usage-check/">Usage Check &rarr;</a>
 </nav>

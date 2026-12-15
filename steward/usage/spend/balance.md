@@ -26,7 +26,7 @@ steward.all();   // every allowance's balance, in the order declared
 ```
 
 To ask the API itself now, call `steward.catchUp("scores-api")`. It asks the allowance's
-[usage endpoint](/steward/apis/allowances/usage-check/), if it has one, and the next balance shows the API's own count.
+[usage endpoint](/steward/configuration/allowances/usage-check/), if it has one, and the next balance shows the API's own count.
 
 ### Spare Capacity
 
