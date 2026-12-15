@@ -22,7 +22,7 @@ Checked by: no test yet (a look at the site's sidebar)
 
 #### Scenario: Settings beside their setup
 - **WHEN** a setting changes how calls are counted (which responses cost, when the API refuses a call)
-- **THEN** it's a page beneath Allowances, and how counting works in general is explained in the Overview's How It Works
+- **THEN** it's a page beneath Allowances, and how counting works in general is explained on the Usage page
 
 ### Requirement: Pages in the repo
 A project's docs SHALL be separate pages in its own repo, not one long README: the README holds the Overview and

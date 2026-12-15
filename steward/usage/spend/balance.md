@@ -10,7 +10,7 @@ grand_parent: 'Usage'
 
 {% raw %}
 What's been spent and what's remaining. These are Steward's own numbers, kept up to date from every response, so
-reading them never calls the API. [Where the count comes from](/steward/#how-calls-are-counted) and
+reading them never calls the API. [Where the count comes from](/steward/usage/#how-calls-are-counted) and
 [what each warning means](/steward/troubleshooting/#warnings) are explained elsewhere.
 
 ```java
