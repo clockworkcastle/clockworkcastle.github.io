@@ -72,7 +72,7 @@ public interface ScoresApi {
 
 | Annotation | What it sets | Required | Default |
 |---|---|---|---|
-| `@ForEach(param, values, atMost, after)`{:.language-java .highlight} | one call per value; `atMost` while not known yet; the call that makes them known | no | one call |
+| `@ForEach(param, values, atMost, after)`{:.language-java .highlight} | one call per value (no `param`: each value's fields fill the parameters of the same names); `atMost` while not known yet; the call that makes them known | no | one call |
 | `@SaveWith(value, has)`{:.language-java .highlight} | where the response goes; whether it's still there | no | not saved |
 | `@StepByStep`{:.language-java .highlight} | a plan may make some of its calls, in order | no | all or none |
 | `@With(param, value)`{:.language-java .highlight} | a parameter the same for every call | no | none |
@@ -88,6 +88,16 @@ interface is a plain Spring client whose calls are still checked and counted.
 ```java
 endpoints.read(ScoresApi::fixtures, "PL", () -> fixtures.findByLeague("PL"));   // fetches first only if due
 steward.plan().add(endpoints.calls(ScoresApi::fixtures)).estimate();           // "2 calls · 902 remaining · fits 451 times"
+```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
+Any endpoint can also be named by writing its call on a stand-in, which only records which one it is: the only way
+for one with more than three parameters. The values `@ForEach` and `@With` give are placeholders:
+
+```java
+endpoints.calls(ScoresApi.class, api -> api.odds(null, null, null));                  // any number of parameters
+endpoints.read(ScoresApi.class, api -> api.odds("ev-1", markets, regions), () -> saved.odds("ev-1"));
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
