@@ -13,8 +13,44 @@ What goes into a [plan](/steward/usage/plan/plans/): an action you declare, run 
 
 ### Actions
 
-Name each kind of work once, with your estimate of what one costs, and Steward can price it, check it and learn what it
-really costs. Most work is more than one call: a batch across several items, or a job that keeps calling for an hour or two.
+Name each kind of work once, and Steward can price it, check it and learn what it really costs. Most work is more than
+one call: a batch across several items, or a job that keeps calling for an hour or two. Things your app only notices,
+such as a game finishing, are actions too: they cost nothing, but they can make saved data out of date.
+
+<div class="tabs-begin"></div>
+
+#### As A Class
+
+A class of its own, usually a record whose fields say what it's about. One that spends calls says which allowance and
+what one costs; one that costs nothing needs nothing more.
+
+<div class="code-tabs-begin"></div>
+
+```java
+@StewardApi("scores-api") @Cost("2")                                     // 2 per refresh: /live, /stats
+public record LiveRefresh(long game, String league) implements StewardAction {}
+
+public record GameFinished(String league, long game, List<Long> team) implements StewardAction {}   // costs nothing
+```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
+##### Annotations
+
+| Annotation | What it sets | Required | Default |
+|---|---|---|---|
+| `@StewardApi("scores-api")`{:.language-java .highlight} | which allowance it spends: without it, it costs nothing | for one that spends | costs nothing |
+| `@Cost("2")`{:.language-java .highlight} | your estimated cost of one; runs then learn the [actual cost](/steward/usage/plan/actual-cost/) | no | 1 |
+| `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | the [priority](/steward/usage/spend/priorities/) it runs at | no | `Priority.NORMAL` |
+| `@StepByStep`{:.language-java .highlight} | each call checked; it stops when the next won't fit | no | all-or-nothing |
+
+<div class="code-tabs-end"></div>
+
+Its name is the class's in kebab case (`live-refresh`), shown in estimates, confirmations and the [web API](/steward/usage/web-api/).
+
+#### As A Value
+
+A constant, for work you'd rather not give a class of its own.
 
 <div class="code-tabs-begin"></div>
 
@@ -28,7 +64,7 @@ static final Action LIVE_MATCH  = Action.of("scores-api", "live match", Cost.eac
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Arguments
+##### Arguments
 
 In the order `Action.of(...)` takes them:
 
@@ -38,7 +74,7 @@ In the order `Action.of(...)` takes them:
 | 2 | `name` | its name, shown in estimates, confirmations and breakdowns (such as `"live match"`) | yes |
 | 3 | `estimatedCost` | your estimated cost: `Cost.fixed(2)` (2 calls), `Cost.each(1)` (1 each), `Cost.each(1).plus(2)` (2 plus 1 each); runs then learn the [actual cost](/steward/usage/plan/actual-cost/) | yes |
 
-#### Methods
+##### Methods
 
 | Method | What it sets | Required | Default |
 |---|---|---|---|
@@ -51,12 +87,42 @@ In the order `Action.of(...)` takes them:
 
 <div class="code-tabs-end"></div>
 
-You choose what one is: an item, a page, a refresh. Without `.stepByStep()`, an action is all-or-nothing: refused
-before it starts unless its most fits.
+<div class="tabs-end"></div>
 
-An action is a constant: declare it once, then say how many times as a [job](/steward/usage/plan/work/#jobs) wherever that work comes up:
+You choose what one is: an item, a page, a refresh. Without step by step, an action is all-or-nothing: refused before
+it starts unless its most fits. Either way, say how many times as a [job](/steward/usage/plan/work/#jobs) wherever that work comes up:
 [Plans](/steward/usage/plan/plans/), [Confirmation](/steward/usage/plan/plans/#confirmation), [Runs](/steward/usage/plan/actual-cost/#runs) (which learn the [actual cost](/steward/usage/plan/actual-cost/)),
 [Usage Level](/steward/usage/spend/balance/#usage-level) and [Calls](/steward/usage/plan/work/#calls). The calls inside are counted either way.
+
+#### Run Or Publish
+
+An action class that spends calls is run: Steward checks it fits, runs your code, and counts its calls. One that costs
+nothing is published, when your app notices it. Either way, once it has happened, endpoints that are
+[stale on](/steward/usage/fetch/when-its-due/) it go stale:
+
+```java
+steward.run(new LiveRefresh(42, "PL"), () -> scores.live(42));        // checked, run, counted; then it has happened
+steward.publish(new GameFinished("PL", 5512, List.of(64L, 65L)));     // free: it happened
+```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
+In Spring Boot, publishing it as a Spring event does the same: `publisher.publishEvent(new GameFinished(...))`. A run
+that's refused or stops early hasn't happened.
+
+#### What It Sets Off
+
+A plan of an action counts its own cost and the calls it [fetches straight away](/steward/usage/fetch/when-its-due/), so the estimate is
+what it will really spend, and even a free action has one when it sets fetches off:
+
+```java
+steward.plan().add(new LiveRefresh(42, "PL")).estimate();                      // 2, and stats(42) fetched now: 3 calls
+steward.plan().add(new GameFinished("PL", 5512, List.of(64L))).estimate();    // only what it fetches now: 1 call
+```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
+Calls that only go stale add nothing until they're fetched.
 
 #### Jobs
 

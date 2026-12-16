@@ -129,6 +129,23 @@ steward.plan()
 Each piece is the same answer [calls](/steward/usage/plan/work/#calls) give on their own (`Calls.Answer`), so whatever shows one can show a
 plan's. Like every read of a plan, it makes no calls and holds nothing.
 
+An endpoint's calls read as its name and values ("ScoresApi.results(PL)") until you say how they should read, with
+`@Describe` and a `CallNames` bean for the values' names:
+
+```java
+@StaleOn(GameFinished.class)
+@Describe(what = "results", why = "scores for form and the model", group = "league")
+Results results(@PathVariable String league, @RequestParam int page);
+
+@Bean
+CallNames names() { return (param, value) -> param.equals("league") ? leagues.name((String) value) : null; }   // null: as it is
+```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
+Its calls then read "Premier League · results", grouped under Premier League, and one that isn't due says why:
+"fetched 2 h ago", or "waiting for GameFinished". Without Spring Boot, `endpoints.useNames(names)`.
+
 ### Confirmation
 
 Before costly work, whether it should be confirmed first, why, and the choices, including something smaller if the

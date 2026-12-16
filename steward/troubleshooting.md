@@ -64,6 +64,7 @@ A mistake in how Steward is set up stops the app as it starts, naming what's wro
 | An endpoint expression naming a missing method | ScoresApi.fixtures: @ForEach values: no method leages() on bean settings |
 | A `@ForEach`{:.language-java .highlight} whose `after` names no method | ScoresApi.squad: @ForEach after names no method of ScoresApi: fixturs |
 | Two endpoint methods with one name and number of parameters | ScoresApi.odds: two methods with 2 parameters; Steward needs each endpoint to be one method (rename one) |
+| A `@StaleOn`{:.language-java .highlight} action whose fields match none of the endpoint's parameters | ScoresApi.fixtures: OrderShipped has no field named like its parameters (league) |
 
 Asking about an allowance that isn't declared, such as `steward.balance("scores-ap")`, throws an
 `IllegalArgumentException`: "No allowance declared for scores-ap".

@@ -25,11 +25,12 @@ A Spring Boot web app (Spring MVC) gets it with nothing to write. It's served un
 | `GET /steward/allowances/{resource}` | One allowance's balance |
 | `GET /steward/allowances/{resource}/level?each=&low=&medium=` | How heavy a run costing `each` is: Low, Medium or High |
 | `GET /steward/actions/{action}/confirmation?units=&settings=` | Whether to ask before one action runs, and the choices |
+| `GET /steward/actions/{class}/confirmation?{fields}` | The same for an [action class](/steward/usage/plan/work/#actions), such as `live-refresh?game=42&league=PL`, with what it sets off |
 | `POST /steward/confirmation` | The same for several actions as one [plan](/steward/usage/plan/plans/), from `[{action, units}]` |
 | `GET /steward/actions/{action}/calls` | The calls an action would make, from its [`Calls`](/steward/usage/plan/work/#calls) bean |
 
-Actions are found by name from your `Action` and `Calls` beans, so each needs its own name; two with one name stop the
-start. An unknown action or API answers 400, and an action with no `Calls` bean 404, as a Problem Detail.
+Actions are found by name from your `Action` and `Calls` beans, and action classes in your app's packages by their
+kebab-case name, so each needs its own name; two with one name stop the start. A missing field is a 400 naming it. An unknown action or API answers 400, and an action with no `Calls` bean 404, as a Problem Detail.
 
 Asking before 12 squads with 900 remaining and 50 kept spare (`usage` shortened here):
 

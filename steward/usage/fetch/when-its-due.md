@@ -39,6 +39,33 @@ steward:
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 Staleness that needs logic, such as "a past season never changes", is a `StalenessPolicy` bean, asked before both.
+
+Data that goes stale when something happens, rather than with age, is `@StaleOn` an [action](/steward/usage/plan/work/#actions): its calls go
+stale once that action has happened (published, or run to the end):
+
+```java
+@GetExchange("/results/{league}")
+@StaleOn(GameFinished.class)                         // due again once a game in that league finishes
+Results results(@PathVariable String league, @RequestParam int page);
+
+@GetExchange("/teams/{team}/squad")
+@StaleOn(GameFinished.class)                         // due again for both teams
+Squad squad(@PathVariable long team);
+
+@GetExchange("/matches/{game}/stats")
+@StaleOn(value = LiveRefresh.class, now = true)      // fetched straight away after each live refresh
+Stats stats(@PathVariable long game);
+```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
+- **Matched by name** – an action's fields match the endpoint's parameters with the same names, so
+  `GameFinished("PL", 5512, [64, 65])` makes `results("PL")`, `squad(64)` and `squad(65)` due, and nothing else. A
+  field holding several values matches each; an action with no fields matches every call.
+- **Due until fetched** – it's kept in the fetch log, so it lasts over a restart.
+- **`now = true`** – fetched as soon as the action happens, at the endpoint's priority and within the allowance; what
+  doesn't fit stays due, with a warning. Without it, nothing is spent until the data is next needed.
+- **With `@StaleAfter`** – due when either says so.
 {% endraw %}
 
 <hr>

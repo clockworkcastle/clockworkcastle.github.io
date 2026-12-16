@@ -86,6 +86,8 @@ public interface ScoresApi {
 | `@RequestHeader("X-Season")`{:.language-java .highlight} | Spring | this parameter is sent as a header | – |
 | `@RequestParam`{:.language-java .highlight} | Spring | this parameter is sent in the query: `?page=2` | – |
 | `@StaleAfter("6h")`{:.language-java .highlight} | Steward | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
+| `@StaleOn(GameFinished.class)`{:.language-java .highlight} | Steward | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
+| `@Describe(what, why, group)`{:.language-java .highlight} | Steward | how its calls read in [lists of calls](/steward/usage/plan/plans/#breakdown) | its name and values |
 
 <div class="code-tabs-end"></div>
 
@@ -206,6 +208,8 @@ public interface ScoresApi {
 | `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | how important its calls are: the [priority](/steward/usage/spend/priorities/) they run at | `Priority.NORMAL` |
 | `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | it comes a page at a time, until the response says it's the last | one page |
 | `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
+| `@StaleOn(GameFinished.class)`{:.language-java .highlight} | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
+| `@Describe(what, why, group)`{:.language-java .highlight} | how its calls read in [lists of calls](/steward/usage/plan/plans/#breakdown) | its name and values |
 | `@StewardApi("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/configuration/allowances/) its calls spend | – (required) |
 
 <div class="code-tabs-end"></div>
@@ -382,6 +386,8 @@ public interface ScoresApi {
 | `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | how important its calls are: the [priority](/steward/usage/spend/priorities/) they run at | `Priority.NORMAL` |
 | `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | it comes a page at a time, until the response says it's the last | one page |
 | `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
+| `@StaleOn(GameFinished.class)`{:.language-java .highlight} | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
+| `@Describe(what, why, group)`{:.language-java .highlight} | how its calls read in [lists of calls](/steward/usage/plan/plans/#breakdown) | its name and values |
 | `@StewardApi("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/configuration/allowances/) its calls spend | – (required) |
 
 <div class="code-tabs-end"></div>
