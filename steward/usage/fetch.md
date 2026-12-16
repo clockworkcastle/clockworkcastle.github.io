@@ -24,35 +24,35 @@ section):
 public interface ScoresApi {
 
     @GetExchange("/fixtures/{league}")
-    @ForEach(param = "league", values = "@settings.leagues()")           // one call per ticked league
-    @StaleAfter("6h")                                                      // due again once it's 6 hours old
-    @SaveWith("@fixtureRepository.saveAll(#response)")                  // where the response goes
+    @ForEach(Leagues.class)                                               // one call per ticked league
+    @StaleAfter("6h")                                                     // due again once it's 6 hours old
+    @SaveWith(FixtureSaver.class)                                         // where the response goes
     List<Fixture> fixtures(@PathVariable String league);
 
     @GetExchange("/results/{league}")
-    @ForEach(param = "league", values = "@settings.leagues()")
-    @Pages(param = "page", atMost = 5, until = "#response.page() >= #response.totalPages()")
-    @Importance(Priority.OPTIONAL)                                       // only while plenty is left
-    @StaleAfter("forever")                                                 // last season never changes
-    @SaveWith("@resultRepository.saveAll(#response.results())")
+    @ForEach(Leagues.class)
+    @Pages(param = "page", atMost = 5, until = LastResultsPage.class)
+    @Importance(Priority.OPTIONAL)                                        // only while plenty is left
+    @StaleAfter("forever")                                                // last season never changes
+    @SaveWith(ResultSaver.class)
     Results results(@PathVariable String league, @RequestParam int page);
 
     @GetExchange("/teams/{id}/squad")
-    @ForEach(param = "id", values = "@settings.teamIds()",               // known once fixtures are saved
-             atMost = "@settings.clubCount()", after = "fixtures")        // until then: up to every club
+    @ForEach(value = TeamIds.class, after = "fixtures")                  // known once fixtures are saved
     @StepByStep                                                           // a plan may make some, in order
     @StaleAfter("1d")
-    @SaveWith("@squadSaver.save(#id, #response)")
+    @SaveWith(SquadSaver.class)
     Squad squad(@PathVariable long id);
 
     @GetExchange("/odds/{event}")
-    @ForEach(param = "event", values = "@fixtureRepository.upcomingIds()", after = "fixtures")
-    @With(param = "markets", value = "@settings.markets()")              // the same for every call
-    @With(param = "regions", value = "@settings.regions()")
-    @Cost("#markets.size() * #regions.size()")                           // known before the call
+    @ForEach(value = UpcomingEvents.class, after = "fixtures")
+    @With(param = "markets", value = TickedMarkets.class)                // the same for every call
+    @With(param = "regions", value = TickedRegions.class)
+    @Cost(1)                                                              // 1 per market per region
     @StaleAfter("10m")
-    @SaveWith("@oddsRepository.save(#event, #response)")
-    EventOdds odds(@PathVariable String event, @RequestParam List<String> markets, @RequestParam List<String> regions);
+    @SaveWith(OddsSaver.class)
+    EventOdds odds(@PathVariable String event, @RequestParam @CostEach List<String> markets,
+                   @RequestParam @CostEach List<String> regions);
 
     // A live match: called directly while it's followed, as an action (Usage → Actions)
     @GetExchange("/matches/{id}/live")

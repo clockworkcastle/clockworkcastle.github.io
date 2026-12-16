@@ -27,8 +27,12 @@ what one costs; one that costs nothing needs nothing more.
 <div class="code-tabs-begin"></div>
 
 ```java
-@StewardApi("scores-api") @Cost("2")                                     // 2 per refresh: /live, /stats
+@StewardApi("scores-api") @Cost(2)                                       // 2 per refresh: /live, /stats
 public record LiveRefresh(long game, String league) implements StewardAction {}
+
+@StewardApi("scores-api") @Cost(1) @UpTo                                 // 1 per page, up to that many
+@Importance(Priority.OPTIONAL)
+public record LastSeason() implements StewardAction {}
 
 public record GameFinished(String league, long game, List<Long> team) implements StewardAction {}   // costs nothing
 ```
@@ -40,13 +44,21 @@ public record GameFinished(String league, long game, List<Long> team) implements
 | Annotation | What it sets | Required | Default |
 |---|---|---|---|
 | `@StewardApi("scores-api")`{:.language-java .highlight} | which allowance it spends: without it, it costs nothing | for one that spends | costs nothing |
-| `@Cost("2")`{:.language-java .highlight} | your estimated cost of one; runs then learn the [actual cost](/steward/usage/plan/actual-cost/) | no | 1 |
+| `@Cost(2)`{:.language-java .highlight} | your estimated cost of one; runs then learn the [actual cost](/steward/usage/plan/actual-cost/). Or `@CostEach`{:.language-java .highlight} on a field, or your own `cost()` | no | 1 |
 | `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | the [priority](/steward/usage/spend/priorities/) it runs at | no | `Priority.NORMAL` |
 | `@StepByStep`{:.language-java .highlight} | each call checked; it stops when the next won't fit | no | all-or-nothing |
+| `@UpTo`{:.language-java .highlight} | its units are a most, not an exact count ("up to 40 calls") | no | exact |
 
 <div class="code-tabs-end"></div>
 
 Its name is the class's in kebab case (`live-refresh`), shown in estimates, confirmations and the [web API](/steward/usage/web-api/).
+It does all a value does:
+
+- **Units** – `steward.run(new LastSeason().times(6), work)` runs it for 6 units; `times(6, settings)` keeps its
+  learnt cost apart for those settings. The web API takes `?units=6` for it too.
+- **A cost of its own** – one that depends on its fields: `@CostEach` on a field (`@CostEach List<String> markets`),
+  or a `cost()` method (`return commentary ? 3 : 2;`).
+- **A calls list** – `Calls.of(LastSeason.class, () -> ...)` lists the calls it would make.
 
 #### As A Value
 

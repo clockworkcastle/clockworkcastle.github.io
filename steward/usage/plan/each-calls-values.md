@@ -9,68 +9,81 @@ grand_parent: 'Usage'
 # Each Call's Values
 
 {% raw %}
-Where each parameter's values come from, as expressions over your own beans (here `@settings`, your app's settings),
-read each time they're needed, so a changed setting changes the calls. Steward only calls them:
+Where each parameter's values come from: a small class of yours for each, read each time it's needed, so a changed
+setting changes the calls. Steward only calls them:
 
 ```java
 @GetExchange("/teams/{id}/squad")
-@ForEach(param = "id", values = "@settings.teamIds()",               // known once fixtures are saved
-         atMost = "@settings.clubCount()", after = "fixtures")        // until then: up to every club
+@ForEach(value = TeamIds.class, after = "fixtures")                  // known once fixtures are saved
 @StepByStep                                                           // a plan may make some, in order
 Squad squad(@PathVariable long id);
 
 @GetExchange("/results/{league}")
-@ForEach(param = "league", values = "@settings.leagues()")
-@Pages(param = "page", atMost = 5, until = "#response.page() >= #response.totalPages()")
+@ForEach(Leagues.class)                                               // one call per ticked league
+@Pages(param = "page", atMost = 5, until = LastResultsPage.class)
 @Importance(Priority.OPTIONAL)
 Results results(@PathVariable String league, @RequestParam int page);
 
 @GetExchange("/odds/{event}")
-@With(param = "markets", value = "@settings.markets()")              // the same for every call
-@With(param = "regions", value = "@settings.regions()")
-@Cost("#markets.size() * #regions.size()")                           // known before the call
-EventOdds odds(@PathVariable String event, @RequestParam List<String> markets, @RequestParam List<String> regions);
+@With(param = "markets", value = TickedMarkets.class)                // the same for every call
+@With(param = "regions", value = TickedRegions.class)
+@Cost(1)                                                              // 1 per market per region
+EventOdds odds(@PathVariable String event, @RequestParam @CostEach List<String> markets,
+               @RequestParam @CostEach List<String> regions);
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-- **Not known yet** – with no values yet, `atMost` is counted, as "up to 92 calls"; a plan makes the `after` call
-  first, then lists the real values.
-- **Pages** – called until `until` says it was the last, or `atMost`; estimates count `atMost` until a call's page
-  count is learnt.
-- **Costs** – `@Cost` when you know it before the call; otherwise learnt from the API's headers (1 until then). The
-  headers are read after every call either way, and Steward warns when they disagree with `@Cost`.
-
-`@Cost` takes any rule your API has, in one of three forms:
-
-| Form | When | Example |
-|---|---|---|
-| a number | every call costs the same | `@Cost("2")`{:.language-java .highlight} |
-| an expression over the call's arguments | the cost follows what's sent, such as 1 per item in a list | `@Cost("#markets.size() * #regions.size()")`{:.language-java .highlight} |
-| a method of your own bean | any other rule, such as one item priced higher than the rest | `@Cost("@oddsPricing.cost(#markets, #regions)")`{:.language-java .highlight} |
-
-`#name` is one of the call's parameters, and `@name` one of your beans. An expression counts what's in the arguments,
-so where a setting adds several items (a checkbox that sends three markets), put them all in the list it gives; where
-one item costs more than one, use your own bean:
+The classes, each a few lines:
 
 ```java
-@Component
-class OddsPricing {
-    private static final Map<String, Long> PRICE = Map.of("player_props", 5L);   // the rest: 1
+record Leagues(Settings settings) implements Values {
+    public Collection<?> values() { return settings.leagues(); }               // "PL", "ELC"…
+}
 
-    long cost(List<String> markets, List<String> regions) {
-        long perRegion = markets.stream().mapToLong(m -> PRICE.getOrDefault(m, 1L)).sum();
-        return perRegion * regions.size();
-    }
+record TeamIds(FixtureRepository fixtures, Settings settings) implements Values {
+    public Collection<?> values() { return fixtures.teamIds(); }               // empty until fixtures are saved
+    public OptionalLong atMost() { return OptionalLong.of(settings.clubCount()); }   // until then: up to every club
+}
+
+record TickedMarkets(Settings settings) implements Value {
+    public Object value() { return settings.markets(); }
+}
+
+record LastResultsPage() implements LastPage<Results, Void> {
+    public boolean last(Results page, Void none) { return page.page() >= page.totalPages(); }
 }
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-In Spring Boot, `@name` is any bean. Without Spring Boot, give `Endpoints` the objects the expressions name:
+- **Values** – a plain value ("PL") fills the one parameter nothing else fills (or the one `@ForEach(param = …)`
+  names); a record's fields fill the parameters of the same names, such as `record Game(String sport, String event)`.
+- **Not known yet** – with no values yet, `atMost()` is counted, as "up to 92 calls"; a plan makes the `after` call
+  first, then lists the real values.
+- **Pages** – called until `until` says it was the last, or `atMost`; estimates count `atMost` until a call's page
+  count is learnt. A class that needs the call's arguments names a record of them: `LastPage<Results, League>` with
+  `record League(String league)`, filled by name.
+- **Costs** – `@Cost` when you know it before the call, times each `@CostEach` parameter's items; otherwise learnt
+  from the API's headers (1 until then). The headers are read after every call either way, and Steward warns when
+  they disagree with `@Cost`.
+
+`@Cost` takes your API's rule in one of three forms:
+
+| Form | When | Example |
+|---|---|---|
+| a number | every call costs the same | `@Cost(2)`{:.language-java .highlight}, on the method or the whole interface |
+| per item | the cost follows what's sent, such as 1 per item in a list | `@Cost(1)`{:.language-java .highlight} with `@CostEach List<String> markets`{:.language-java .highlight} |
+| learnt | you can't say before the call | no `@Cost`{:.language-java .highlight}: learnt from the API's headers |
+
+Where a setting adds several items (a checkbox that sends three markets), put them all in the list. Where one item
+costs more than the rest, count it in the list it gives, or leave the cost to be learnt.
+
+In Spring Boot, each class is your bean of that type, else one Steward builds with its dependencies. Without Spring
+Boot, give `Endpoints` the ones that need anything; one with a no-argument constructor is made for you:
 
 ```java
-Endpoints endpoints = new Endpoints(steward, Map.of("settings", settings, "fixtureRepository", fixtureRepository));
+Endpoints endpoints = new Endpoints(steward, new Leagues(settings), new TeamIds(fixtureRepository, settings));
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>

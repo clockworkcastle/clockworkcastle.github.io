@@ -44,7 +44,7 @@ public interface ScoresApi {
     List<Fixture> fixtures(@PathVariable String league);
 
     @GetExchange("/results/{league}")
-    @Pages(param = "page", atMost = 5, until = "#response.page() >= #response.totalPages()")
+    @Pages(param = "page", atMost = 5, until = LastResultsPage.class)
     @Importance(Priority.OPTIONAL)                      // only while plenty is left
     @StaleAfter("forever")                              // last season never changes
     Results results(@PathVariable String league, @RequestParam int page);
@@ -55,8 +55,9 @@ public interface ScoresApi {
 
     @GetExchange("/odds/{event}")
     @StaleAfter("10m")
-    @Cost("#markets.size() * #regions.size()")          // 1 per market per region
-    EventOdds odds(@PathVariable String event, @RequestParam List<String> markets, @RequestParam List<String> regions);
+    @Cost(1)                                            // 1 per market per region
+    EventOdds odds(@PathVariable String event, @RequestParam @CostEach List<String> markets,
+                   @RequestParam @CostEach List<String> regions);
 
     @GetExchange("/matches/{id}/live")                  // live: no @StaleAfter, so every call goes out
     Live live(@PathVariable long id);
@@ -75,12 +76,13 @@ public interface ScoresApi {
 
 | Annotation | From | What it says | Default |
 |---|---|---|---|
-| `@Cost("1")`{:.language-java .highlight}, `@Cost("#markets.size() * #regions.size()")`{:.language-java .highlight} | Steward | what one call costs, worked out before it's sent: a number, an expression over its arguments (`#markets` is its `markets` parameter), or your own bean's method ([any rule](/steward/usage/plan/each-calls-values/)) | learnt from the API's headers; 1 until then |
+| `@Cost(1)`{:.language-java .highlight} | Steward | what one call costs, before it's sent; on the interface, every method without its own ([any rule](/steward/usage/plan/each-calls-values/)) | learnt from the API's headers; 1 until then |
+| `@CostEach`{:.language-java .highlight} | Steward | on a parameter: the cost multiplies by its items (a list's size, a comma-separated text's parts, a number) | – |
 | `@DeleteExchange`{:.language-java .highlight}, `@PatchExchange`{:.language-java .highlight}, `@PostExchange`{:.language-java .highlight}, `@PutExchange`{:.language-java .highlight} | Spring | the same as `@GetExchange`{:.language-java .highlight}, for DELETE, PATCH, POST and PUT | – |
 | `@GetExchange("/fixtures/{league}")`{:.language-java .highlight} | Spring | send a GET request to this path | – |
 | `@HttpExchange`{:.language-java .highlight} | Spring | on the interface: it's an HTTP client; with a path, the start every method's path shares | – |
 | `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | Steward | how important its calls are: the [priority](/steward/usage/spend/priorities/) they run at | `Priority.NORMAL` |
-| `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | Steward | it comes a page at a time, until the response says it's the last | one page |
+| `@Pages(param = "page", atMost = 5, until = LastResultsPage.class)`{:.language-java .highlight} | Steward | it comes a page at a time, until your class says the response was the last | one page |
 | `@PathVariable`{:.language-java .highlight} | Spring | this parameter fills `{league}` in the path | – |
 | `@RequestBody`{:.language-java .highlight} | Spring | this parameter is sent as the request's body | – |
 | `@RequestHeader("X-Season")`{:.language-java .highlight} | Spring | this parameter is sent as a header | – |
@@ -133,13 +135,13 @@ RestClient client = RestClient.builder()
 ScoresApi raw = HttpServiceProxyFactory.builderFor(RestClientAdapter.create(client)).build()
         .createClient(ScoresApi.class);
 
-Endpoints endpoints = new Endpoints(steward, Map.of());                  // steward: see Allowances
+Endpoints endpoints = new Endpoints(steward);                                // steward: see Allowances
 ScoresApi scoresApi = endpoints.register(ScoresApi.class, raw, "scores-api");   // use this one, not raw
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-Your app needs Spring's `spring-web`, `spring-expression` and `spring-tx` libraries, but not Spring Boot.
+Your app needs Spring's `spring-web` and `spring-tx` libraries, but not Spring Boot.
 
 `AllowanceInterceptor` takes the `Steward`, the allowance's name, and what a call costs until the API's headers say. An
 endpoint's own `@Cost` comes first.
@@ -178,7 +180,7 @@ public interface ScoresApi {
     @StaleAfter("6h")
     List<Fixture> fixtures(String league);
 
-    @Pages(param = "page", atMost = 5, until = "#response.page() >= #response.totalPages()")
+    @Pages(param = "page", atMost = 5, until = LastResultsPage.class)
     @Importance(Priority.OPTIONAL)
     @StaleAfter("forever")
     Results results(String league, int page);
@@ -186,9 +188,9 @@ public interface ScoresApi {
     @StaleAfter("1d")
     Squad squad(long id);
 
-    @Cost("#markets.size() * #regions.size()")
+    @Cost(1)                                            // 1 per market per region
     @StaleAfter("10m")
-    EventOdds odds(String event, List<String> markets, List<String> regions);
+    EventOdds odds(String event, @CostEach List<String> markets, @CostEach List<String> regions);
 
     Live live(long id);
 
@@ -204,9 +206,10 @@ public interface ScoresApi {
 
 | Annotation | What it says | Default |
 |---|---|---|
-| `@Cost("1")`{:.language-java .highlight}, `@Cost("#markets.size() * #regions.size()")`{:.language-java .highlight} | what one call costs, worked out before it's sent: a number, an expression over its arguments (`#markets` is its `markets` parameter), or your own bean's method ([any rule](/steward/usage/plan/each-calls-values/)) | learnt from the API's headers; 1 until then |
+| `@Cost(1)`{:.language-java .highlight} | what one call costs, before it's sent; on the interface, every method without its own ([any rule](/steward/usage/plan/each-calls-values/)) | learnt from the API's headers; 1 until then |
+| `@CostEach`{:.language-java .highlight} | on a parameter: the cost multiplies by its items (a list's size, a comma-separated text's parts, a number) | – |
 | `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | how important its calls are: the [priority](/steward/usage/spend/priorities/) they run at | `Priority.NORMAL` |
-| `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | it comes a page at a time, until the response says it's the last | one page |
+| `@Pages(param = "page", atMost = 5, until = LastResultsPage.class)`{:.language-java .highlight} | it comes a page at a time, until your class says the response was the last | one page |
 | `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
 | `@StaleOn(GameFinished.class)`{:.language-java .highlight} | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
 | `@Describe(what, why, group)`{:.language-java .highlight} | how its calls read in [lists of calls](/steward/usage/plan/plans/#breakdown) | its name and values |
@@ -303,7 +306,7 @@ Create Steward's `Endpoints` once, wrap the HttpClient, then register your class
 <div class="code-tabs-begin"></div>
 
 ```java
-Endpoints endpoints = new Endpoints(steward, Map.of());                                          // once, for every API
+Endpoints endpoints = new Endpoints(steward);                                                    // once, for every API
 HttpClient http = new AllowanceHttpClient(HttpClient.newHttpClient(), steward, "scores-api", 1);   // counts each request
 ScoresApi scoresApi = endpoints.register(ScoresApi.class, new HttpScoresApi(http, json));      // use this, not your class
 ```
@@ -354,7 +357,7 @@ public interface ScoresApi {
     @StaleAfter("6h")
     List<Fixture> fixtures(String league);
 
-    @Pages(param = "page", atMost = 5, until = "#response.page() >= #response.totalPages()")
+    @Pages(param = "page", atMost = 5, until = LastResultsPage.class)
     @Importance(Priority.OPTIONAL)
     @StaleAfter("forever")
     Results results(String league, int page);
@@ -362,10 +365,10 @@ public interface ScoresApi {
     @StaleAfter("1d")
     Squad squad(long id);
 
-    @Cost("#markets.size() * #regions.size()")
-    @CountFrom("#response.usage().remaining()")         // the SDK's result says what's remaining: follow it
+    @Cost(1)
+    @CountFrom(UsageShown.class)                        // the SDK's result says what's remaining: follow it
     @StaleAfter("10m")
-    EventOdds odds(String event, List<String> markets, List<String> regions);
+    EventOdds odds(String event, @CostEach List<String> markets, @CostEach List<String> regions);
 
     Live live(long id);
 
@@ -381,10 +384,11 @@ public interface ScoresApi {
 
 | Annotation | What it says | Default |
 |---|---|---|
-| `@Cost("1")`{:.language-java .highlight}, `@Cost("#markets.size() * #regions.size()")`{:.language-java .highlight} | what one call costs, worked out before it's sent: a number, an expression over its arguments (`#markets` is its `markets` parameter), or your own bean's method ([any rule](/steward/usage/plan/each-calls-values/)) | learnt from the API's headers; 1 until then |
-| `@CountFrom("#response.usage().remaining()")`{:.language-java .highlight} | where a response says the API's remaining count, so Steward's count follows it (only if the SDK shows it) | Steward counts each call at its `@Cost`{:.language-java .highlight} |
+| `@Cost(1)`{:.language-java .highlight} | what one call costs, before it's sent; on the interface, every method without its own ([any rule](/steward/usage/plan/each-calls-values/)) | learnt from the API's headers; 1 until then |
+| `@CostEach`{:.language-java .highlight} | on a parameter: the cost multiplies by its items (a list's size, a comma-separated text's parts, a number) | – |
+| `@CountFrom(UsageShown.class)`{:.language-java .highlight} | your class reads the API's remaining count from a response, so Steward's count follows it (only if the SDK shows it) | Steward counts each call at its `@Cost`{:.language-java .highlight} |
 | `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | how important its calls are: the [priority](/steward/usage/spend/priorities/) they run at | `Priority.NORMAL` |
-| `@Pages(param = "page", atMost = 5, until = "…")`{:.language-java .highlight} | it comes a page at a time, until the response says it's the last | one page |
+| `@Pages(param = "page", atMost = 5, until = LastResultsPage.class)`{:.language-java .highlight} | it comes a page at a time, until your class says the response was the last | one page |
 | `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
 | `@StaleOn(GameFinished.class)`{:.language-java .highlight} | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
 | `@Describe(what, why, group)`{:.language-java .highlight} | how its calls read in [lists of calls](/steward/usage/plan/plans/#breakdown) | its name and values |
@@ -441,13 +445,13 @@ ScoresApi scoresApi(ScoresSdk sdk) {
 Create Steward's `Endpoints` once, then register your class and use what it returns:
 
 ```java
-Endpoints endpoints = new Endpoints(steward, Map.of());                                          // once, for every API
+Endpoints endpoints = new Endpoints(steward);                                                    // once, for every API
 ScoresApi scoresApi = endpoints.register(ScoresApi.class, new SdkScoresApi(new ScoresSdk()));  // use this, not your class
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-Your app needs Spring's `spring-expression` and `spring-tx` libraries, but not Spring Boot.
+Your app needs Spring's `spring-tx` library, but not Spring Boot.
 
 <div class="tabs-end"></div>
 

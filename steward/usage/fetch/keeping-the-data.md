@@ -27,7 +27,11 @@ public interface FixtureRepository extends ListCrudRepository<Fixture, Long> {
     List<Fixture> findByLeague(String league);
 }
 
-@SaveWith("@fixtureRepository.saveAll(#response)")
+@SaveWith(FixtureSaver.class)
+
+record FixtureSaver(FixtureRepository fixtures) implements Saver<List<Fixture>, Void> {
+    public void save(List<Fixture> response, Void none) { fixtures.saveAll(response); }
+}
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
@@ -37,17 +41,29 @@ public interface FixtureRepository extends ListCrudRepository<Fixture, Long> {
 Spring's cache (Caffeine, say), with `has` so a restart that empties it makes the calls due again:
 
 ```java
-@SaveWith(value = "@fixtureCache.put(#league, #response)", has = "@fixtureCache.has(#league)")
+@SaveWith(CachedFixtures.class)
+
+record League(String league) { }                                   // the call's arguments it needs, by name
+
+record CachedFixtures(FixtureCache cache) implements Saver<List<Fixture>, League> {
+    public void save(List<Fixture> response, League call) { cache.put(call.league(), response); }
+    public boolean has(League call) { return cache.has(call.league()); }
+}
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 ### Anything Else
 
-A file, Redis, another service: any bean method that takes the response.
+A file, Redis, another service: any class that takes the response. With your own class for the interface (an SDK, the
+Java HttpClient), you can save in it instead, with the fetch:
 
 ```java
-@SaveWith("@fixtureFiles.write(#league, #response)")
+public List<Fixture> fixtures(String league) {
+    List<Fixture> fixtures = sdk.fixtures(league);
+    Endpoints.save(() -> fixtureFiles.write(league, fixtures));   // saved and noted together once this returns
+    return fixtures;
+}
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
