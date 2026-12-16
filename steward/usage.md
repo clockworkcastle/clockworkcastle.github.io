@@ -10,7 +10,7 @@ has_children: true
 
 {% raw %}
 Using an API within its allowance: what each call may [spend](/steward/usage/spend/), [planning](/steward/usage/plan/) work before it runs,
-and [fetching](/steward/usage/fetch/) only what's due.
+[fetching](/steward/usage/fetch/) only what's due, and showing it all on your pages through the [web API](/steward/usage/web-api/).
 
 #### How Calls Are Counted
 

@@ -1,0 +1,106 @@
+---
+title: 'Web API'
+permalink: /steward/usage/web-api/
+nav_order: 4
+parent: 'Usage'
+grand_parent: 'Steward'
+---
+
+# Web API
+
+{% raw %}
+What your pages need to show an allowance: each API's balance, how heavy a run is, whether to ask before work that
+costs, and the calls an action would make. It only reads and plans: nothing here calls the API, spends or holds
+anything.
+
+<div class="tabs-begin"></div>
+
+### In Spring Boot
+
+A Spring Boot web app (Spring MVC) gets it with nothing to write. It's served under `/steward`:
+
+| Request | Answers |
+|---|---|
+| `GET /steward/allowances` | Every allowance's [balance](/steward/usage/spend/balance/) |
+| `GET /steward/allowances/{resource}` | One allowance's balance |
+| `GET /steward/allowances/{resource}/level?each=&low=&medium=` | How heavy a run costing `each` is: Low, Medium or High |
+| `GET /steward/actions/{action}/confirmation?units=&settings=` | Whether to ask before one action runs, and the choices |
+| `POST /steward/confirmation` | The same for several actions as one [plan](/steward/usage/plan/plans/), from `[{action, units}]` |
+| `GET /steward/actions/{action}/calls` | The calls an action would make, from its [`Calls`](/steward/usage/plan/work/#calls) bean |
+
+Actions are found by name from your `Action` and `Calls` beans, so each needs its own name; two with one name stop the
+start. An unknown action or API answers 400, and an action with no `Calls` bean 404, as a Problem Detail.
+
+Asking before 12 squads with 900 remaining and 50 kept spare (`usage` shortened here):
+
+```json
+{
+  "ask": false,
+  "why": null,
+  "choices": [
+    { "kind": "ALL", "units": 12, "cost": 12, "fits": true, "text": "up to 12 calls · 850 remaining", "parts": [] }
+  ],
+  "usage": { "resource": "scores-api", "limit": 1000, "remaining": 900, "reserve": 50 }
+}
+```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
+To serve it somewhere else, or not at all:
+
+<div class="code-tabs-begin"></div>
+
+```yaml
+steward:
+  web:
+    base-path: /api/steward     # served here instead of /steward
+```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
+#### Options
+
+| Option | What it does | Default |
+|---|---|---|
+| `steward.web.base-path` | Where the web API is served | `/steward` |
+| `steward.web.enabled` | `false`: no web API at all | `true` |
+
+<div class="code-tabs-end"></div>
+
+The answers are Steward's own JSON. If your API wraps its answers in a format of its own, turn the web API off and
+answer from `Actions` in your own controller, as the Without Spring Boot tab shows. The endpoints have no security of their own:
+your app's security covers them like any other URL.
+
+### Without Spring Boot
+
+Every answer comes from `Actions`, which is plain Java. Make one from your actions and calls lists, and serve its
+answers with whatever web server your app uses:
+
+<div class="code-tabs-begin"></div>
+
+```java
+Actions actions = Actions.of(steward, List.of(fixtures, squads), List.of(squadsCalls));
+Confirmation c = actions.confirmation("squads", 75, null);   // ask first? c.ask(), c.why(), c.choices()
+```
+
+<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
+
+#### Methods
+
+| Method | Answers |
+|---|---|
+| `confirmation(action, units, settings)` | Whether to ask before one action runs; `settings` is what its learnt cost depends on, or `null` |
+| `confirmation(parts)` | The same for several actions as one plan, all on one API |
+| `calls(action)` | The calls the action would make |
+| `action(name)` | The declared action |
+
+<div class="code-tabs-end"></div>
+
+<div class="tabs-end"></div>
+{% endraw %}
+
+<hr>
+<nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
+<a href="/steward/usage/fetch/searches/">&larr; Searches</a>
+<a href="/steward/troubleshooting/">Troubleshooting &rarr;</a>
+</nav>
