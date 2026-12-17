@@ -118,6 +118,10 @@ Calls bettingWindow = endpoints.calls(ScoresApi.class, api -> api.odds(null, Lis
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 A call's label shows only what differs between its calls ("ev-1", "ev-2"), in your words with `CallNames`.
+
+Each call in a calls answer carries its own cost (an endpoint's, from `@Cost` and `@CostEach`), and the answer's total
+adds the due ones up: a list of 12 calls at 2 credits reads "24 credits". A plain `Calls.Call` costs the action's cost
+per unit, unless you give it its own (its last argument).
 {% endraw %}
 
 <hr>
