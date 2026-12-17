@@ -47,7 +47,7 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 - **[Priorities](/steward/usage/spend/priorities/)** – less important work stops first when a limit runs low.
 - **[Balance](/steward/usage/spend/balance/)** – what's spent and remaining, in sync with the provider's own count.
 - **[Calls](/steward/usage/plan/work/#calls)** – the calls behind a cost, which are due now, and in what order.
-- **[Usage Level](/steward/usage/spend/balance/#usage-level)** – Low, Medium or High: how many runs of a piece of work the allowance covers.
+- **[Usage Level](/steward/usage/spend/balance/#usage-level)** – None, Low, Medium or High: how many runs of a piece of work the allowance covers, and how many more fit now.
 - **[Pooled Allowances](/steward/usage/spend/pooled-allowances/)** – one key for everyone: who used what, a ceiling per person, and
   started work keeping what it needs.
 - **[Actual Cost](/steward/usage/plan/actual-cost/)** – what calls and runs really cost, learnt from the API's own count.

@@ -82,7 +82,7 @@ public interface ScoresApi {
 | `@GetExchange("/fixtures/{league}")`{:.language-java .highlight} | Spring | send a GET request to this path | – |
 | `@HttpExchange`{:.language-java .highlight} | Spring | on the interface: it's an HTTP client; with a path, the start every method's path shares | – |
 | `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | Steward | how important its calls are: the [priority](/steward/usage/spend/priorities/) they run at | `Priority.NORMAL` |
-| `@Pages(param = "page", atMost = 5, until = LastResultsPage.class)`{:.language-java .highlight} | Steward | it comes a page at a time, until your class says the response was the last | one page |
+| `@Pages(param = "page", atMost = 5, until = LastResultsPage.class)`{:.language-java .highlight} | Steward | it comes a page at a time, until your class says the response was the last; `expect = SeasonSaved.class`: how many pages your class expects a call to take (empty: not known), counted before what Steward has learnt or `atMost` | one page |
 | `@PathVariable`{:.language-java .highlight} | Spring | this parameter fills `{league}` in the path | – |
 | `@RequestBody`{:.language-java .highlight} | Spring | this parameter is sent as the request's body | – |
 | `@RequestHeader("X-Season")`{:.language-java .highlight} | Spring | this parameter is sent as a header | – |
@@ -209,7 +209,7 @@ public interface ScoresApi {
 | `@Cost(1)`{:.language-java .highlight} | what one call costs, before it's sent; on the interface, every method without its own ([any rule](/steward/usage/plan/each-calls-values/)) | learnt from the API's headers; 1 until then |
 | `@CostEach`{:.language-java .highlight} | on a parameter: the cost multiplies by its items (a list's size, a comma-separated text's parts, a number) | – |
 | `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | how important its calls are: the [priority](/steward/usage/spend/priorities/) they run at | `Priority.NORMAL` |
-| `@Pages(param = "page", atMost = 5, until = LastResultsPage.class)`{:.language-java .highlight} | it comes a page at a time, until your class says the response was the last | one page |
+| `@Pages(param = "page", atMost = 5, until = LastResultsPage.class)`{:.language-java .highlight} | it comes a page at a time, until your class says the response was the last; `expect = SeasonSaved.class`: how many pages your class expects a call to take (empty: not known), counted before what Steward has learnt or `atMost` | one page |
 | `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
 | `@StaleOn(GameFinished.class)`{:.language-java .highlight} | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
 | `@Describe(what, why, group)`{:.language-java .highlight} | how its calls read in [lists of calls](/steward/usage/plan/plans/#breakdown) | its name and values |
@@ -326,8 +326,7 @@ In the order `new AllowanceHttpClient(...)` takes them:
 
 <div class="code-tabs-end"></div>
 
-Your app needs Spring's `spring-expression` and `spring-tx` libraries (for the annotations' expressions and saving),
-but not Spring Boot or Spring's web library.
+Your app needs Spring's `spring-tx` library (for saving with the fetch), but not Spring Boot or Spring's web library.
 
 <div class="tabs-end"></div>
 
@@ -388,7 +387,7 @@ public interface ScoresApi {
 | `@CostEach`{:.language-java .highlight} | on a parameter: the cost multiplies by its items (a list's size, a comma-separated text's parts, a number) | – |
 | `@CountFrom(UsageShown.class)`{:.language-java .highlight} | your class reads the API's remaining count from a response, so Steward's count follows it (only if the SDK shows it) | Steward counts each call at its `@Cost`{:.language-java .highlight} |
 | `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | how important its calls are: the [priority](/steward/usage/spend/priorities/) they run at | `Priority.NORMAL` |
-| `@Pages(param = "page", atMost = 5, until = LastResultsPage.class)`{:.language-java .highlight} | it comes a page at a time, until your class says the response was the last | one page |
+| `@Pages(param = "page", atMost = 5, until = LastResultsPage.class)`{:.language-java .highlight} | it comes a page at a time, until your class says the response was the last; `expect = SeasonSaved.class`: how many pages your class expects a call to take (empty: not known), counted before what Steward has learnt or `atMost` | one page |
 | `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
 | `@StaleOn(GameFinished.class)`{:.language-java .highlight} | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
 | `@Describe(what, why, group)`{:.language-java .highlight} | how its calls read in [lists of calls](/steward/usage/plan/plans/#breakdown) | its name and values |

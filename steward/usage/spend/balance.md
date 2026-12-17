@@ -62,7 +62,8 @@ steward.level(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHours(2)
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-- **A run that costs nothing** is LOW.
+- **A run that costs nothing** is NONE (no usage).
+- **`left`** is how many more runs fit in what's left now (its reserve kept): "5 more matches today".
 - **Inside `Steward.as`** on a pooled allowance with a per-user limit, it's the person's limit that's covered.
 
 To know whether an allowance will last the period, `steward.forecast("scores-api")` gives when it would run out at the

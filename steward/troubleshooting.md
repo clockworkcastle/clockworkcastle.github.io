@@ -61,7 +61,7 @@ A mistake in how Steward is set up stops the app as it starts, naming what's wro
 | An allowance with no limit or period | `steward.allowances.scores-api` needs a limit and a period (day or month) |
 | A `@StaleAfter`{:.language-java .highlight} that isn't a duration | ScoresApi.fixtures: @StaleAfter is a duration (6h, 30m, 1d) or forever, not often |
 | A `stale-after` that isn't a duration | `steward.allowances.scores-api.fetch /fixtures/**`: stale-after is a duration (6h, 30m, 1d) or forever, not often |
-| An endpoint expression naming a missing method | ScoresApi.fixtures: @ForEach values: no method leages() on bean settings |
+| A rule class Steward can't make | ScoresApi.fixtures: names Leagues, which isn't registered with endpoints.use(...) and has no no-argument constructor |
 | A `@ForEach`{:.language-java .highlight} whose `after` names no method | ScoresApi.squad: @ForEach after names no method of ScoresApi: fixturs |
 | Two endpoint methods with one name and number of parameters | ScoresApi.odds: two methods with 2 parameters; Steward needs each endpoint to be one method (rename one) |
 | A `@StaleOn`{:.language-java .highlight} action whose fields match none of the endpoint's parameters | ScoresApi.fixtures: OrderShipped has no field named like its parameters (league) |

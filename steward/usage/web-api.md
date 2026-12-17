@@ -23,10 +23,11 @@ A Spring Boot web app (Spring MVC) gets it with nothing to write. It's served un
 |---|---|
 | `GET /allowances` | Every allowance's [balance](/steward/usage/spend/balance/) |
 | `GET /allowances/{resource}` | One allowance's balance |
-| `GET /allowances/{resource}/level?each=&low=&medium=` | How heavy a run costing `each` is: Low, Medium or High |
+| `GET /allowances/{resource}/level?each=&low=&medium=` | How heavy a run costing `each` is: None, Low, Medium or High, how many a period covers and how many more fit now (`left`) |
 | `GET /allowances/actions/{action}/confirmation?units=&settings=` | Whether to ask before one action runs, and the choices |
 | `GET /allowances/actions/{class}/confirmation?{fields}` | The same for an [action class](/steward/usage/plan/work/#actions), such as `live-refresh?game=42&league=PL`, with what it sets off |
-| `POST /allowances/confirmation` | The same for several actions as one [plan](/steward/usage/plan/plans/), from `[{action, units}]` |
+| `GET /allowances/actions/{action}/confirmation?calls=due` | The same, priced from the action's own [calls list](/steward/usage/plan/work/#calls): the due calls, each at its own cost (`calls=all`: every call, as from fresh) |
+| `POST /allowances/confirmation` | The same for several actions as one [plan](/steward/usage/plan/plans/), from `[{action, units}]`; a part with no units (`{action}`, or `{action, calls: "all"}`) is priced from its calls list |
 | `GET /allowances/actions/{action}/calls` | The calls an action would make, from its [`Calls`](/steward/usage/plan/work/#calls) bean |
 | `GET /allowances/actions/{action}/price?units=&{fields}` | What an action costs, worded ("2 credits"): an [action class](/steward/usage/plan/work/#actions) from its fields, such as `extra-markets?markets=btts,totals`; no calls |
 

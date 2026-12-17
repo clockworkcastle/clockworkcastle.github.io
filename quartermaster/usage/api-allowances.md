@@ -60,9 +60,10 @@ App.sendJson('/api/allowances/confirmation', [{ action: 'timetables', units: 75 
   declared is a 400.
 - **`UI.offer({title, offer, ok, always})`**: the pop-up (usage box, Steward's why, the choices); resolves the choice
   picked, or null. An offer that doesn't ask resolves All at once, unless `always`.
-- **Show API Costs** (Settings › General, off unless switched on): a badge with Steward's cost on every button marked
-  `data-action="timetables"` (and `data-units="75"`). An app may declare its own setting under the bean name
-  `showApiCostsSetting`; otherwise the template's is used.
+- **Show API Costs** (Settings › General, off unless switched on): a badge with Steward's price on every button that
+  says what it does: `data-action="timetables"`, its action's fields as `data-field-*` (`data-field-line="victoria"`) and
+  a count as `data-units="75"`, priced by `/api/allowances/actions/{action}/price`. The page never says a cost. An app
+  may declare its own setting under the bean name `showApiCostsSetting`; otherwise the template's is used.
 
 ## What A Piece Of Work Calls: Breakdowns
 
@@ -105,9 +106,9 @@ App.getJson('/api/allowances').then(function (a) {
   time, "resets 00:00"), and **Steward's warnings** under it, including "At this rate it runs out around 24 Dec …" and
   "Ran out on 4 of the last 7 days …" (Steward 0.6).
 - **The level:** `GET /api/allowances/{resource}/level?each=&low=&medium=` (runs per period: `low` or more is low,
-  `medium` or more medium; no calls) gives Steward's `Level`; the box shows Low / Medium / High Usage in green / amber /
+  `medium` or more medium; no calls) gives Steward's `Level`; the box shows No Usage (grey, when it costs nothing) or Low / Medium / High Usage in green / amber /
   red with Steward's line ("about 21 a month at 23 credits each") as its tooltip.
-- **Pooled allowances** show a "Pooled" badge.
+- **Mode**: each box shows "Individual" (the key is yours alone) or "Pooled" (one key shared by everyone), from Steward's `mode`.
 
 Passing `used`, `limit`, `text`, `notes` and `level: [label, kind, tip]` yourself still works.
 {% endraw %}
