@@ -36,28 +36,30 @@ Background work that only needs to run when the calls are there (refreshing data
 can ask whether now is a good time:
 
 ```java
-Steward.Affordable a = steward.affordable("scores-api", 40, Priority.OPTIONAL);
-if (a.yes()) loadLastSeason("PL");                // plenty remaining: go ahead
-if (a.useItOrLoseIt()) refreshSquads();           // lots unused, and the reset is near
+Estimate e = steward.estimate(new LastSeason().times(40));   // a @Priority(OPTIONAL) action
+if (e.affordable()) loadLastSeason("PL");                    // plenty remaining: go ahead
+if (e.useItOrLoseIt()) refreshSquads();                      // lots unused, and the reset is near
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-- **`yes()`** – there's plenty remaining at that priority.
+- **`affordable()`** – there's enough remaining at its priority.
 - **`useItOrLoseIt()`** – lots is unused and the reset is near: it would go to waste anyway.
 
 ### Usage Level
 
 To show a person how heavy their settings are on an allowance ("High Usage"), give Steward what one run costs and your
-own bands, in runs per period. Steward answers the level and a line; the words and colours are yours.
+own bands, in runs per period, to its [estimate](/steward/usage/plan/plans/#estimate). Steward answers the level and a line; the words and colours
+are yours.
 
 ```java
-Level l = steward.level("scores-api", 132, Level.Bands.of(10, 5));   // a live match: about 132 calls
+Level l = steward.estimate(new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))
+        .level(Level.Bands.of(10, 5));   // a live match: about 132 calls, at a run's likely cost
 l.kind();    // MEDIUM (10 or more a day is LOW, 5 or more MEDIUM, fewer HIGH)
 l.howMany(); // 7
 l.text();    // "about 7 a day at 132 calls each"
 
-steward.level(new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.ofHours(2)), Level.Bands.of(10, 5));   // at a run's likely cost
+steward.estimate("scores-api", 132).level(Level.Bands.of(10, 5));   // the same for a cost you know
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>

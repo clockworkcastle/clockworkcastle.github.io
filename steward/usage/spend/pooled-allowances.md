@@ -76,7 +76,7 @@ s.available();   // 6: the pool can only give 6 now, so that's what they can do
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
 - **A ceiling, not a ration** – a person can never use more than the pool can give: what's available inside `as` (and
-  so every check, confirmation, What Fits and breakdown) is the smaller of what's remaining of their limit and what the pool can
+  so every check, estimate, What Fits and breakdown) is the smaller of what's remaining of their limit and what the pool can
   give.
 - **Refusals say which** – "Your share: 50 of 50 calls used today, resets 00:00 UTC", or the pool's usual line.
 - **Signed-in users** – in a Spring web app, `steward.pooled.user-from-principal: true` runs each request as its

@@ -57,7 +57,7 @@ Only runs that finish are learnt from.
 Work that mustn't stop half way can hold its likely cost while it runs, so other work can't take it:
 
 ```java
-@Spends("scores-api") @Cost(2) @StepByStep @Reserved
+@Spends("scores-api") @Cost(2) @StepByStep @Held
 public record LiveMatch() implements StewardAction {}
 
 steward.run(match, () -> followMatch(id));   // holds about 132 calls; what's unspent is released at the end

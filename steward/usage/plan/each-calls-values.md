@@ -21,7 +21,7 @@ Squad squad(@PathVariable long id);
 @GetExchange("/results/{league}")
 @ForEach(Leagues.class)                                               // one call per ticked league
 @Pages(param = "page", atMost = 5, until = LastResultsPage.class)
-@Importance(Priority.OPTIONAL)
+@Priority(OPTIONAL)
 Results results(@PathVariable String league, @RequestParam int page);
 
 @GetExchange("/odds/{event}")

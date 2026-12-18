@@ -26,11 +26,11 @@ what one costs; one that costs nothing needs nothing more.
 @Spends("scores-api") @Cost(1)                                           // 1 per competition
 public record Fixtures() implements StewardAction {}
 
-@Spends("scores-api") @Cost(1) @UpTo                                     // 1 per page, up to that many
-@Importance(Priority.OPTIONAL)
+@Spends("scores-api") @Cost(1) @AtMost                                     // 1 per page, up to that many
+@Priority(OPTIONAL)
 public record LastSeason() implements StewardAction {}
 
-@Spends("scores-api") @Cost(2) @StepByStep @Reserved                     // 2 per refresh: /live, /stats
+@Spends("scores-api") @Cost(2) @StepByStep @Held                     // 2 per refresh: /live, /stats
 public record LiveMatch() implements StewardAction {}
 
 @Spends("scores-api") @Cost(2)
@@ -47,14 +47,14 @@ public record GameFinished(String league, long game, List<Long> team) implements
 |---|---|---|---|
 | `@Spends("scores-api")`{:.language-java .highlight} | which allowance it spends: without it, it costs nothing | for one that spends | costs nothing |
 | `@Cost(2)`{:.language-java .highlight} | your estimated cost of one; runs then learn the [actual cost](/steward/usage/plan/actual-cost/). Or `@CostEach`{:.language-java .highlight} on a field, or your own `cost()` | no | 1 |
-| `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | the [priority](/steward/usage/spend/priorities/) it runs at | no | `Priority.NORMAL` |
+| `@Priority(OPTIONAL)`{:.language-java .highlight} | the [priority](/steward/usage/spend/priorities/) it runs at (the level by static import) | no | `NORMAL` |
 | `@StepByStep`{:.language-java .highlight} | each call checked; it stops when the next won't fit | no | all-or-nothing |
-| `@UpTo`{:.language-java .highlight} | its units are a most, not an exact count ("up to 40 calls") | no | exact |
-| `@Reserved`{:.language-java .highlight} | [holds its likely cost](/steward/usage/plan/actual-cost/#runs) while it runs, so other work can't take it | no | holds nothing |
+| `@AtMost`{:.language-java .highlight} | its units are a most, not an exact count ("up to 40 calls") | no | exact |
+| `@Held`{:.language-java .highlight} | [holds its likely cost](/steward/usage/plan/actual-cost/#runs) while it runs, so other work can't take it | no | holds nothing |
 
 <div class="code-tabs-end"></div>
 
-Its name is the class's in kebab case (`live-refresh`), shown in estimates, confirmations, breakdowns and the
+Its name is the class's in kebab case (`live-refresh`), shown in estimates, breakdowns and the
 [web API](/steward/usage/web-api/). On a class, `@Spends` takes only the allowance: a cost there stops the start ("Fixtures: @Spends
 cost is for methods; use @Cost").
 
@@ -65,15 +65,15 @@ cost is for methods; use @Cost").
 - **A cost of its own** – one that depends on its fields: `@CostEach` on a field (`@CostEach List<String> markets`),
   or a `cost()` method (`return commentary ? 3 : 2;`).
 - **A calls list** – `Calls.of(LastSeason.class, () -> ...)` lists the calls it would make.
-- **What it's likely to cost** – `steward.likely(new LiveRefresh(42, "PL").times(1, settings))`, and `most(...)` for
-  the highest lately.
+- **What it's likely to cost** – `steward.estimate(new LiveRefresh(42, "PL").times(1, settings)).likely()`, and
+  `most()` for the highest lately.
 
 What Steward knows about an action (its allowance, name, cost of one, priority, "up to") is an `ActionInfo`, which it
 hands out to read (`job.action()`, `calls.action()`); your app declares actions as classes, never as one of these.
 
 You choose what one is: an item, a page, a refresh. Without step by step, an action is all-or-nothing: refused before
 it starts unless its most fits. Either way, say how many times as a [job](/steward/usage/plan/work/#jobs) wherever that work comes up:
-[Plans](/steward/usage/plan/plans/), [Confirmation](/steward/usage/plan/plans/#confirmation), [Runs](/steward/usage/plan/actual-cost/#runs) (which learn the [actual cost](/steward/usage/plan/actual-cost/)),
+[Plans](/steward/usage/plan/plans/), [Asking First](/steward/usage/plan/plans/#asking-first), [Runs](/steward/usage/plan/actual-cost/#runs) (which learn the [actual cost](/steward/usage/plan/actual-cost/)),
 [Usage Level](/steward/usage/spend/balance/#usage-level) and [Calls](/steward/usage/plan/work/#calls). The calls inside are counted either way.
 
 #### Run Or Publish

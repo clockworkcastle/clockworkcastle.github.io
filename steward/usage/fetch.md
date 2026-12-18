@@ -32,7 +32,7 @@ public interface ScoresApi {
     @GetExchange("/results/{league}")
     @ForEach(Leagues.class)
     @Pages(param = "page", atMost = 5, until = LastResultsPage.class)
-    @Importance(Priority.OPTIONAL)                                        // only while plenty is left
+    @Priority(OPTIONAL)                                        // only while plenty is left
     @StaleAfter("forever")                                                // last season never changes
     @SaveWith(ResultSaver.class)
     Results results(@PathVariable String league, @RequestParam int page);

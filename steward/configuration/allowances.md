@@ -42,7 +42,7 @@ steward:
 
 | In `application.yaml` | What it sets | Required | Default |
 |---|---|---|---|
-| `ask-above` | [check with the person](/steward/usage/plan/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
+| `ask-above` | [check with the person](/steward/usage/plan/plans/#asking-first) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges` | [which responses cost](/steward/configuration/allowances/which-responses-cost/), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
 | `fetch` (`path`, `stale-after`) | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/usage/fetch/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
 | `headers` | the [usage headers](/steward/configuration/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
@@ -89,7 +89,7 @@ class ScoresAllowance implements StewardAllowance {
 
 | Method | What it sets | Required | Default |
 |---|---|---|---|
-| `askAbove()` | [check with the person](/steward/usage/plan/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
+| `askAbove()` | [check with the person](/steward/usage/plan/plans/#asking-first) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges()` | [which responses cost](/steward/configuration/allowances/which-responses-cost/), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
 | `headers()` | the [usage headers](/steward/configuration/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
 | `Headers.remaining(...)` | the API's [own header names](/steward/configuration/allowances/usage-headers/#its-own-header-names) | no | none |
@@ -140,7 +140,7 @@ Steward steward = new Steward(List.of(new ScoresAllowance()), store);
 
 | Method | What it sets | Required | Default |
 |---|---|---|---|
-| `askAbove()` | [check with the person](/steward/usage/plan/plans/#confirmation) before work costing more than this share of what's remaining | no | 0.1 (10%) |
+| `askAbove()` | [check with the person](/steward/usage/plan/plans/#asking-first) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges()` | [which responses cost](/steward/configuration/allowances/which-responses-cost/), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
 | `headers()` | the [usage headers](/steward/configuration/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
 | `Headers.remaining(...)` | the API's [own header names](/steward/configuration/allowances/usage-headers/#its-own-header-names) | no | none |

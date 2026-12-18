@@ -33,8 +33,7 @@ plan.estimate();
 | `afterTheReset` | a [job](/steward/usage/plan/work/#jobs), an action on its own (once), or [calls](/steward/usage/plan/work/#calls) | adds work to do after the allowance starts again |
 | `all` | – | counts every listed call, not only the due ones |
 | `breakdown` | – | reads it piece by piece, and every call, due or not ([Breakdown](/steward/usage/plan/plans/#breakdown)) |
-| `confirmation` | – | the choices to put to the person ([Confirmation](/steward/usage/plan/plans/#confirmation)) |
-| `estimate` | – | what it costs, whether it fits, and how many times ([Estimate](/steward/usage/plan/plans/#estimate)) |
+| `estimate` | – | whether it's affordable, what it costs, how many times it fits, and the choices to put to the person ([Estimate](/steward/usage/plan/plans/#estimate), [Asking First](/steward/usage/plan/plans/#asking-first)) |
 
 <div class="code-tabs-end"></div>
 
@@ -63,19 +62,25 @@ steward.plan().add(new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.
 
 | Method | What it gives |
 |---|---|
-| `afterTheReset()` | what it costs after the reset |
-| `cost()` | what it costs now |
-| `fits()` | whether all of it fits, the next period's part and the optional part too |
-| `howMany()` | how many times it fits in what's remaining (0: it doesn't) |
-| `optional()` | how much of it is optional work |
-| `remaining()` | what's remaining to it now, at its priority |
+| `affordable()` | whether all of it fits now, the next period's part and the optional part too |
 | `text()` | its line: one job's, such as "about 132 calls · 902 remaining · fits 6 times", or several jobs' together, such as "309 calls · fits · 593 to spare" |
+| `cost()` | what it costs now (all-or-nothing work at its most, step-by-step work at its likely cost) |
+| `likely()`, `most()` | what it's likely to cost, and the most lately ([actual cost](/steward/usage/plan/actual-cost/)) |
+| `upTo()` | whether its count is a most ("up to") |
+| `howMany()` | how many times it fits in what's remaining (0: it doesn't) |
+| `remaining()` | what's remaining to it now, at its priority |
+| `afterTheReset()`, `optional()` | what it costs after the reset, and how much of it is optional |
+| `ask()`, `why()`, `choices()` | whether to check with the person first, why, and their choices ([Asking First](/steward/usage/plan/plans/#asking-first)) |
+| `useItOrLoseIt()` | lots is unused and the reset is near ([Spare Capacity](/steward/usage/spend/balance/#spare-capacity)) |
+| `level(bands)` | how heavy one run is ([Usage Level](/steward/usage/spend/balance/#usage-level)) |
+| `usage()` | the allowance now |
 
 <div class="code-tabs-end"></div>
 
 - **"About"** – the [actual cost](/steward/usage/plan/actual-cost/) of recent runs. **"Up to"** – a ranged action, at its most.
 - **Fits N times** – how many more times it fits in what's remaining at its priority, also `estimate().howMany()`.
-- **Doesn't fit** – it reads "1000 calls needed, 902 remaining until it resets", `fits()` is `false` and `howMany()` 0.
+- **One job** – `steward.estimate(work)` is `steward.plan().add(work).estimate()`; `steward.estimate("scores-api", 12)` for a cost with no action behind it.
+- **Doesn't fit** – it reads "1000 calls needed, 902 remaining until it resets", `affordable()` is `false` and `howMany()` 0.
 
 #### A Day's Work
 
@@ -103,8 +108,7 @@ steward.plan()
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-Every job in a plan must be on the same allowance; read the same plan with [`confirmation()`](/steward/usage/plan/plans/#confirmation) to ask
-the person first.
+Every job in a plan must be on the same allowance; the same estimate says whether to [ask the person first](/steward/usage/plan/plans/#asking-first).
 
 ### Breakdown
 
@@ -150,19 +154,17 @@ Its calls then read "Premier League · results", grouped under Premier League, a
 - **Your own groups** – `CallNames.group(param, value)` names the group a value falls under, such as a team's next
   kick-off ("Playing Sat 20 Dec"); without it, the group is the value's name.
 
-### Confirmation
+### Asking First
 
 Before costly work, whether it should be confirmed first, why, and the choices, including something smaller if the
-whole job won't fit. Build the [plan](/steward/usage/plan/plans/) as for an estimate, then read it with `confirmation()`:
+whole job won't fit: the same [estimate](/steward/usage/plan/plans/#estimate), read for the person.
 
 ```java
-Offer offer = steward.plan()
-        .add(new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))
-        .confirmation();
-offer.ask();       // true
-offer.why();       // "about 132 calls is 15% of the 902 remaining"
-offer.choices();   // "about 132 calls · 902 remaining"
-                   // "Not now: starts again at 00:00 UTC"
+Estimate e = steward.estimate(new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.ofHours(2)));
+e.ask();       // true
+e.why();       // "about 132 calls is 15% of the 902 remaining"
+e.choices();   // "about 132 calls · 902 remaining"
+               // "Not now: starts again at 00:00 UTC"
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
@@ -182,15 +184,15 @@ Otherwise `ask()` is false, and the one choice is all of it. The choices:
   137 calls".
 - **`NOT_NOW`** – always: "Not now: starts again at 00:00 UTC".
 
-Each choice has its `units()` (or several jobs' `items()`) to run. Confirming holds nothing: whatever is picked is
+Each choice has its `units()` (or several jobs' `parts()`) to run, and whether it's `affordable()`. Asking holds nothing: whatever is picked is
 checked again when it runs, so if other work spent the calls meanwhile, the run is refused with its reason.
 
 In a web app, that's two requests: one for the choices, one to run the one picked.
 
 ```java
-@GetMapping("/api/matches/{id}/follow/confirmation")   // the pop-up: why, and the choices
-Offer confirmation(@PathVariable long id) {
-    return steward.plan().add(new LiveMatch().every(Duration.ofSeconds(seconds)).over(Duration.ofHours(2))).confirmation();
+@GetMapping("/api/matches/{id}/follow/estimate")       // the pop-up: why, and the choices
+Estimate estimate(@PathVariable long id) {
+    return steward.estimate(new LiveMatch().every(Duration.ofSeconds(seconds)).over(Duration.ofHours(2)));
 }
 
 @PostMapping("/api/matches/{id}/follow")               // the person chose: run it

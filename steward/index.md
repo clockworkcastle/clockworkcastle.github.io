@@ -42,7 +42,7 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
 - **[Endpoints](/steward/configuration/endpoints/)** – an API described once, as a Spring HTTP interface: every call known, estimates
   worked out, data refetched only when due.
 - **[Plans](/steward/usage/plan/plans/)** – what work will cost before it runs, whether it fits and how many times.
-- **[Confirmation](/steward/usage/plan/plans/#confirmation)** – whether to check with the person before costly work, and a smaller job if the
+- **[Asking First](/steward/usage/plan/plans/#asking-first)** – whether to check with the person before costly work, and a smaller job if the
   whole won't fit.
 - **[Priorities](/steward/usage/spend/priorities/)** – less important work stops first when a limit runs low.
 - **[Balance](/steward/usage/spend/balance/)** – what's spent and remaining, in sync with the provider's own count.
@@ -102,7 +102,7 @@ How Steward keeps its count right, and when it can drift, is in [How Calls Are C
 **Names.** What your app implements or injects carries Steward's name, so it can't clash with another library's
 `Action` or `Endpoints` (Java has no import aliases): `Steward`, `StewardAllowance`, `StewardAction`,
 `StewardEndpoints`, `StewardActions`, as Spring's own `JdbcTemplate` and `RestClient` do. What Steward hands back
-(`Plan`, `Job`, `Calls`, `Level`, `Balance`, `Confirmation`, `ActionInfo`) and the annotations (`@Spends`, `@Cost`…)
+(`Plan`, `Job`, `Calls`, `Estimate`, `Level`, `Balance`, `ActionInfo`) and the annotations (`@Spends`, `@Cost`…)
 are named for what they are; so are `Calls` and `ExpectedPages`, which an app may implement but no other library has.
 
 ### Example

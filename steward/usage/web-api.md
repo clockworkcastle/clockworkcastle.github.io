@@ -24,23 +24,26 @@ A Spring Boot web app (Spring MVC) gets it with nothing to write. It's served un
 | `GET /allowances` | Every allowance's [balance](/steward/usage/spend/balance/) |
 | `GET /allowances/{resource}` | One allowance's balance |
 | `GET /allowances/{resource}/level?each=&low=&medium=` | How heavy a run costing `each` is: None, Low, Medium or High, how many a period covers and how many more fit now (`left`) |
-| `GET /allowances/actions/{action}/confirmation?units=&settings=` | Whether to ask before one action runs, and the choices |
-| `GET /allowances/actions/{class}/confirmation?{fields}` | The same for an [action class](/steward/usage/plan/work/#actions), such as `live-refresh?game=42&league=PL`, with what it sets off |
-| `GET /allowances/actions/{action}/confirmation?calls=due` | The same, priced from the action's own [calls list](/steward/usage/plan/work/#calls): the due calls, each at its own cost (`calls=all`: every call, as from fresh) |
-| `POST /allowances/confirmation` | The same for several actions as one [plan](/steward/usage/plan/plans/), from `[{action, units}]`; a part with no units (`{action}`, or `{action, calls: "all"}`) is priced from its calls list |
+| `GET /allowances/actions/{action}/estimate?units=&settings=` | Whether to ask before one action runs, and the choices |
+| `GET /allowances/actions/{class}/estimate?{fields}` | The same for an [action class](/steward/usage/plan/work/#actions), such as `live-refresh?game=42&league=PL`, with what it sets off |
+| `GET /allowances/actions/{action}/estimate?calls=due` | The same, priced from the action's own [calls list](/steward/usage/plan/work/#calls): the due calls, each at its own cost (`calls=all`: every call, as from fresh) |
+| `POST /allowances/estimate` | The same for several actions as one [plan](/steward/usage/plan/plans/), from `[{action, units}]`; a part with no units (`{action}`, or `{action, calls: "all"}`) is priced from its calls list |
 | `GET /allowances/actions/{action}/calls` | The calls an action would make, from its [`Calls`](/steward/usage/plan/work/#calls) bean |
 | `GET /allowances/actions/{action}/price?units=&{fields}` | What an action costs, worded ("2 credits"): an [action class](/steward/usage/plan/work/#actions) from its fields, such as `extra-markets?markets=btts,totals`; no calls |
 
 Actions are found by name: action classes in your app's packages by their kebab-case name, and your `Calls` beans, so each needs its own name; two with one name stop the start. A missing field is a 400 naming it. An unknown action or API answers 400, and an action with no `Calls` bean 404, as a Problem Detail.
 
-Asking before 12 squads with 900 remaining and 50 kept spare (`usage` shortened here):
+An estimate for 12 squads with 900 remaining and 50 kept spare (shortened here: it has every field the Java `Estimate` has):
 
 ```json
 {
+  "affordable": true,
+  "cost": 12,
+  "text": "up to 12 calls · 850 remaining · fits 70 times",
   "ask": false,
   "why": null,
   "choices": [
-    { "kind": "ALL", "units": 12, "cost": 12, "fits": true, "text": "up to 12 calls · 850 remaining", "parts": [] }
+    { "kind": "ALL", "units": 12, "cost": 12, "affordable": true, "text": "up to 12 calls · 850 remaining", "parts": [] }
   ],
   "usage": { "resource": "scores-api", "limit": 1000, "remaining": 900, "reserve": 50 }
 }
@@ -82,7 +85,7 @@ its answers with whatever web server your app uses:
 
 ```java
 StewardActions actions = StewardActions.of(steward, List.of(squadsCalls), List.of(Fixtures.class, Squads.class));
-Confirmation c = actions.confirmation("squads", 75, null);   // ask first? c.ask(), c.why(), c.choices()
+Estimate e = actions.estimate("squads", 75, null);   // affordable? ask first? e.ask(), e.why(), e.choices()
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
@@ -91,8 +94,8 @@ Confirmation c = actions.confirmation("squads", 75, null);   // ask first? c.ask
 
 | Method | Answers |
 |---|---|
-| `confirmation(action, units, settings)` | Whether to ask before one action runs; `settings` is what its learnt cost depends on, or `null` |
-| `confirmation(parts)` | The same for several actions as one plan, all on one API |
+| `estimate(action, units, settings)` | The estimate for one action; `settings` is what its learnt cost depends on, or `null` |
+| `estimate(parts)` | The same for several actions as one plan, all on one API |
 | `calls(action)` | The calls the action would make |
 | `action(name)` | The declared action |
 
