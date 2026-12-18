@@ -15,7 +15,7 @@ has_toc: false
 
 **Start:** [Install](/steward/install/) · [Configuration](/steward/configuration/)<br>
 **Guide:** [Usage](/steward/usage/) ([Spend](/steward/usage/spend/) · [Plan](/steward/usage/plan/) · [Fetch](/steward/usage/fetch/)) · [Troubleshooting](/steward/troubleshooting/) · [Monitoring](/steward/monitoring/) · [Testing](/steward/testing/)<br>
-**More:** [Limitations](/steward/limitations/) · [Example Projects](/steward/example-projects/)
+**More:** [Glossary](/steward/glossary/) · [Limitations](/steward/limitations/) · [Example Projects](/steward/example-projects/)
 
 ### Overview
 
@@ -52,6 +52,22 @@ Steward doesn't replace a gateway or a rate limiter. It won't:
   started work keeping what it needs.
 - **[Actual Cost](/steward/usage/plan/actual-cost/)** – what calls and runs really cost, learnt from the API's own count.
 - **[Spare Capacity](/steward/usage/spend/balance/#spare-capacity)** – background work uses what would otherwise go unused.
+
+### Pick Your Path
+
+Steward can do a little or a lot. Start with the row that matches your app, and add the next ones only when you want
+them:
+
+| Your app… | Start with | You get |
+|---|---|---|
+| already calls the API with Spring's `RestClient` | an [allowance](/steward/configuration/allowances/), and an `AllowanceInterceptor` on the client (as in [HTTP Interface](/steward/configuration/endpoints/#http-interface)) | every call checked before it's sent and counted after; nothing else changes |
+| calls it through the vendor's own Java library | an [allowance](/steward/configuration/allowances/), and `steward.call(...)` or `@Spends`{:.language-java .highlight} around the SDK's calls ([Vendor SDK](/steward/configuration/endpoints/#vendor-sdk)) | the same, for an SDK Steward can't see into |
+| should keep the last calls for what matters | [priorities](/steward/usage/spend/priorities/): `Steward.at(Priority.OPTIONAL, ...)` around background work | background work stops first when the limit runs low |
+| needs to know what work costs before it runs | [actions](/steward/usage/plan/work/#actions) and [plans](/steward/usage/plan/plans/) | an [estimate](/steward/usage/plan/plans/#estimate) to show or ask the person, and a smaller job when the whole won't fit |
+| keeps a copy of the API's data | the API's calls [as an interface](/steward/configuration/endpoints/#http-interface), with `@StaleAfter`{:.language-java .highlight} and `@SaveWith`{:.language-java .highlight} ([Fetch](/steward/usage/fetch/)) | Steward knows every call: it refetches only what's due and prices work with no counts from you |
+
+Each row works on its own; the last is the most Steward can do. The words used throughout are in the
+[glossary](/steward/glossary/).
 
 ### Modes
 

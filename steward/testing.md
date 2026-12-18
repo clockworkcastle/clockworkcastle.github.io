@@ -65,5 +65,5 @@ To test code that reads without any calls, run it inside `StewardEndpoints.saved
 <hr>
 <nav style="display: flex; justify-content: space-between; gap: 1rem" aria-label="Previous and next pages">
 <a href="/steward/monitoring/">&larr; Monitoring</a>
-<a href="/steward/limitations/">Limitations &rarr;</a>
+<a href="/steward/glossary/">Glossary &rarr;</a>
 </nav>
