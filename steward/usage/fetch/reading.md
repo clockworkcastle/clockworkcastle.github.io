@@ -14,7 +14,7 @@ grand_parent: 'Usage'
 ```java
 List<Fixture> pl = endpoints.read(ScoresApi::fixtures, "PL", () -> fixtures.findByLeague("PL"));
 
-Endpoints.Read<List<Fixture>> r = endpoints.readWithInfo(ScoresApi::fixtures, "PL", () -> fixtures.findByLeague("PL"));
+StewardEndpoints.Read<List<Fixture>> r = endpoints.readWithInfo(ScoresApi::fixtures, "PL", () -> fixtures.findByLeague("PL"));
 r.age();       // 2h: "updated 2 hours ago"
 r.fetched();   // whether it called the API just now
 r.stale();     // older than its @StaleAfter, because the allowance was low
@@ -24,8 +24,8 @@ r.stale();     // older than its @StaleAfter, because the allowance was low
 
 | To | Write |
 |---|---|
-| fetch whatever its age (a Refresh button) | `Endpoints.refetch(() -> …)` |
-| never fetch (offline, or saving calls) | `Endpoints.savedOnly(() -> …)` |
+| fetch whatever its age (a Refresh button) | `StewardEndpoints.refetch(() -> …)` |
+| never fetch (offline, or saving calls) | `StewardEndpoints.savedOnly(() -> …)` |
 | make it due now (you know it changed) | `endpoints.evict(ScoresApi::fixtures, "PL")` |
 | stale sooner this time (match day) | `endpoints.read(ScoresApi::fixtures, "PL", Duration.ofMinutes(10), reader)` |
 

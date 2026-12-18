@@ -69,7 +69,7 @@ Often there's nothing to catch. A [read](/steward/usage/fetch/reading/) that's d
 says why it stopped:
 
 ```java
-Endpoints.Read<List<Fixture>> r = endpoints.readWithInfo(ScoresApi::fixtures, "PL", () -> fixtures.findByLeague("PL"));
+StewardEndpoints.Read<List<Fixture>> r = endpoints.readWithInfo(ScoresApi::fixtures, "PL", () -> fixtures.findByLeague("PL"));
 r.stale();          // true: the allowance was low, so this is the saved copy
 
 Steward.Ran<Integer> ran = steward.plan().add(endpoints.calls(ScoresApi::squad)).run();

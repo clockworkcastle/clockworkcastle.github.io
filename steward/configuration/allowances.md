@@ -66,13 +66,13 @@ steward:
 
 ### As A Spring Bean
 
-A class that implements `Allowance`, overriding what it needs, made a bean with `@Component`:
+A class that implements `StewardAllowance`, overriding what it needs, made a bean with `@Component`:
 
 <div class="code-tabs-begin"></div>
 
 ```java
 @Component
-class ScoresAllowance implements Allowance {
+class ScoresAllowance implements StewardAllowance {
     public String resource() { return "scores-api"; }               // its name, used everywhere else
     public String label() { return "Football Scores API"; }
     public long limit() { return 1000; }                            // a day: the fallback until the API says its own
@@ -119,7 +119,7 @@ Steward with it once, and keep it for the app's life:
 <div class="code-tabs-begin"></div>
 
 ```java
-class ScoresAllowance implements Allowance {
+class ScoresAllowance implements StewardAllowance {
     public String resource() { return "scores-api"; }               // its name, used everywhere else
     public String label() { return "Football Scores API"; }
     public long limit() { return 1000; }                            // a day: the fallback until the API says its own

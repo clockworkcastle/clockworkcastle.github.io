@@ -61,7 +61,7 @@ Java HttpClient), you can save in it instead, with the fetch:
 ```java
 public List<Fixture> fixtures(String league) {
     List<Fixture> fixtures = sdk.fixtures(league);
-    Endpoints.save(() -> fixtureFiles.write(league, fixtures));   // saved and noted together once this returns
+    StewardEndpoints.save(() -> fixtureFiles.write(league, fixtures));   // saved and noted together once this returns
     return fixtures;
 }
 ```

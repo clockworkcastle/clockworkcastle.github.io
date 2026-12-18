@@ -59,7 +59,7 @@ void refreshSavesWhatsDue() {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-To test code that reads without any calls, run it inside `Endpoints.savedOnly(() -> …)`.
+To test code that reads without any calls, run it inside `StewardEndpoints.savedOnly(() -> …)`.
 {% endraw %}
 
 <hr>

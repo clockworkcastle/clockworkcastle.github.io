@@ -99,10 +99,11 @@ sequenceDiagram
 
 How Steward keeps its count right, and when it can drift, is in [How Calls Are Counted](/steward/usage/#how-calls-are-counted).
 
-**Names.** What your app writes is named for what it is: `Allowance`, `Action`, `Plan`, `Calls`, `Endpoints`,
-`@Spends`, `@Cost`. Only Steward itself and its Spring plumbing carry its name (`Steward`, `StewardAutoConfiguration`,
-`StewardWebController`, `StewardEndpoint`, `StewardMetrics`, `StewardUserFilter`), as Spring's own do
-(`FlywayAutoConfiguration`).
+**Names.** What your app implements or injects carries Steward's name, so it can't clash with another library's
+`Action` or `Endpoints` (Java has no import aliases): `Steward`, `StewardAllowance`, `StewardAction`,
+`StewardEndpoints`, `StewardActions`, as Spring's own `JdbcTemplate` and `RestClient` do. What Steward hands back
+(`Plan`, `Job`, `Calls`, `Level`, `Balance`, `Confirmation`, `ActionInfo`) and the annotations (`@Spends`, `@Cost`…)
+are named for what they are; so are `Calls` and `ExpectedPages`, which an app may implement but no other library has.
 
 ### Example
 

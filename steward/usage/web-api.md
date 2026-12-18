@@ -70,18 +70,18 @@ steward:
 <div class="code-tabs-end"></div>
 
 The answers are Steward's own JSON. If your API wraps its answers in a format of its own, turn the web API off and
-answer from `Actions` in your own controller, as the Without Spring Boot tab shows. The endpoints have no security of their own:
+answer from `StewardActions` in your own controller, as the Without Spring Boot tab shows. The endpoints have no security of their own:
 your app's security covers them like any other URL.
 
 ### Without Spring Boot
 
-Every answer comes from `Actions`, which is plain Java. Make one from your actions and calls lists, and serve its
-answers with whatever web server your app uses:
+Every answer comes from `StewardActions`, which is plain Java. Make one from your calls lists and action classes, and serve
+its answers with whatever web server your app uses:
 
 <div class="code-tabs-begin"></div>
 
 ```java
-Actions actions = Actions.of(steward, List.of(fixtures, squads), List.of(squadsCalls));
+StewardActions actions = StewardActions.of(steward, List.of(squadsCalls), List.of(Fixtures.class, Squads.class));
 Confirmation c = actions.confirmation("squads", 75, null);   // ask first? c.ask(), c.why(), c.choices()
 ```
 

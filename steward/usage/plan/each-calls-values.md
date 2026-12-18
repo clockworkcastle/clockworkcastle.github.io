@@ -80,10 +80,10 @@ Where a setting adds several items (a checkbox that sends three markets), put th
 costs more than the rest, count it in the list it gives, or leave the cost to be learnt.
 
 In Spring Boot, each class is your bean of that type, else one Steward builds with its dependencies. Without Spring
-Boot, give `Endpoints` the ones that need anything; one with a no-argument constructor is made for you:
+Boot, give `StewardEndpoints` the ones that need anything; one with a no-argument constructor is made for you:
 
 ```java
-Endpoints endpoints = new Endpoints(steward, new Leagues(settings), new TeamIds(fixtureRepository, settings));
+StewardEndpoints endpoints = new StewardEndpoints(steward, new Leagues(settings), new TeamIds(fixtureRepository, settings));
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>

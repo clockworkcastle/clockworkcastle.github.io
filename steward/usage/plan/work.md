@@ -24,19 +24,19 @@ what one costs; one that costs nothing needs nothing more.
 
 ```java
 @Spends("scores-api") @Cost(1)                                           // 1 per competition
-public record Fixtures() implements Action {}
+public record Fixtures() implements StewardAction {}
 
 @Spends("scores-api") @Cost(1) @UpTo                                     // 1 per page, up to that many
 @Importance(Priority.OPTIONAL)
-public record LastSeason() implements Action {}
+public record LastSeason() implements StewardAction {}
 
 @Spends("scores-api") @Cost(2) @StepByStep @Reserved                     // 2 per refresh: /live, /stats
-public record LiveMatch() implements Action {}
+public record LiveMatch() implements StewardAction {}
 
 @Spends("scores-api") @Cost(2)
-public record LiveRefresh(long game, String league) implements Action {}
+public record LiveRefresh(long game, String league) implements StewardAction {}
 
-public record GameFinished(String league, long game, List<Long> team) implements Action {}   // costs nothing
+public record GameFinished(String league, long game, List<Long> team) implements StewardAction {}   // costs nothing
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>

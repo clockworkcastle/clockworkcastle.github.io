@@ -135,7 +135,7 @@ RestClient client = RestClient.builder()
 ScoresApi raw = HttpServiceProxyFactory.builderFor(RestClientAdapter.create(client)).build()
         .createClient(ScoresApi.class);
 
-Endpoints endpoints = new Endpoints(steward);                                // steward: see Allowances
+StewardEndpoints endpoints = new StewardEndpoints(steward);                                // steward: see Allowances
 ScoresApi scoresApi = endpoints.register(ScoresApi.class, raw, "scores-api");   // use this one, not raw
 ```
 
@@ -301,12 +301,12 @@ In the order `new AllowanceHttpClient(...)` takes them:
 
 ##### Without Spring Boot
 
-Create Steward's `Endpoints` once, wrap the HttpClient, then register your class and use what it returns:
+Create `StewardEndpoints` once, wrap the HttpClient, then register your class and use what it returns:
 
 <div class="code-tabs-begin"></div>
 
 ```java
-Endpoints endpoints = new Endpoints(steward);                                                    // once, for every API
+StewardEndpoints endpoints = new StewardEndpoints(steward);                                                    // once, for every API
 HttpClient http = new AllowanceHttpClient(HttpClient.newHttpClient(), steward, "scores-api", 1);   // counts each request
 ScoresApi scoresApi = endpoints.register(ScoresApi.class, new HttpScoresApi(http, json));      // use this, not your class
 ```
@@ -441,10 +441,10 @@ ScoresApi scoresApi(ScoresSdk sdk) {
 
 ##### Without Spring Boot
 
-Create Steward's `Endpoints` once, then register your class and use what it returns:
+Create `StewardEndpoints` once, then register your class and use what it returns:
 
 ```java
-Endpoints endpoints = new Endpoints(steward);                                                    // once, for every API
+StewardEndpoints endpoints = new StewardEndpoints(steward);                                                    // once, for every API
 ScoresApi scoresApi = endpoints.register(ScoresApi.class, new SdkScoresApi(new ScoresSdk()));  // use this, not your class
 ```
 

@@ -58,7 +58,7 @@ Work that mustn't stop half way can hold its likely cost while it runs, so other
 
 ```java
 @Spends("scores-api") @Cost(2) @StepByStep @Reserved
-public record LiveMatch() implements Action {}
+public record LiveMatch() implements StewardAction {}
 
 steward.run(match, () -> followMatch(id));   // holds about 132 calls; what's unspent is released at the end
 ```
