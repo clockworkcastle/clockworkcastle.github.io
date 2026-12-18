@@ -19,7 +19,7 @@ A plan starts empty and `add` is the one way in, so it can be built step by step
 ```java
 Plan plan = steward.plan();
 if (settings.fixtures()) plan.add(fixtures);
-if (settings.live())     plan.add(LIVE_MATCH.every(Duration.ofSeconds(seconds)).over(Duration.ofHours(2)));
+if (settings.live())     plan.add(new LiveMatch().every(Duration.ofSeconds(seconds)).over(Duration.ofHours(2)));
 plan.estimate();
 ```
 
@@ -51,9 +51,9 @@ Read it four ways:
 <div class="code-tabs-begin"></div>
 
 ```java
-steward.plan().add(FIXTURES.times(5)).estimate().text();           // "5 calls · 902 remaining · fits 180 times"
-steward.plan().add(LAST_SEASON.times(40)).estimate().text();       // "up to 40 calls · 652 remaining · fits 16 times"
-steward.plan().add(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))
+steward.plan().add(new Fixtures().times(5)).estimate().text();           // "5 calls · 902 remaining · fits 180 times"
+steward.plan().add(new LastSeason().times(40)).estimate().text();       // "up to 40 calls · 652 remaining · fits 16 times"
+steward.plan().add(new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))
         .estimate().text();                                        // "about 132 calls · 902 remaining · fits 6 times"
 ```
 
@@ -83,10 +83,10 @@ Add every job to the same plan to check they all fit together:
 
 ```java
 steward.plan()
-        .add(FIXTURES.times(5))
-        .add(LAST_SEASON.times(40))
-        .add(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))
-        .add(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))
+        .add(new Fixtures().times(5))
+        .add(new LastSeason().times(40))
+        .add(new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))
+        .add(new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))
         .estimate().text();   // "309 calls · fits · 593 to spare"
 ```
 
@@ -96,8 +96,8 @@ Work that will run after the allowance starts again counts against the next peri
 
 ```java
 steward.plan()
-        .add(FIXTURES.times(5))
-        .afterTheReset(LAST_SEASON.times(40))   // tonight's backfill, after midnight UTC
+        .add(new Fixtures().times(5))
+        .afterTheReset(new LastSeason().times(40))   // tonight's backfill, after midnight UTC
         .estimate().afterTheReset();            // 40: checked against tomorrow's 950
 ```
 
@@ -113,11 +113,11 @@ the person first.
 ```java
 steward.plan()
         .add(fixtures)                                                               // calls: 3 listed, 2 due
-        .add(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))   // a job
+        .add(new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))   // a job
         .breakdown();
 // fixtures     2 calls (2 due of 3)   1. Premier League · fixtures, 2. Championship · fixtures,
 //                                     FA Cup · fixtures (not due: saved today)
-// live match   about 132 calls (60)   no calls listed: none are known in advance
+// live-match   about 132 calls (60)   no calls listed: none are known in advance
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
@@ -157,7 +157,7 @@ whole job won't fit. Build the [plan](/steward/usage/plan/plans/) as for an esti
 
 ```java
 Offer offer = steward.plan()
-        .add(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))
+        .add(new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.ofHours(2)))
         .confirmation();
 offer.ask();       // true
 offer.why();       // "about 132 calls is 15% of the 902 remaining"
@@ -190,12 +190,12 @@ In a web app, that's two requests: one for the choices, one to run the one picke
 ```java
 @GetMapping("/api/matches/{id}/follow/confirmation")   // the pop-up: why, and the choices
 Offer confirmation(@PathVariable long id) {
-    return steward.plan().add(LIVE_MATCH.every(Duration.ofSeconds(seconds)).over(Duration.ofHours(2))).confirmation();
+    return steward.plan().add(new LiveMatch().every(Duration.ofSeconds(seconds)).over(Duration.ofHours(2))).confirmation();
 }
 
 @PostMapping("/api/matches/{id}/follow")               // the person chose: run it
 Match follow(@PathVariable long id, @RequestParam long count) {
-    return steward.run(LIVE_MATCH.times(count), () -> followMatch(id, count)).result();
+    return steward.run(new LiveMatch().times(count), () -> followMatch(id, count)).result();
 }
 ```
 

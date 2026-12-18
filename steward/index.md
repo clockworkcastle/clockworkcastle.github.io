@@ -99,6 +99,11 @@ sequenceDiagram
 
 How Steward keeps its count right, and when it can drift, is in [How Calls Are Counted](/steward/usage/#how-calls-are-counted).
 
+**Names.** What your app writes is named for what it is: `Allowance`, `Action`, `Plan`, `Calls`, `Endpoints`,
+`@Spends`, `@Cost`. Only Steward itself and its Spring plumbing carry its name (`Steward`, `StewardAutoConfiguration`,
+`StewardWebController`, `StewardEndpoint`, `StewardMetrics`, `StewardUserFilter`), as Spring's own do
+(`FlywayAutoConfiguration`).
+
 ### Example
 
 Every example in these docs is one app calling a made-up football scores API, with a limit of 1,000 calls a day.

@@ -169,12 +169,12 @@ MatchEvent event = scoresApi.event(9001, 3);
 #### Define Endpoints
 
 First, define the interface. It's the same as the HTTP interface, but without Spring's request annotations. Mark it
-with `@StewardApi`:
+with `@Spends`:
 
 <div class="code-tabs-begin"></div>
 
 ```java
-@StewardApi("scores-api")
+@Spends("scores-api")
 public interface ScoresApi {
 
     @StaleAfter("6h")
@@ -213,7 +213,7 @@ public interface ScoresApi {
 | `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
 | `@StaleOn(GameFinished.class)`{:.language-java .highlight} | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
 | `@Describe(what, why, group)`{:.language-java .highlight} | how its calls read in [lists of calls](/steward/usage/plan/plans/#breakdown) | its name and values |
-| `@StewardApi("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/configuration/allowances/) its calls spend | – (required) |
+| `@Spends("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/configuration/allowances/) its calls spend | – (required) |
 
 <div class="code-tabs-end"></div>
 
@@ -345,12 +345,12 @@ MatchEvent event = scoresApi.event(9001, 3);
 #### Define Endpoints
 
 First, define the interface. It's the same as the HTTP interface, but without Spring's request annotations. Mark it
-with `@StewardApi`:
+with `@Spends`:
 
 <div class="code-tabs-begin"></div>
 
 ```java
-@StewardApi("scores-api")
+@Spends("scores-api")
 public interface ScoresApi {
 
     @StaleAfter("6h")
@@ -391,7 +391,7 @@ public interface ScoresApi {
 | `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
 | `@StaleOn(GameFinished.class)`{:.language-java .highlight} | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
 | `@Describe(what, why, group)`{:.language-java .highlight} | how its calls read in [lists of calls](/steward/usage/plan/plans/#breakdown) | its name and values |
-| `@StewardApi("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/configuration/allowances/) its calls spend | – (required) |
+| `@Spends("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/configuration/allowances/) its calls spend | – (required) |
 
 <div class="code-tabs-end"></div>
 
@@ -474,7 +474,8 @@ List<Fixture> found = steward.call("scores-api").costAtMost(1)
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-In Spring Boot, `@Spends(resource = "scores-api", cost = 2)` on a bean's method does the same.
+In Spring Boot, `@Spends(value = "scores-api", cost = 2)` on a bean's method does the same (`@Spends("scores-api")`
+for 1).
 
 <div class="tabs-end"></div>
 {% endraw %}

@@ -57,7 +57,7 @@ l.kind();    // MEDIUM (10 or more a day is LOW, 5 or more MEDIUM, fewer HIGH)
 l.howMany(); // 7
 l.text();    // "about 7 a day at 132 calls each"
 
-steward.level(LIVE_MATCH.every(Duration.ofSeconds(120)).over(Duration.ofHours(2)), Level.Bands.of(10, 5));   // at a run's likely cost
+steward.level(new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.ofHours(2)), Level.Bands.of(10, 5));   // at a run's likely cost
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>

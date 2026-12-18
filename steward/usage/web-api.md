@@ -31,8 +31,7 @@ A Spring Boot web app (Spring MVC) gets it with nothing to write. It's served un
 | `GET /allowances/actions/{action}/calls` | The calls an action would make, from its [`Calls`](/steward/usage/plan/work/#calls) bean |
 | `GET /allowances/actions/{action}/price?units=&{fields}` | What an action costs, worded ("2 credits"): an [action class](/steward/usage/plan/work/#actions) from its fields, such as `extra-markets?markets=btts,totals`; no calls |
 
-Actions are found by name from your `Action` and `Calls` beans, and action classes in your app's packages by their
-kebab-case name, so each needs its own name; two with one name stop the start. A missing field is a 400 naming it. An unknown action or API answers 400, and an action with no `Calls` bean 404, as a Problem Detail.
+Actions are found by name: action classes in your app's packages by their kebab-case name, and your `Calls` beans, so each needs its own name; two with one name stop the start. A missing field is a 400 naming it. An unknown action or API answers 400, and an action with no `Calls` bean 404, as a Problem Detail.
 
 Asking before 12 squads with 900 remaining and 50 kept spare (`usage` shortened here):
 

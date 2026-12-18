@@ -17,24 +17,26 @@ Name each kind of work once, and Steward can price it, check it and learn what i
 one call: a batch across several items, or a job that keeps calling for an hour or two. Things your app only notices,
 such as a game finishing, are actions too: they cost nothing, but they can make saved data out of date.
 
-<div class="tabs-begin"></div>
-
-#### As A Class
-
 A class of its own, usually a record whose fields say what it's about. One that spends calls says which allowance and
 what one costs; one that costs nothing needs nothing more.
 
 <div class="code-tabs-begin"></div>
 
 ```java
-@StewardApi("scores-api") @Cost(2)                                       // 2 per refresh: /live, /stats
-public record LiveRefresh(long game, String league) implements StewardAction {}
+@Spends("scores-api") @Cost(1)                                           // 1 per competition
+public record Fixtures() implements Action {}
 
-@StewardApi("scores-api") @Cost(1) @UpTo                                 // 1 per page, up to that many
+@Spends("scores-api") @Cost(1) @UpTo                                     // 1 per page, up to that many
 @Importance(Priority.OPTIONAL)
-public record LastSeason() implements StewardAction {}
+public record LastSeason() implements Action {}
 
-public record GameFinished(String league, long game, List<Long> team) implements StewardAction {}   // costs nothing
+@Spends("scores-api") @Cost(2) @StepByStep @Reserved                     // 2 per refresh: /live, /stats
+public record LiveMatch() implements Action {}
+
+@Spends("scores-api") @Cost(2)
+public record LiveRefresh(long game, String league) implements Action {}
+
+public record GameFinished(String league, long game, List<Long> team) implements Action {}   // costs nothing
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
@@ -43,63 +45,31 @@ public record GameFinished(String league, long game, List<Long> team) implements
 
 | Annotation | What it sets | Required | Default |
 |---|---|---|---|
-| `@StewardApi("scores-api")`{:.language-java .highlight} | which allowance it spends: without it, it costs nothing | for one that spends | costs nothing |
+| `@Spends("scores-api")`{:.language-java .highlight} | which allowance it spends: without it, it costs nothing | for one that spends | costs nothing |
 | `@Cost(2)`{:.language-java .highlight} | your estimated cost of one; runs then learn the [actual cost](/steward/usage/plan/actual-cost/). Or `@CostEach`{:.language-java .highlight} on a field, or your own `cost()` | no | 1 |
 | `@Importance(Priority.OPTIONAL)`{:.language-java .highlight} | the [priority](/steward/usage/spend/priorities/) it runs at | no | `Priority.NORMAL` |
 | `@StepByStep`{:.language-java .highlight} | each call checked; it stops when the next won't fit | no | all-or-nothing |
 | `@UpTo`{:.language-java .highlight} | its units are a most, not an exact count ("up to 40 calls") | no | exact |
+| `@Reserved`{:.language-java .highlight} | [holds its likely cost](/steward/usage/plan/actual-cost/#runs) while it runs, so other work can't take it | no | holds nothing |
 
 <div class="code-tabs-end"></div>
 
-Its name is the class's in kebab case (`live-refresh`), shown in estimates, confirmations and the [web API](/steward/usage/web-api/).
-It does all a value does:
+Its name is the class's in kebab case (`live-refresh`), shown in estimates, confirmations, breakdowns and the
+[web API](/steward/usage/web-api/). On a class, `@Spends` takes only the allowance: a cost there stops the start ("Fixtures: @Spends
+cost is for methods; use @Cost").
 
+- **Once** – an action on its own is work: `plan.add(new Fixtures())`.
 - **Units** – `steward.run(new LastSeason().times(6), work)` runs it for 6 units; `times(6, settings)` keeps its
   learnt cost apart for those settings. The web API takes `?units=6` for it too.
+- **Repeated** – `new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.ofHours(2))` is 60 refreshes.
 - **A cost of its own** – one that depends on its fields: `@CostEach` on a field (`@CostEach List<String> markets`),
   or a `cost()` method (`return commentary ? 3 : 2;`).
 - **A calls list** – `Calls.of(LastSeason.class, () -> ...)` lists the calls it would make.
+- **What it's likely to cost** – `steward.likely(new LiveRefresh(42, "PL").times(1, settings))`, and `most(...)` for
+  the highest lately.
 
-#### As A Value
-
-A constant, for work you'd rather not give a class of its own.
-
-<div class="code-tabs-begin"></div>
-
-```java
-static final Action FIXTURES    = Action.of("scores-api", "fixtures", Cost.each(1));    // 1 per competition
-static final Action LAST_SEASON = Action.of("scores-api", "last season", Cost.each(1))  // 1 per page of results
-        .ranged().at(Priority.OPTIONAL);                                               // up to that many
-static final Action LIVE_MATCH  = Action.of("scores-api", "live match", Cost.each(2))   // 2 per refresh: /live, /stats
-        .stepByStep();
-```
-
-<div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
-
-##### Arguments
-
-In the order `Action.of(...)` takes them:
-
-| # | Argument | What it sets | Required |
-|---|---|---|---|
-| 1 | `resource` | which allowance it spends (such as `"scores-api"`) | yes |
-| 2 | `name` | its name, shown in estimates, confirmations and breakdowns (such as `"live match"`) | yes |
-| 3 | `estimatedCost` | your estimated cost: `Cost.fixed(2)` (2 calls), `Cost.each(1)` (1 each), `Cost.each(1).plus(2)` (2 plus 1 each); runs then learn the [actual cost](/steward/usage/plan/actual-cost/) | yes |
-
-##### Methods
-
-| Method | What it sets | Required | Default |
-|---|---|---|---|
-| `.at(priority)` | the [priority](/steward/usage/spend/priorities/) it runs at | no | `Priority.NORMAL` |
-| `.every(frequency).over(span)` | a job: repeated at this frequency for this long | no | once |
-| `.ranged()` | the count is the most: "up to 40 calls" | no | exactly the count |
-| `.reserved()` | [holds its likely cost](/steward/usage/plan/actual-cost/#runs) while it runs, so other work can't take it | no | holds nothing |
-| `.stepByStep()` | each call checked; it stops when the next won't fit | no | all-or-nothing |
-| `.times(count)` | a job: this many | no | once |
-
-<div class="code-tabs-end"></div>
-
-<div class="tabs-end"></div>
+What Steward knows about an action (its allowance, name, cost of one, priority, "up to") is an `ActionInfo`, which it
+hands out to read (`job.action()`, `calls.action()`); your app declares actions as classes, never as one of these.
 
 You choose what one is: an item, a page, a refresh. Without step by step, an action is all-or-nothing: refused before
 it starts unless its most fits. Either way, say how many times as a [job](/steward/usage/plan/work/#jobs) wherever that work comes up:
@@ -149,15 +119,15 @@ The action is what one costs; the job is how many. Say it the way you know it:
 
 ```java
 int count = 5;                                                  // how many this time: 5 competitions
-FIXTURES.times(count);
+new Fixtures().times(count);
 
 int seconds = 120;                                              // refresh every 120 s
-LIVE_MATCH.every(Duration.ofSeconds(seconds)).over(Duration.ofHours(2));   // for 2 hours: 60 refreshes
+new LiveMatch().every(Duration.ofSeconds(seconds)).over(Duration.ofHours(2));   // for 2 hours: 60 refreshes
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-- **Once** – an action on its own counts as one: `.add(DAILY_SYNC)`.
+- **Once** – an action on its own counts as one: `.add(new Fixtures())`.
 - **Repeated work** – `every(...).over(...)` works out the count (rounded down, at least 1), and its
   [actual cost](/steward/usage/plan/actual-cost/) is learnt separately for each frequency.
 - **A setting that changes how many** – work out the count in your app and pass it to `times(count)`.
