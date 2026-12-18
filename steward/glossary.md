@@ -32,7 +32,7 @@ The words these docs use, each with where it's explained.
 | **Reserve** | The calls kept spare for essential work: normal work stops there, optional work earlier. See [Priorities](/steward/usage/spend/priorities/). |
 | **Saver** | Your class that keeps an endpoint's response (`@SaveWith`{:.language-java .highlight}), and can say whether the data is still there. See [Keeping The Data](/steward/usage/fetch/keeping-the-data/). |
 | **Spare capacity** | Calls that would go unused before the allowance resets, which background work may take. See [Spare Capacity](/steward/usage/spend/balance/#spare-capacity). |
-| **Stale** | Saved data old enough to fetch again (`@StaleAfter`{:.language-java .highlight}), or made out of date by an action (`@StaleOn`{:.language-java .highlight}). See [When It's Due](/steward/usage/fetch/when-its-due/). |
+| **Stale** | Saved data old enough to fetch again (`@Stale(after)`{:.language-java .highlight}), or made out of date by an action (`@Stale(on)`{:.language-java .highlight}). See [When It's Due](/steward/usage/fetch/when-its-due/). |
 | **Usage check** | An API's own "how much is left" endpoint, which Steward asks to put its count right. See [Usage Check](/steward/configuration/allowances/usage-check/). |
 | **Usage headers** | The response headers in which an API says what's remaining. See [Usage Headers](/steward/configuration/allowances/usage-headers/). |
 {% endraw %}

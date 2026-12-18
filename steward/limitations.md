@@ -10,7 +10,7 @@ parent: 'Steward'
 {% raw %}
 Where Steward falls short, and what to do about it:
 
-- **Reactive and streaming calls** – `steward.call` counts when a call returns, so a reactive `WebClient` (whose
+- **Reactive and streaming calls** – `steward.spend` counts when a call returns, so a reactive `WebClient` (whose
   `Mono` returns before anything is sent) needs `.block()` inside it. There's no reactive interceptor yet.
 - **Searches** – each different search adds a row to `steward_fetch` (the call and when, never the results), and those
   rows aren't cleared yet. Prefer searching your own copy where you can: see [Searches](/steward/usage/fetch/searches/).
@@ -28,7 +28,7 @@ Where Steward falls short, and what to do about it:
 - **Repeated work isn't an endpoint yet** – a live match's refreshes still go through an [action](/steward/usage/plan/work/#actions)
   (`every(…).over(…)`), and several endpoints can't yet be one unit of work.
 - **Spring Boot gets the most** – in other Java apps, [without Spring](/steward/configuration/allowances/#as-a-plain-java-class), allowances are declared in code, a client other than Java's
-  `HttpClient` is defined call by call (`steward.call`), and there's no Actuator endpoint.
+  `HttpClient` is defined call by call (`steward.spend`), and there's no Actuator endpoint.
 
 Some things Steward [deliberately doesn't do](/steward/#what-it-isnt).
 {% endraw %}

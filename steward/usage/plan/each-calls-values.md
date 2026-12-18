@@ -62,8 +62,9 @@ record LastResultsPage() implements LastPage<Results, Void> {
 - **Not known yet** – with no values yet, `atMost()` is counted, as "up to 92 calls"; a plan makes the `after` call
   first, then lists the real values.
 - **Pages** – called until `until` says it was the last, or `atMost`; estimates count `atMost` until a call's page
-  count is learnt. A class that needs the call's arguments names a record of them: `LastPage<Results, League>` with
-  `record League(String league)`, filled by name.
+  count is learnt. Most APIs need no class of their own: `LastPage.WhenEmpty` (the page has no items) or
+  `LastPage.WhenShort` with `@Pages(size = 100)` (fewer items than a full page). A class that needs the call's values
+  takes the call: `LastPage<Results, Call>`, reading `call.text("league")`.
 - **Costs** – `@Cost` when you know it before the call, times each `@CostEach` parameter's items; otherwise learnt
   from the API's headers (1 until then). The headers are read after every call either way, and Steward warns when
   they disagree with `@Cost`.

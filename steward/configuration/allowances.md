@@ -44,7 +44,7 @@ steward:
 |---|---|---|---|
 | `ask-above` | [check with the person](/steward/usage/plan/plans/#asking-first) before work costing more than this share of what's remaining | no | 0.1 (10%) |
 | `charges` | [which responses cost](/steward/configuration/allowances/which-responses-cost/), when its headers don't say: `always`, `not-for-errors`, `not-for-empty`, `only-with-data` | no | `always` |
-| `fetch` (`path`, `stale-after`) | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/usage/fetch/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
+| `fetch` (`path`, `stale-after`) | overrides endpoints' [`@Stale(after)`{:.language-java .highlight}](/steward/usage/fetch/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@Stale(after)`{:.language-java .highlight} |
 | `headers` | the [usage headers](/steward/configuration/allowances/usage-headers/) its responses say what's remaining in: `x-ratelimit`, `ietf`, `ietf-structured` | no | none: Steward counts |
 | `label`, `unit` | how it's shown: "Football Scores API"; "calls", "credits" | no | the name; "calls" |
 | `limit`, `period` | how many, and how often it starts again (`day`, `month`) | yes | – |
@@ -103,7 +103,7 @@ class ScoresAllowance implements StewardAllowance {
 | `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
 | `reserve()` | kept spare: only essential work may spend it | no | 0 |
 | `resource()` | its name, used everywhere else | yes | – |
-| `staleAfter()` | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/usage/fetch/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
+| `staleAfter()` | overrides endpoints' [`@Stale(after)`{:.language-java .highlight}](/steward/usage/fetch/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@Stale(after)`{:.language-java .highlight} |
 | `staleIfLow()` | when only the reserve is left, how old saved data a due [read](/steward/usage/fetch/reading/) may use rather than refusing | no | never |
 | `usage()` | the API's usage endpoint, asked for [its own count](/steward/configuration/allowances/usage-check/); a class when it needs a key from outside configuration | no | none |
 | `usageCost()` | what one usage check costs, counted each time | no | 0 |
@@ -154,7 +154,7 @@ Steward steward = new Steward(List.of(new ScoresAllowance()), store);
 | `recheckAfter()` | how old the API's number may get before the usage check is asked again | no | 15 minutes |
 | `reserve()` | kept spare: only essential work may spend it | no | 0 |
 | `resource()` | its name, used everywhere else | yes | – |
-| `staleAfter()` | overrides endpoints' [`@StaleAfter`{:.language-java .highlight}](/steward/usage/fetch/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@StaleAfter`{:.language-java .highlight} |
+| `staleAfter()` | overrides endpoints' [`@Stale(after)`{:.language-java .highlight}](/steward/usage/fetch/when-its-due/) by path, without a rebuild; first match wins: a duration or `forever` | no | none: each endpoint's `@Stale(after)`{:.language-java .highlight} |
 | `staleIfLow()` | when only the reserve is left, how old saved data a due [read](/steward/usage/fetch/reading/) may use rather than refusing | no | never |
 | `usage()` | the API's usage endpoint, asked for [its own count](/steward/configuration/allowances/usage-check/); a class when it needs a key from outside configuration | no | none |
 | `usageCost()` | what one usage check costs, counted each time | no | 0 |

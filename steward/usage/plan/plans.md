@@ -137,7 +137,7 @@ An endpoint's calls read as its name and values ("ScoresApi.results(PL)") until 
 `@Describe` and a `CallNames` bean for the values' names:
 
 ```java
-@StaleOn(GameFinished.class)
+@Stale(on = GameFinished.class)
 @Describe(what = "results", why = "scores for form and the model", group = "league")
 Results results(@PathVariable String league, @RequestParam int page);
 

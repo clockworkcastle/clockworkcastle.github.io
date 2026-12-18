@@ -25,7 +25,7 @@ public interface ScoresApi {
 
     @GetExchange("/fixtures/{league}")
     @ForEach(Leagues.class)                                               // one call per ticked league
-    @StaleAfter("6h")                                                     // due again once it's 6 hours old
+    @Stale(after = "6h")                                                     // due again once it's 6 hours old
     @SaveWith(FixtureSaver.class)                                         // where the response goes
     List<Fixture> fixtures(@PathVariable String league);
 
@@ -33,14 +33,14 @@ public interface ScoresApi {
     @ForEach(Leagues.class)
     @Pages(param = "page", atMost = 5, until = LastResultsPage.class)
     @Priority(OPTIONAL)                                        // only while plenty is left
-    @StaleAfter("forever")                                                // last season never changes
+    @Stale(after = "forever")                                                // last season never changes
     @SaveWith(ResultSaver.class)
     Results results(@PathVariable String league, @RequestParam int page);
 
     @GetExchange("/teams/{id}/squad")
     @ForEach(value = TeamIds.class, after = "fixtures")                  // known once fixtures are saved
     @StepByStep                                                           // a plan may make some, in order
-    @StaleAfter("1d")
+    @Stale(after = "1d")
     @SaveWith(SquadSaver.class)
     Squad squad(@PathVariable long id);
 
@@ -49,7 +49,7 @@ public interface ScoresApi {
     @With(param = "markets", value = TickedMarkets.class)                // the same for every call
     @With(param = "regions", value = TickedRegions.class)
     @Cost(1)                                                              // 1 per market per region
-    @StaleAfter("10m")
+    @Stale(after = "10m")
     @SaveWith(OddsSaver.class)
     EventOdds odds(@PathVariable String event, @RequestParam @CostEach List<String> markets,
                    @RequestParam @CostEach List<String> regions);
@@ -86,7 +86,7 @@ added to a method: Spring reads its own (the path, the parameters) and Steward r
 interface is a plain Spring client whose calls are still checked and counted.
 
 ```java
-endpoints.read(ScoresApi::fixtures, "PL", () -> fixtures.findByLeague("PL"));   // fetches first only if due
+endpoints.call(ScoresApi::fixtures, "PL").read(() -> fixtures.findByLeague("PL"));   // fetches first only if due
 steward.plan().add(endpoints.calls(ScoresApi::fixtures)).estimate();           // "2 calls · 902 remaining · fits 451 times"
 ```
 
@@ -98,7 +98,7 @@ leaves that parameter to `@ForEach`, `@With` or `forEach`:
 
 ```java
 endpoints.calls(ScoresApi.class, api -> api.odds(null, null, null));                  // any number of parameters
-endpoints.read(ScoresApi.class, api -> api.odds("ev-1", markets, regions), () -> saved.odds("ev-1"));
+endpoints.call(ScoresApi.class, api -> api.odds("ev-1", markets, regions)).read(() -> saved.odds("ev-1"));
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>

@@ -22,11 +22,11 @@ steward:
 
 #### By Hand
 
-With a fixed clock, too:
+`Steward.forTests` keeps the count in memory and takes the API's count as heard, so optional work runs as it would in
+a running app (a new Steward in memory waits for the API's count first). With a fixed clock, too:
 
 ```java
-Steward steward = new Steward(List.of(new ScoresAllowance()), new MemoryAllowanceStore(),
-        Clock.fixed(tenAm, ZoneOffset.UTC));
+Steward steward = Steward.forTests(Clock.fixed(tenAm, ZoneOffset.UTC), new ScoresAllowance());
 steward.said("scores-api", 52L, 1000L, null);   // as if the API said 52 remaining
 ```
 

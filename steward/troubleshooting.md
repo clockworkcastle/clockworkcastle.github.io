@@ -48,7 +48,7 @@ API said.
 | At this rate it runs out around 24 Dec, 7 days before it resets. | Spending faster than the allowance lasts (once a tenth of the period has gone) | Spend less, or a bigger plan |
 | Possibly "ScoresApi.odds" costs about 8 credits, not 4 as its @Cost says. | An [endpoint](/steward/configuration/endpoints/)'s `@Cost`{:.language-java .highlight} is wrong | Fix the expression |
 | 3 calls through scores-api's client today weren't any ScoresApi method | Code calls the API around the interface | Call it through the interface |
-| ScoresApi.fixtures(PL) called 12 times today while fresh: read it from where it's saved | Code calls the API where it should [read](/steward/usage/fetch/reading/) | `endpoints.read(...)`, or your own store |
+| ScoresApi.fixtures(PL) called 12 times today while fresh: read it from where it's saved | Code calls the API where it should [read](/steward/usage/fetch/reading/) | `endpoints.call(...).read(...)`, or your own store |
 | Ran out on 4 of the last 7 days (around 18:10): about 1,400 calls a day would cover what was asked for. | The allowance keeps running out (3 or more of the last 7 periods) | A plan of about that size, or less work; it counts what was refused, so it may be a little low |
 
 ### Errors
@@ -59,12 +59,12 @@ A mistake in how Steward is set up stops the app as it starts, naming what's wro
 |---|---|
 | Two allowances with one name | Two allowances are named scores-api |
 | An allowance with no limit or period | `steward.allowances.scores-api` needs a limit and a period (day or month) |
-| A `@StaleAfter`{:.language-java .highlight} that isn't a duration | ScoresApi.fixtures: @StaleAfter is a duration (6h, 30m, 1d) or forever, not often |
+| A `@Stale(after)`{:.language-java .highlight} that isn't a duration | ScoresApi.fixtures: @Stale(after) is a duration (6h, 30m, 1d) or forever, not often |
 | A `stale-after` that isn't a duration | `steward.allowances.scores-api.fetch /fixtures/**`: stale-after is a duration (6h, 30m, 1d) or forever, not often |
 | A rule class Steward can't make | ScoresApi.fixtures: names Leagues, which isn't registered with endpoints.use(...) and has no no-argument constructor |
 | A `@ForEach`{:.language-java .highlight} whose `after` names no method | ScoresApi.squad: @ForEach after names no method of ScoresApi: fixturs |
 | Two endpoint methods with one name and number of parameters | ScoresApi.odds: two methods with 2 parameters; Steward needs each endpoint to be one method (rename one) |
-| A `@StaleOn`{:.language-java .highlight} action whose fields match none of the endpoint's parameters | ScoresApi.fixtures: OrderShipped has no field named like its parameters (league) |
+| A `@Stale(on)`{:.language-java .highlight} action whose fields match none of the endpoint's parameters | ScoresApi.fixtures: OrderShipped has no field named like its parameters (league) |
 
 Asking about an allowance that isn't declared, such as `steward.balance("scores-ap")`, throws an
 `IllegalArgumentException`: "No allowance declared for scores-ap".

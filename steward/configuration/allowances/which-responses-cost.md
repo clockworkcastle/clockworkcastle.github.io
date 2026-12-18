@@ -63,7 +63,7 @@ public Charges charges() { return Charges.NOT_FOR_EMPTY; }
 When only your app can tell, count from the response:
 
 ```java
-steward.call("scores-api").costAtMost(1).run(() -> client.results(team), r -> r.isEmpty() ? 0 : 1);
+steward.spend("scores-api").costAtMost(1).run(() -> client.results(team), r -> r.isEmpty() ? 0 : 1);
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>

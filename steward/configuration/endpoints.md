@@ -40,26 +40,26 @@ what a call costs, how important it is, and when its data goes stale.
 public interface ScoresApi {
 
     @GetExchange("/fixtures/{league}")
-    @StaleAfter("6h")                                   // due again once it's 6 hours old
+    @Stale(after = "6h")                                   // due again once it's 6 hours old
     List<Fixture> fixtures(@PathVariable String league);
 
     @GetExchange("/results/{league}")
     @Pages(param = "page", atMost = 5, until = LastResultsPage.class)
     @Priority(OPTIONAL)                      // only while plenty is left
-    @StaleAfter("forever")                              // last season never changes
+    @Stale(after = "forever")                              // last season never changes
     Results results(@PathVariable String league, @RequestParam int page);
 
     @GetExchange("/teams/{id}/squad")
-    @StaleAfter("1d")
+    @Stale(after = "1d")
     Squad squad(@PathVariable long id);
 
     @GetExchange("/odds/{event}")
-    @StaleAfter("10m")
+    @Stale(after = "10m")
     @Cost(1)                                            // 1 per market per region
     EventOdds odds(@PathVariable String event, @RequestParam @CostEach List<String> markets,
                    @RequestParam @CostEach List<String> regions);
 
-    @GetExchange("/matches/{id}/live")                  // live: no @StaleAfter, so every call goes out
+    @GetExchange("/matches/{id}/live")                  // live: no @Stale(after), so every call goes out
     Live live(@PathVariable long id);
 
     @GetExchange("/matches/{id}/stats")
@@ -87,8 +87,8 @@ public interface ScoresApi {
 | `@RequestBody`{:.language-java .highlight} | Spring | this parameter is sent as the request's body | – |
 | `@RequestHeader("X-Season")`{:.language-java .highlight} | Spring | this parameter is sent as a header | – |
 | `@RequestParam`{:.language-java .highlight} | Spring | this parameter is sent in the query: `?page=2` | – |
-| `@StaleAfter("6h")`{:.language-java .highlight} | Steward | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
-| `@StaleOn(GameFinished.class)`{:.language-java .highlight} | Steward | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
+| `@Stale(after = "6h")`{:.language-java .highlight} | Steward | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
+| `@Stale(on = GameFinished.class)`{:.language-java .highlight} | Steward | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
 | `@Describe(what, why, group)`{:.language-java .highlight} | Steward | how its calls read in [lists of calls](/steward/usage/plan/plans/#breakdown) | its name and values |
 
 <div class="code-tabs-end"></div>
@@ -141,7 +141,7 @@ ScoresApi scoresApi = endpoints.register(ScoresApi.class, raw, "scores-api");   
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-Your app needs Spring's `spring-web` and `spring-tx` libraries, but not Spring Boot.
+Your app needs Spring's `spring-web` library (for the HTTP interface), but not Spring Boot.
 
 `AllowanceInterceptor` takes the `Steward`, the allowance's name, and what a call costs until the API's headers say. An
 endpoint's own `@Cost` comes first.
@@ -177,19 +177,19 @@ with `@Spends`:
 @Spends("scores-api")
 public interface ScoresApi {
 
-    @StaleAfter("6h")
+    @Stale(after = "6h")
     List<Fixture> fixtures(String league);
 
     @Pages(param = "page", atMost = 5, until = LastResultsPage.class)
     @Priority(OPTIONAL)
-    @StaleAfter("forever")
+    @Stale(after = "forever")
     Results results(String league, int page);
 
-    @StaleAfter("1d")
+    @Stale(after = "1d")
     Squad squad(long id);
 
     @Cost(1)                                            // 1 per market per region
-    @StaleAfter("10m")
+    @Stale(after = "10m")
     EventOdds odds(String event, @CostEach List<String> markets, @CostEach List<String> regions);
 
     Live live(long id);
@@ -210,8 +210,8 @@ public interface ScoresApi {
 | `@CostEach`{:.language-java .highlight} | on a parameter: the cost multiplies by its items (a list's size, a comma-separated text's parts, a number) | – |
 | `@Priority(OPTIONAL)`{:.language-java .highlight} | the [priority](/steward/usage/spend/priorities/) its calls run at (the level by static import) | `NORMAL` |
 | `@Pages(param = "page", atMost = 5, until = LastResultsPage.class)`{:.language-java .highlight} | it comes a page at a time, until your class says the response was the last; `expect = SeasonSaved.class`: how many pages your class expects a call to take (empty: not known), counted before what Steward has learnt or `atMost` | one page |
-| `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
-| `@StaleOn(GameFinished.class)`{:.language-java .highlight} | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
+| `@Stale(after = "6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
+| `@Stale(on = GameFinished.class)`{:.language-java .highlight} | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
 | `@Describe(what, why, group)`{:.language-java .highlight} | how its calls read in [lists of calls](/steward/usage/plan/plans/#breakdown) | its name and values |
 | `@Spends("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/configuration/allowances/) its calls spend | – (required) |
 
@@ -326,7 +326,7 @@ In the order `new AllowanceHttpClient(...)` takes them:
 
 <div class="code-tabs-end"></div>
 
-Your app needs Spring's `spring-tx` library (for saving with the fetch), but not Spring Boot or Spring's web library.
+Your app needs nothing from Spring.
 
 <div class="tabs-end"></div>
 
@@ -353,20 +353,20 @@ with `@Spends`:
 @Spends("scores-api")
 public interface ScoresApi {
 
-    @StaleAfter("6h")
+    @Stale(after = "6h")
     List<Fixture> fixtures(String league);
 
     @Pages(param = "page", atMost = 5, until = LastResultsPage.class)
     @Priority(OPTIONAL)
-    @StaleAfter("forever")
+    @Stale(after = "forever")
     Results results(String league, int page);
 
-    @StaleAfter("1d")
+    @Stale(after = "1d")
     Squad squad(long id);
 
     @Cost(1)
     @CountFrom(UsageShown.class)                        // the SDK's result says what's remaining: follow it
-    @StaleAfter("10m")
+    @Stale(after = "10m")
     EventOdds odds(String event, @CostEach List<String> markets, @CostEach List<String> regions);
 
     Live live(long id);
@@ -388,8 +388,8 @@ public interface ScoresApi {
 | `@CountFrom(UsageShown.class)`{:.language-java .highlight} | your class reads the API's remaining count from a response, so Steward's count follows it (only if the SDK shows it) | Steward counts each call at its `@Cost`{:.language-java .highlight} |
 | `@Priority(OPTIONAL)`{:.language-java .highlight} | the [priority](/steward/usage/spend/priorities/) its calls run at (the level by static import) | `NORMAL` |
 | `@Pages(param = "page", atMost = 5, until = LastResultsPage.class)`{:.language-java .highlight} | it comes a page at a time, until your class says the response was the last; `expect = SeasonSaved.class`: how many pages your class expects a call to take (empty: not known), counted before what Steward has learnt or `atMost` | one page |
-| `@StaleAfter("6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
-| `@StaleOn(GameFinished.class)`{:.language-java .highlight} | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
+| `@Stale(after = "6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
+| `@Stale(on = GameFinished.class)`{:.language-java .highlight} | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
 | `@Describe(what, why, group)`{:.language-java .highlight} | how its calls read in [lists of calls](/steward/usage/plan/plans/#breakdown) | its name and values |
 | `@Spends("scores-api")`{:.language-java .highlight} | on the interface: the [allowance](/steward/configuration/allowances/) its calls spend | – (required) |
 
@@ -450,7 +450,7 @@ ScoresApi scoresApi = endpoints.register(ScoresApi.class, new SdkScoresApi(new S
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-Your app needs Spring's `spring-tx` library, but not Spring Boot.
+Your app needs nothing from Spring.
 
 <div class="tabs-end"></div>
 
@@ -464,11 +464,11 @@ MatchEvent event = scoresApi.event(9001, 3);
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-For a one-off call you don't want to define, `steward.call` checks and counts it:
+For a one-off call you don't want to define, `steward.spend` checks and counts it:
 
 ```java
-EventOdds odds = steward.call("scores-api").cost(2).priority(Priority.OPTIONAL).run(() -> sdk.odds("ev-1", markets, regions));
-List<Fixture> found = steward.call("scores-api").costAtMost(1)
+EventOdds odds = steward.spend("scores-api").cost(2).priority(Priority.OPTIONAL).run(() -> sdk.odds("ev-1", markets, regions));
+List<Fixture> found = steward.spend("scores-api").costAtMost(1)
         .run(() -> sdk.search("Arsenal"), r -> r.isEmpty() ? 0 : 1);     // the cost from the response: nothing when empty
 ```
 

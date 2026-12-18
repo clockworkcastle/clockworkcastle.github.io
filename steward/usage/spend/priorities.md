@@ -12,6 +12,10 @@ grand_parent: 'Usage'
 Run work at a priority, and when a limit runs low the less important work stops first: what a person is waiting for
 goes on, background work waits.
 
+After a restart with the count kept in memory, optional work waits until Steward has heard the API's own count (from a
+response's headers or the [usage check](/steward/configuration/allowances/usage-check/)): until then it can't know how much is really left. In tests, use
+[`Steward.forTests`](/steward/testing/).
+
 ```java
 Steward.at(Priority.ESSENTIAL, () -> liveScore(matchId));    // GET /matches/{id}/live: may spend the 50 kept spare
 Steward.at(Priority.OPTIONAL, () -> loadLastSeason("PL"));   // GET /results pages: stops once 30% is remaining

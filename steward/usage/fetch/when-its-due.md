@@ -10,16 +10,16 @@ grand_parent: 'Usage'
 
 {% raw %}
 A call is due when it's never been fetched, when its data has gone stale, or when its `has` check says the data is gone.
-When it goes stale is on the endpoint, with `@StaleAfter`: a duration (`6h`, `30m`, `1d`) or
+When it goes stale is on the endpoint, with `@Stale(after)`: a duration (`6h`, `30m`, `1d`) or
 `forever`. With none, every call is due.
 
 ```java
 @GetExchange("/fixtures/{league}")
-@StaleAfter("6h")                                    // fetched within 6 hours: not due
+@Stale(after = "6h")                                    // fetched within 6 hours: not due
 List<Fixture> fixtures(@PathVariable String league);
 
 @GetExchange("/results/{league}")
-@StaleAfter("forever")                               // last season never changes
+@Stale(after = "forever")                               // last season never changes
 Results results(@PathVariable String league, @RequestParam int page);
 ```
 
@@ -40,20 +40,20 @@ steward:
 
 Staleness that needs logic, such as "a past season never changes", is a `StalenessPolicy` bean, asked before both.
 
-Data that goes stale when something happens, rather than with age, is `@StaleOn` an [action](/steward/usage/plan/work/#actions): its calls go
+Data that goes stale when something happens, rather than with age, is `@Stale(on)` an [action](/steward/usage/plan/work/#actions): its calls go
 stale once that action has happened (published, or run to the end):
 
 ```java
 @GetExchange("/results/{league}")
-@StaleOn(GameFinished.class)                         // due again once a game in that league finishes
+@Stale(on = GameFinished.class)                         // due again once a game in that league finishes
 Results results(@PathVariable String league, @RequestParam int page);
 
 @GetExchange("/teams/{team}/squad")
-@StaleOn(GameFinished.class)                         // due again for both teams
+@Stale(on = GameFinished.class)                         // due again for both teams
 Squad squad(@PathVariable long team);
 
 @GetExchange("/matches/{game}/stats")
-@StaleOn(value = LiveRefresh.class, now = true)      // fetched straight away after each live refresh
+@Stale(on = LiveRefresh.class, now = true)      // fetched straight away after each live refresh
 Stats stats(@PathVariable long game);
 ```
 
@@ -65,7 +65,7 @@ Stats stats(@PathVariable long game);
 - **Due until fetched** – it's kept in the fetch log, so it lasts over a restart.
 - **`now = true`** – fetched as soon as the action happens, at the endpoint's priority and within the allowance; what
   doesn't fit stays due, with a warning. Without it, nothing is spent until the data is next needed.
-- **With `@StaleAfter`** – due when either says so.
+- **With `@Stale(after)`** – due when either says so.
 {% endraw %}
 
 <hr>
