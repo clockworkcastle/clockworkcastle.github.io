@@ -85,7 +85,7 @@ its answers with whatever web server your app uses:
 
 ```java
 StewardActions actions = StewardActions.of(steward, List.of(squadsCalls), List.of(Fixtures.class, Squads.class));
-Estimate e = actions.estimate("squads", 75, null);   // affordable? ask first? e.ask(), e.why(), e.choices()
+Estimate e = actions.estimate(Ask.of("squads").units(75));   // affordable? ask first? e.ask(), e.why(), e.choices()
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>

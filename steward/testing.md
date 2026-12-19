@@ -27,7 +27,7 @@ a running app (a new Steward in memory waits for the API's count first). With a 
 
 ```java
 Steward steward = Steward.forTests(Clock.fixed(tenAm, ZoneOffset.UTC), new ScoresAllowance());
-steward.said("scores-api", 52L, 1000L, null);   // as if the API said 52 remaining
+steward.hooks().said("scores-api", 52L, 1000L, null);   // as if the API said 52 remaining
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>

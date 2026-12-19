@@ -43,9 +43,9 @@ Spring's cache (Caffeine, say), with `has` so a restart that empties it makes th
 ```java
 @SaveWith(CachedFixtures.class)
 
-record CachedFixtures(FixtureCache cache) implements Saver<List<Fixture>, Call> {      // Call: the call's values by name
-    public void save(List<Fixture> response, Call call) { cache.put(call.text("league"), response); }
-    public boolean has(Call call) { return cache.has(call.text("league")); }
+record CachedFixtures(FixtureCache cache) implements Saver<List<Fixture>, Args> {      // Args: the call's values by name
+    public void save(List<Fixture> response, Args args) { cache.put(args.text("league"), response); }
+    public boolean has(Args args) { return cache.has(args.text("league")); }
 }
 ```
 

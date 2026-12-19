@@ -27,7 +27,7 @@ steward.all();   // every allowance's balance, in the order declared
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-To ask the API itself now, call `steward.catchUp("scores-api")`. It asks the allowance's
+To ask the API itself now, call `steward.hooks().catchUp("scores-api")`. It asks the allowance's
 [usage endpoint](/steward/configuration/allowances/usage-check/), if it has one, and the next balance shows the API's own count.
 
 ### Spare Capacity
@@ -36,7 +36,7 @@ Background work that only needs to run when the calls are there (refreshing data
 can ask whether now is a good time:
 
 ```java
-Estimate e = steward.estimate(new LastSeason().times(40));   // a @Priority(OPTIONAL) action
+Estimate e = steward.estimate(new LastSeason().times(40));   // a @RunsAt(OPTIONAL) action
 if (e.affordable()) loadLastSeason("PL");                    // plenty remaining: go ahead
 if (e.useItOrLoseIt()) refreshSquads();                      // lots unused, and the reset is near
 ```

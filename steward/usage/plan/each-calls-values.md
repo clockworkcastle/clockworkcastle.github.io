@@ -21,7 +21,7 @@ Squad squad(@PathVariable long id);
 @GetExchange("/results/{league}")
 @ForEach(Leagues.class)                                               // one call per ticked league
 @Pages(param = "page", atMost = 5, until = LastResultsPage.class)
-@Priority(OPTIONAL)
+@RunsAt(OPTIONAL)
 Results results(@PathVariable String league, @RequestParam int page);
 
 @GetExchange("/odds/{event}")
@@ -64,7 +64,7 @@ record LastResultsPage() implements LastPage<Results, Void> {
 - **Pages** – called until `until` says it was the last, or `atMost`; estimates count `atMost` until a call's page
   count is learnt. Most APIs need no class of their own: `LastPage.WhenEmpty` (the page has no items) or
   `LastPage.WhenShort` with `@Pages(size = 100)` (fewer items than a full page). A class that needs the call's values
-  takes the call: `LastPage<Results, Call>`, reading `call.text("league")`.
+  takes the call's values: `LastPage<Results, Args>`, reading `args.text("league")`.
 - **Costs** – `@Cost` when you know it before the call, times each `@CostEach` parameter's items; otherwise learnt
   from the API's headers (1 until then). The headers are read after every call either way, and Steward warns when
   they disagree with `@Cost`.

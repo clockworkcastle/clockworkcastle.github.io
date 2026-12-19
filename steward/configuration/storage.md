@@ -123,9 +123,19 @@ An API that says nothing about what's remaining is safest in the database.
 
 ### Somewhere Else
 
-Implement `AllowanceStore` (read and write a row per allowance, record and read runs) and make it a bean.
-`MemoryAllowanceStore` is a short example to start from.
-Without Spring, pass it to `new Steward(...)` instead.
+Give Steward three methods over your storage (Redis, a file, a cloud table), and it keeps everything there: the
+count, runs, periods, shares and the fetch log, as text under keys starting `steward/`:
+
+```java
+AllowanceStore store = AllowanceStore.of(new AllowanceStore.KeyValue() {
+    public String get(String key) { return redis.get(key); }
+    public void put(String key, String value) { redis.set(key, value); }
+    public void remove(String key) { redis.del(key); }
+});
+```
+
+Make `store` a bean, or, without Spring, pass it to `new Steward(...)`. A class implementing `AllowanceStore` directly
+must keep the fetch log too, or every endpoint call is always due; Steward warns at start-up if it doesn't.
 
 ### Your Own Migrations (Flyway, Liquibase)
 

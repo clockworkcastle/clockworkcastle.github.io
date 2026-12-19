@@ -27,7 +27,7 @@ what one costs; one that costs nothing needs nothing more.
 public record Fixtures() implements StewardAction {}
 
 @Spends("scores-api") @Cost(1) @AtMost                                     // 1 per page, up to that many
-@Priority(OPTIONAL)
+@RunsAt(OPTIONAL)
 public record LastSeason() implements StewardAction {}
 
 @Spends("scores-api") @Cost(2) @StepByStep @Held                     // 2 per refresh: /live, /stats
@@ -47,7 +47,7 @@ public record GameFinished(String league, long game, List<Long> team) implements
 |---|---|---|---|
 | `@Spends("scores-api")`{:.language-java .highlight} | which allowance it spends: without it, it costs nothing | for one that spends | costs nothing |
 | `@Cost(2)`{:.language-java .highlight} | your estimated cost of one; runs then learn the [actual cost](/steward/usage/plan/actual-cost/). Or `@CostEach`{:.language-java .highlight} on a field, or your own `cost()` | no | 1 |
-| `@Priority(OPTIONAL)`{:.language-java .highlight} | the [priority](/steward/usage/spend/priorities/) it runs at (the level by static import) | no | `NORMAL` |
+| `@RunsAt(OPTIONAL)`{:.language-java .highlight} | the [priority](/steward/usage/spend/priorities/) it runs at (`OPTIONAL` by static import from `Priority`) | no | `NORMAL` |
 | `@StepByStep`{:.language-java .highlight} | each call checked; it stops when the next won't fit | no | all-or-nothing |
 | `@AtMost`{:.language-java .highlight} | its units are a most, not an exact count ("up to 40 calls") | no | exact |
 | `@Held`{:.language-java .highlight} | [holds its likely cost](/steward/usage/plan/actual-cost/#runs) while it runs, so other work can't take it | no | holds nothing |
@@ -142,7 +142,7 @@ a person sees: the action's priority, the unit, how many are due, their order an
 
 ```java
 Calls squads = Calls.of(SQUADS, () -> teams.playingSoon().stream()
-        .map(t -> new Calls.Call(t.name() + " · squad", "players and their season stats", t.nextGameDay(),
+        .map(t -> new Calls.Entry(t.name() + " · squad", "players and their season stats", t.nextGameDay(),
                 t.squadIsOld(), t.squadIsOld() ? null : "saved after their last game"))
         .toList());
 

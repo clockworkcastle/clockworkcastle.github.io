@@ -32,7 +32,7 @@ public interface ScoresApi {
     @GetExchange("/results/{league}")
     @ForEach(Leagues.class)
     @Pages(param = "page", atMost = 5, until = LastResultsPage.class)
-    @Priority(OPTIONAL)                                        // only while plenty is left
+    @RunsAt(OPTIONAL)                                        // only while plenty is left
     @Stale(after = "forever")                                                // last season never changes
     @SaveWith(ResultSaver.class)
     Results results(@PathVariable String league, @RequestParam int page);
@@ -120,7 +120,7 @@ Calls bettingWindow = endpoints.calls(ScoresApi.class, api -> api.odds(null, Lis
 A call's label shows only what differs between its calls ("ev-1", "ev-2"), in your words with `CallNames`.
 
 Each call in a calls answer carries its own cost (an endpoint's, from `@Cost` and `@CostEach`), and the answer's total
-adds the due ones up: a list of 12 calls at 2 credits reads "24 credits". A plain `Calls.Call` costs the action's cost
+adds the due ones up: a list of 12 calls at 2 credits reads "24 credits". A plain `Calls.Entry` costs the action's cost
 per unit, unless you give it its own (its last argument).
 {% endraw %}
 

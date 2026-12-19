@@ -45,7 +45,7 @@ public interface ScoresApi {
 
     @GetExchange("/results/{league}")
     @Pages(param = "page", atMost = 5, until = LastResultsPage.class)
-    @Priority(OPTIONAL)                      // only while plenty is left
+    @RunsAt(OPTIONAL)                      // only while plenty is left
     @Stale(after = "forever")                              // last season never changes
     Results results(@PathVariable String league, @RequestParam int page);
 
@@ -81,7 +81,7 @@ public interface ScoresApi {
 | `@DeleteExchange`{:.language-java .highlight}, `@PatchExchange`{:.language-java .highlight}, `@PostExchange`{:.language-java .highlight}, `@PutExchange`{:.language-java .highlight} | Spring | the same as `@GetExchange`{:.language-java .highlight}, for DELETE, PATCH, POST and PUT | – |
 | `@GetExchange("/fixtures/{league}")`{:.language-java .highlight} | Spring | send a GET request to this path | – |
 | `@HttpExchange`{:.language-java .highlight} | Spring | on the interface: it's an HTTP client; with a path, the start every method's path shares | – |
-| `@Priority(OPTIONAL)`{:.language-java .highlight} | Steward | the [priority](/steward/usage/spend/priorities/) its calls run at (the level by static import) | `NORMAL` |
+| `@RunsAt(OPTIONAL)`{:.language-java .highlight} | Steward | the [priority](/steward/usage/spend/priorities/) its calls run at (`OPTIONAL` by static import from `Priority`) | `NORMAL` |
 | `@Pages(param = "page", atMost = 5, until = LastResultsPage.class)`{:.language-java .highlight} | Steward | it comes a page at a time, until your class says the response was the last; `expect = SeasonSaved.class`: how many pages your class expects a call to take (empty: not known), counted before what Steward has learnt or `atMost` | one page |
 | `@PathVariable`{:.language-java .highlight} | Spring | this parameter fills `{league}` in the path | – |
 | `@RequestBody`{:.language-java .highlight} | Spring | this parameter is sent as the request's body | – |
@@ -181,7 +181,7 @@ public interface ScoresApi {
     List<Fixture> fixtures(String league);
 
     @Pages(param = "page", atMost = 5, until = LastResultsPage.class)
-    @Priority(OPTIONAL)
+    @RunsAt(OPTIONAL)
     @Stale(after = "forever")
     Results results(String league, int page);
 
@@ -208,7 +208,7 @@ public interface ScoresApi {
 |---|---|---|
 | `@Cost(1)`{:.language-java .highlight} | what one call costs, before it's sent; on the interface, every method without its own ([any rule](/steward/usage/plan/each-calls-values/)) | learnt from the API's headers; 1 until then |
 | `@CostEach`{:.language-java .highlight} | on a parameter: the cost multiplies by its items (a list's size, a comma-separated text's parts, a number) | – |
-| `@Priority(OPTIONAL)`{:.language-java .highlight} | the [priority](/steward/usage/spend/priorities/) its calls run at (the level by static import) | `NORMAL` |
+| `@RunsAt(OPTIONAL)`{:.language-java .highlight} | the [priority](/steward/usage/spend/priorities/) its calls run at (`OPTIONAL` by static import from `Priority`) | `NORMAL` |
 | `@Pages(param = "page", atMost = 5, until = LastResultsPage.class)`{:.language-java .highlight} | it comes a page at a time, until your class says the response was the last; `expect = SeasonSaved.class`: how many pages your class expects a call to take (empty: not known), counted before what Steward has learnt or `atMost` | one page |
 | `@Stale(after = "6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
 | `@Stale(on = GameFinished.class)`{:.language-java .highlight} | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |
@@ -357,7 +357,7 @@ public interface ScoresApi {
     List<Fixture> fixtures(String league);
 
     @Pages(param = "page", atMost = 5, until = LastResultsPage.class)
-    @Priority(OPTIONAL)
+    @RunsAt(OPTIONAL)
     @Stale(after = "forever")
     Results results(String league, int page);
 
@@ -386,7 +386,7 @@ public interface ScoresApi {
 | `@Cost(1)`{:.language-java .highlight} | what one call costs, before it's sent; on the interface, every method without its own ([any rule](/steward/usage/plan/each-calls-values/)) | learnt from the API's headers; 1 until then |
 | `@CostEach`{:.language-java .highlight} | on a parameter: the cost multiplies by its items (a list's size, a comma-separated text's parts, a number) | – |
 | `@CountFrom(UsageShown.class)`{:.language-java .highlight} | your class reads the API's remaining count from a response, so Steward's count follows it (only if the SDK shows it) | Steward counts each call at its `@Cost`{:.language-java .highlight} |
-| `@Priority(OPTIONAL)`{:.language-java .highlight} | the [priority](/steward/usage/spend/priorities/) its calls run at (the level by static import) | `NORMAL` |
+| `@RunsAt(OPTIONAL)`{:.language-java .highlight} | the [priority](/steward/usage/spend/priorities/) its calls run at (`OPTIONAL` by static import from `Priority`) | `NORMAL` |
 | `@Pages(param = "page", atMost = 5, until = LastResultsPage.class)`{:.language-java .highlight} | it comes a page at a time, until your class says the response was the last; `expect = SeasonSaved.class`: how many pages your class expects a call to take (empty: not known), counted before what Steward has learnt or `atMost` | one page |
 | `@Stale(after = "6h")`{:.language-java .highlight} | how long after it's fetched its data goes stale and it's due again: a duration or `forever` | always due |
 | `@Stale(on = GameFinished.class)`{:.language-java .highlight} | the [actions](/steward/usage/plan/work/#actions) it goes stale on; `now = true`: fetched straight away | never by an action |

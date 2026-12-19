@@ -99,7 +99,7 @@ yourself; Steward treats them exactly like headers:
 
 ```java
 Fixtures f = scores.get().uri("/fixtures/{league}", "PL").retrieve().body(Fixtures.class);
-steward.said("scores-api", f.rateLimit().remaining(), f.rateLimit().limit(), f.rateLimit().resetsAt());
+steward.hooks().said("scores-api", f.rateLimit().remaining(), f.rateLimit().limit(), f.rateLimit().resetsAt());
 ```
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
