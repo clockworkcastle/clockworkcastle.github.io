@@ -17,7 +17,7 @@ When something looks wrong, Steward tells you in one of three ways:
 - **A refused call** – the allowance can't take it. Your code gets a `Steward.Refused` where it made the call, which
   you can [handle](/steward/usage/spend/when-a-call-is-refused/) in a web request or a scheduled job.
 
-### Reading Warnings
+## Reading Warnings
 
 ```java
 List<Steward.Warning> warnings = steward.balance("scores-api").warnings();   // empty when all is well
@@ -29,7 +29,7 @@ warnings.forEach(w -> log.warn("scores-api: {}", w.text()));
 They're also on the [Actuator Endpoint](/steward/monitoring/#actuator-endpoint) (`/actuator/steward`), and counted by the `steward.warnings`
 [meter](/steward/monitoring/#metrics), for an alert.
 
-### Warnings
+## Warnings
 
 A warning that starts "Possibly" is a guess from a pattern Steward has seen a few times; the others are what the
 API said.
@@ -51,7 +51,7 @@ API said.
 | ScoresApi.fixtures(PL) called 12 times today while fresh: read it from where it's saved | Code calls the API where it should [read](/steward/usage/fetch/reading/) | `endpoints.call(...).read(...)`, or your own store |
 | Ran out on 4 of the last 7 days (around 18:10): about 1,400 calls a day would cover what was asked for. | The allowance keeps running out (3 or more of the last 7 periods) | A plan of about that size, or less work; it counts what was refused, so it may be a little low |
 
-### Errors
+## Errors
 
 A mistake in how Steward is set up stops the app as it starts, naming what's wrong, so it's never found later:
 

@@ -18,13 +18,13 @@ Not yet: Steward isn't on Maven Central. Once it is, this will be all you need:
 <dependency>
   <groupId>io.github.clockworkcastle</groupId>
   <artifactId>steward</artifactId>
-  <version>0.13.0</version>
+  <version>0.15.0</version>
 </dependency>
 ```
 
 ### From Source
 
-1. **Clone** – this repo, and check out the `v0.13.0` tag.
+1. **Clone** – this repo, and check out the `v0.15.0` tag.
 2. **Build** – into your local Maven repository:
 
    ```
@@ -32,6 +32,11 @@ Not yet: Steward isn't on Maven Central. Once it is, this will be all you need:
    ```
 
 3. **Add** – it to your app, as above.
+
+---
+
+What changed in each version: [CHANGELOG.md](https://github.com/clockworkcastle/steward/blob/main/CHANGELOG.md). What it must do: [openspec/specs](https://github.com/clockworkcastle/steward/blob/main/openspec/specs). Rules for
+working on it: [CLAUDE.md](https://github.com/clockworkcastle/steward/blob/main/CLAUDE.md). MIT licence.
 {% endraw %}
 
 <hr>

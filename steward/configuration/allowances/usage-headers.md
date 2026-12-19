@@ -13,7 +13,7 @@ Many APIs say in every response how much is remaining, in its HTTP headers. Stew
 API's. Without them, Steward counts each call itself, which can [drift](/steward/usage/#when-the-count-can-drift) from the API's
 count.
 
-### Which Headers
+## Which Headers
 
 Check your API's documentation for which it sends, and set `headers` on its [allowance](/steward/configuration/allowances/):
 
@@ -26,13 +26,13 @@ Check your API's documentation for which it sends, and set `headers` on its [all
 
 Name the headers for the **day's or month's** allowance, not a per-minute [rate limit](/steward/configuration/allowances/rate-limits/)'s.
 
-### Its Own Header Names
+## Its Own Header Names
 
 An API with its own names: name each one it sends. Every part is optional.
 
 <div class="tabs-begin"></div>
 
-#### In application.yaml
+### In application.yaml
 
 <div class="code-tabs-begin"></div>
 
@@ -50,7 +50,7 @@ steward:
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-##### Options
+#### Options
 
 | In `application.yaml` | What it sets | Required | Default |
 |---|---|---|---|
@@ -60,7 +60,7 @@ steward:
 
 <div class="code-tabs-end"></div>
 
-#### In A Class
+### In A Class
 
 <div class="code-tabs-begin"></div>
 
@@ -76,7 +76,7 @@ public Headers headers() {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-##### Methods
+#### Methods
 
 | Method | What it sets | Required | Default |
 |---|---|---|---|
@@ -92,7 +92,7 @@ public Headers headers() {
 
 An API that reports what's remaining and used, but not the limit, names both: the limit is the two added up.
 
-### Not In A Header
+## Not In A Header
 
 Some APIs say what's remaining in the response body instead. The interceptor can't see the body, so pass the numbers on
 yourself; Steward treats them exactly like headers:
@@ -104,7 +104,7 @@ steward.hooks().said("scores-api", f.rateLimit().remaining(), f.rateLimit().limi
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-An API that says nothing in its responses can still have a [usage endpoint](/steward/configuration/allowances/), or
+An API that says nothing in its responses can still have a [usage endpoint](/steward/configuration/allowances/usage-check/), or
 Steward counts the calls itself.
 {% endraw %}
 

@@ -11,7 +11,7 @@ grand_parent: 'Usage'
 {% raw %}
 What goes into a [plan](/steward/usage/plan/plans/): an action you declare, run as a job, or the calls your app lists for one.
 
-### Actions
+## Actions
 
 Name each kind of work once, and Steward can price it, check it and learn what it really costs. Most work is more than
 one call: a batch across several items, or a job that keeps calling for an hour or two. Things your app only notices,
@@ -41,7 +41,7 @@ public record GameFinished(String league, long game, List<Long> team) implements
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-##### Annotations
+#### Annotations
 
 | Annotation | What it sets | Required | Default |
 |---|---|---|---|
@@ -72,11 +72,11 @@ What Steward knows about an action (its allowance, name, cost of one, priority, 
 hands out to read (`job.action()`, `calls.action()`); your app declares actions as classes, never as one of these.
 
 You choose what one is: an item, a page, a refresh. Without step by step, an action is all-or-nothing: refused before
-it starts unless its most fits. Either way, say how many times as a [job](/steward/usage/plan/work/#jobs) wherever that work comes up:
+it starts unless its most fits. Either way, say how many times as a [job](#jobs) wherever that work comes up:
 [Plans](/steward/usage/plan/plans/), [Asking First](/steward/usage/plan/plans/#asking-first), [Runs](/steward/usage/plan/actual-cost/#runs) (which learn the [actual cost](/steward/usage/plan/actual-cost/)),
-[Usage Level](/steward/usage/spend/balance/#usage-level) and [Calls](/steward/usage/plan/work/#calls). The calls inside are counted either way.
+[Usage Level](/steward/usage/spend/balance/#usage-level) and [Calls](#calls). The calls inside are counted either way.
 
-#### Run Or Publish
+### Run Or Publish
 
 An action class that spends calls is run: Steward checks it fits, runs your code, and counts its calls. One that costs
 nothing is published, when your app notices it. Either way, once it has happened, endpoints that are
@@ -92,7 +92,7 @@ steward.publish(new GameFinished("PL", 5512, List.of(64L, 65L)));     // free: i
 In Spring Boot, publishing it as a Spring event does the same: `publisher.publishEvent(new GameFinished(...))`. A run
 that's refused or stops early hasn't happened.
 
-#### What It Sets Off
+### What It Sets Off
 
 A plan of an action counts its own cost and the calls it [fetches straight away](/steward/usage/fetch/when-its-due/), so the estimate is
 what it will really spend, and even a free action has one when it sets fetches off:
@@ -106,13 +106,13 @@ steward.plan().add(new GameFinished("PL", 5512, List.of(64L))).estimate();    //
 
 Calls that only go stale add nothing until they're fetched.
 
-#### Jobs
+### Jobs
 
 The action is what one costs; the job is how many. Say it the way you know it:
 
 | You know | Write | Such as |
 |---|---|---|
-| the exact calls | [`Calls`](/steward/usage/plan/work/#calls) | the competitions due for a refresh: Steward counts them |
+| the exact calls | [`Calls`](#calls) | the competitions due for a refresh: Steward counts them |
 | just how many | `.times(count)` | 5 pages of last season |
 | how often, for how long | `.every(frequency).over(span)` | a live match: nobody knows its calls in advance |
 
@@ -134,7 +134,7 @@ new LiveMatch().every(Duration.ofSeconds(seconds)).over(Duration.ofHours(2));   
 - **A setting that changes what one costs** – declare another action, such as one with full detail and one without, and
   pick the one the setting asks for.
 
-### Calls
+## Calls
 
 An action's calls this time: your app lists the calls its work will make, in order, each due or not, built from its own
 data and settings each time it's asked. Steward counts them, so a [plan](/steward/usage/plan/plans/) needs no `times(...)`, and answers what

@@ -25,15 +25,15 @@ plan.estimate();
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Methods
+### Methods
 
 | Method | Takes | What it does |
 |---|---|---|
 | `add` | a [job](/steward/usage/plan/work/#jobs), an action on its own (once), or [calls](/steward/usage/plan/work/#calls) | adds work to do now |
 | `afterTheReset` | a [job](/steward/usage/plan/work/#jobs), an action on its own (once), or [calls](/steward/usage/plan/work/#calls) | adds work to do after the allowance starts again |
 | `all` | – | counts every listed call, not only the due ones |
-| `breakdown` | – | reads it piece by piece, and every call, due or not ([Breakdown](/steward/usage/plan/plans/#breakdown)) |
-| `estimate` | – | whether it's affordable, what it costs, how many times it fits, and the choices to put to the person ([Estimate](/steward/usage/plan/plans/#estimate), [Asking First](/steward/usage/plan/plans/#asking-first)) |
+| `breakdown` | – | reads it piece by piece, and every call, due or not ([Breakdown](#breakdown)) |
+| `estimate` | – | whether it's affordable, what it costs, how many times it fits, and the choices to put to the person ([Estimate](#estimate), [Asking First](#asking-first)) |
 
 <div class="code-tabs-end"></div>
 
@@ -45,7 +45,7 @@ Read it four ways:
 
 <div class="tabs-begin"></div>
 
-### Estimate
+## Estimate
 
 <div class="code-tabs-begin"></div>
 
@@ -58,7 +58,7 @@ steward.plan().add(new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Methods
+### Methods
 
 | Method | What it gives |
 |---|---|
@@ -70,7 +70,7 @@ steward.plan().add(new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.
 | `howMany()` | how many times it fits in what's remaining (0: it doesn't) |
 | `remaining()` | what's remaining to it now, at its priority |
 | `afterTheReset()`, `optional()` | what it costs after the reset, and how much of it is optional |
-| `ask()`, `why()`, `choices()` | whether to check with the person first, why, and their choices ([Asking First](/steward/usage/plan/plans/#asking-first)) |
+| `ask()`, `why()`, `choices()` | whether to check with the person first, why, and their choices ([Asking First](#asking-first)) |
 | `useItOrLoseIt()` | lots is unused and the reset is near ([Spare Capacity](/steward/usage/spend/balance/#spare-capacity)) |
 | `level(bands)` | how heavy one run is ([Usage Level](/steward/usage/spend/balance/#usage-level)) |
 | `usage()` | the allowance now |
@@ -82,7 +82,7 @@ steward.plan().add(new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.
 - **One job** – `steward.estimate(work)` is `steward.plan().add(work).estimate()`; `steward.estimate("scores-api", 12)` for a cost with no action behind it.
 - **Doesn't fit** – it reads "1000 calls needed, 902 remaining until it resets", `affordable()` is `false` and `howMany()` 0.
 
-#### A Day's Work
+### A Day's Work
 
 Add every job to the same plan to check they all fit together:
 
@@ -108,9 +108,9 @@ steward.plan()
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-Every job in a plan must be on the same allowance; the same estimate says whether to [ask the person first](/steward/usage/plan/plans/#asking-first).
+Every job in a plan must be on the same allowance; the same estimate says whether to [ask the person first](#asking-first).
 
-### Breakdown
+## Breakdown
 
 `breakdown()` reads the plan piece by piece, in the order added, for a person who wants to see what makes up a cost:
 
@@ -154,10 +154,10 @@ Its calls then read "Premier League · results", grouped under Premier League, a
 - **Your own groups** – `CallNames.group(param, value)` names the group a value falls under, such as a team's next
   kick-off ("Playing Sat 20 Dec"); without it, the group is the value's name.
 
-### Asking First
+## Asking First
 
 Before costly work, whether it should be confirmed first, why, and the choices, including something smaller if the
-whole job won't fit: the same [estimate](/steward/usage/plan/plans/#estimate), read for the person.
+whole job won't fit: the same [estimate](#estimate), read for the person.
 
 ```java
 Estimate e = steward.estimate(new LiveMatch().every(Duration.ofSeconds(120)).over(Duration.ofHours(2)));
@@ -203,7 +203,7 @@ Match follow(@PathVariable long id, @RequestParam long count) {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-### Run
+## Run
 
 A plan of [endpoint](/steward/configuration/endpoints/) calls can make them itself: `endpoints.calls(...)` is work a plan takes, every call listed, the due ones counted.
 

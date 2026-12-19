@@ -21,7 +21,7 @@ minute away (a shorter one is a [rate limit](/steward/configuration/allowances/r
 
 <div class="tabs-begin"></div>
 
-### In application.yaml
+## In application.yaml
 
 <div class="code-tabs-begin"></div>
 
@@ -35,7 +35,7 @@ steward:
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Options
+### Options
 
 | In `application.yaml` | What it sets | Required | Default |
 |---|---|---|---|
@@ -43,7 +43,7 @@ steward:
 
 <div class="code-tabs-end"></div>
 
-### In A Class
+## In A Class
 
 <div class="code-tabs-begin"></div>
 
@@ -53,7 +53,7 @@ public boolean usedUp(int status, Long retryAfterSeconds) { return status == 401
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Methods
+### Methods
 
 | Method | What it sets | Required | Default |
 |---|---|---|---|

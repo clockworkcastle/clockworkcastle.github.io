@@ -4,6 +4,7 @@ permalink: /steward/usage/
 nav_order: 3
 parent: 'Steward'
 has_children: true
+has_toc: false
 ---
 
 # Usage
@@ -12,22 +13,22 @@ has_children: true
 Using an API within its allowance: what each call may [spend](/steward/usage/spend/), [planning](/steward/usage/plan/) work before it runs,
 [fetching](/steward/usage/fetch/) only what's due, and showing it all on your pages through the [web API](/steward/usage/web-api/).
 
-#### How Calls Are Counted
+## How Calls Are Counted
 
 Steward keeps its count right on its own. Read this when the numbers look wrong, or before you rely
 on an API that doesn't send usage headers.
 
-##### Where "Remaining" Comes From
+### Where "Remaining" Comes From
 
 Steward takes what's remaining from the best source it has:
 
 - **[Usage Headers](/steward/configuration/allowances/usage-headers/)** (the example sends them) – every response says what's remaining, and Steward keeps that number, whatever
   the API charged for the call. After each call, Steward's count is the API's.
 - **No headers** – Steward counts each call itself, from your estimated cost and [`charges()`](/steward/configuration/allowances/which-responses-cost/). That's a guess at
-  how the API counts, and it can [drift](/steward/usage/#when-the-count-can-drift).
+  how the API counts, and it can [drift](#when-the-count-can-drift).
 - **The [usage check](/steward/configuration/allowances/usage-check/)** (the example's `GET /usage`) – puts it right.
 
-##### When The Count Can Drift
+### When The Count Can Drift
 
 Steward's count is only as good as what it can see. Where the number comes from after each response:
 
@@ -54,7 +55,7 @@ What can put it out of step, and what puts it right:
 An API with neither usage headers nor a usage check can only be counted by Steward. Give it the right `charges()`,
 and keep its key to this app.
 
-##### A Jump In The Count
+### A Jump In The Count
 
 When the API's count falls well beyond what Steward counted since its last response (more than 10, or 5% of the
 limit), Steward warns and logs it:

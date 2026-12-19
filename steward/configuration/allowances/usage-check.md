@@ -14,7 +14,7 @@ its own count right. Give the allowance its address, or a class that asks it:
 
 <div class="tabs-begin"></div>
 
-### In application.yaml
+## In application.yaml
 
 Its address; Steward sends a GET there (not counted as a call) and reads the response with the allowance's own
 headers:
@@ -31,7 +31,7 @@ steward:
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Options
+### Options
 
 | In `application.yaml` | What it sets | Required | Default |
 |---|---|---|---|
@@ -42,7 +42,7 @@ steward:
 
 <div class="code-tabs-end"></div>
 
-### In A Class
+## In A Class
 
 For a check that needs more, such as a key kept in your app's database, with a client that isn't connected to
 Steward (the check isn't a call):
@@ -58,7 +58,7 @@ public Count usage() {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Methods
+### Methods
 
 | Method | What it sets | Required | Default |
 |---|---|---|---|

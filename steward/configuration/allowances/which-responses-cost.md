@@ -14,7 +14,7 @@ cost, unless you say which responses are free:
 
 <div class="tabs-begin"></div>
 
-### In application.yaml
+## In application.yaml
 
 <div class="code-tabs-begin"></div>
 
@@ -27,7 +27,7 @@ steward:
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Options
+### Options
 
 | In `application.yaml` | What it sets | Required | Default |
 |---|---|---|---|
@@ -35,7 +35,7 @@ steward:
 
 <div class="code-tabs-end"></div>
 
-### In A Class
+## In A Class
 
 <div class="code-tabs-begin"></div>
 
@@ -45,7 +45,7 @@ public Charges charges() { return Charges.NOT_FOR_EMPTY; }
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Methods
+### Methods
 
 | Method | What it sets | Required | Default |
 |---|---|---|---|

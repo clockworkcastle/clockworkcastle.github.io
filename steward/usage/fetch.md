@@ -5,6 +5,7 @@ nav_order: 3
 parent: 'Usage'
 grand_parent: 'Steward'
 has_children: true
+has_toc: false
 ---
 
 # Fetch
@@ -68,7 +69,13 @@ public interface ScoresApi {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Annotations
+
+- **[When It's Due](/steward/usage/fetch/when-its-due/)** – when a saved call goes stale and is fetched again.
+- **[Keeping The Data](/steward/usage/fetch/keeping-the-data/)** – where each response is saved.
+- **[Reading](/steward/usage/fetch/reading/)** – reading what's saved, fetching first when it's due.
+- **[Searches](/steward/usage/fetch/searches/)** – calls nobody can plan.
+
+## Annotations
 
 | Annotation | What it sets | Required | Default |
 |---|---|---|---|

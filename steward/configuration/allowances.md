@@ -18,7 +18,7 @@ from outside your configuration, such as a key kept in your app's database, need
 
 <div class="tabs-begin"></div>
 
-### In application.yaml
+## In application.yaml
 
 The simplest way, with no code (Spring Boot only). Under `steward.allowances`, by its name:
 
@@ -38,7 +38,7 @@ steward:
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Options
+### Options
 
 | In `application.yaml` | What it sets | Required | Default |
 |---|---|---|---|
@@ -64,7 +64,7 @@ steward:
 
 <div class="code-tabs-end"></div>
 
-### As A Spring Bean
+## As A Spring Bean
 
 A class that implements `StewardAllowance`, overriding what it needs, made a bean with `@Component`:
 
@@ -85,7 +85,7 @@ class ScoresAllowance implements StewardAllowance {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Methods
+### Methods
 
 | Method | What it sets | Required | Default |
 |---|---|---|---|
@@ -111,7 +111,7 @@ class ScoresAllowance implements StewardAllowance {
 
 <div class="code-tabs-end"></div>
 
-### As A Plain Java Class
+## As A Plain Java Class
 
 In plain Java, Dropwizard, Quarkus or any other app without Spring: the same class without `@Component`. Create
 Steward with it once, and keep it for the app's life:
@@ -136,7 +136,7 @@ Steward steward = new Steward(List.of(new ScoresAllowance()), store);
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Methods
+### Methods
 
 | Method | What it sets | Required | Default |
 |---|---|---|---|

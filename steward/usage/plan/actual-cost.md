@@ -36,7 +36,7 @@ Steward learns from the runs it has seen at the same frequency; you only read th
 - **Only estimates change** – never a limit, the reserve or your settings.
 - **Known costs need no learning** – 5 items = 5 calls: give it its exact count.
 
-### Runs
+## Runs
 
 Run work through Steward, so every call inside counts towards it and its actual cost is learnt.
 

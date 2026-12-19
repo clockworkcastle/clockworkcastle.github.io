@@ -11,18 +11,18 @@ grand_parent: 'Steward'
 {% raw %}
 Where Steward keeps its count of what's been spent:
 
-- **[In Your Database](/steward/configuration/storage/#in-your-database)** – survives a restart. The default when the app has one.
-- **[In Memory](/steward/configuration/storage/#in-memory)** – nothing to set up, but a restart forgets.
-- **[Somewhere Else](/steward/configuration/storage/#somewhere-else)** – Redis, a file, another service.
+- **[In Your Database](#in-your-database)** – survives a restart. The default when the app has one.
+- **[In Memory](#in-memory)** – nothing to set up, but a restart forgets.
+- **[Somewhere Else](#somewhere-else)** – Redis, a file, another service.
 
 Pick one with `steward.store` in `application.yaml`, or, [without Spring](/steward/configuration/allowances/#as-a-plain-java-class), pass it to
 `new Steward(...)`.
 
-### In Your Database
+## In Your Database
 
 <div class="tabs-begin"></div>
 
-#### In application.yaml
+### In application.yaml
 
 <div class="code-tabs-begin"></div>
 
@@ -31,7 +31,7 @@ steward:
   store: database
 ```
 
-##### Options
+#### Options
 
 | In `application.yaml` | What it sets | Required | Default |
 |---|---|---|---|
@@ -40,7 +40,7 @@ steward:
 
 <div class="code-tabs-end"></div>
 
-#### Without Spring
+### Without Spring
 
 <div class="code-tabs-begin"></div>
 
@@ -50,7 +50,7 @@ store.createTable();                                              // its tables,
 Steward steward = new Steward(allowances, store);
 ```
 
-##### Methods
+#### Methods
 
 | Method | What it sets | Required | Default |
 |---|---|---|---|
@@ -73,13 +73,13 @@ Steward makes its tables itself at start-up, if they aren't there:
 
 They're in `steward/schema.sql`, in the jar. The SQL is plain (no database-specific upserts) and tested on SQLite. The
 schema uses `TEXT` and `INTEGER`, which SQLite and PostgreSQL accept. On a database that wants other types (MySQL,
-Oracle), make the tables with [your own migrations](/steward/configuration/storage/#your-own-migrations-flyway-liquibase).
+Oracle), make the tables with [your own migrations](#your-own-migrations-flyway-liquibase).
 
-### In Memory
+## In Memory
 
 <div class="tabs-begin"></div>
 
-#### In application.yaml
+### In application.yaml
 
 <div class="code-tabs-begin"></div>
 
@@ -88,7 +88,7 @@ steward:
   store: memory
 ```
 
-##### Options
+#### Options
 
 | In `application.yaml` | What it sets | Required | Default |
 |---|---|---|---|
@@ -96,7 +96,7 @@ steward:
 
 <div class="code-tabs-end"></div>
 
-#### Without Spring
+### Without Spring
 
 <div class="code-tabs-begin"></div>
 
@@ -104,7 +104,7 @@ steward:
 Steward steward = new Steward(allowances, new MemoryAllowanceStore());
 ```
 
-##### Methods
+#### Methods
 
 | Method | What it sets | Required | Default |
 |---|---|---|---|
@@ -121,7 +121,7 @@ A restart forgets what was spent, so:
 
 An API that says nothing about what's remaining is safest in the database.
 
-### Somewhere Else
+## Somewhere Else
 
 Give Steward three methods over your storage (Redis, a file, a cloud table), and it keeps everything there: the
 count, runs, periods, shares and the fetch log, as text under keys starting `steward/`:
@@ -137,7 +137,7 @@ AllowanceStore store = AllowanceStore.of(new AllowanceStore.KeyValue() {
 Make `store` a bean, or, without Spring, pass it to `new Steward(...)`. A class implementing `AllowanceStore` directly
 must keep the fetch log too, or every endpoint call is always due; Steward warns at start-up if it doesn't.
 
-### Your Own Migrations (Flyway, Liquibase)
+## Your Own Migrations (Flyway, Liquibase)
 
 Steward makes its tables itself; it doesn't use Flyway or Liquibase. This is only for an app whose own migrations
 must be the only thing that changes its database:
@@ -166,7 +166,7 @@ must be the only thing that changes its database:
    ```
 
 When the test fails, add a migration with what's new (`V8__steward_more.sql`) and compare both. Steward only ever adds
-tables or columns; it never changes or removes them. 0.12 added `steward_fetch`, its note of when each
+tables or columns; it never changes or removes them. `steward_fetch` is its note of when each
 [endpoint](/steward/configuration/endpoints/) call was fetched: if your app ever wipes its data, empty `steward_fetch` too, or those calls
 look fresh while their data is gone.
 {% endraw %}

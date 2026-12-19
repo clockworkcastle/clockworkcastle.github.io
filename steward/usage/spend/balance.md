@@ -30,7 +30,7 @@ steward.all();   // every allowance's balance, in the order declared
 To ask the API itself now, call `steward.hooks().catchUp("scores-api")`. It asks the allowance's
 [usage endpoint](/steward/configuration/allowances/usage-check/), if it has one, and the next balance shows the API's own count.
 
-### Spare Capacity
+## Spare Capacity
 
 Background work that only needs to run when the calls are there (refreshing data nobody asked for yet, backfilling)
 can ask whether now is a good time:
@@ -46,7 +46,7 @@ if (e.useItOrLoseIt()) refreshSquads();                      // lots unused, and
 - **`affordable()`** – there's enough remaining at its priority.
 - **`useItOrLoseIt()`** – lots is unused and the reset is near: it would go to waste anyway.
 
-### Usage Level
+## Usage Level
 
 To show a person how heavy their settings are on an allowance ("High Usage"), give Steward what one run costs and your
 own bands, in runs per period, to its [estimate](/steward/usage/plan/plans/#estimate). Steward answers the level and a line; the words and colours

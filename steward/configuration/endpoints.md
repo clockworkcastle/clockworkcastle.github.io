@@ -26,9 +26,9 @@ and skips a parameter named `key`, `apiKey`, `api_key`, `token` or `access_token
 
 <div class="tabs-begin"></div>
 
-### HTTP Interface
+## HTTP Interface
 
-#### Define Endpoints
+### Define Endpoints
 
 Define an `@HttpExchange` interface, with one method for each endpoint you use. Spring's annotations describe the request, and Steward's describe the endpoint:
 what a call costs, how important it is, and when its data goes stale.
@@ -72,7 +72,7 @@ public interface ScoresApi {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Annotations
+### Annotations
 
 | Annotation | From | What it says | Default |
 |---|---|---|---|
@@ -93,11 +93,11 @@ public interface ScoresApi {
 
 <div class="code-tabs-end"></div>
 
-#### Register It
+### Register It
 
 <div class="tabs-begin"></div>
 
-##### In Spring Boot
+#### In Spring Boot
 
 Put the interface in an HTTP service group with the same name as its [allowance](/steward/configuration/allowances/):
 
@@ -123,7 +123,7 @@ spring:
 
 Then use the `ScoresApi` bean wherever you need it.
 
-##### Without Spring Boot
+#### Without Spring Boot
 
 Build the client with Spring's `HttpServiceProxyFactory`, and give it to `register`:
 
@@ -148,7 +148,7 @@ endpoint's own `@Cost` comes first.
 
 <div class="tabs-end"></div>
 
-#### Call It
+### Call It
 
 Call it like any other client. Every call is checked before it's sent and counted after:
 
@@ -164,9 +164,9 @@ MatchEvent event = scoresApi.event(9001, 3);
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-### Java HttpClient
+## Java HttpClient
 
-#### Define Endpoints
+### Define Endpoints
 
 First, define the interface. It's the same as the HTTP interface, but without Spring's request annotations. Mark it
 with `@Spends`:
@@ -202,7 +202,7 @@ public interface ScoresApi {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Annotations
+### Annotations
 
 | Annotation | What it says | Default |
 |---|---|---|
@@ -217,7 +217,7 @@ public interface ScoresApi {
 
 <div class="code-tabs-end"></div>
 
-#### Implement It
+### Implement It
 
 Implement it with your own class, sending each request through a Java HttpClient. Steward wraps the client, so
 every request, `sendAsync` too, is counted from the API's own numbers:
@@ -262,14 +262,14 @@ class HttpScoresApi implements ScoresApi {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Register It
+### Register It
 
 Two things are wrapped by Steward: the Java HttpClient your class sends requests through, so each request is counted
 from the API's response, and your class, so Steward knows which endpoint each call is.
 
 <div class="tabs-begin"></div>
 
-##### In Spring Boot
+#### In Spring Boot
 
 Make your class a bean, giving it a wrapped HttpClient. Steward wraps the bean too, so the `ScoresApi` your code is
 given is Steward's:
@@ -286,7 +286,7 @@ ScoresApi scoresApi(Steward steward, JsonMapper json) {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-##### Arguments
+#### Arguments
 
 In the order `new AllowanceHttpClient(...)` takes them:
 
@@ -299,7 +299,7 @@ In the order `new AllowanceHttpClient(...)` takes them:
 
 <div class="code-tabs-end"></div>
 
-##### Without Spring Boot
+#### Without Spring Boot
 
 Create `StewardEndpoints` once, wrap the HttpClient, then register your class and use what it returns:
 
@@ -313,7 +313,7 @@ ScoresApi scoresApi = endpoints.register(ScoresApi.class, new HttpScoresApi(http
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-##### Arguments
+#### Arguments
 
 In the order `new AllowanceHttpClient(...)` takes them:
 
@@ -330,7 +330,7 @@ Your app needs nothing from Spring.
 
 <div class="tabs-end"></div>
 
-#### Call It
+### Call It
 
 ```java
 List<Fixture> fixtures = scoresApi.fixtures("PL");
@@ -340,9 +340,9 @@ MatchEvent event = scoresApi.event(9001, 3);
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-### Vendor SDK
+## Vendor SDK
 
-#### Define Endpoints
+### Define Endpoints
 
 First, define the interface. It's the same as the HTTP interface, but without Spring's request annotations. Mark it
 with `@Spends`:
@@ -379,7 +379,7 @@ public interface ScoresApi {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Annotations
+### Annotations
 
 | Annotation | What it says | Default |
 |---|---|---|
@@ -400,7 +400,7 @@ It counts each call at the endpoint's `@Cost` instead (1 if there's none). If th
 count, such as a `usage()` with what's remaining, point `@CountFrom` at it (as on `odds` above), and Steward's count
 follows the API's.
 
-#### Implement It
+### Implement It
 
 Implement it with your own class, calling the SDK:
 
@@ -422,11 +422,11 @@ class SdkScoresApi implements ScoresApi {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-#### Register It
+### Register It
 
 <div class="tabs-begin"></div>
 
-##### In Spring Boot
+#### In Spring Boot
 
 Make your class a bean. Steward wraps it, so the `ScoresApi` your code is given is Steward's:
 
@@ -439,7 +439,7 @@ ScoresApi scoresApi(ScoresSdk sdk) {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-##### Without Spring Boot
+#### Without Spring Boot
 
 Create `StewardEndpoints` once, then register your class and use what it returns:
 
@@ -454,7 +454,7 @@ Your app needs nothing from Spring.
 
 <div class="tabs-end"></div>
 
-#### Call It
+### Call It
 
 ```java
 List<Fixture> fixtures = scoresApi.fixtures("PL");

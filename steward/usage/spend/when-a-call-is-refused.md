@@ -17,7 +17,7 @@ the reset, the API's `Retry-After`, or the next free slot.
 1 call needed, 0 remaining (50 kept spare) until it resets
 ```
 
-### In A Web Request
+## In A Web Request
 
 Nothing to write: Steward answers `503 Service Unavailable`, with the reason as a Problem Detail (RFC 9457) and a
 `Retry-After`, so the page can show it.
@@ -45,7 +45,7 @@ class ApiLimits {
 }
 ```
 
-### In A Scheduled Job
+## In A Scheduled Job
 
 Catch it, and try again once it could go:
 
@@ -62,7 +62,7 @@ void refresh() {
 
 <div class="code-source">Example: <a href="/steward/#example">Football Scores API</a></div>
 
-### With Endpoints
+## With Endpoints
 
 Often there's nothing to catch. A [read](/steward/usage/fetch/reading/) that's due but can't be afforded uses what's saved, up to
 `stale-if-low` old, and only throws when there's nothing recent enough; a plan's `run()` doesn't throw at all, it
