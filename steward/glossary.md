@@ -20,7 +20,7 @@ The words these docs use, each with where it's explained.
 | **Cost** | What one call or one run spends, from `@Cost`{:.language-java .highlight}, the API's headers or what Steward has learnt. See [Actual Cost](/steward/usage/plan/actual-cost/). |
 | **Due** | A call whose data needs fetching: never fetched, stale, or missing where it's kept. See [When It's Due](/steward/usage/fetch/when-its-due/). |
 | **Endpoint** | One of the API's calls, described as a method of an interface, so Steward knows when it's due and what it costs. See [Endpoints](/steward/configuration/endpoints/). |
-| **Estimate** | Steward's one answer to "can I afford this?": the cost, whether it's affordable, how many times it fits, and what to ask the person. See [Estimate](/steward/usage/plan/plans/#estimate). |
+| **Estimate** | Steward's one response to "can I afford this?": the cost, whether it's affordable, how many times it fits, and what to ask the person. See [Estimate](/steward/usage/plan/plans/#estimate). |
 | **Fetch log** | Steward's record of when each call was last fetched (never the data itself), kept with its count. See [Fetch](/steward/usage/fetch/). |
 | **Held** | A running piece of work keeping its likely cost aside, so other work can't spend it. See [Runs](/steward/usage/plan/actual-cost/#runs). |
 | **Job** | An action with how many times it runs (`.times(n)`, `.every(...).over(...)`). See [Jobs](/steward/usage/plan/work/#jobs). |
